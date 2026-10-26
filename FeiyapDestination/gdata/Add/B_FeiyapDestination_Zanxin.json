@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Zanxin": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Zanxin",
+        "BuffTag": "null",
+        "Name": "残心斩",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "Description": "下个回合开始时，生成“枯山水”，移除这个增益。\n持有增益期间，每次受到攻击或闪避攻击都会获得 1 层<color=#F1C40F>剑圣心</color>，且不会因为受到伤害导致无法战斗，但自身无法打出攻击技能。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

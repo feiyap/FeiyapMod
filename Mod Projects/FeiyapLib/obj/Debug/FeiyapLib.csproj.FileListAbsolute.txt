@@ -1,0 +1,16 @@
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\obj\Debug\FeiyapLib.csproj.AssemblyReference.cache
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\obj\Debug\FeiyapLib.csproj.CoreCompileInputs.cache
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\0Harmony.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\DynamicEmitAPI.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\Mono.Cecil.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\Mono.Cecil.Mdb.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\Mono.Cecil.Pdb.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\Mono.Cecil.Rocks.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\MonoMod.RuntimeDetour.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\MonoMod.Utils.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\System.Core.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\obj\Debug\FeiyapLib.csproj.Up2Date
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\FeiyapLib.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\bin\Debug\FeiyapLib.pdb
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\obj\Debug\FeiyapLib.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\FeiyapLib\obj\Debug\FeiyapLib.pdb

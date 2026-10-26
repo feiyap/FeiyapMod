@@ -1,0 +1,7 @@
+{
+    "Keyword_FeiyapLib_TremorBurst": {
+        "_gdeSchema": "SkillKeyword",
+        "Name": "<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>",
+        "Desc": "触发目标持有的“<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>”以及“<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>-”系列减益的<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>特效。"
+    }
+}

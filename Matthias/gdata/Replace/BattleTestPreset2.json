@@ -1,0 +1,59 @@
+{
+    "BattleTestPreset2": {
+        "_gdeSchema": "Preset",
+        "Party": [
+            "Phoenix",
+            "MissChain",
+            "Valentina",
+            "Matthias"
+        ],
+        "PartyBasicSkill": [
+            "S_Ilya_1",
+            "S_Azar_5",
+            "S_TW_Blue_5",
+            "S_Matthias_0"
+        ],
+        "PartySkills": [
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                "S_Matthias_0",
+                "S_Matthias_1",
+                "S_Matthias_2",
+                "S_Matthias_3",
+                "S_Matthias_4",
+                "S_Matthias_5",
+                "S_Matthias_6",
+                "S_Matthias_7",
+                "S_Matthias_Rare_0",
+                "S_Matthias_Rare_1"
+            ]
+        ],
+        "PartyEquip": [
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ]
+        ],
+        "AP": 10,
+        "Level": 6,
+        "LucySkill": [
+            
+        ]
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "B_Valentina_Future": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Valentina.B_Valentina_Future",
+        "BuffTag": "null",
+        "Name": "<color=#7FDBFF>加速的未来</color>",
+        "MaxStack": 5,
+        "LifeTime": 1,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Icon": "B_Valentina_Future\\B_Valentina_Future_Icon.png"
+    }
+}

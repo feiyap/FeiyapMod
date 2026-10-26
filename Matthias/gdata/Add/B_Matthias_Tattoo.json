@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Tattoo": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Tattoo",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>",
+        "MaxStack": 4,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Tattoo\\B_Matthias_Tattoo_Icon.png"
+    }
+}

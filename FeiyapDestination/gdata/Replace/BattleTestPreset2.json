@@ -11,41 +11,51 @@
             "S_Ilya_1",
             "S_Azar_5",
             "S_TW_Blue_5",
-            "S_LucyC_2"
+            "S_FeiyapDestination_0"
         ],
         "PartySkills": [
             [
-                "S_Azar_1",
-                "S_Azar_3",
-                "S_Azar_9"
+                
             ],
             [
-                "S_DebugSkill",
-                "S_Azar_0"
+                
             ],
             [
-                "S_DebugSkill",
-                "S_MissChain_7",
-                "S_MissChain_3"
+                
             ],
             [
-                "S_DebugSkill"
+                "S_FeiyapDestination_0",
+                "S_FeiyapDestination_1",
+                "S_FeiyapDestination_2",
+                "S_FeiyapDestination_3",
+                "S_FeiyapDestination_4",
+                "S_FeiyapDestination_5",
+                "S_FeiyapDestination_6",
+                "S_FeiyapDestination_7",
+                "S_FeiyapDestination_8",
+                "S_FeiyapDestination_Rare_1",
+                "S_FeiyapDestination_Rare_2",
+                "S_FeiyapDestination_Rare_3"
             ]
         ],
         "PartyEquip": [
             [
-                "Torch_FanaticBoss"
+                
             ],
             [
-                "WhitePriestCloth"
+                
             ],
             [
-                "Ilya_Sword_0",
-                "Ilya_Sword_1"
+                
             ],
             [
                 
             ]
-        ]
+        ],
+        "LucySkill": [
+            
+        ],
+        "AP": 7,
+        "Level": 6
     }
 }

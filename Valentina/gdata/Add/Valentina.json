@@ -1,0 +1,127 @@
+{
+    "Valentina": {
+        "_gdeSchema": "Character",
+        "Role": "Role_DPS",
+        "PassiveClassName": "Valentina.P_Valentina",
+        "PassiveUnlockLV1": true,
+        "face": "Valentina\\ValentinaBattleFace.png",
+        "name": "瓦伦希娜",
+        "SelectInfo": "瓦伦希娜，蜘蛛巢的拇指父辈，擅长巴勒莫剑术，持有遗物“奥丁之眼”，通过该遗物演算预知未来以辅助战斗。烟霾战争的战争英雄，曾经是拇指二老板，任职三天后遭到撤职，被视为伯纳特利家族之耻。后加入蜘蛛巢与其他四位父辈共同培养良秀为阿赖耶识适格者，希望借此返回阶级。",
+        "Gender": 1,
+        "CollectionSprite_Cover": "Valentina\\ValentinaCollectionSprite_Cover.png",
+        "CollectionSprite_SkillFace": "Valentina\\ValentinaCollectionSprite_SkillFace.png",
+        "StatView_Atk": 3,
+        "StatView_Difficult": 1,
+        "StatView_Dot": 2,
+        "StatView_Debuff": 2,
+        "StatView_Def": 0,
+        "MAXHP": {
+            "x": 23,
+            "y": 42
+        },
+        "ATK": {
+            "x": 16,
+            "y": 28
+        },
+        "REG": {
+            "x": 5,
+            "y": 9
+        },
+        "DODGE": {
+            "x": 2,
+            "y": 14
+        },
+        "DEF": {
+            "x": 0,
+            "y": 2
+        },
+        "HIT": {
+            "x": 95,
+            "y": 115
+        },
+        "CRI": {
+            "x": 3,
+            "y": 15
+        },
+        "RES_DEBUFF": {
+            "x": 0,
+            "y": 25
+        },
+        "RES_DOT": {
+            "x": 0,
+            "y": 15
+        },
+        "HIT_CC": {
+            "x": 0,
+            "y": 10
+        },
+        "RES_CC": {
+            "x": 0,
+            "y": 20
+        },
+        "HIT_DEBUFF": {
+            "x": 5,
+            "y": 30
+        },
+        "HIT_DOT": {
+            "x": 10,
+            "y": 40
+        },
+        "PassiveName": "<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>",
+        "PassiveIcon": "Valentina\\ValentinaPassiveIcon.png",
+        "PassiveDes": "战斗开始时，获得 30 层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。\n\n拥有<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>时：\n回合开始时，获得 5 层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。\n每次使用技能时，消耗 1 层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>，获得 1 层<color=#7FDBFF>加速的未来</color>。\n每次受到非痛苦伤害时，失去 3 层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。\n1 回合 1 次，受到未被闪避的攻击时，消耗 5 层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>，立即闪避本次攻击，<sprite name=\"Valentina_Bullet\"><color=#F1C40F>加速弹</color>不足 5 层时补到 5 层，并对攻击者触发一次解鹿。\n\n失去全部<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>时，解除自身的干扰减益，获得<sprite name=\"Valentina_EyeHeat\"><color=#FF7A33>预知眼·过热</color>：攻击力 +3，防御力 -10%。回合开始时获得 10 层<sprite name=\"Valentina_EyeHeat\"><color=#FF7A33>预知眼·过热</color>，叠加至 30 层时转化为 30 层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。",
+        "FirstSkill": "S_Valentina_0",
+        "CampSelectWord": "呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？",
+        "Text_Battle_Idle": [
+            "所以说啊……像你们这种连战争都没经历过的家伙……"
+        ],
+        "Text_Battle_ND": [
+            "……啧。才用了几下就。妈的……又来？"
+        ],
+        "Text_Battle_AllyND": [
+            "我交给你的事……哈啊。果然变成这样了。真是废物。",
+            "在把券券忘掉的那些东西全都教给她之前，你可不许死，听清楚了吗？"
+        ],
+        "Text_Battle_Kill": [
+            "狩猎结束！",
+            "我早说过了吧。靠这只眼睛就能拦住你。"
+        ],
+        "Text_Battle_Start": [
+            
+        ],
+        "Text_Battle_Cri": [
+            "我全都看得一清二楚。"
+        ],
+        "Text_Field_Idle": [
+            
+        ],
+        "Text_Battle_Healed": [
+            
+        ],
+        "Text_Field_GetItem": [
+            
+        ],
+        "CampSD": [
+            "Valentina\\ValentinaCampSD0.png",
+            "Valentina\\ValentinaCampSD1.png",
+            "Valentina\\ValentinaCampSD2.png",
+            "Valentina\\ValentinaCampSD3.png"
+        ],
+        "GoodGift": [
+            "Drink_Sa",
+            "Drink_Be"
+        ],
+        "CanFriendShip": true,
+        "_gdeType_GoodGift": "Item_Friendship",
+        "_gdeIsList_GoodGift": 1,
+        "Dialogue_FriendShipLVTalks": [
+            
+        ],
+        "Text_PharosLeader": [
+            "我爱恨就恨！我恨所有那该死的家族，你们，还有券券！",
+            "放你娘的狗屁！我，伯纳特利家族的瓦伦希娜……！才不是该被困在这破地方的人！",
+            "别碍事，滚一边去！"
+        ],
+        "Text_MasterTarget": "你这……杀千刀的臭虫，你以为自己举着的是什么！你这……恶心的畜生……！"
+    }
+}

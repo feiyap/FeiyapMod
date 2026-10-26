@@ -1,0 +1,11 @@
+{
+    "SE_S_S_Valentina_8": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_Valentina_Miss"
+        ],
+        "BuffPlusTagPer": [
+            0
+        ]
+    }
+}

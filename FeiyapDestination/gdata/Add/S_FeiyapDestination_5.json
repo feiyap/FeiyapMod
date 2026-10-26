@@ -1,0 +1,34 @@
+{
+    "S_FeiyapDestination_5": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Azar/Azar_S_0",
+        "Rare": false,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "雪将至",
+        "UseAp": 1,
+        "User": "FeiyapDestination",
+        "Effect_Self": "SE_S_S_FeiyapDestination_5",
+        "Image_0": "S_FeiyapDestination_5\\S_FeiyapDestination_5_Image_0.png",
+        "Image_1": "S_FeiyapDestination_5\\S_FeiyapDestination_5_Image_1.png",
+        "Image_2": "S_FeiyapDestination_5\\S_FeiyapDestination_5_Image_2.png",
+        "Description": "",
+        "SkillExtended": [
+            "FeiyapDestination.S_FeiyapDestination_5"
+        ]
+    }
+}

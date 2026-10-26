@@ -1,0 +1,19 @@
+{
+    "B_FeiyapLib_Paralysis": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapLib.B_FeiyapLib_Paralysis",
+        "BuffTag": "Debuff",
+        "Name": "<sprite name=\"FeiyapLib_Paralysis\"><color=#FFD23A>麻痹</color>",
+        "MaxStack": 10,
+        "LifeTime": 3,
+        "Debuff": true,
+        "TagPer": 80,
+        "Description": "",
+        "Icon": "B_FeiyapLib_Paralysis\\B_FeiyapLib_Paralysis_Icon.png",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

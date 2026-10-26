@@ -66,5 +66,10 @@ namespace FeiyapDestination
             }
             yield break;
         }
+
+        public override string NameExtended(string Name)
+        {
+            return SkillUtil.InfiniteStackName(this, Name);
+        }
     }
 }

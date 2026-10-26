@@ -1,0 +1,33 @@
+{
+    "S_FeiyapDestination_8": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Azar/Azar_S_0",
+        "Rare": false,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "叶隐",
+        "UseAp": 0,
+        "User": "FeiyapDestination",
+        "Image_0": "S_FeiyapDestination_8\\S_FeiyapDestination_8_Image_0.png",
+        "Image_1": "S_FeiyapDestination_8\\S_FeiyapDestination_8_Image_1.png",
+        "Image_2": "S_FeiyapDestination_8\\S_FeiyapDestination_8_Image_2.png",
+        "Description": "将至多3点法力值转换为<color=#00BFFF>真</color>法力值。\n每少转化1点法力值，获得1层【<color=#FF69B4>莲心</color>】。",
+        "SkillExtended": [
+            "FeiyapDestination.S_FeiyapDestination_8"
+        ]
+    }
+}

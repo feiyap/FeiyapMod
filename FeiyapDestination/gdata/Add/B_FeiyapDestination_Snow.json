@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Snow": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Snow",
+        "BuffTag": "DOT",
+        "Name": "雪将至",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": true,
+        "Description": "持续时间结束时，受到 <color=purple>&a 痛苦伤害</color><color=#00E5EE>(自身最大体力值的50%)</color>。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

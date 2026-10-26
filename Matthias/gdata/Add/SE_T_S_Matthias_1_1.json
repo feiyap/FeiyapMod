@@ -1,0 +1,18 @@
+{
+    "SE_T_S_Matthias_1_1": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 100,
+        "CRI": 0,
+        "Buffs": [
+            "B_Matthias_Anger",
+            "B_FeiyapLib_Burn",
+            "B_FeiyapLib_Burn"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0
+        ]
+    }
+}

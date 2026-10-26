@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Barrier": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Barrier",
+        "BuffTag": "null",
+        "Name": "防护墙",
+        "MaxStack": 1,
+        "LifeTime": -1,
+        "Debuff": false,
+        "Description": "保护罩。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

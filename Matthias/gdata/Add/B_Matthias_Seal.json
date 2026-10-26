@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Seal": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Seal",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Seal\"><color=#95A5A6>封印之剑</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "回合开始时，若手中没有「我要打开包装咯！」，则生成一个。",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Seal\\B_Matthias_Seal_Icon.png"
+    }
+}

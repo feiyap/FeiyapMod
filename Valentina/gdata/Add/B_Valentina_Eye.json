@@ -1,0 +1,16 @@
+{
+    "B_Valentina_Eye": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Valentina.B_Valentina_Eye",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>",
+        "MaxStack": 30,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "回合开始时，获得5层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。\r\n每次使用技能时，消耗1层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>，获得1层“<color=#7FDBFF>加速的未来</color>”。\r\n每次受到非痛苦伤害时，失去3层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。\r\n1回合1次，受到未被闪避的攻击时，消耗5层<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>，立即闪避本次攻击，<sprite name=\"Valentina_Bullet\"><color=#F1C40F>加速弹</color>不足5层时补到5层，并对攻击者触发一次解鹿。",
+        "Icon": "B_Valentina_Eye\\B_Valentina_Eye_Icon.png",
+        "Cantdisable": true
+    }
+}

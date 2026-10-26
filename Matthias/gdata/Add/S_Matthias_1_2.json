@@ -1,0 +1,33 @@
+{
+    "S_Matthias_1_2": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": false,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": true,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "该到融化而死的时间了",
+        "Description": "",
+        "UseAp": 1,
+        "Image_0": "S_Matthias_1_2\\S_Matthias_1_2_Image_0.png",
+        "Image_1": "S_Matthias_1_2\\S_Matthias_1_2_Image_1.png",
+        "Image_2": "S_Matthias_1_2\\S_Matthias_1_2_Image_2.png",
+        "SkillExtended": [
+            "Matthias.S_Matthias_1_2"
+        ],
+        "Effect_Target": "SE_T_S_Matthias_1_2"
+    }
+}

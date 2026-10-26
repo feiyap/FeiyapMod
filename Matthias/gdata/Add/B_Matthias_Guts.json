@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Guts": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Guts",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Guts\"><color=#F4D03F>过人的毅力</color>",
+        "MaxStack": 1,
+        "LifeTime": 1,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "受到的伤害降低为 1 点。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Guts\\B_Matthias_Guts_Icon.png"
+    }
+}

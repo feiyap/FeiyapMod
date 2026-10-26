@@ -1,0 +1,61 @@
+{
+    "BattleTestPreset2": {
+        "_gdeSchema": "Preset",
+        "Party": [
+            "Phoenix",
+            "MissChain",
+            "Hein",
+            "Valentina"
+        ],
+        "PartyBasicSkill": [
+            "S_Ilya_1",
+            "S_Azar_5",
+            "S_TW_Blue_5",
+            "S_Valentina_0"
+        ],
+        "PartySkills": [
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                "S_Valentina_0",
+                "S_Valentina_1",
+                "S_Valentina_2",
+                "S_Valentina_3",
+                "S_Valentina_4",
+                "S_Valentina_5",
+                "S_Valentina_6",
+                "S_Valentina_7",
+                "S_Valentina_8",
+                "S_Valentina_9",
+                "S_Valentina_Rare_1",
+                "S_Valentina_Rare_2"
+            ]
+        ],
+        "PartyEquip": [
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ]
+        ],
+        "LucySkill": [
+            "S_Valentina_LucyD"
+        ],
+        "AP": 10,
+        "Level": 6
+    }
+}

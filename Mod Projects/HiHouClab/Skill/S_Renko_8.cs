@@ -1,18 +1,3 @@
-using BasicMethods;
-using ChronoArkMod;
-using ChronoArkMod.Plugin;
-using ChronoArkMod.Template;
-using DarkTonic.MasterAudio;
-using GameDataEditor;
-using I2.Loc;
-using NLog.Targets;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
-using UnityEngine.UI;
-using Debug = UnityEngine.Debug;
 namespace HiHouClab
 {
     /// <summary>
@@ -22,7 +7,7 @@ namespace HiHouClab
     /// 这个技能从倒计时栏离开时，这个技能立即释放。
     /// 当前记录伤害值：&a
     /// </summary>
-    public class S_Renko_8 : Skill_Extended, IP_SkillCastingStart, IP_SkillCastingQuit, IP_DamageTakeChange_Renko8
+    public class S_Renko_8 : Skill_Extended, IP_SkillCastingStart, IP_SkillCastingQuit
     {
         public BattleChar saveTarget = null;
         public bool isFlag = false;
@@ -37,6 +22,15 @@ namespace HiHouClab
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            if (isFlag && saveTarget != null)
+            {
+                B_Renko_8 protection = saveTarget.BuffReturn("B_Renko_8") as B_Renko_8;
+                if (protection != null)
+                {
+                    saveDamage = protection.Recorded;
+                }
+            }
+
             this.SkillBasePlus.Target_BaseDMG = saveDamage;
         }
 
@@ -45,30 +39,24 @@ namespace HiHouClab
             saveTarget = ThisSkill.Target;
             isFlag = true;
             saveDamage = 0;
-            saveTarget.BuffAdd("B_Renko_8", this.BChar);
+            if (saveTarget != null)
+            {
+                saveTarget.BuffAdd("B_Renko_8", this.BChar);
+            }
         }
 
         public void SkillCastingQuit(CastingSkill ThisSkill)
         {
-            if (ThisSkill.CastSpeed > 0)
+            SnapshotAndRelease(ThisSkill);
+
+            // 倒计时自然结束时，引擎会在这之后自行释放。这里只处理被提前移出倒计时栏的情况。
+            if (ThisSkill != null && ThisSkill.CastSpeed > 0)
             {
                 ThisSkill.Use();
             }
 
-            //saveTarget.BuffReturn("B_Renko_8").SelfDestroy();
-            //BattleSystem.DelayInputAfter(this.Del(ThisSkill));
             saveTarget = null;
             isFlag = false;
-        }
-
-        private IEnumerator Del(CastingSkill ThisSkill)
-        {
-            yield return new WaitForFixedUpdate();
-            if (!BattleSystem.instance.CastSkills.Any((CastingSkill i) => i != ThisSkill && i.skill.MySkill.KeyID == "S_Renko_8" && i.TargetReturn() == ThisSkill.TargetReturn()) && !BattleSystem.instance.SaveSkill.Any((CastingSkill i) => i != ThisSkill && i.skill.MySkill.KeyID == "S_Renko_8" && i.TargetReturn() == ThisSkill.TargetReturn()))
-            {
-                ThisSkill.Target.BuffRemove("B_Renko_8");
-            }
-            yield break;
         }
 
         public override string DescExtended(string desc)
@@ -76,11 +64,26 @@ namespace HiHouClab
             return base.DescExtended(desc).Replace("&a", saveDamage.ToString());
         }
 
-        public void DamageTakeChange_Renko8(BattleChar Hit, BattleChar User, int Dmg, bool Cri, bool NODEF = false, bool NOEFFECT = false, bool Preview = false)
+        private void SnapshotAndRelease(CastingSkill ThisSkill)
         {
-            if (saveTarget == null || !isFlag || Preview) {  return; }
+            BattleChar target = saveTarget;
+            if (target == null && ThisSkill != null)
+            {
+                target = ThisSkill.Target;
+            }
 
-            saveDamage += Dmg;
+            if (target != null)
+            {
+                B_Renko_8 protection = target.BuffReturn("B_Renko_8") as B_Renko_8;
+                if (protection != null)
+                {
+                    saveDamage = protection.Recorded;
+                    // 减掉这一张对应的层数。还剩层数时，这一下会被后续的七石之狼吞进 Recorded。
+                    protection.SelfStackDestroy();
+                }
+            }
+
+            this.SkillBasePlus.Target_BaseDMG = saveDamage;
         }
     }
 }

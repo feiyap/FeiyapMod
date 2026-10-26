@@ -1,0 +1,34 @@
+{
+    "S_FeiyapDestination_LucyD": {
+        "_gdeSchema": "Skill",
+        "Category": "LucySkill",
+        "Particle": "Particle/Azar/Azar_S_0",
+        "Rare": false,
+        "Target": "Misc",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "三碗半",
+        "UseAp": 0,
+        "User": "LucyDraw",
+        "LucyPartyDraw": "FeiyapDestination",
+        "Image_0": "S_FeiyapDestination_LucyD\\S_FeiyapDestination_LucyD_Image_0.png",
+        "Image_1": "S_FeiyapDestination_LucyD\\S_FeiyapDestination_LucyD_Image_1.png",
+        "Image_2": "S_FeiyapDestination_LucyD\\S_FeiyapDestination_LucyD_Image_2.png",
+        "Description": "抽取 2 个技能，恢复 2 点法力值。\n每次使用后，在本场战斗中费用提升 1 点。",
+        "SkillExtended": [
+            "FeiyapDestination.S_FeiyapDestination_LucyD"
+        ]
+    }
+}

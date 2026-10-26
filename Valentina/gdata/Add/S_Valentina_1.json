@@ -1,0 +1,38 @@
+{
+    "S_Valentina_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/LBoss_Blast",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": false,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "尖端打击",
+        "Description": "目标每持有 1 层减益，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。\n消耗 1 发<sprite name=\"Valentina_Bullet\"><color=#F1C40F>加速弹</color>，额外施加 2 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和 2 层<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>。\n消耗 1 发<sprite name=\"Valentina_Bullet\"><color=#F1C40F>加速弹</color>，使目标<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>。",
+        "UseAp": 2,
+        "User": "Valentina",
+        "Image_0": "S_Valentina_1\\S_Valentina_1_Image_0.png",
+        "Image_1": "S_Valentina_1\\S_Valentina_1_Image_1.png",
+        "Image_2": "S_Valentina_1\\S_Valentina_1_Image_2.png",
+        "PlusKeyWords": [
+            "Keyword_FeiyapLib_TremorHeat",
+            "Keyword_FeiyapLib_TremorBurst"
+        ],
+        "SkillExtended": [
+            "Valentina.S_Valentina_1"
+        ],
+        "Effect_Target": "SE_T_S_Valentina_1"
+    }
+}

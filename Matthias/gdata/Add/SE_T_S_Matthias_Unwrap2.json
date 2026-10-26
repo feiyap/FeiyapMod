@@ -1,0 +1,22 @@
+{
+    "SE_T_S_Matthias_Unwrap2": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 150,
+        "CRI": 0,
+        "Buffs": [
+            "B_Matthias_Fragile",
+            "B_Matthias_Fragile",
+            "B_Matthias_Fragile",
+            "B_Matthias_Fragile",
+            "B_Matthias_Fragile"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    }
+}

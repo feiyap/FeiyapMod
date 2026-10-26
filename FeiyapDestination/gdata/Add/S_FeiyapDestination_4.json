@@ -1,0 +1,35 @@
+{
+    "S_FeiyapDestination_4": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": false,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "居合的极意",
+        "UseAp": 3,
+        "User": "FeiyapDestination",
+        "Effect_Self": "SE_S_S_FeiyapDestination_4",
+        "Image_0": "S_FeiyapDestination_4\\S_FeiyapDestination_4_Image_0.png",
+        "Image_1": "S_FeiyapDestination_4\\S_FeiyapDestination_4_Image_1.png",
+        "Image_2": "S_FeiyapDestination_4\\S_FeiyapDestination_4_Image_2.png",
+        "Description": "",
+        "SkillExtended": [
+            "FeiyapDestination.S_FeiyapDestination_4"
+        ],
+        "PlusSkillView": "S_FeiyapDestination_P"
+    }
+}

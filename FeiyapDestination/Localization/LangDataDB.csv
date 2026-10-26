@@ -1,11 +1,33 @@
-Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+﻿Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
 Character/FeiyapDestination_Name,Text,,종점·히야시,Destination Feiyap,終点・緋夜氏,终点·绯夜氏,終點·緋夜氏
 Character/FeiyapDestination_PassiveName,Text,,무사 동방에서 오다,Samurai From the East,武士は東方より来たる,武士自东方来,武士自東方來
-Skill/S_FeiyapDestination_0_Name,Text,,비생자리표시,Placeholder Slash,緋生プレースホルダ,绯生占位,緋生佔位
-Skill/S_FeiyapDestination_0_Description,Text,,(플레이스홀더),(Placeholder skill.),（プレースホルダ）,（占位技能。完整技能组后续补全。）,（佔位技能）
-Buff/B_FeiyapDestination_Lianxin_Name,Text,,연심,Lotus Heart,蓮心,莲心,蓮心
+Buff/B_FeiyapDestination_Lianxin_Name,Text,,<color=#FF69B4>연심</color>,<color=#FF69B4>Lotus Heart</color>,<color=#FF69B4>蓮心</color>,<color=#FF69B4>莲心</color>,<color=#FF69B4>蓮心</color>
 Buff/B_FeiyapDestination_Yuanqi_Name,Text,,연기,Fate Bond,縁起,缘起,緣起
 Buff/B_FeiyapDestination_Mark_Name,Text,,황금동공표시,Golden Eye Mark,黄金瞳の印,黄金瞳标记,黃金瞳標記
 Buff/B_FeiyapDestination_Zhuzi_Name,Text,,제아자재,All-Self Freedom,諸我自在,诸我自在,諸我自在
 Buff/B_FeiyapDestination_Baiqiao_Name,Text,,백교수,Hundred Crafts,百巧手,百巧手,百巧手
 Buff/B_FeiyapDestination_Burn_Name,Text,,체내연소,Burning Within,体内灼焼,体内灼烧,體內灼燒
+Buff/B_FeiyapDestination_Pozhan_Name,Text,,<color=#E74C3C>검흔</color>,<color=#E74C3C>Sword Scar</color>,<color=#E74C3C>剣痕</color>,<color=#E74C3C>剑痕</color>,<color=#E74C3C>劍痕</color>
+Buff/B_FeiyapDestination_Kenshin_Name,Text,,<color=#F1C40F>검성심</color>,<color=#F1C40F>Sword Saint Heart</color>,<color=#F1C40F>剣聖心</color>,<color=#F1C40F>剑圣心</color>,<color=#F1C40F>劍聖心</color>
+Buff/B_FeiyapDestination_Zanxin_Name,Text,,잔심참,Zanxin,残心斬,残心斩,殘心斬
+Buff/B_FeiyapDestination_Snow_Name,Text,,설장지,Snow Comes,雪将至,雪将至,雪將至
+Buff/B_FeiyapDestination_Silver_Name,Text,,은완,Silver Bowl of Snow,銀碗盛雪,银碗盛雪,銀碗盛雪
+Buff/B_FeiyapDestination_Daishi_Name,Text,,대사이번,Daishi Ichiban,大死一番,大死一番,大死一番
+Buff/B_FeiyapDestination_Muga_Name,Text,,무가몽중,Muga,無我夢中,無我夢中,無我夢中
+Buff/B_FeiyapDestination_Barrier_Name,Text,,장벽,Barrier,屏障,屏障,屏障
+Buff/B_FeiyapDestination_EquipAtk_Name,Text,,장비공명,Equip Resonance,装備共鳴,装备共鸣,裝備共鳴
+Item_Equip/E_FeiyapDestination_0_Name,Text,,은일문자,Silver Ichimongi,銀一文字,银一文字,銀一文字
+Skill/S_FeiyapDestination_P_Name,Text,,고산수,Kushanshui,枯山水,枯山水,枯山水
+Skill/S_FeiyapDestination_0_Name,Text,,농야주,Oboroyobune,朧夜舟,胧夜舟,朧夜舟
+Skill/S_FeiyapDestination_1_Name,Text,,난강산,Ranjiangshan,乱江山,乱江山,亂江山
+Skill/S_FeiyapDestination_2_Name,Text,,화조풍월,Kachofugetsu,花鳥風月,花鸟风月,花鳥風月
+Skill/S_FeiyapDestination_3_Name,Text,,기성상,Ikuseiso,幾星霜,幾星霜,幾星霜
+Skill/S_FeiyapDestination_4_Name,Text,,거합,Iai Extreme,居合の極意,居合的极意,居合的極意
+Skill/S_FeiyapDestination_5_Name,Text,,설장지,Snow Approaches,雪将至,雪将至,雪將至
+Skill/S_FeiyapDestination_6_Name,Text,,월장영,Moon Waxes,月将盈,月将盈,月將盈
+Skill/S_FeiyapDestination_7_Name,Text,,화장산,Flower Falls,花将散,花将散,花將散
+Skill/S_FeiyapDestination_8_Name,Text,,엽은,Konoha Kakure,葉隠,叶隐,葉隱
+Skill/S_FeiyapDestination_LucyD_Name,Text,,삼완반,Three and a Half Bowls,三碗半,三碗半,三碗半
+Skill/S_FeiyapDestination_Rare_1_Name,Text,,은완,Silver Bowl of Snow,銀碗盛雪,银碗盛雪,銀碗盛雪
+Skill/S_FeiyapDestination_Rare_2_Name,Text,,재시우,Saijigure,斎時雨,斋时雨,齋時雨
+Skill/S_FeiyapDestination_Rare_3_Name,Text,,무가몽중,Muga Muchu,無我夢中,無我夢中,無我夢中

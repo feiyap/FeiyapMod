@@ -1,0 +1,7 @@
+{
+    "Keyword_FeiyapLib_TremorHeat": {
+        "_gdeSchema": "SkillKeyword",
+        "Name": "<sprite name=\"FeiyapLib_TremorHeat\"><color=#FF6A1A>震颤-灼热</color>",
+        "Desc": "受到<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>时，每层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>造成<color=purple>痛苦伤害</color><color=#FF7A33>(攻击力的15%)</color>。"
+    }
+}

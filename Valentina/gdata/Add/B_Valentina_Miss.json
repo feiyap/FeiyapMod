@@ -1,0 +1,15 @@
+{
+    "B_Valentina_Miss": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Valentina.B_Valentina_Miss",
+        "BuffTag": "null",
+        "Name": "怎么，打不中吗？",
+        "MaxStack": 1,
+        "LifeTime": 1,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "闪避下一次攻击。\n触发时，对攻击者施加 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>，然后解除。",
+        "Icon": "B_Valentina_Miss\\B_Valentina_Miss_Icon.png"
+    }
+}

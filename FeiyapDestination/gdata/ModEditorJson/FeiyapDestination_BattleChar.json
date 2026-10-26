@@ -3,17 +3,17 @@
     "myField": "BattleChar",
     "myValues": {
         "path": "FeiyapDestination\\FeiyapDestinationBattleChar.png",
-        "offsetMax": {
-            "x": 843.7722,
-            "y": 320.807
+        "pivot": {
+            "x": 0.5476973,
+            "y": 0.801077
         },
         "offsetMin": {
-            "x": -556.2278,
-            "y": -1479.193
+            "x": -746.86,
+            "y": -1310.85327
         },
-        "pivot": {
-            "x": 0.397305548,
-            "y": 0.8217739
+        "offsetMax": {
+            "x": 616.776367,
+            "y": 325.510345
         }
     },
     "MyChangeType": "BattleChar",

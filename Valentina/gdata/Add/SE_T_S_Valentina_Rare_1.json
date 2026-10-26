@@ -1,0 +1,16 @@
+{
+    "SE_T_S_Valentina_Rare_1": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 30,
+        "CRI": 0,
+        "Buffs": [
+            "B_FeiyapLib_Burn",
+            "B_FeiyapLib_Tremor"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0
+        ]
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "SE_S_S_FeiyapDestination_5": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_FeiyapDestination_Lianxin",
+            "B_FeiyapDestination_Lianxin",
+            "B_FeiyapDestination_Lianxin",
+            "B_FeiyapDestination_Lianxin",
+            "B_FeiyapDestination_Lianxin",
+            "B_FeiyapDestination_Kenshin",
+            "B_FeiyapDestination_Kenshin",
+            "B_FeiyapDestination_Snow"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    }
+}

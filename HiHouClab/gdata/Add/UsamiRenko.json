@@ -14,7 +14,7 @@
         "CollectionSprite_SkillFace": "UsamiRenko\\UsamiRenkoCollectionSprite_SkillFace.png",
         "PassiveUnlockLV1": true,
         "PassiveName": "大空魔术",
-        "PassiveDes": "宇佐见莲子无法通过常规手段暴击。获得的暴击率全部转化为暴击伤害。\r\n\n技能对行动倒计时1的敌人必定暴击。\r\n\n此外，每次使用宇佐见莲子的非迅速技能后，立即打出迅速技能时，会恢复 1 点法力值，并使宇佐见莲子获得“专注模式”增益：下 1 个非迅速的攻击技能造成等量于攻击力的100%的额外伤害。\n\n<color=#919191>- 此被动从1级开始生效。</color>",
+        "PassiveDes": "宇佐见莲子无法通过常规手段暴击。获得的暴击率全部转化为暴击伤害。\r\n\n技能对行动倒计时1的敌人必定暴击。\r\n\n此外，每次使用宇佐见莲子的非迅速技能后，立即打出迅速技能时，会恢复 1 点法力值，并使宇佐见莲子获得“专注模式”增益：下 1 个非迅速的攻击技能造成等量于<color=#FF7A33>攻击力的100%</color>的额外伤害。\n\n<color=#919191>- 此被动从1级开始生效。</color>",
         "StatView_Difficult": 3,
         "StatView_Atk": 3,
         "StatView_Heal": 0,

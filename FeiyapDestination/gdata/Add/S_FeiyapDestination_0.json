@@ -19,14 +19,15 @@
         "Fatal": false,
         "EnemyPreview": false,
         "UnknownTarget": false,
-        "Name": "绯生占位",
+        "Name": "胧夜舟",
         "UseAp": 1,
         "User": "FeiyapDestination",
         "Effect_Target": "SE_T_S_FeiyapDestination_0",
+        "Effect_Self": "SE_S_S_FeiyapDestination_0",
         "Image_0": "S_FeiyapDestination_0\\S_FeiyapDestination_0_Image_0.png",
         "Image_1": "S_FeiyapDestination_0\\S_FeiyapDestination_0_Image_1.png",
         "Image_2": "S_FeiyapDestination_0\\S_FeiyapDestination_0_Image_2.png",
-        "Description": "（占位技能。完整技能组后续补全。）",
+        "Description": "命中时，将 1 点法力值变为<color=#00BFFF>真</color>法力值。\n暴击时，将 1 点法力值变为<color=#00BFFF>真</color>法力值。",
         "SkillExtended": [
             "FeiyapDestination.S_FeiyapDestination_0"
         ]

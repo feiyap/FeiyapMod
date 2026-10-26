@@ -1,0 +1,34 @@
+{
+    "S_FeiyapDestination_Rare_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Azar/Azar_S_0",
+        "Rare": true,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": true,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "银碗盛雪",
+        "UseAp": 0,
+        "User": "FeiyapDestination",
+        "Effect_Self": "SE_S_S_FeiyapDestination_Rare_1",
+        "Image_0": "S_FeiyapDestination_Rare_1\\S_FeiyapDestination_Rare_1_Image_0.png",
+        "Image_1": "S_FeiyapDestination_Rare_1\\S_FeiyapDestination_Rare_1_Image_1.png",
+        "Image_2": "S_FeiyapDestination_Rare_1\\S_FeiyapDestination_Rare_1_Image_2.png",
+        "Description": "将当前剩余普通法力值全部转化为<color=#00BFFF>真</color>法力值。",
+        "SkillExtended": [
+            "FeiyapDestination.S_FeiyapDestination_Rare_1"
+        ]
+    }
+}

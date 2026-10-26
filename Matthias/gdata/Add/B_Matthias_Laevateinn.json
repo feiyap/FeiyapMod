@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Laevateinn": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Laevateinn",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Laevateinn\"><color=#F1C40F>莱瓦汀</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "根据剑的状态可以使用特定技能。\n回合开始时，对自己和所有敌方单位施加 3 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>。",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Laevateinn\\B_Matthias_Laevateinn_Icon.png"
+    }
+}

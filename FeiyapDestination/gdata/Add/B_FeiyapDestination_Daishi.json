@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Daishi": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Daishi",
+        "BuffTag": "null",
+        "Name": "大死一番",
+        "MaxStack": 1,
+        "LifeTime": 1,
+        "Debuff": false,
+        "Description": "每获得 1 层“<color=#FF69B4>莲心</color>”，抽 1 张牌。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

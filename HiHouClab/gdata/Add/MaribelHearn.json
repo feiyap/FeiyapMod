@@ -15,7 +15,7 @@
         "CollectionSprite_SkillFace": "MaribelHearn\\MaribelHearnCollectionSprite_SkillFace.png",
         "FirstSkill": "null",
         "PassiveName": "梦违科学世纪",
-        "PassiveDes": "看得见结界的能力 - 玛艾露贝莉·赫恩的治疗技能处于倒计时期间时，指向的目标获得“保护体力极限”；并且目标在受到量子伤害时，会获得相同数值的保护罩。\r\n\r\n少女秘封俱乐部 - 玛艾露贝莉·赫恩与宇佐见莲子同时在场时，每回合额外获得 2 次等待次数。\n\n<color=#919191>- 此被动从1级开始生效。</color>",
+        "PassiveDes": "看得见结界的能力 - 玛艾露贝莉·赫恩的治疗技能处于倒计时期间时，指向的目标获得“保护体力极限”；并且目标在受到<color=#00BFFF>量子伤害</color>时，会获得相同数值的保护罩。\r\n\r\n少女秘封俱乐部 - 玛艾露贝莉·赫恩与宇佐见莲子同时在场时，每回合额外获得 2 次等待次数。\n\n<color=#919191>- 此被动从1级开始生效。</color>",
         "ATK": {
             "x": 13,
             "y": 25

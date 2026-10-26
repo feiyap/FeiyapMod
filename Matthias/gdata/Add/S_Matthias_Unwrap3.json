@@ -1,0 +1,35 @@
+{
+    "S_Matthias_Unwrap3": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Rare": true,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": true,
+        "IgnoreTaunt": false,
+        "Except": true,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "好久没让它解放到这个程度了！",
+        "Description": "每拥有 1 层<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。\n打出时消耗自身拥有的所有<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=\"Matthias_Stage2\"><color=#E74C3C>2阶段 封印解除</color>。\n生成 1 个「…即刻处刑[莱瓦汀]」。\n自身获得<sprite name=\"Matthias_Laevateinn\"><color=#F1C40F>莱瓦汀</color>。",
+        "UseAp": 4,
+        "Image_0": "S_Matthias_Unwrap3\\S_Matthias_Unwrap3_Image_0.png",
+        "Image_1": "S_Matthias_Unwrap3\\S_Matthias_Unwrap3_Image_1.png",
+        "Image_2": "S_Matthias_Unwrap3\\S_Matthias_Unwrap3_Image_2.png",
+        "SkillExtended": [
+            "Matthias.S_Matthias_Unwrap3"
+        ],
+        "AutoDelete": 1,
+        "Effect_Target": "SE_T_S_Matthias_Unwrap3",
+        "PlusSkillView": "S_Matthias_3_3"
+    }
+}

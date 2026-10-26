@@ -3,17 +3,17 @@
     "myField": "FaceSmallChar",
     "myValues": {
         "path": "FeiyapDestination\\FeiyapDestinationFaceSmallChar.png",
-        "offsetMax": {
-            "x": 445.633484,
-            "y": 100.5142
+        "pivot": {
+            "x": 0.5268272,
+            "y": 0.8667711
         },
         "offsetMin": {
-            "x": -272.78775,
-            "y": -823.1703
+            "x": -407.5504,
+            "y": -806.2129
         },
-        "pivot": {
-            "x": 0.376875967,
-            "y": 0.8851297
+        "offsetMax": {
+            "x": 362.186523,
+            "y": 117.471756
         }
     },
     "MyChangeType": "FaceSmallChar",

@@ -5,7 +5,7 @@
         "ClassName": "HiHouClab.B_Maribel_1",
         "BuffTag": "null",
         "Name": "无光之境界",
-        "Description": "保护罩破裂时对所有敌人造成 &a 量子伤害(&user治疗力的160%)。",
+        "Description": "保护罩破裂时对所有敌人造成 &a <color=#00BFFF>量子伤害</color>(&user治疗力的160%)。",
         "LifeTime": 2,
         "Hide": false,
         "IsFieldBuff": false,

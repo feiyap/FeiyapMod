@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Muga": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Muga",
+        "BuffTag": "null",
+        "Name": "無我夢中",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "Description": "依据自身职业的不同，获得不同的效果：\n免许皆传：“<color=#FF69B4>莲心</color>”和“<color=#F1C40F>剑圣心</color>”的持续时间变为永久，施加“<color=#E74C3C>剑痕</color>”成功时额外施加 1 层；\n流风遗韵：每回合一次，拦截攻击后，立即对伤害来源免费释放 1 次“胧夜舟”；若持有“残心斩”，则改为消耗“残心斩”，释放“枯山水”。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "SE_S_S_Valentina_7": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_Valentina_Bullet",
+            "B_Valentina_Bullet",
+            "B_Valentina_Future"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0
+        ]
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "B_FeiyapLib_TremorHeat": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapLib.B_FeiyapLib_TremorHeat",
+        "BuffTag": "Debuff",
+        "Name": "<sprite name=\"FeiyapLib_TremorHeat\"><color=#FF6A1A>震颤-灼热</color>",
+        "MaxStack": 10,
+        "LifeTime": 3,
+        "Debuff": true,
+        "TagPer": 80,
+        "Description": "受到<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>时，每层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>造成<color=purple> &a 痛苦伤害</color><color=#FF7A33>(&user攻击力的15%)</color>。",
+        "Icon": "B_FeiyapLib_TremorHeat\\B_FeiyapLib_TremorHeat_Icon.png"
+    }
+}

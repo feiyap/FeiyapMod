@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Watch": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Watch",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Watch\"><color=#F39C12>仔细看好，闺女！</color>",
+        "MaxStack": 10,
+        "LifeTime": 3,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "造成伤害时提升 1 层，受到伤害时降低 1 层。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Watch\\B_Matthias_Watch_Icon.png"
+    }
+}

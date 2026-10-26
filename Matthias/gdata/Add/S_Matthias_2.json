@@ -1,0 +1,36 @@
+{
+    "S_Matthias_2": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": true,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "犯规",
+        "Description": "在<sprite name=\"Matthias_Stage1\"><color=#E67E22>1阶段 封印解除</color>状态，进化为「犯规！」。",
+        "UseAp": 2,
+        "User": "Matthias",
+        "Image_0": "S_Matthias_2\\S_Matthias_2_Image_0.png",
+        "Image_1": "S_Matthias_2\\S_Matthias_2_Image_1.png",
+        "Image_2": "S_Matthias_2\\S_Matthias_2_Image_2.png",
+        "SkillExtended": [
+            "Matthias.S_Matthias_2"
+        ],
+        "Effect_Target": "SE_T_S_Matthias_2",
+        "Effect_Self": "SE_S_S_Matthias_2",
+        "PlusSkillView": "S_Matthias_2_1"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "SE_S_S_Matthias_4": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 0,
+        "CRI": 0,
+        "Buffs": [
+            "B_Matthias_Watch",
+            "B_Matthias_Watch",
+            "B_Matthias_Watch",
+            "B_Matthias_Watch",
+            "B_Matthias_Watch"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    }
+}

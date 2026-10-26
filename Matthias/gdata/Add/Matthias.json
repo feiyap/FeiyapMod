@@ -1,0 +1,131 @@
+{
+    "Matthias": {
+        "_gdeSchema": "Character",
+        "Role": "Role_Tank",
+        "PassiveClassName": "Matthias.P_Matthias",
+        "PassiveUnlockLV1": true,
+        "face": "Matthias\\MatthiasBattleFace.png",
+        "name": "马蒂亚斯",
+        "SelectInfo": "蜘蛛巢的中指父辈，曾为中指的长兄，持有遗物“莱瓦汀”，但不能很好的驾驭这把剑。\n曾经与其他中指成员一同前往废墟探索，在一处洞窟里发现了“莱瓦汀”。面对传说之剑的马蒂亚斯压抑不住心中燃烧的欲望与嫉妒，杀死了大哥大姐夺走了那把剑。虽然做足了伪装，但中指的其他成员仍怀疑他背叛了忠义，将他坠入蜘蛛巢。",
+        "Gender": 0,
+        "CollectionSprite_Cover": "Matthias\\MatthiasCollectionSprite_Cover.png",
+        "CollectionSprite_SkillFace": "Matthias\\MatthiasCollectionSprite_SkillFace.png",
+        "StatView_Atk": 3,
+        "StatView_Difficult": 1,
+        "StatView_Dot": 2,
+        "StatView_Debuff": 1,
+        "StatView_Def": 3,
+        "StatView_Sup": 0,
+        "StatView_CC": 1,
+        "MAXHP": {
+            "x": 26,
+            "y": 46
+        },
+        "ATK": {
+            "x": 14,
+            "y": 24
+        },
+        "REG": {
+            "x": 6,
+            "y": 12
+        },
+        "DODGE": {
+            "x": 0,
+            "y": 5
+        },
+        "DEF": {
+            "x": 0,
+            "y": 15
+        },
+        "HIT": {
+            "x": 100,
+            "y": 110
+        },
+        "CRI": {
+            "x": 0,
+            "y": 5
+        },
+        "RES_DEBUFF": {
+            "x": 10,
+            "y": 40
+        },
+        "RES_DOT": {
+            "x": 10,
+            "y": 30
+        },
+        "HIT_CC": {
+            "x": 0,
+            "y": 20
+        },
+        "RES_CC": {
+            "x": 10,
+            "y": 40
+        },
+        "HIT_DEBUFF": {
+            "x": 10,
+            "y": 40
+        },
+        "HIT_DOT": {
+            "x": 15,
+            "y": 50
+        },
+        "PassiveName": "<sprite name=\"Matthias_Ledger\"><color=#C0392B>复仇账簿</color>",
+        "PassiveIcon": "Matthias\\MatthiasPassiveIcon.png",
+        "PassiveDes": "战斗开始时，获得<sprite name=\"Matthias_Ledger\"><color=#C0392B>复仇账簿</color>与<sprite name=\"Matthias_Seal\"><color=#95A5A6>封印之剑</color>。\n\n<sprite name=\"Matthias_Ledger\"><color=#C0392B>复仇账簿</color>：受到的痛苦伤害降低 30%。受到攻击时，若目标在“复仇账簿”中没有名字，则在“复仇账簿”中记录目标的名字。若目标在“复仇账簿”中有名字，则对其释放“犯规”，并移除目标在“复仇账簿”中的名字。\n\n<sprite name=\"Matthias_Seal\"><color=#95A5A6>封印之剑</color>：回合开始时，若手中没有「我要打开包装咯！」，则生成一个。",
+        "FirstSkill": "S_Matthias_0",
+        "CampSelectWord": "闺女啊。要是有什么让你不顺心的，随时告诉我。不管用什么方式……我一定会替你如数奉还。",
+        "Text_Battle_Idle": [
+            
+        ],
+        "Text_Battle_ND": [
+            "你这……！"
+        ],
+        "Text_Battle_AllyND": [
+            
+        ],
+        "Text_Battle_Kill": [
+            "正中靶心啊！"
+        ],
+        "Text_Battle_Start": [
+            "哈啊……看来没有打开账簿的必要了。"
+        ],
+        "Text_Battle_Cri": [
+            "已经！玩！腻了！",
+            "给我过来！"
+        ],
+        "Text_Field_Idle": [
+            
+        ],
+        "Text_Battle_Healed": [
+            
+        ],
+        "Text_Field_GetItem": [
+            
+        ],
+        "CampSD": [
+            "Matthias\\MatthiasCampSD0.png",
+            "Matthias\\MatthiasCampSD1.png",
+            "Matthias\\MatthiasCampSD2.png",
+            "Matthias\\MatthiasCampSD3.png"
+        ],
+        "GoodGift": [
+            
+        ],
+        "CanFriendShip": false,
+        "_gdeType_GoodGift": "Item_Friendship",
+        "_gdeIsList_GoodGift": 1,
+        "Dialogue_FriendShipLVTalks": [
+            
+        ],
+        "Text_PharosLeader": [
+            "这都是为了家人！",
+            "这种花招有些卑鄙吧？啧。我现在很忙，这次就先写在账簿上吧。",
+            "闺女，记得吗？家人之间，为了彼此牺牲也不会痛苦！"
+        ],
+        "Text_MasterTarget": "……我的剑……不会让你拿走……绝对不会……",
+        "Text_Witch": [
+            "就准备了这点花招吗？",
+            "所谓家人就是那样。只要是为了其他家人，就算自己稍微牺牲一点也不会感到痛苦。"
+        ]
+    }
+}

@@ -8,6 +8,10 @@
         "MaxStack": 999,
         "LifeTime": 0,
         "Description": "每层：攻击力+1，治疗力+1。",
-        "Icon": "B_FeiyapDestination_Baiqiao\\B_FeiyapDestination_Baiqiao_Icon.png"
+        "Icon": "B_FeiyapDestination_Baiqiao\\B_FeiyapDestination_Baiqiao_Icon.png",
+        "IsFieldBuff": false,
+        "Cantdisable": false,
+        "UseSkillDebuff": false,
+        "Caution": false
     }
 }

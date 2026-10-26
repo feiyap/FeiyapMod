@@ -1,0 +1,16 @@
+{
+    "B_Valentina_Heat": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Valentina.B_Valentina_Heat",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Valentina_EyeHeat\"><color=#FF7A33>预知眼·过热</color>",
+        "MaxStack": 30,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "回合开始时获得10层<sprite name=\"Valentina_EyeHeat\"><color=#FF7A33>预知眼·过热</color>，叠加至30层时转化为<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知眼</color>。",
+        "Icon": "B_Valentina_Heat\\B_Valentina_Heat_Icon.png",
+        "Cantdisable": false
+    }
+}

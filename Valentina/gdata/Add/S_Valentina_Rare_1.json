@@ -1,0 +1,34 @@
+{
+    "S_Valentina_Rare_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Azar/Azar_0_new",
+        "Rare": true,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": true,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "把你们统统解体！",
+        "Description": "消耗 1 发<sprite name=\"Valentina_Bullet\"><color=#F1C40F>加速弹</color>，生成 1 张费用为 0 的「把你们统统解体！」。",
+        "UseAp": 1,
+        "User": "Valentina",
+        "Image_0": "S_Valentina_Rare_1\\S_Valentina_Rare_1_Image_0.png",
+        "Image_1": "S_Valentina_Rare_1\\S_Valentina_Rare_1_Image_1.png",
+        "Image_2": "S_Valentina_Rare_1\\S_Valentina_Rare_1_Image_2.png",
+        "SkillExtended": [
+            "Valentina.S_Valentina_Rare_1"
+        ],
+        "Effect_Target": "SE_T_S_Valentina_Rare_1"
+    }
+}

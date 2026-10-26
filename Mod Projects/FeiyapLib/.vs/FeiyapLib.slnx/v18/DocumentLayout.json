@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A91E27-6D58-4B0F-8E33-1F7A2B9C0D15}|FeiyapLib.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\feiyaplib\\buff\\b_feiyaplib_paralysis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A91E27-6D58-4B0F-8E33-1F7A2B9C0D15}|FeiyapLib.csproj|solutionrelative:buff\\b_feiyaplib_paralysis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A91E27-6D58-4B0F-8E33-1F7A2B9C0D15}|FeiyapLib.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\buff\\b_feiyaplib_burn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A91E27-6D58-4B0F-8E33-1F7A2B9C0D15}|FeiyapLib.csproj|solutionrelative:buff\\b_feiyaplib_burn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A91E27-6D58-4B0F-8E33-1F7A2B9C0D15}|FeiyapLib.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\feiyaplib\\buff\\b_feiyaplib_breath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A91E27-6D58-4B0F-8E33-1F7A2B9C0D15}|FeiyapLib.csproj|solutionrelative:buff\\b_feiyaplib_breath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "B_FeiyapLib_Paralysis.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\Buff\\B_FeiyapLib_Paralysis.cs",
+              "RelativeDocumentMoniker": "Buff\\B_FeiyapLib_Paralysis.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\Buff\\B_FeiyapLib_Paralysis.cs",
+              "RelativeToolTip": "Buff\\B_FeiyapLib_Paralysis.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T06:52:58.774Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "B_FeiyapLib_Breath.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\Buff\\B_FeiyapLib_Breath.cs",
+              "RelativeDocumentMoniker": "Buff\\B_FeiyapLib_Breath.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\Buff\\B_FeiyapLib_Breath.cs",
+              "RelativeToolTip": "Buff\\B_FeiyapLib_Breath.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T06:52:55.49Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "B_FeiyapLib_Burn.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\Buff\\B_FeiyapLib_Burn.cs",
+              "RelativeDocumentMoniker": "Buff\\B_FeiyapLib_Burn.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\FeiyapLib\\Buff\\B_FeiyapLib_Burn.cs",
+              "RelativeToolTip": "Buff\\B_FeiyapLib_Burn.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T06:52:55.494Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

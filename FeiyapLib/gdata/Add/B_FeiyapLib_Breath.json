@@ -1,0 +1,19 @@
+{
+    "B_FeiyapLib_Breath": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapLib.B_FeiyapLib_Breath",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"FeiyapLib_Breath\"><color=#3DDC97>呼吸法</color>",
+        "MaxStack": 10,
+        "LifeTime": 3,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Icon": "B_FeiyapLib_Breath\\B_FeiyapLib_Breath_Icon.png",
+        "IsFieldBuff": false,
+        "Cantdisable": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

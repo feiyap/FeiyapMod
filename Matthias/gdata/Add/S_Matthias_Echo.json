@@ -1,0 +1,33 @@
+{
+    "S_Matthias_Echo": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": true,
+        "IgnoreTaunt": false,
+        "Except": true,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": true,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "处刑追击",
+        "Description": "",
+        "UseAp": 0,
+        "Image_0": "S_Matthias_Echo\\S_Matthias_Echo_Image_0.png",
+        "Image_1": "S_Matthias_Echo\\S_Matthias_Echo_Image_1.png",
+        "Image_2": "S_Matthias_Echo\\S_Matthias_Echo_Image_2.png",
+        "SkillExtended": [
+            "Matthias.S_Matthias_Echo"
+        ],
+        "Effect_Target": "SE_T_S_Matthias_Echo"
+    }
+}

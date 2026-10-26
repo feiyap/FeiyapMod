@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Silver": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Silver",
+        "BuffTag": "null",
+        "Name": "银碗盛雪",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "Description": "每个回合开始时，将 1 点法力值变为<color=#00BFFF>真</color>法力值。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

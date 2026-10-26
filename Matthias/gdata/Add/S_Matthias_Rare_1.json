@@ -1,0 +1,34 @@
+{
+    "S_Matthias_Rare_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": true,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "过人的毅力",
+        "Description": "",
+        "UseAp": 1,
+        "User": "Matthias",
+        "Image_0": "S_Matthias_Rare_1\\S_Matthias_Rare_1_Image_0.png",
+        "Image_1": "S_Matthias_Rare_1\\S_Matthias_Rare_1_Image_1.png",
+        "Image_2": "S_Matthias_Rare_1\\S_Matthias_Rare_1_Image_2.png",
+        "SkillExtended": [
+            "Matthias.S_Matthias_Rare_1"
+        ],
+        "Effect_Self": "SE_S_S_Matthias_Rare_1"
+    }
+}

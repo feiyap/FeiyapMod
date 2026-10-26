@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Family": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Family",
+        "BuffTag": "null",
+        "Name": "<color=#27AE60>为了家人</color>",
+        "MaxStack": 1,
+        "LifeTime": 3,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Family\\B_Matthias_Family_Icon.png"
+    }
+}

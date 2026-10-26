@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <AssemblyName>FeiyapDestination202692920959</AssemblyName>
+    <AssemblyName>FeiyapDestination2026929231521</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
@@ -408,18 +408,27 @@
     <!-- Extra Reference Start-->
 <!-- Extra Reference End-->
   </ItemGroup>
-                                                  <!-- Compile ItemGroup Start-->
+                                                        <!-- Compile ItemGroup Start-->
   <ItemGroup>
     <Compile Include="FeiyapDestination_ModDefinition.cs" />
     <Compile Include="FeiyapDestination_ModItemKeys.cs" />
     <Compile Include="FeiyapDestination_Plugin.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Baiqiao.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Barrier.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Daishi.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_EquipAtk.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Inherit_Feiyap.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Inherit_Mage.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Inherit_Tank.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Kenshin.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Lianxin.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Mark.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Muga.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Pozhan.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Silver.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Snow.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Yuanqi.cs" />
+    <Compile Include="Buff\B_FeiyapDestination_Zanxin.cs" />
     <Compile Include="Buff\B_FeiyapDestination_Zhuzi.cs" />
     <Compile Include="Character\P_FeiyapDestination.cs" />
     <Compile Include="Chase\S_FeiyapDestination_Chase_Feiyap.cs" />
@@ -429,9 +438,24 @@
     <Compile Include="Core\FeiyapKeys.cs" />
     <Compile Include="Core\MetaSave.cs" />
     <Compile Include="Core\PassivePages.cs" />
+    <Compile Include="Core\SkillUtil.cs" />
     <Compile Include="Core\TrueAP.cs" />
+    <Compile Include="Item_Equip\E_FeiyapDestination_0.cs" />
     <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
     <Compile Include="Skill\S_FeiyapDestination_0.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_1.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_2.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_3.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_4.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_5.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_6.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_7.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_8.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_LucyD.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_P.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_Rare_1.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_Rare_2.cs" />
+    <Compile Include="Skill\S_FeiyapDestination_Rare_3.cs" />
     <Compile Include="UI\JobSwitchUI.cs" />
     <Compile Include="UI\PassivePageUI.cs" />
   </ItemGroup>

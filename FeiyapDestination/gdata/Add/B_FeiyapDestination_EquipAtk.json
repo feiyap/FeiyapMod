@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_EquipAtk": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_EquipAtk",
+        "BuffTag": "null",
+        "Name": "月华",
+        "MaxStack": 6,
+        "LifeTime": 1,
+        "Debuff": false,
+        "Description": "本回合每层使造成的伤害提高5%。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

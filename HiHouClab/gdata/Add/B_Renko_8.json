@@ -5,6 +5,10 @@
         "ClassName": "HiHouClab.B_Renko_8",
         "BuffTag": "null",
         "Name": "登天吞云",
-        "Hide": true
+        "Hide": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "MaxStack": 99
     }
 }

@@ -1,0 +1,16 @@
+{
+    "B_Valentina_Foresight": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Valentina.B_Valentina_Foresight",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Valentina_Eye\"><color=#7AA2FF>预知</color>",
+        "MaxStack": 1,
+        "LifeTime": 1,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "闪避下一次攻击。",
+        "Icon": "B_Valentina_Foresight\\B_Valentina_Foresight_Icon.png",
+        "Cantdisable": false
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "SE_T_S_Valentina_Plus200": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 200,
+        "CRI": 0
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Pozhan": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Pozhan",
+        "BuffTag": "Debuff",
+        "Name": "<color=#E74C3C>剑痕</color>",
+        "MaxStack": 7,
+        "LifeTime": 99,
+        "Debuff": true,
+        "Description": "叠加至7层后，每层额外使受到伤害量+10%，回合结束时重置至 1 层。\n部分技能会撕裂伤口，此时每层<color=#E74C3C>剑痕</color>会造成 <color=purple>&a 点痛苦伤害</color><color=#FF7A33>(&user攻击力的10%)</color>。",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

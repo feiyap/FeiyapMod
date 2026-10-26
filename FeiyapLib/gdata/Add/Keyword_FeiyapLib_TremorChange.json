@@ -1,0 +1,7 @@
+{
+    "Keyword_FeiyapLib_TremorChange": {
+        "_gdeSchema": "SkillKeyword",
+        "Name": "<sprite name=\"FeiyapLib_TremorChange\"><color=#5BC0EB>振幅转换</color>",
+        "Desc": "使目标的“<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>”以及“<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>-”系列减益转化为指定减益，不改变层数和持续时间。"
+    }
+}

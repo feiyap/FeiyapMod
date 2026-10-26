@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Ledger": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Ledger",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Ledger\"><color=#C0392B>复仇账簿</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "受到的痛苦伤害降低 30%。\n受到攻击时，若该攻击者尚未被记录，则记录该攻击者。若已被记录，则对其释放当前阶段的犯规，并移除记录。",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Ledger\\B_Matthias_Ledger_Icon.png"
+    }
+}

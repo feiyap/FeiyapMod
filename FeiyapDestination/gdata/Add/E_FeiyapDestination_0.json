@@ -1,0 +1,10 @@
+{
+    "E_FeiyapDestination_0": {
+        "_gdeSchema": "Item_Equip",
+        "Itemclass": "Legendary",
+        "image": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png",
+        "name": "月下美人",
+        "Description": "攻击力+3\n闪避率+5%\n每个回合开始时，将 1 点法力值变为真法力值。\n自身每次获得或失去增益效果的层数时，在本回合获得+5%攻击力，最多叠加6层。\n<color=#919191>月下见刀影，刀影即美人。</color>",
+        "Equip_Script": "FeiyapDestination.E_FeiyapDestination_0"
+    }
+}

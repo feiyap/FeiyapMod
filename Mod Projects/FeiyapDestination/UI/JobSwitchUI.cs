@@ -26,6 +26,15 @@ namespace FeiyapDestination
             {
                 return;
             }
+            // 战斗中禁止转职：隐藏角色界面按钮
+            if (IsInBattle())
+            {
+                if (_buttonObj != null)
+                {
+                    _buttonObj.SetActive(false);
+                }
+                return;
+            }
             Character selected = GetSelectedCharacter(ui);
             if (selected == null || selected.KeyData != FeiyapKeys.Destination)
             {
@@ -210,8 +219,30 @@ namespace FeiyapDestination
             return _circleSprite;
         }
 
+        private static bool IsInBattle()
+        {
+            return BattleSystem.instance != null;
+        }
+
         private static void OnClick()
         {
+            if (IsInBattle())
+            {
+                return;
+            }
+            DoToggleJob();
+            CharStatV4 ui = _boundUi;
+            RefreshCharStatPage(ui);
+            PassivePageUI.RefreshIfBound();
+        }
+
+        /// <summary>切换职业（仅非战斗时）。</summary>
+        public static void DoToggleJob()
+        {
+            if (IsInBattle())
+            {
+                return;
+            }
             CV_FeiyapDestination cv = CV_FeiyapDestination.Instance;
             if (cv == null)
             {
@@ -226,29 +257,21 @@ namespace FeiyapDestination
                 ApplyRoleToCharacter(selected, cv.Job);
             }
 
-            if (BattleSystem.instance != null && BattleSystem.instance.AllyTeam != null)
+            if (PlayData.TSavedata != null && PlayData.TSavedata.Party != null)
             {
-                foreach (BattleChar bc in BattleSystem.instance.AllyTeam.AliveChars)
+                foreach (Character ch in PlayData.TSavedata.Party)
                 {
-                    if (bc != null && bc.Info != null && bc.Info.KeyData == FeiyapKeys.Destination)
+                    if (ch != null && ch.KeyData == FeiyapKeys.Destination)
                     {
-                        P_FeiyapDestination p = bc.Info.Passive as P_FeiyapDestination;
+                        ApplyRoleToCharacter(ch, cv.Job);
+                        P_FeiyapDestination p = ch.Passive as P_FeiyapDestination;
                         if (p != null)
                         {
                             p.CurrentJob = cv.Job;
-                            p.RefreshJobBuffs();
-                            EffectView.TextOutSimple(bc, cv.Job == JobMode.Offense
-                                ? "免许皆传·终点·绯夜氏"
-                                : "流风遗韵·终点·绯夜氏");
                         }
-                        ApplyRoleToCharacter(bc.Info, cv.Job);
                     }
                 }
             }
-
-            RefreshCharStatPage(ui);
-            // 若被动悬停描述仍开着，按新职业刷新置灰
-            PassivePageUI.RefreshIfBound();
         }
 
         /// <summary>将角色 GDE Role 设为输出 Role_DPS / 防御 Role_Tank。</summary>

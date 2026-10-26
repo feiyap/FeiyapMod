@@ -1,0 +1,23 @@
+{
+    "myKey": "Matthias",
+    "myField": "BattleChar",
+    "myValues": {
+        "path": "Matthias\\MatthiasBattleChar.png",
+        "pivot": {
+            "x": 0.4777161,
+            "y": 0.83548063
+        },
+        "offsetMin": {
+            "x": -655.360535,
+            "y": -1973.06567
+        },
+        "offsetMax": {
+            "x": 716.5014,
+            "y": 388.527863
+        }
+    },
+    "MyChangeType": "BattleChar",
+    "myKeys": [
+        
+    ]
+}

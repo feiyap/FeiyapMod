@@ -1,0 +1,40 @@
+{
+    "S_Valentina_4": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/LBossFirst_2",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": true,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "解鹿",
+        "Description": "使目标的<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color><sprite name=\"FeiyapLib_TremorChange\"><color=#5BC0EB>振幅转换</color>为<sprite name=\"FeiyapLib_TremorHeat\"><color=#FF6A1A>震颤-灼热</color>。\n暴击时，额外施加 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和 1 层<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>，并使目标<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>。",
+        "UseAp": 2,
+        "User": "Valentina",
+        "Image_0": "S_Valentina_4\\S_Valentina_4_Image_0.png",
+        "Image_1": "S_Valentina_4\\S_Valentina_4_Image_1.png",
+        "Image_2": "S_Valentina_4\\S_Valentina_4_Image_2.png",
+        "PlusKeyWords": [
+            "Keyword_FeiyapLib_TremorChange",
+            "Keyword_FeiyapLib_TremorHeat",
+            "Keyword_FeiyapLib_TremorBurst"
+        ],
+        "SkillExtended": [
+            "Valentina.S_Valentina_4"
+        ],
+        "Effect_Target": "SE_T_S_Valentina_4",
+        "Effect_Self": "SE_S_S_Valentina_4"
+    }
+}

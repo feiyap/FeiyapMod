@@ -1,0 +1,35 @@
+{
+    "S_FeiyapDestination_6": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Azar/Azar_S_0",
+        "Rare": false,
+        "Target": "all_enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Counting": 3,
+        "Name": "月将盈",
+        "UseAp": 2,
+        "User": "FeiyapDestination",
+        "Effect_Target": "SE_T_S_FeiyapDestination_6",
+        "Image_0": "S_FeiyapDestination_6\\S_FeiyapDestination_6_Image_0.png",
+        "Image_1": "S_FeiyapDestination_6\\S_FeiyapDestination_6_Image_1.png",
+        "Image_2": "S_FeiyapDestination_6\\S_FeiyapDestination_6_Image_2.png",
+        "Description": "优先消耗<color=#00BFFF>真</color>法力值。\n若完全使用<color=#00BFFF>真</color>法力值打出，根据命中的敌人数量，获得等量层数的【<color=#F1C40F>剑圣心</color>】。",
+        "SkillExtended": [
+            "FeiyapDestination.S_FeiyapDestination_6"
+        ]
+    }
+}

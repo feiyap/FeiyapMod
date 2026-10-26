@@ -1,0 +1,33 @@
+{
+    "S_Matthias_6": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": false,
+        "Target": "all_ally",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": true,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "看来都不用打开账簿了",
+        "Description": "所有已受伤的队友获得<color=#27AE60>为了家人</color>，持续 3 回合。\n获得 2 层<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>。",
+        "UseAp": 2,
+        "User": "Matthias",
+        "Image_0": "S_Matthias_6\\S_Matthias_6_Image_0.png",
+        "Image_1": "S_Matthias_6\\S_Matthias_6_Image_1.png",
+        "Image_2": "S_Matthias_6\\S_Matthias_6_Image_2.png",
+        "SkillExtended": [
+            "Matthias.S_Matthias_6"
+        ]
+    }
+}

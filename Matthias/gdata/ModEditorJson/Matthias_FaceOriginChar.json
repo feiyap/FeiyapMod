@@ -1,0 +1,23 @@
+{
+    "myKey": "Matthias",
+    "myField": "FaceOriginChar",
+    "myValues": {
+        "path": "Matthias\\MatthiasFaceOriginChar.png",
+        "pivot": {
+            "x": 0.457223,
+            "y": 0.8688602
+        },
+        "offsetMin": {
+            "x": -628.646851,
+            "y": -2057.26855
+        },
+        "offsetMax": {
+            "x": 743.2151,
+            "y": 304.324829
+        }
+    },
+    "MyChangeType": "FaceOriginChar",
+    "myKeys": [
+        
+    ]
+}

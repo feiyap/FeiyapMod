@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Anger": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Anger",
+        "BuffTag": "CrowdControl",
+        "Name": "<color=#E67E22>发怒</color>",
+        "MaxStack": 3,
+        "LifeTime": 4,
+        "Debuff": true,
+        "TagPer": 100,
+        "Description": "弱嘲讽。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_2Newicons/EA_1_2newIcons_Taunt"
+    }
+}

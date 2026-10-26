@@ -9,7 +9,7 @@
         "UseSkillDebuff": false,
         "Caution": false,
         "Name": "量子隧穿",
-        "Description": "每层使受到倒计时技能的伤害提升6%，受到量子伤害提升6%。",
+        "Description": "每层使受到倒计时技能的伤害提升6%，受到<color=#00BFFF>量子伤害</color>提升6%。",
         "MaxStack": 4,
         "LifeTime": 6,
         "Debuff": true,

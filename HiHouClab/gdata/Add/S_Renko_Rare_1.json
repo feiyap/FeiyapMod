@@ -6,7 +6,7 @@
         "Target": "enemy",
         "Name": "最澄澈的空与海",
         "UseAp": 3,
-        "Description": "无视防御。\n对体力值不低于90%的敌人造成额外 &a 伤害(攻击力的200%)。\r\n这个技能暴击时，额外造成150%伤害。",
+        "Description": "无视防御。\n对体力值不低于90%的敌人造成额外 &a 伤害<color=#FF7A33>(攻击力的200%)</color>。\r\n这个技能暴击时，额外造成150%伤害。",
         "User": "UsamiRenko",
         "Rare": true,
         "Effect_Self": "null",

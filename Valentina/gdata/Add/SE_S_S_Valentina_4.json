@@ -1,0 +1,13 @@
+{
+    "SE_S_S_Valentina_4": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_FeiyapLib_Breath",
+            "B_FeiyapLib_Breath"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0
+        ]
+    }
+}

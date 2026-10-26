@@ -1,0 +1,23 @@
+{
+    "myKey": "Valentina",
+    "myField": "FaceOriginChar",
+    "myValues": {
+        "path": "Valentina\\ValentinaFaceOriginChar.png",
+        "offsetMax": {
+            "x": 516.8856,
+            "y": 256.664185
+        },
+        "offsetMin": {
+            "x": -733.455933,
+            "y": -1917.52454
+        },
+        "pivot": {
+            "x": 0.585484743,
+            "y": 0.8794777
+        }
+    },
+    "MyChangeType": "FaceOriginChar",
+    "myKeys": [
+        
+    ]
+}

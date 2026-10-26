@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Stage2": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Stage2",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Matthias_Stage2\"><color=#E74C3C>2阶段 封印解除</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "根据剑的状态可以使用特定技能。\n回合开始时，若手中没有「好久没让它解放到这个程度了！」，则生成一个。",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Stage2\\B_Matthias_Stage2_Icon.png"
+    }
+}

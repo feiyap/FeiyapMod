@@ -2,7 +2,13 @@
     "SE_T_S_FeiyapDestination_0": {
         "_gdeSchema": "SkillEffect",
         "HIT": 100,
-        "DMG_Per": 100,
-        "CRI": 0
+        "DMG_Per": 115,
+        "CRI": 0,
+        "Buffs": [
+            "B_FeiyapDestination_Pozhan"
+        ],
+        "BuffPlusTagPer": [
+            100
+        ]
     }
 }

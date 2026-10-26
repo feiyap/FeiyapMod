@@ -7,7 +7,7 @@
         "Name": "你的血如泪水般涓涓流下",
         "MaxStack": 1,
         "LifeTime": 0,
-        "Description": "拥有保护体力极限时，攻击伤害的25%转化为治疗。回合开始时获得最大体力20%的保护罩。痛苦抵抗率+80%。",
+        "Description": "拥有保护体力极限时，攻击伤害的25%转化为治疗。回合开始时获得保护罩<color=#00E5EE>(最大体力值的20%)</color>。痛苦抵抗率+80%。",
         "Icon": "B_FeiyapDestination_Inherit_Feiyap\\B_FeiyapDestination_Inherit_Feiyap_Icon.png"
     }
 }

@@ -2,5 +2,5 @@
   <Configurations>
     <BuildType Name="Debug" />
   </Configurations>
-  <Project Path="FeiyapDestination.csproj" />
+  <Project Path="FeiyapDestination.csproj" Id="f31a2026-0928-4fe1-9a5b-de57d0010001" />
 </Solution>

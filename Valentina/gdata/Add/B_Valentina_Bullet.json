@@ -1,0 +1,16 @@
+{
+    "B_Valentina_Bullet": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Valentina_Bullet\"><color=#F1C40F>加速弹</color>",
+        "MaxStack": 10,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "使用特定技能时消耗。每消耗 1 发，获得 1 层<sprite name=\"FeiyapLib_Breath\"><color=#3DDC97>呼吸法</color>。",
+        "Icon": "B_Valentina_Bullet\\B_Valentina_Bullet_Icon.png",
+        "Cantdisable": true
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "SE_T_S_Matthias_2_2": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 140,
+        "CRI": 0,
+        "Buffs": [
+            "B_FeiyapLib_Bleed",
+            "B_FeiyapLib_Bleed",
+            "B_FeiyapLib_Bleed"
+        ],
+        "BuffPlusTagPer": [
+            20,
+            20,
+            20
+        ]
+    }
+}

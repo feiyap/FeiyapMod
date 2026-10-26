@@ -5,7 +5,7 @@
         "Particle": "Particle/Joey/Joey_0",
         "Target": "enemy",
         "Name": "魔术师梅莉",
-        "Description": "这个技能不会因为回合结束而被释放。\r\n倒计时期间，这个技能指向的目标获得“可无视嘲讽指定为目标，无法破坏体力极限，受到的量子伤害提升30%”。\r\n敌人的体力值低于 &a 时(攻击力的140%)，立即释放。",
+        "Description": "这个技能不会因为回合结束而被释放。\r\n倒计时期间，这个技能指向的目标获得“可无视嘲讽指定为目标，无法破坏体力极限，受到的<color=#00BFFF>量子伤害</color>提升30%”。\r\n敌人的体力值低于 &a 时<color=#FF7A33>(攻击力的140%)</color>，立即释放。",
         "User": "MaribelHearn",
         "UseAp": 1,
         "Effect_Target": "SE_T_S_Maribel_0",

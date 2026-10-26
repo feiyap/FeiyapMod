@@ -36,6 +36,7 @@ namespace FeiyapDestination
 
         public void BattleStart(BattleSystem Ins)
         {
+            TrueAp.Clear();
             AdvantageSystem.ClearBattle();
             AdvantageSystem.SetBaseAdvantage(FeiyapKeys.Destination, 1, 1, 1);
 
@@ -156,23 +157,15 @@ namespace FeiyapDestination
         /// <summary>第八文字：耗法力等待 → 杀顶牌其他绯夜</summary>
         public void UseWaitButton()
         {
+            // 仅「消耗法力（含真法力）的等待」触发；免费等待次数不触发
+            if (!TrueAp.LastWaitUsedMana)
+            {
+                return;
+            }
             if (BattleSystem.instance == null || BattleSystem.instance.AllyTeam == null)
             {
                 return;
             }
-            int totalAp = BattleSystem.instance.AllyTeam.AP + TrueAp.TrueAP;
-            if (totalAp < 1)
-            {
-                return;
-            }
-            BattleAlly selfAlly = this.BChar as BattleAlly;
-            if (selfAlly == null)
-            {
-                return;
-            }
-            int trueSpent = TrueAp.SpendApNormalThenTrue(selfAlly, 1);
-            TrueAp.OnTrueApConsumed(trueSpent);
-
             if (BattleSystem.instance.AllyTeam.Skills == null || BattleSystem.instance.AllyTeam.Skills.Count == 0)
             {
                 return;
@@ -186,8 +179,7 @@ namespace FeiyapDestination
             {
                 return;
             }
-            BattleChar victim = top.Master;
-            this.KillAndInherit(victim);
+            this.KillAndInherit(top.Master);
         }
 
         public void SomeOneDead(BattleChar DeadChar)
@@ -272,7 +264,7 @@ namespace FeiyapDestination
         public void AttackEffect(BattleChar hit, SkillParticle SP, int DMG, bool Cri)
         {
             Advantage_HitRoll_Patch.CurrentAttacker = null;
-            if (hit == null || hit.Info == null || hit.Info.Ally)
+            if (hit == null || hit.Info == null || hit.Info.Ally || DMG <= 0)
             {
                 return;
             }

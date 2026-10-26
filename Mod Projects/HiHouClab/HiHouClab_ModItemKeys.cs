@@ -16,12 +16,12 @@ namespace HiHouClab
 		/// <summary>
 		/// 结界的一滴
 		/// 可无视嘲讽指定为目标。
-		/// 受到的量子伤害提升30%。
+		/// 受到的<color=#00BFFF>量子伤害</color>提升30%。
 		/// </summary>
         public static string Buff_B_Maribel_0 = "B_Maribel_0";
 		/// <summary>
 		/// 无光之境界
-		/// 保护罩破裂时对所有敌人造成 &a 量子伤害(&user治疗力的160%)。
+		/// 保护罩破裂时对所有敌人造成 &a <color=#00BFFF>量子伤害</color>(&user治疗力的160%)。
 		/// </summary>
         public static string Buff_B_Maribel_1 = "B_Maribel_1";
 		/// <summary>
@@ -43,7 +43,7 @@ namespace HiHouClab
         public static string Buff_B_Maribel_Barrier = "B_Maribel_Barrier";
 		/// <summary>
 		/// 哑光之境界
-		/// 受到量子伤害时，会获得相同数值的保护罩。
+		/// 受到<color=#00BFFF>量子伤害</color>时，会获得相同数值的保护罩。
 		/// </summary>
         public static string Buff_B_Maribel_P = "B_Maribel_P";
 		/// <summary>
@@ -57,7 +57,7 @@ namespace HiHouClab
         public static string Buff_B_Maribel_Rare_3 = "B_Maribel_Rare_3";
 		/// <summary>
 		/// 量子隧穿
-		/// 每层使受到倒计时技能的伤害提升6%，受到量子伤害提升6%。
+		/// 每层使受到倒计时技能的伤害提升6%，受到<color=#00BFFF>量子伤害</color>提升6%。
 		/// </summary>
         public static string Buff_B_Renko_1 = "B_Renko_1";
 		/// <summary>
@@ -72,7 +72,7 @@ namespace HiHouClab
         public static string Buff_B_Renko_3 = "B_Renko_3";
 		/// <summary>
 		/// 量子纠缠
-		/// 受到伤害时发生传导，使自身以外持有“量子纠缠”的单位受到 100% 的量子伤害。
+		/// 受到伤害时发生传导，使自身以外持有“量子纠缠”的单位受到 100% 的<color=#00BFFF>量子伤害</color>。
 		/// </summary>
         public static string Buff_B_Renko_5 = "B_Renko_5";
 		/// <summary>
@@ -95,7 +95,7 @@ namespace HiHouClab
         public static string Buff_B_Renko_P = "B_Renko_P";
 		/// <summary>
 		/// 专注模式
-		/// 下 1 个非迅速的攻击技能造成 &a 额外伤害(攻击力的100%)。
+		/// 下 1 个非迅速的攻击技能造成 &a 额外伤害<color=#FF7A33>(攻击力的100%)</color>。
 		/// </summary>
         public static string Buff_B_Renko_P_1 = "B_Renko_P_1";
 		/// <summary>
@@ -129,14 +129,14 @@ namespace HiHouClab
 		/// </summary>
         public static string Item_Equip_E_Renko_0 = "E_Renko_0";
 		/// <summary>
-		/// 量子伤害
+		/// <color=#00BFFF>量子伤害</color>
 		/// 移除等量的体力值。不会触发任何常规伤害相关的判定。
 		/// </summary>
         public static string SkillKeyword_Keyword_QuantumDamage = "Keyword_QuantumDamage";
 		/// <summary>
 		/// 玛艾露贝莉·赫恩
 		/// Passive:
-		/// 看得见结界的能力 - 玛艾露贝莉·赫恩的治疗技能处于倒计时期间时，指向的目标获得“保护体力极限”；并且目标在受到量子伤害时，会获得相同数值的保护罩。
+		/// 看得见结界的能力 - 玛艾露贝莉·赫恩的治疗技能处于倒计时期间时，指向的目标获得“保护体力极限”；并且目标在受到<color=#00BFFF>量子伤害</color>时，会获得相同数值的保护罩。
 		/// 少女秘封俱乐部 - 玛艾露贝莉·赫恩与宇佐见莲子同时在场时，每回合额外获得 2 次等待次数。
 		/// <color=#919191>- 此被动从1级开始生效。</color>
 		/// </summary>
@@ -202,8 +202,8 @@ namespace HiHouClab
 		/// <summary>
 		/// 魔术师梅莉
 		/// 这个技能不会因为回合结束而被释放。
-		/// 倒计时期间，这个技能指向的目标获得“可无视嘲讽指定为目标，无法破坏体力极限，受到的量子伤害提升30%”。
-		/// 敌人的体力值低于 &a 时(攻击力的140%)，立即释放。
+		/// 倒计时期间，这个技能指向的目标获得“可无视嘲讽指定为目标，无法破坏体力极限，受到的<color=#00BFFF>量子伤害</color>提升30%”。
+		/// 敌人的体力值低于 &a 时<color=#FF7A33>(攻击力的140%)</color>，立即释放。
 		/// </summary>
         public static string Skill_S_Maribel_0 = "S_Maribel_0";
 		/// <summary>
@@ -220,7 +220,7 @@ namespace HiHouClab
 		/// <summary>
 		/// 卫星露天咖啡座
 		/// 这个技能不会因为回合结束而被释放。
-		/// 倒计时期间，目标每次受到伤害时（包括量子伤害），超额治疗 &a 体力值(治疗力的20%)。
+		/// 倒计时期间，目标每次受到伤害时（包括<color=#00BFFF>量子伤害</color>），超额治疗 &a 体力值(治疗力的20%)。
 		/// 这个技能从倒计时栏离开时，恢复所有目标的体力极限。
 		/// </summary>
         public static string Skill_S_Maribel_3 = "S_Maribel_3";
@@ -232,7 +232,7 @@ namespace HiHouClab
 		/// <summary>
 		/// 阿加尔塔之风
 		/// 这个技能不会因为回合结束而被释放。
-		/// 倒计时期间，目标受到的量子伤害降低为0。
+		/// 倒计时期间，目标受到的<color=#00BFFF>量子伤害</color>降低为0。
 		/// </summary>
         public static string Skill_S_Maribel_5 = "S_Maribel_5";
 		/// <summary>
@@ -275,7 +275,7 @@ namespace HiHouClab
 		/// <summary>
 		/// 少女秘封俱乐部
 		/// 打出时，使所有目标的体力恢复至体力上限。
-		/// 这个技能从倒计时栏离开时，使所有敌人受到等量于治疗量的量子伤害。
+		/// 这个技能从倒计时栏离开时，使所有敌人受到等量于治疗量的<color=#00BFFF>量子伤害</color>。
 		/// </summary>
         public static string Skill_S_Maribel_Rare_1 = "S_Maribel_Rare_1";
 		/// <summary>
@@ -345,7 +345,7 @@ namespace HiHouClab
 		/// <summary>
 		/// 最澄澈的空与海
 		/// 无视防御。
-		/// 对体力值不低于90%的敌人造成额外 &a 伤害(攻击力的200%)。
+		/// 对体力值不低于90%的敌人造成额外 &a 伤害<color=#FF7A33>(攻击力的200%)</color>。
 		/// 这个技能暴击时，额外造成150%伤害。
 		/// </summary>
         public static string Skill_S_Renko_Rare_1 = "S_Renko_Rare_1";
@@ -365,7 +365,7 @@ namespace HiHouClab
 		/// Passive:
 		/// 宇佐见莲子无法通过常规手段暴击。获得的暴击率全部转化为暴击伤害。
 		/// 技能对行动倒计时1的敌人必定暴击。
-		/// 此外，每次使用宇佐见莲子的非迅速技能后，立即打出迅速技能时，会恢复 1 点法力值，并使宇佐见莲子获得“专注模式”增益：下 1 个非迅速的攻击技能造成等量于攻击力的100%的额外伤害。
+		/// 此外，每次使用宇佐见莲子的非迅速技能后，立即打出迅速技能时，会恢复 1 点法力值，并使宇佐见莲子获得“专注模式”增益：下 1 个非迅速的攻击技能造成等量于<color=#FF7A33>攻击力的100%</color>的额外伤害。
 		/// <color=#919191>- 此被动从1级开始生效。</color>
 		/// </summary>
         public static string Character_UsamiRenko = "UsamiRenko";

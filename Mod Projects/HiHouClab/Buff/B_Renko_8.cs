@@ -1,25 +1,15 @@
-using BasicMethods;
-using ChronoArkMod;
-using ChronoArkMod.Plugin;
-using ChronoArkMod.Template;
-using DarkTonic.MasterAudio;
-using GameDataEditor;
-using I2.Loc;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.UI;
-using UnityEngine;
-using UnityEngine.UI;
-using Debug = UnityEngine.Debug;
 namespace HiHouClab
 {
     /// <summary>
     /// 登天吞云
+    /// 倒计时期间把目标受到的伤害改为 0，并记下减免值。
+    /// 层数由七石之狼离栏时减掉，不要在这里按列表有没有技能来销毁：
+    /// 结束回合会先把技能移出列表，前摇期间两个列表都找不到它，但 SkillCastingQuit 还没走。
     /// </summary>
     public class B_Renko_8 : Buff, IP_DamageTakeChange
     {
+        public int Recorded;
+
         public override void Init()
         {
             base.Init();
@@ -28,47 +18,19 @@ namespace HiHouClab
 
         public int DamageTakeChange(BattleChar Hit, BattleChar User, int Dmg, bool Cri, bool NODEF = false, bool NOEFFECT = false, bool Preview = false)
         {
-            Debug.Log("DamageTakeChange");
-            Debug.Log(Dmg);
-            if (Hit == this.BChar)
+            if (Hit != this.BChar || this.DestroyBuff)
             {
-                foreach (IP_DamageTakeChange_Renko8 ip_renko8 in this.Usestate_F.IReturn<IP_DamageTakeChange_Renko8>())
-                {
-                    if (ip_renko8 != null)
-                    {
-                        ip_renko8.DamageTakeChange_Renko8(Hit, User, Dmg, Cri, NODEF, NOEFFECT, Preview);
-                    }
-                }
+                return Dmg;
+            }
 
+            // 预览只改显示，不记账。
+            if (Preview)
+            {
                 return 0;
             }
 
-            return Dmg;
+            Recorded += Dmg;
+            return 0;
         }
-
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-            foreach (CastingSkill cs in BattleSystem.instance.CastSkills)
-            {
-                if (cs.skill.MySkill.KeyID == "S_Renko_8" && cs.TargetReturn().Contains(this.BChar))
-                {
-                    return;
-                }
-            }
-            foreach (CastingSkill cs in BattleSystem.instance.SaveSkill)
-            {
-                if (cs.skill.MySkill.KeyID == "S_Renko_8" && cs.TargetReturn().Contains(this.BChar))
-                {
-                    return;
-                }
-            }
-            SelfDestroy();
-        }
-    }
-
-    public interface IP_DamageTakeChange_Renko8
-    {
-        void DamageTakeChange_Renko8(BattleChar Hit, BattleChar User, int Dmg, bool Cri, bool NODEF = false, bool NOEFFECT = false, bool Preview = false);
     }
 }

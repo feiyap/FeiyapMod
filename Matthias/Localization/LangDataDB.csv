@@ -1,0 +1,123 @@
+﻿Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Buff/B_Matthias_Anger_Description,Text,,,,,弱嘲讽。,
+Buff/B_Matthias_Anger_Name,Text,,,,,<color=#E67E22>发怒</color>,
+Buff/B_Matthias_Family_Description,Text,,,,,,
+Buff/B_Matthias_Family_Name,Text,,,,,<color=#27AE60>为了家人</color>,
+Buff/B_Matthias_Fragile_Description,Text,,,,,,
+Buff/B_Matthias_Fragile_Name,Text,,,,,<color=#9B59B6>易损</color>,
+Buff/B_Matthias_Guts_Description,Text,,,,,受到的伤害降低为 1 点。,
+Buff/B_Matthias_Guts_Name,Text,,,,,<sprite name="Matthias_Guts"><color=#F4D03F>过人的毅力</color>,
+Buff/B_Matthias_Laevateinn_Description,Text,,,,,"根据剑的状态可以使用特定技能。
+回合开始时，对自己和所有敌方单位施加 3 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>。",
+Buff/B_Matthias_Laevateinn_Name,Text,,,,,<sprite name="Matthias_Laevateinn"><color=#F1C40F>莱瓦汀</color>,
+Buff/B_Matthias_Ledger_Description,Text,,,,,"受到的痛苦伤害降低 30%。
+受到攻击时，若该攻击者尚未被记录，则记录该攻击者。若已被记录，则对其释放当前阶段的犯规，并移除记录。",
+Buff/B_Matthias_Ledger_Name,Text,,,,,<sprite name="Matthias_Ledger"><color=#C0392B>复仇账簿</color>,
+Buff/B_Matthias_Seal_Description,Text,,,,,回合开始时，若手中没有「我要打开包装咯！」，则生成一个。,
+Buff/B_Matthias_Seal_Name,Text,,,,,<sprite name="Matthias_Seal"><color=#95A5A6>封印之剑</color>,
+Buff/B_Matthias_Stage1_Description,Text,,,,,"根据剑的状态可以使用特定技能。
+回合开始时，若手中没有「连第二层包装纸也得拆开吗。」，则生成一个。",
+Buff/B_Matthias_Stage1_Name,Text,,,,,<sprite name="Matthias_Stage1"><color=#E67E22>1阶段 封印解除</color>,
+Buff/B_Matthias_Stage2_Description,Text,,,,,"根据剑的状态可以使用特定技能。
+回合开始时，若手中没有「好久没让它解放到这个程度了！」，则生成一个。",
+Buff/B_Matthias_Stage2_Name,Text,,,,,<sprite name="Matthias_Stage2"><color=#E74C3C>2阶段 封印解除</color>,
+Buff/B_Matthias_Tattoo_Description,Text,,,,,,
+Buff/B_Matthias_Tattoo_Name,Text,,,,,<sprite name="Matthias_Tattoo"><color=#E74C3C>中指-仇怨纹身</color>,
+Buff/B_Matthias_Watch_Description,Text,,,,,造成伤害时提升 1 层，受到伤害时降低 1 层。,
+Buff/B_Matthias_Watch_Name,Text,,,,,<sprite name="Matthias_Watch"><color=#F39C12>仔细看好，闺女！</color>,
+Character/Matthias_CampSelectWord,Text,,,,,闺女啊。要是有什么让你不顺心的，随时告诉我。不管用什么方式……我一定会替你如数奉还。,
+Character/Matthias_Name,Text,,,,,马蒂亚斯,
+Character/Matthias_PassiveDes,Text,,,,,"战斗开始时，获得<sprite name=""Matthias_Ledger""><color=#C0392B>复仇账簿</color>与<sprite name=""Matthias_Seal""><color=#95A5A6>封印之剑</color>。
+
+<sprite name=""Matthias_Ledger""><color=#C0392B>复仇账簿</color>：受到的痛苦伤害降低 30%。受到攻击时，若目标在“复仇账簿”中没有名字，则在“复仇账簿”中记录目标的名字。若目标在“复仇账簿”中有名字，则对其释放“犯规”，并移除目标在“复仇账簿”中的名字。
+
+<sprite name=""Matthias_Seal""><color=#95A5A6>封印之剑</color>：回合开始时，若手中没有「我要打开包装咯！」，则生成一个。",
+Character/Matthias_PassiveName,Text,,,,,<sprite name="Matthias_Ledger"><color=#C0392B>复仇账簿</color>,
+Character/Matthias_SelectInfo,Text,,,,,"蜘蛛巢的中指父辈，曾为中指的长兄，持有遗物“莱瓦汀”，但不能很好的驾驭这把剑。
+曾经与其他中指成员一同前往废墟探索，在一处洞窟里发现了“莱瓦汀”。面对传说之剑的马蒂亚斯压抑不住心中燃烧的欲望与嫉妒，杀死了大哥大姐夺走了那把剑。虽然做足了伪装，但中指的其他成员仍怀疑他背叛了忠义，将他坠入蜘蛛巢。",
+Character/Matthias_Text_Battle_AllyND_0,Text,,,,,谁准你倒在需要保护的人面前？,
+Character/Matthias_Text_Battle_Cri_0,Text,,,,,已经！玩！腻了！,
+Character/Matthias_Text_Battle_Cri_1,Text,,,,,给我过来！,
+Character/Matthias_Text_Battle_Healed_0,Text,,,,,行了。还能站。,
+Character/Matthias_Text_Battle_Idle_0,Text,,,,,账还没算完。站到我后面。,
+Character/Matthias_Text_Battle_Kill_0,Text,,,,,正中靶心啊！,
+Character/Matthias_Text_Battle_ND_0,Text,,,,,你这……！,
+Character/Matthias_Text_Battle_Start_0,Text,,,,,哈啊……看来没有打开账簿的必要了。,
+Character/Matthias_Text_Field_GetItem_0,Text,,,,,先收好。回去再算。,
+Character/Matthias_Text_Field_Idle_0,Text,,,,,剑还封着。人先走。,
+Character/Matthias_Text_MasterTarget,Text,,,,,……我的剑……不会让你拿走……绝对不会……,
+Character/Matthias_Text_PharosLeader_0,Text,,,,,这都是为了家人！,
+Character/Matthias_Text_PharosLeader_1,Text,,,,,这种花招有些卑鄙吧？啧。我现在很忙，这次就先写在账簿上吧。,
+Character/Matthias_Text_PharosLeader_2,Text,,,,,闺女，记得吗？家人之间，为了彼此牺牲也不会痛苦！,
+Character/Matthias_Text_Witch_0,Text,,,,,就准备了这点花招吗？,
+Character/Matthias_Text_Witch_1,Text,,,,,所谓家人就是那样。只要是为了其他家人，就算自己稍微牺牲一点也不会感到痛苦。,
+Character/Matthias_name,Text,,,,,马蒂亚斯,
+Skill/S_Matthias_0_1_Description,Text,,,,,在<sprite name="Matthias_Stage2"><color=#E74C3C>2阶段 封印解除</color>状态，进化为「即刻处刑重踏！」。,
+Skill/S_Matthias_0_1_Name,Text,,,,,仇怨重踏,
+Skill/S_Matthias_0_2_Description,Text,,,,,,
+Skill/S_Matthias_0_2_Name,Text,,,,,即刻处刑重踏！,
+Skill/S_Matthias_0_Description,Text,,,,,在<sprite name="Matthias_Stage1"><color=#E67E22>1阶段 封印解除</color>状态，进化为「仇怨重踏」。,
+Skill/S_Matthias_0_Name,Text,,,,,踏碎,
+Skill/S_Matthias_1_1_Description,Text,,,,,在<sprite name="Matthias_Stage2"><color=#E74C3C>2阶段 封印解除</color>状态，进化为「该到融化而死的时间了」。,
+Skill/S_Matthias_1_1_Name,Text,,,,,不觉得很热乎吗？！,
+Skill/S_Matthias_1_2_Description,Text,,,,,,
+Skill/S_Matthias_1_2_Name,Text,,,,,该到融化而死的时间了,
+Skill/S_Matthias_1_Description,Text,,,,,在<sprite name="Matthias_Stage1"><color=#E67E22>1阶段 封印解除</color>状态，进化为「不觉得很热乎吗？！」。,
+Skill/S_Matthias_1_Name,Text,,,,,踢飞,
+Skill/S_Matthias_2_1_Description,Text,,,,,在<sprite name="Matthias_Stage2"><color=#E74C3C>2阶段 封印解除</color>状态，进化为「犯规！！」。,
+Skill/S_Matthias_2_1_Name,Text,,,,,犯规！,
+Skill/S_Matthias_2_2_Description,Text,,,,,,
+Skill/S_Matthias_2_2_Name,Text,,,,,犯规！！,
+Skill/S_Matthias_2_Description,Text,,,,,在<sprite name="Matthias_Stage1"><color=#E67E22>1阶段 封印解除</color>状态，进化为「犯规！」。,
+Skill/S_Matthias_2_Name,Text,,,,,犯规,
+Skill/S_Matthias_3_1_Description,Text,,,,,"目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害（攻击力的 10%）。
+在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「穿腹[莱瓦汀]」。",
+Skill/S_Matthias_3_1_Name,Text,,,,,剖开你的肚子！,
+Skill/S_Matthias_3_2_Description,Text,,,,,"目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害（攻击力的 10%）。
+自身每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>，额外造成 &b 伤害（攻击力的 25%）。
+在<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>状态，进化为「…即刻处刑[莱瓦汀]」。",
+Skill/S_Matthias_3_2_Name,Text,,,,,穿腹[莱瓦汀],
+Skill/S_Matthias_3_3_Description,Text,,,,,"目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害（攻击力的 10%）。
+自身每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>，重复释放这个技能 1 次。
+自身若处于濒死状态，则这个技能的费用降低 3 点，但是打出时同时指定体力值最高的其他友军为目标。
+若这个技能击杀了友军，则使自身获得 4 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。",
+Skill/S_Matthias_3_3_Name,Text,,,,,…即刻处刑[莱瓦汀],
+Skill/S_Matthias_3_Description,Text,,,,,在<sprite name="Matthias_Stage1"><color=#E67E22>1阶段 封印解除</color>状态，进化为「剖开你的肚子！」。,
+Skill/S_Matthias_3_Name,Text,,,,,别这样就被玩坏了！,
+Skill/S_Matthias_4_Description,Text,,,,,,
+Skill/S_Matthias_4_Name,Text,,,,,闺女的教育,
+Skill/S_Matthias_5_Description,Text,,,,,抽取 2 个技能。,
+Skill/S_Matthias_5_Name,Text,,,,,一点利他的牺牲不算什么,
+Skill/S_Matthias_6_Description,Text,,,,,"所有已受伤的队友获得<color=#27AE60>为了家人</color>，持续 3 回合。
+获得 2 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。",
+Skill/S_Matthias_6_Name,Text,,,,,看来都不用打开账簿了,
+Skill/S_Matthias_7_Description,Text,,,,,,
+Skill/S_Matthias_7_Name,Text,,,,,这都是为了家人！,
+Skill/S_Matthias_Echo_Description,Text,,,,,,
+Skill/S_Matthias_Echo_Name,Text,,,,,处刑追击,
+Skill/S_Matthias_LucyD_Description,Text,,,,,"抽取 2 个技能。
+若马蒂亚斯存活：拆开一层包装纸。",
+Skill/S_Matthias_LucyD_Name,Text,,,,,给你一朵小红花,
+Skill/S_Matthias_Rare_0_Description,Text,,,,,"每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。
+生成 1 个「…即刻处刑[莱瓦汀]」。
+施加 5 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>。
+自身获得<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>。",
+Skill/S_Matthias_Rare_0_Name,Text,,,,,仇怨纹身最大输出…莱瓦汀封印解除！,
+Skill/S_Matthias_Rare_1_Description,Text,,,,,,
+Skill/S_Matthias_Rare_1_Name,Text,,,,,过人的毅力,
+Skill/S_Matthias_Unwrap1_Description,Text,,,,,"每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=""Matthias_Seal""><color=#95A5A6>封印之剑</color>。
+生成 1 个「连第二层包装纸也得拆开吗。」
+自身获得<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>。",
+Skill/S_Matthias_Unwrap1_Name,Text,,,,,我要打开包装咯！,
+Skill/S_Matthias_Unwrap2_Description,Text,,,,,"每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>。
+生成 1 个「好久没让它解放到这个程度了！」
+自身获得<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>。",
+Skill/S_Matthias_Unwrap2_Name,Text,,,,,连第二层包装纸也得拆开吗。,
+Skill/S_Matthias_Unwrap3_Description,Text,,,,,"每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>。
+生成 1 个「…即刻处刑[莱瓦汀]」。
+自身获得<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>。",
+Skill/S_Matthias_Unwrap3_Name,Text,,,,,好久没让它解放到这个程度了！,

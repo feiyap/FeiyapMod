@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Fragile": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Fragile",
+        "BuffTag": "Debuff",
+        "Name": "<color=#9B59B6>易损</color>",
+        "MaxStack": 10,
+        "LifeTime": 1,
+        "Debuff": true,
+        "TagPer": 100,
+        "Description": "",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Fragile\\B_Matthias_Fragile_Icon.png"
+    }
+}

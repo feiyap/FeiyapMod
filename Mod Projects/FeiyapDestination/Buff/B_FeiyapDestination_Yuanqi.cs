@@ -15,5 +15,10 @@ namespace FeiyapDestination
             base.FixedUpdate();
             this.PlusStat.cri = this.StackNum;
         }
+
+        public override string NameExtended(string Name)
+        {
+            return SkillUtil.InfiniteStackName(this, Name);
+        }
     }
 }

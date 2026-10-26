@@ -1,0 +1,15 @@
+{
+    "B_FeiyapLib_Tremor": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapLib.B_FeiyapLib_Tremor",
+        "BuffTag": "Debuff",
+        "Name": "<sprite name=\"FeiyapLib_Tremor\"><color=#F5C542>震颤</color>",
+        "MaxStack": 10,
+        "LifeTime": 3,
+        "Debuff": true,
+        "TagPer": 80,
+        "Description": "受到<sprite name=\"FeiyapLib_TremorBurst\"><color=#FF9F1C>震颤引爆</color>时，每层造成<color=purple> &a 痛苦伤害</color><color=#FF7A33>(&user攻击力的15%)</color>。",
+        "Icon": "B_FeiyapLib_Tremor\\B_FeiyapLib_Tremor_Icon.png"
+    }
+}

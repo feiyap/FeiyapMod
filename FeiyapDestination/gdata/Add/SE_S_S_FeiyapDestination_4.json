@@ -1,0 +1,15 @@
+{
+    "SE_S_S_FeiyapDestination_4": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_FeiyapDestination_Zanxin",
+            "B_FeiyapDestination_Kenshin",
+            "B_FeiyapDestination_Kenshin"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0
+        ]
+    }
+}

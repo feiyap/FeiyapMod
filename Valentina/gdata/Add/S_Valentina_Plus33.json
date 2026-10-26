@@ -1,0 +1,34 @@
+{
+    "S_Valentina_Plus33": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/SilverStein/SilverStein_Shot",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": true,
+        "IgnoreTaunt": false,
+        "Except": true,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "追加射击",
+        "Description": "追加攻击。",
+        "UseAp": 0,
+        "User": "Valentina",
+        "Image_0": "S_Valentina_Plus33\\S_Valentina_Plus33_Image_0.png",
+        "Image_1": "S_Valentina_Plus33\\S_Valentina_Plus33_Image_1.png",
+        "Image_2": "S_Valentina_Plus33\\S_Valentina_Plus33_Image_2.png",
+        "SkillExtended": [
+            
+        ],
+        "Effect_Target": "SE_T_S_Valentina_Plus33"
+    }
+}

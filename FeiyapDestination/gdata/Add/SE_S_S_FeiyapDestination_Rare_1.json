@@ -1,0 +1,13 @@
+{
+    "SE_S_S_FeiyapDestination_Rare_1": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_FeiyapDestination_Silver",
+            "B_FeiyapDestination_Daishi"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0
+        ]
+    }
+}

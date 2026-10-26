@@ -1,0 +1,19 @@
+{
+    "id": "Valentina",
+    "Uploader": "Feiyap",
+    "Visibility": "Public",
+    "Title": "【CN/EN】拇指护父 瓦伦希娜",
+    "Author": "绯夜氏",
+    "Version": "v1.0",
+    "Cover": "ValentinaCover.png",
+    "Description": "如果想让我们的良秀多记起哪怕一件我教过的事情，那么课本就不应该有任何瑕疵。\r\n\r\n—— 瓦伦希娜\r",
+    "TagList": [
+        "Characters"
+    ],
+    "Dependencies": [
+        "FeiyapLib"
+    ],
+    "OnlyUploadFiles": true,
+    "ChangeNote": "",
+    "WorkShopId": "3822154689"
+}

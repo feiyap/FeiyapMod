@@ -1,0 +1,23 @@
+{
+    "myKey": "Valentina",
+    "myField": "BattleChar",
+    "myValues": {
+        "path": "Valentina\\ValentinaBattleChar.png",
+        "offsetMax": {
+            "x": 476.9032,
+            "y": 340.179
+        },
+        "offsetMin": {
+            "x": -773.438354,
+            "y": -1834.00977
+        },
+        "pivot": {
+            "x": 0.618581653,
+            "y": 0.8435375
+        }
+    },
+    "MyChangeType": "BattleChar",
+    "myKeys": [
+        
+    ]
+}

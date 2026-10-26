@@ -1,0 +1,17 @@
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\obj\Debug\Matthias.csproj.AssemblyReference.cache
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\obj\Debug\Matthias.csproj.CoreCompileInputs.cache
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\0Harmony.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\DynamicEmitAPI.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\Mono.Cecil.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\Mono.Cecil.Mdb.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\Mono.Cecil.Pdb.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\Mono.Cecil.Rocks.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\MonoMod.RuntimeDetour.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\MonoMod.Utils.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\System.Core.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\Matthias20261025203144.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\Matthias20261025203144.pdb
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\bin\Debug\FeiyapLib.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\obj\Debug\Matthias.csproj.Up2Date
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\obj\Debug\Matthias20261025203144.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Matthias\obj\Debug\Matthias20261025203144.pdb

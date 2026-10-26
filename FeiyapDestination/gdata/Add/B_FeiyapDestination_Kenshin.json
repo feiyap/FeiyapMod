@@ -1,0 +1,14 @@
+{
+    "B_FeiyapDestination_Kenshin": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapDestination.B_FeiyapDestination_Kenshin",
+        "BuffTag": "null",
+        "Name": "<color=#F1C40F>剑圣心</color>",
+        "MaxStack": 999,
+        "LifeTime": 2,
+        "Debuff": false,
+        "Description": "",
+        "Icon": "B_FeiyapDestination_Lianxin\\B_FeiyapDestination_Lianxin_Icon.png"
+    }
+}

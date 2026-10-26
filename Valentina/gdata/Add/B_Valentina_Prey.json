@@ -1,0 +1,15 @@
+{
+    "B_Valentina_Prey": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Valentina.B_Valentina_Prey",
+        "BuffTag": "Debuff",
+        "Name": "<sprite name=\"Valentina_Target\"><color=#C6E04A>狩猎目标</color>",
+        "MaxStack": 1,
+        "LifeTime": 4,
+        "Debuff": true,
+        "TagPer": 140,
+        "Description": "受到来自&user的伤害提升 15%。\n击杀时，从牌库或弃牌库中抽取 1 个「狩猎开始」。",
+        "Icon": "B_Valentina_Prey\\B_Valentina_Prey_Icon.png"
+    }
+}

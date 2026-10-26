@@ -4,7 +4,7 @@
         "ClassName": "HiHouClab.B_Renko_5",
         "BuffTag": "null",
         "Name": "量子纠缠",
-        "Description": "受到伤害时发生传导，使自身以外持有“量子纠缠”的单位受到 100% 的量子伤害。",
+        "Description": "受到伤害时发生传导，使自身以外持有“量子纠缠”的单位受到 100% 的<color=#00BFFF>量子伤害</color>。",
         "Debuff": true,
         "TagPer": 0,
         "Cantdisable": true,

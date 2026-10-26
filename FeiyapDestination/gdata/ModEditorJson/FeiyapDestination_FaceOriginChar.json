@@ -3,17 +3,17 @@
     "myField": "FaceOriginChar",
     "myValues": {
         "path": "FeiyapDestination\\FeiyapDestinationFaceOriginChar.png",
-        "offsetMax": {
-            "x": 868.1562,
-            "y": 207.7715
+        "pivot": {
+            "x": 0.526185751,
+            "y": 0.8613335
         },
         "offsetMin": {
-            "x": -531.8438,
-            "y": -1592.22852
+            "x": -956.4272,
+            "y": -1881.35852
         },
-        "pivot": {
-            "x": 0.378888428,
-            "y": 0.8815858
+        "offsetMax": {
+            "x": 858.5728,
+            "y": 296.641541
         }
     },
     "MyChangeType": "FaceOriginChar",
