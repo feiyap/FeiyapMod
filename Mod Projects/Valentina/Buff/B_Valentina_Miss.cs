@@ -15,7 +15,7 @@ namespace Valentina
 
         public void Dodge(BattleChar Char, SkillParticle SP)
         {
-            if (Char != this.BChar)
+            if (Char != this.BChar || ValentinaDodgePatch.FromAlly(this.BChar, SP))
             {
                 return;
             }

@@ -68,6 +68,10 @@ namespace Valentina
             {
                 return false;
             }
+            if (ValentinaDodgePatch.FromAlly(this.BChar, SP))
+            {
+                return false;
+            }
             if (SP.SkillData.MySkill != null && SP.SkillData.MySkill.NODOD)
             {
                 return false;

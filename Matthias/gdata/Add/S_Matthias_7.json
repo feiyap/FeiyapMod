@@ -2,7 +2,7 @@
     "S_Matthias_7": {
         "_gdeSchema": "Skill",
         "Category": "null",
-        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Particle": "Particle/IronHeart/IronHeart_new_3",
         "Rare": false,
         "Target": "all_enemy",
         "NODOD": false,
@@ -21,7 +21,7 @@
         "UnknownTarget": false,
         "Name": "这都是为了家人！",
         "Description": "",
-        "UseAp": 1,
+        "UseAp": 2,
         "User": "Matthias",
         "Image_0": "S_Matthias_7\\S_Matthias_7_Image_0.png",
         "Image_1": "S_Matthias_7\\S_Matthias_7_Image_1.png",

@@ -2,9 +2,9 @@
     "id": "Valentina",
     "Uploader": "Feiyap",
     "Visibility": "Public",
-    "Title": "【CN/EN】拇指护父 瓦伦希娜",
+    "Title": "【CN/EN/JP/KR】拇指护父 瓦伦希娜",
     "Author": "绯夜氏",
-    "Version": "v1.0",
+    "Version": "v1.1",
     "Cover": "ValentinaCover.png",
     "Description": "如果想让我们的良秀多记起哪怕一件我教过的事情，那么课本就不应该有任何瑕疵。\r\n\r\n—— 瓦伦希娜\r",
     "TagList": [
@@ -14,6 +14,6 @@
         "FeiyapLib"
     ],
     "OnlyUploadFiles": true,
-    "ChangeNote": "",
+    "ChangeNote": "2026/11/1\n增加 - 机翻JP、KR。",
     "WorkShopId": "3822154689"
 }

@@ -3,19 +3,19 @@
   "WorkspaceRootPath": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\buff\\b_valentina_future.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_future.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\valentina\\buff\\b_valentina_heat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_heat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\valentina\\buff\\b_valentina_prey.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_prey.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\valentina\\buff\\b_valentina_future.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_future.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\buff\\b_valentina_breath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_breath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\valentina\\skill\\s_valentina_lucyd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\skill\\s_valentina_lucyd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:skill\\s_valentina_lucyd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -39,16 +39,20 @@
       "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:character\\p_valentina.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\buff\\b_valentina_tremorheat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_tremorheat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\buff\\b_valentina_tremor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C2E4A10-6B11-4E2A-9F30-1A2B3C4D5E6F}|Valentina.csproj|solutionrelative:buff\\b_valentina_tremor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Core.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Buff\\B_Valentina_Core.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_TremorHeat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Buff\\B_Valentina_TremorHeat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Tremor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Buff\\B_Valentina_Tremor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Breath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Buff\\B_Valentina_Breath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -63,6 +67,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "B_Valentina_Heat.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Heat.cs",
+              "RelativeDocumentMoniker": "Buff\\B_Valentina_Heat.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Heat.cs",
+              "RelativeToolTip": "Buff\\B_Valentina_Heat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-01T15:27:47.833Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "B_Valentina_Future.cs",
               "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Future.cs",
               "RelativeDocumentMoniker": "Buff\\B_Valentina_Future.cs",
@@ -75,13 +92,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "B_Valentina_Prey.cs",
               "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Prey.cs",
               "RelativeDocumentMoniker": "Buff\\B_Valentina_Prey.cs",
               "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Prey.cs",
               "RelativeToolTip": "Buff\\B_Valentina_Prey.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-18T03:43:47.511Z",
               "EditorCaption": ""
@@ -96,8 +113,7 @@
               "RelativeToolTip": "Skill\\S_Valentina_LucyD.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-18T02:45:47.362Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-18T02:45:47.362Z"
             },
             {
               "$type": "Document",
@@ -161,7 +177,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 9,
               "Title": "B_Valentina_Core.cs",
               "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Core.cs",
               "RelativeDocumentMoniker": "Buff\\B_Valentina_Core.cs",
@@ -173,7 +189,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "B_Valentina_TremorHeat.cs",
               "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_TremorHeat.cs",
               "RelativeDocumentMoniker": "Buff\\B_Valentina_TremorHeat.cs",
@@ -185,7 +201,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "B_Valentina_Tremor.cs",
               "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Tremor.cs",
               "RelativeDocumentMoniker": "Buff\\B_Valentina_Tremor.cs",
@@ -197,7 +213,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 12,
               "Title": "B_Valentina_Breath.cs",
               "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Valentina\\Buff\\B_Valentina_Breath.cs",
               "RelativeDocumentMoniker": "Buff\\B_Valentina_Breath.cs",
@@ -205,8 +221,7 @@
               "RelativeToolTip": "Buff\\B_Valentina_Breath.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-18T02:45:47.379Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-18T02:45:47.379Z"
             }
           ]
         }

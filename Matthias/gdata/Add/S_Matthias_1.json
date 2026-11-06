@@ -2,7 +2,7 @@
     "S_Matthias_1": {
         "_gdeSchema": "Skill",
         "Category": "null",
-        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Particle": "Particle/impactYellowWeak",
         "Rare": false,
         "Target": "enemy",
         "NODOD": false,

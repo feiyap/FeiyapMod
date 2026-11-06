@@ -6,7 +6,7 @@ namespace DiffcultSystem
 {
     /// <summary>
     /// 内陆帝国：战斗结束额外 4 个随机战利品（非 4 份 RewardKey 整包）。
-    /// 仅调用一次当前战斗战利品表，再从中独立抽取 4 件物品。
+    /// 每次独立抽取 1 件物品，共追加 itemCount 件。
     /// </summary>
     public static class EndorphinInlandEmpireLoot
     {
@@ -19,18 +19,17 @@ namespace DiffcultSystem
                 return;
             }
 
-            SeedSuffix = "_EndorphinInlandEmpire";
             try
             {
-                List<ItemBase> rolled = InventoryManager.RewardKey(PlayData.BattleReward, false);
-                if (rolled == null || rolled.Count == 0)
-                {
-                    return;
-                }
-
-                // 从一次战利品表抽样中重复抽取，保证总共只追加 itemCount 个物品
                 for (int i = 0; i < itemCount; i++)
                 {
+                    SeedSuffix = "_EndorphinInlandEmpire_" + i;
+                    List<ItemBase> rolled = InventoryManager.RewardKey(PlayData.BattleReward, false);
+                    if (rolled == null || rolled.Count == 0)
+                    {
+                        continue;
+                    }
+
                     ItemBase item = rolled.Random(BattleRandom.PassiveItem);
                     if (item != null)
                     {

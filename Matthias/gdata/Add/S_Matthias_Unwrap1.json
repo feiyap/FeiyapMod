@@ -2,7 +2,7 @@
     "S_Matthias_Unwrap1": {
         "_gdeSchema": "Skill",
         "Category": "null",
-        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Particle": "Particle/Lian/Lian_7",
         "Rare": true,
         "Target": "enemy",
         "NODOD": false,

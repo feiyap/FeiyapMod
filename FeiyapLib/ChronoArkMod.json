@@ -2,14 +2,15 @@
     "id": "FeiyapLib",
     "Uploader": "Feiyap",
     "Visibility": "Public",
-    "Title": "【CN/EN】绯夜氏共享库 FeiyapLib",
+    "Title": "FeiyapLib",
     "Author": "绯夜氏",
     "Version": "v1.0",
     "Cover": "FeiyapLibCover.png",
     "TagList": [
         "Modding Tools"
     ],
-    "Description": "绯夜氏角色模组的共享前置。\r\n提供烧伤、流血、麻痹、震颤、震颤-灼热、震颤引爆、振幅转换、呼吸法，以及对应的 TMP 图标和关键词说明。\r\n\r\n使用说明：\r\n请将本模组放在依赖它的角色模组之上并启用。瓦伦希娜、以及之后的马蒂亚斯、里恩都依赖本模组。\r\n\r\nFor Modders:\r\nAdd \"FeiyapLib\" to ChronoArkMod.json Dependencies, and place this mod above those mods.\r\nBuff keys: B_FeiyapLib_Burn, B_FeiyapLib_Bleed, B_FeiyapLib_Paralysis, B_FeiyapLib_Tremor, B_FeiyapLib_TremorHeat, B_FeiyapLib_Breath.\r\nKeywords: Keyword_FeiyapLib_TremorBurst, Keyword_FeiyapLib_TremorChange, Keyword_FeiyapLib_TremorHeat.\r\nTremor burst: FeiyapLib.TremorBuff.PlayAll. Amplitude conversion: FeiyapLib.TremorBuff.Convert.\r\nNew tremor variants should inherit FeiyapLib.TremorBuff.",
-    "OnlyUploadFiles": true,
-    "ChangeNote": ""
+    "Description": "提供一些通用增益与减益。也许以后派的上用场？请放在所有角色模组上方。\n\n目前包含：\n震颤、震颤引爆、振幅转换。\n流血、呼吸法、灼烧。",
+    "OnlyUploadFiles": false,
+    "ChangeNote": "",
+    "WorkShopId": "3829249690"
 }

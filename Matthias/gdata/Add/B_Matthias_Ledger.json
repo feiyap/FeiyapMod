@@ -9,7 +9,7 @@
         "LifeTime": 0,
         "Debuff": false,
         "TagPer": 100,
-        "Description": "受到的痛苦伤害降低 30%。\n受到攻击时，若该攻击者尚未被记录，则记录该攻击者。若已被记录，则对其释放当前阶段的犯规，并移除记录。",
+        "Description": "受到的<color=purple>痛苦伤害</color>降低 30%。\n受到攻击时，若该攻击者尚未被记录，则记录该攻击者。若已被记录，则对其释放当前阶段的犯规，并移除记录。",
         "Cantdisable": true,
         "IsFieldBuff": false,
         "UseSkillDebuff": false,

@@ -1,0 +1,19 @@
+{
+    "B_Endorphin_Addicted": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": false,
+        "ClassName": "DiffcultSystem.B_Endorphin_Addicted",
+        "BuffTag": "null",
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Name": "食髓知味",
+        "Icon": "B_Endorphin_Addicted\\B_Endorphin_Addicted_Icon.png",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Description": "",
+        "Debuff": true,
+        "TagPer": 0
+    }
+}

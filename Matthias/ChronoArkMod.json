@@ -2,9 +2,9 @@
     "id": "Matthias",
     "Uploader": "Feiyap",
     "Visibility": "Public",
-    "Title": "【CN/EN】中指护父 马蒂亚斯",
+    "Title": "【CN/EN/JP/KR】中指护父 马蒂亚斯",
     "Author": "绯夜氏",
-    "Version": "v1.0",
+    "Version": "v1.1",
     "Cover": "MatthiasCover.png",
     "Description": "所谓家人就是那样。只要是为了其他家人，就算自己稍微牺牲一点也不会感到痛苦。\r\n\r\n—— 马蒂亚斯",
     "TagList": [
@@ -15,5 +15,5 @@
     ],
     "OnlyUploadFiles": true,
     "ChangeNote": "",
-    "WorkShopId": ""
+    "WorkShopId": "3829250372"
 }

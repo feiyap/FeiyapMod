@@ -20,7 +20,7 @@
         "EnemyPreview": false,
         "UnknownTarget": false,
         "Name": "…即刻处刑[莱瓦汀]",
-        "Description": "目标每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"Matthias_Bleed\"><color=#E23B3B>流血</color>，额外造成 &a 伤害（攻击力的 10%）。\n自身每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>，重复释放这个技能 1 次。\n自身若处于濒死状态，则这个技能的费用降低 3 点，但是打出时同时指定体力值最高的其他友军为目标。\n若这个技能击杀了友军，则使自身获得 4 层<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>。",
+        "Description": "目标每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"Matthias_Bleed\"><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。\n自身每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>，重复释放这个技能 1 次。\n自身若处于濒死状态，则这个技能的费用降低 3 点，但是打出时同时指定体力值最高的其他友军为目标。\n若这个技能击杀了友军，则使自身获得 4 层<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>。",
         "UseAp": 4,
         "Image_0": "S_Matthias_3_3\\S_Matthias_3_3_Image_0.png",
         "Image_1": "S_Matthias_3_3\\S_Matthias_3_3_Image_1.png",

@@ -56,13 +56,14 @@ namespace DiffcultSystem
             if (fixCount >= 12)
             {
                 fixCount = 0;
-                //鬼祟玲珑：+露西技能法力值消耗-1。
-                //鬼祟玲珑：+露西技能获得迅速。
+                //鬼祟玲珑：+露西技能法力值固定为0，且不受拮抗随机费影响。
                 if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Sly"))
                 {
                     foreach (Skill skill in BattleSystem.instance.AllyTeam.Skills)
                     {
-                        if ((skill.Master == BattleSystem.instance.AllyTeam.LucyAlly) && skill.ExtendedFind_DataName("SE_Sly_0") == null)
+                        if ((skill.Master == BattleSystem.instance.AllyTeam.LucyAlly ||
+                             skill.Master == BattleSystem.instance.AllyTeam.LucyChar) &&
+                            skill.ExtendedFind_DataName("SE_Sly_0") == null)
                         {
                             skill.ExtendedAdd(Skill_Extended.DataToExtended("SE_Sly_0"));
                         }
@@ -130,14 +131,22 @@ namespace DiffcultSystem
                 this.PlusStat.Strength = false;
             }
 
-            //疑神疑鬼：+战斗开始时，在抽牌堆中随机加入一张露西技能。
+            //疑神疑鬼：+战斗开始时，从当前抽牌堆中的露西技能里随机复制一张加入抽牌堆。
             if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Paranoid"))
             {
-                if (BattleSystem.instance.TurnNum == 1 && PlayData.TSavedata.LucySkills != null && PlayData.TSavedata.LucySkills.Count > 0)
+                if (BattleSystem.instance.TurnNum == 1)
                 {
-                    string lucySkillKey = PlayData.TSavedata.LucySkills.Random(BattleSystem.instance.AllyTeam.LucyChar.GetRandomClass().Main);
-                    Skill lucySkill = Skill.TempSkill(lucySkillKey, BattleSystem.instance.AllyTeam.LucyChar, BattleSystem.instance.AllyTeam);
-                    BattleSystem.instance.AllyTeam.Skills_Deck.Add(lucySkill);
+                    BattleChar lucy = BattleSystem.instance.AllyTeam.LucyChar;
+                    List<Skill> lucyInDeck = BattleSystem.instance.AllyTeam.Skills_Deck
+                        .Where(s => s != null && (s.Master == lucy || s.Master == BattleSystem.instance.AllyTeam.LucyAlly))
+                        .ToList();
+                    if (lucyInDeck.Count > 0)
+                    {
+                        Skill pick = lucyInDeck.Random(lucy.GetRandomClass().Main);
+                        string lucySkillKey = pick.MySkill.KeyID;
+                        Skill lucySkill = Skill.TempSkill(lucySkillKey, lucy, BattleSystem.instance.AllyTeam);
+                        BattleSystem.instance.AllyTeam.Skills_Deck.Add(lucySkill);
+                    }
                 }
             }
             //循循善诱：+每经过一个区域，战斗开始时获得1点法力值。
@@ -158,7 +167,7 @@ namespace DiffcultSystem
         public void TurnEnd()
         {
             //食髓知味：+回合结束时丢弃所有手牌。
-            //食髓知味：-速度小于3时，回合结束时所有队员获得1层盐疫。
+            //食髓知味：-速度小于3时，回合结束时所有队员获得「食髓知味」。
             if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Addicted"))
             {
                 BattleSystem.DelayInput(this.Del());
@@ -166,7 +175,7 @@ namespace DiffcultSystem
                 {
                     foreach (BattleAlly ba in BattleSystem.instance.AllyList)
                     {
-                        ba.BuffAdd("B_FishingVillageDebuff", ba);
+                        ba.BuffAdd("B_Endorphin_Addicted", ba);
                     }
                 }
             }
@@ -198,12 +207,17 @@ namespace DiffcultSystem
             }
         }
 
-        //鬼祟玲珑：-技能法力值随机重置。（重置区间0 ~3）
+        //鬼祟玲珑：-技能法力值随机重置。（重置区间0 ~3；露西技能不受影响）
         public IEnumerator Draw(Skill Drawskill, bool NotDraw)
         {
             if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Sly"))
             {
-                Drawskill.APChange = UnityEngine.Random.Range(0, 4);
+                if (Drawskill != null &&
+                    Drawskill.Master != BattleSystem.instance.AllyTeam.LucyAlly &&
+                    Drawskill.Master != BattleSystem.instance.AllyTeam.LucyChar)
+                {
+                    Drawskill.APChange = UnityEngine.Random.Range(0, 4);
+                }
             }
             yield break;
         }
@@ -247,10 +261,10 @@ namespace DiffcultSystem
             if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Innovative") && BattleSystem.instance.TurnNum == 0)
             {
                 OutNum = 0;
-                for (int i = 0 ; i < DrawNum ; i++)
+                BattleChar only = BattleSystem.instance.AllyList.Random(BattleRandom.PassiveItem);
+                for (int i = 0; i < DrawNum; i++)
                 {
-                    BattleChar battleChar = BattleSystem.instance.AllyList.Random(BattleRandom.PassiveItem);
-                    BattleSystem.instance.AllyTeam.CharacterDraw(battleChar);
+                    BattleSystem.instance.AllyTeam.CharacterDraw(only);
                 }
             }
             else

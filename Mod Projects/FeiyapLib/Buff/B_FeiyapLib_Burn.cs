@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FeiyapLib
 {
     /// <summary>
-    /// 烧伤：回合结束时造成施加者攻击力 20% 的痛苦伤害，没有基础伤害。
+    /// 烧伤：回合结束时，每层造成施加者攻击力 20% 的痛苦伤害，没有基础伤害。
     /// </summary>
     public class B_FeiyapLib_Burn : Buff
     {
@@ -36,7 +36,7 @@ namespace FeiyapLib
             {
                 return;
             }
-            int amount = (int)(user.GetStat.atk * 0.2f);
+            int amount = (int)(user.GetStat.atk * 0.2f) * this.StackNum;
             if (amount <= 0)
             {
                 return;

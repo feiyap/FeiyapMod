@@ -291,7 +291,7 @@ namespace Matthias
             skill.PlusHit = true;
             skill.FreeUse = true;
             skill.NotCount = true;
-            owner.ParticleOut(skill, target);
+            BattleSystem.DelayInput(BattleSystem.instance.ForceAction(skill, target, false, false, false, null));
         }
 
         public static BattleChar HighestOtherAlly(BattleChar owner)

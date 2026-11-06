@@ -4,6 +4,10 @@ namespace DiffcultSystem
     public static class ModItemKeys
     {
 		/// <summary>
+		/// 食髓知味
+		/// </summary>
+        public static string Buff_B_Endorphin_Addicted = "B_Endorphin_Addicted";
+		/// <summary>
 		/// 坚韧不拔
 		/// </summary>
         public static string Buff_B_Endorphin_PersistentResist = "B_Endorphin_PersistentResist";
@@ -23,7 +27,7 @@ namespace DiffcultSystem
 		/// + 速度+2。
 		/// + 每回合抽取6个技能，回合结束时丢弃所有技能。
 		/// <color=#FFDEAD><b>- 拮抗</b></color>
-		/// - 速度小于3时，回合结束所有队员获得一层盐疫。
+		/// - 速度小于3时，回合结束所有队员获得「食髓知味」（持续2回合，受到伤害+33%）。
 		/// </summary>
         public static string Item_Passive_Endorphin_Addicted = "Endorphin_Addicted";
 		/// <summary>
@@ -86,8 +90,7 @@ namespace DiffcultSystem
 		/// <summary>
 		/// 鬼祟玲珑
 		/// <color=#98F5FF><b>+ 协调</b></color>
-		/// + 露西技能法力值消耗-1。
-		/// + 露西技能获得迅速。
+		/// + 露西技能法力值固定为0，且不受鬼祟玲珑-的影响。
 		/// <color=#FFDEAD><b>- 拮抗</b></color>
 		/// - 法力值上限为3。
 		/// - 攻击时，随机获得法力值。

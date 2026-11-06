@@ -2,27 +2,12 @@
     "BattleTestPreset2": {
         "_gdeSchema": "Preset",
         "Party": [
-            "Phoenix",
-            "MissChain",
-            "Valentina",
             "Matthias"
         ],
         "PartyBasicSkill": [
-            "S_Ilya_1",
-            "S_Azar_5",
-            "S_TW_Blue_5",
-            "S_Matthias_0"
+            "S_Matthias_Rare_1"
         ],
         "PartySkills": [
-            [
-                
-            ],
-            [
-                
-            ],
-            [
-                
-            ],
             [
                 "S_Matthias_0",
                 "S_Matthias_1",
@@ -37,15 +22,6 @@
             ]
         ],
         "PartyEquip": [
-            [
-                
-            ],
-            [
-                
-            ],
-            [
-                
-            ],
             [
                 
             ]

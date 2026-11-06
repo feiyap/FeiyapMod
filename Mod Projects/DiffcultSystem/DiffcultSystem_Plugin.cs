@@ -95,19 +95,43 @@ namespace DiffcultSystem
         }
     }
 
-    //�������죺+��Ա����ʱ������ѡ��һ�μ��ܡ�
+    //标新立异：+队员升级时，额外选择一次技能。
     [HarmonyPatch(typeof(CharacterWindow))]
     [HarmonyPatch(nameof(CharacterWindow.Upgrade))]
     public static class CharacterWindow_Upgrade_Patch
     {
-        public static void Postfix(CharacterWindow __instance)
+        [HarmonyPrefix]
+        public static void Prefix(CharacterWindow __instance, bool free, out bool __state)
         {
-            if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Innovative"))
+            // 复刻原版 Upgrade 守卫：仅在真正升级成功时追加额外选择
+            __state = (free || __instance.AllyCharacter.Info.UpgradeStoneNum <= PlayData.Soul)
+                && BattleSystem.instance == null
+                && __instance.CharStat.SoulStoneObjectWIndow == null;
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(CharacterWindow __instance, bool __state)
+        {
+            if (!__state || !EndorphinSave.Instance.endorphinActiveList.Exists(a => a == "Endorphin_Innovative"))
             {
-                new List<Skill>();
-                SkillButton.SkillClickDel @delegate = new SkillButton.SkillClickDel(__instance.SkillAdd);
-                FieldSystem.DelayInput(BattleSystem.I_OtherSkillSelect(__instance.GetRandomSkill(), @delegate, ScriptLocalization.System_Item.SkillAdd, false, true, true, true, false));
+                return;
             }
+
+            FieldSystem.DelayInput(ExtraUpgradeSelect(__instance));
+        }
+
+        static IEnumerator ExtraUpgradeSelect(CharacterWindow window)
+        {
+            // 延迟到第一次选择完成后再生成技能池，避免与第一次选项完全相同
+            yield return BattleSystem.I_OtherSkillSelect(
+                window.GetRandomSkill(),
+                new SkillButton.SkillClickDel(window.SkillAdd),
+                ScriptLocalization.System_Item.SkillAdd,
+                false,
+                true,
+                true,
+                true,
+                false);
         }
     }
 
