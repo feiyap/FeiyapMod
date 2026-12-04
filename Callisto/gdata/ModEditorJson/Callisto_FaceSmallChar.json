@@ -1,0 +1,23 @@
+{
+    "myKey": "Callisto",
+    "myField": "FaceSmallChar",
+    "myValues": {
+        "path": "Callisto\\CallistoFaceSmallChar.png",
+        "offsetMax": {
+            "x": 433.977783,
+            "y": 150.329529
+        },
+        "offsetMin": {
+            "x": -399.298645,
+            "y": -913.9295
+        },
+        "pivot": {
+            "x": 0.47675246,
+            "y": 0.853495
+        }
+    },
+    "MyChangeType": "FaceSmallChar",
+    "myKeys": [
+        ""
+    ]
+}

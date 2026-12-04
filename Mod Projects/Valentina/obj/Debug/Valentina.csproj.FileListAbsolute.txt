@@ -10,7 +10,8 @@ H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\MonoMod.Utils.dll
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\System.Core.dll
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\obj\Debug\Valentina.csproj.Up2Date
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\Valentina20261018103208.dll
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\Valentina20261018103208.pdb
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\obj\Debug\Valentina20261018103208.dll
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\obj\Debug\Valentina20261018103208.pdb
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\FeiyapLib.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\Valentina2026112922208.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\bin\Debug\Valentina2026112922208.pdb
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\obj\Debug\Valentina2026112922208.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\Valentina\obj\Debug\Valentina2026112922208.pdb

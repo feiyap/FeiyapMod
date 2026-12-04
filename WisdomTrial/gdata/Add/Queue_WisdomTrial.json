@@ -1,0 +1,31 @@
+{
+    "Queue_WisdomTrial": {
+        "_gdeSchema": "EnemyQueue",
+        "CustomBGM": false,
+        "UseCustomPosition": false,
+        "Enemys": [
+            "WisdomTrial_Pig",
+            "WisdomTrial_Pig",
+            "WisdomTrial_Pig"
+        ],
+        "CustomeFogTurn": 10,
+        "BattleExtended": "WisdomTrial.EventBattle_WisdomTrial",
+        "Pos": [
+            {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        ]
+    }
+}

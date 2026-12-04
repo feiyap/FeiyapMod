@@ -1,0 +1,19 @@
+{
+    "id": "Callisto",
+    "Uploader": "Feiyap",
+    "Visibility": "Public",
+    "Title": "【CN/EN/JP/KR】指环护父 卡利斯托",
+    "Author": "绯夜氏",
+    "Version": "v1.1",
+    "Cover": "CallistoCover.png",
+    "Description": "一个聚集了极致美学的展览，即使不散发邀请函，观众也会自发前来。\n\n—— 卡利斯托",
+    "TagList": [
+        "Characters"
+    ],
+    "Dependencies": [
+        "FeiyapLib"
+    ],
+    "OnlyUploadFiles": true,
+    "ChangeNote": "2026/11/29\n修复 - 给卡利斯托赠送羁绊礼物的时候会卡死的BUG。",
+    "WorkShopId": "3843243728"
+}

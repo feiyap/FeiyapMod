@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Melody": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Melody",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Melody\"><color=#C9A227>以人体奏响的旋律</color>",
+        "MaxStack": 1,
+        "LifeTime": 3,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "任意单位被施加<sprite name=\"FeiyapLib_Bleed\"><color=#E23B3B>流血</color>时，超额治疗这个增益的持有者 &a 体力值<color=#FF7A33>(&user治疗力的20%)</color>。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Melody\\B_Callisto_Melody_Icon.png"
+    }
+}

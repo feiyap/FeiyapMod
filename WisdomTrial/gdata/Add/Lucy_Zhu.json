@@ -1,0 +1,14 @@
+{
+    "Lucy_Zhu": {
+        "_gdeSchema": "Character_Skin",
+        "SkinName": "猪露西",
+        "SkinDesc": "智慧试炼中一只猪都没打倒时，露西就会变成这副样子。",
+        "UnlockString": "在智慧试炼中获胜后解锁。",
+        "Character": "null",
+        "LucySkinKey": "ZhuLucy",
+        "SkinType": "Normal",
+        "FaceOriginChar": "CharImagePrefebs/Face/Face_Lucy",
+        "Face_SmallButton": "ZhuLucy.png",
+        "Face_BigButton": "ZhuLucy.png"
+    }
+}

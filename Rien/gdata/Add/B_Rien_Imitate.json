@@ -1,0 +1,19 @@
+{
+    "B_Rien_Imitate": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Imitate",
+        "BuffTag": "null",
+        "Name": "<color=#C0392B>模仿那激愤之心</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "自身每带有1层<sprite name=\"Rien_Grace\"><color=#E6C36A>指令加护</color>，使带有<sprite name=\"Rien_Mark\"><color=#42DBFF>指令的印记</color>的技能造成的伤害提升2.5%。\n使用攻击技能后，根据技能消耗的法力值，获得等量层数的<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>。\n回合结束时，若<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>为9层，生成1个Furioso-Replica，附带放逐、2回合后弃牌。",
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_7_buff (7)",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

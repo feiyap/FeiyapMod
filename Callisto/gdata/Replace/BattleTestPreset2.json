@@ -1,0 +1,34 @@
+{
+    "BattleTestPreset2": {
+        "_gdeSchema": "Preset",
+        "AP": 10,
+        "Level": 6,
+        "Party": [
+            "Callisto"
+        ],
+        "PartyBasicSkill": [
+            "S_Callisto_0"
+        ],
+        "PartySkills": [
+            [
+                "S_Callisto_0",
+                "S_Callisto_1",
+                "S_Callisto_2",
+                "S_Callisto_3",
+                "S_Callisto_4",
+                "S_Callisto_5",
+                "S_Callisto_6",
+                "S_Callisto_7",
+                "S_Callisto_8",
+                "S_Callisto_9",
+                "S_Callisto_Rare_1",
+                "S_Callisto_Rare_2"
+            ]
+        ],
+        "PartyEquip": [
+            [
+                
+            ]
+        ]
+    }
+}

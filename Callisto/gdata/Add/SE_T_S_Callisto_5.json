@@ -1,0 +1,16 @@
+{
+    "SE_T_S_Callisto_5": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "HEAL_Per": 140,
+        "CRI": 0,
+        "ChainHeal": true,
+        "ForceHeal": false,
+        "Buffs": [
+            
+        ],
+        "BuffPlusTagPer": [
+            
+        ]
+    }
+}

@@ -17,6 +17,8 @@ namespace BossPhoenix
         public bool stubbornTalked;
         private bool hpLock;
         public string ImaginedKey = "";
+        /// <summary>猜图实际使用的卡图路径（可能是皮肤替换图）。</summary>
+        public string ImaginedImagePath = "";
         public int WrongGuesses;
         public int LostRiddleCount;
 
@@ -155,6 +157,7 @@ namespace BossPhoenix
         public void ResetRiddle()
         {
             this.ImaginedKey = "";
+            this.ImaginedImagePath = "";
             this.WrongGuesses = 0;
         }
 
@@ -189,6 +192,35 @@ namespace BossPhoenix
             }
 
             this.ImaginedKey = PhoenixSkillUtil.PickRandomImaginedKey();
+        }
+
+        /// <summary>
+        /// 猜图：必须选到能真正加载的卡图。耍赖皮阶段仍锁找/扔面包。
+        /// </summary>
+        public void EnsureImaginedPicture()
+        {
+            if (this.Stubborn && !this.Soothed)
+            {
+                this.EnsureImagined();
+                GDESkillData bread = PhoenixSkillUtil.FindSkill(this.ImaginedKey);
+                this.ImaginedImagePath = bread != null ? bread.Image_0_Path : "";
+                return;
+            }
+            if (!string.IsNullOrEmpty(this.ImaginedKey)
+                && PhoenixSkillUtil.TryLoadUsableSprite(this.ImaginedImagePath) != null)
+            {
+                return;
+            }
+            PhoenixSkillUtil.PictureArt art = PhoenixSkillUtil.PickRandomPictureArt();
+            if (art == null)
+            {
+                this.ImaginedKey = PhoenixSkillUtil.PickRandomImaginedKeyWithImage();
+                GDESkillData data = PhoenixSkillUtil.FindSkill(this.ImaginedKey);
+                this.ImaginedImagePath = data != null ? data.Image_0_Path : "";
+                return;
+            }
+            this.ImaginedKey = art.SkillKey;
+            this.ImaginedImagePath = art.ImagePath;
         }
 
         public string RewardKeyForGuess()

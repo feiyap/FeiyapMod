@@ -1,0 +1,17 @@
+{
+    "id": "WisdomTrial",
+    "Visibility": "Public",
+    "Title": "智慧试炼",
+    "Author": "绯夜氏",
+    "Version": "v1.0",
+    "TagList": [
+        "Enemy"
+    ],
+    "Dependencies": [
+        
+    ],
+    "Description": "在勇气试炼与力量试炼出现的区域加入稀有事件“智慧试炼”。",
+    "OnlyUploadFiles": true,
+    "ChangeNote": "v1.0\n新增智慧试炼事件。",
+    "Uploader": "Feiyap"
+}

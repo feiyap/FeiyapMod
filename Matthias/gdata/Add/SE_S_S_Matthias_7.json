@@ -5,9 +5,11 @@
         "DMG_Per": 0,
         "CRI": 0,
         "Buffs": [
+            "B_Matthias_Tattoo",
             "B_Matthias_Tattoo"
         ],
         "BuffPlusTagPer": [
+            0,
             0
         ]
     }

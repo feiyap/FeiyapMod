@@ -1,0 +1,16 @@
+{
+    "SE_T_S_Callisto_1": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "HEAL_Per": 150,
+        "CRI": 0,
+        "Buffs": [
+            "B_FeiyapLib_Bleed",
+            "B_FeiyapLib_Bleed"
+        ],
+        "BuffPlusTagPer": [
+            20,
+            20
+        ]
+    }
+}

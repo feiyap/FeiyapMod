@@ -1,0 +1,35 @@
+{
+    "S_Rien_3": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Assets/Roland/Skill/S_Roland_5/SP_Roland_5.prefab",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": true,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": true,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "横置刀刃，如绝息般斩切",
+        "Description": "击杀敌人时，返还消耗的法力值。",
+        "UseAp": 2,
+        "User": "Rien",
+        "Image_0": "S_Rien_3\\S_Rien_3_Image_0.png",
+        "Image_1": "S_Rien_3\\S_Rien_3_Image_1.png",
+        "Image_2": "S_Rien_3\\S_Rien_3_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_3"
+        ],
+        "Effect_Self": "SE_S_S_Rien_3",
+        "Effect_Target": "SE_T_S_Rien_3"
+    }
+}

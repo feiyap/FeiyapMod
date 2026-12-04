@@ -1,0 +1,28 @@
+{
+    "S_WisdomTrial_Charge": {
+        "_gdeSchema": "Skill",
+        "Name": "幻影冲撞",
+        "Description": "",
+        "User": "",
+        "Category": "null",
+        "Target": "enemy",
+        "UseAp": 0,
+        "Rare": false,
+        "NoDrop": true,
+        "Track": true,
+        "EnemyPreview": true,
+        "UnknownTarget": true,
+        "Particle": "Particle/impact",
+        "Effect_Target": "SE_T_S_WisdomTrial_Charge",
+        "NODOD": false,
+        "NotCount": false,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Fatal": false
+    }
+}

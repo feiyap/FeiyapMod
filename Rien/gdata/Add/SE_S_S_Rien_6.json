@@ -1,0 +1,15 @@
+{
+    "SE_S_S_Rien_6": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_Rien_Addiction",
+            "B_Rien_Addiction",
+            "B_Rien_Addiction"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0
+        ]
+    }
+}

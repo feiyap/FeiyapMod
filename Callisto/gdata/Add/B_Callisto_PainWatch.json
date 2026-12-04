@@ -1,0 +1,19 @@
+{
+    "B_Callisto_PainWatch": {
+        "_gdeSchema": "Buff",
+        "Hide": true,
+        "ClassName": "Callisto.B_Callisto_PainWatch",
+        "BuffTag": "null",
+        "Name": "痛苦观察",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_PainWatch\\B_Callisto_PainWatch_Icon.png"
+    }
+}

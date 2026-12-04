@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using ChronoArkMod;
 using ChronoArkMod.ModData;
+using ChronoArkMod.ModData.Settings;
 using GameDataEditor;
 using UnityEngine;
 
@@ -18,13 +19,39 @@ namespace BossPhoenix
     public static class PhoenixSkillUtil
     {
         public const int MaxGuess = 8;
+        public const int MaxPictureGuess = 7;
         public const int MaxRiddleLoss = 3;
         /// <summary>原版找面包</summary>
         public const string VanillaFindBread = "S_Phoenix_10_0";
         /// <summary>原版扔面包</summary>
         public const string VanillaThrowBread = "S_Phoenix_10_1";
 
+        private const float MinCardImageSize = 64f;
+        private const int PicturePickAttempts = 48;
+
         private static List<GDESkillData> cachedCatalog;
+        private static List<GDESkillData> cachedPictureCatalog;
+        private static Dictionary<string, List<string>> cachedSkinCardPaths;
+        private static List<PictureArt> cachedPictureArtPool;
+        private static Dictionary<string, bool> imageLoadableCache;
+
+        public static void InvalidateCatalog()
+        {
+            cachedCatalog = null;
+            cachedPictureCatalog = null;
+            cachedSkinCardPaths = null;
+            cachedPictureArtPool = null;
+            imageLoadableCache = null;
+        }
+
+        /// <summary>
+        /// 猜图出题：技能键 + 实际卡图路径（含皮肤替换图）。
+        /// </summary>
+        public class PictureArt
+        {
+            public string SkillKey;
+            public string ImagePath;
+        }
 
         public static int GetCost(Skill skill)
         {
@@ -243,10 +270,40 @@ namespace BossPhoenix
             HashSet<string> seen = new HashSet<string>();
             AppendCatalog(list, seen, PlayData.ALLSKILLLIST);
             AppendCatalog(list, seen, PlayData.ALLRARESKILLLIST);
+            AppendSkillByKey(list, seen, "S_Phoenix_10");
             AppendSkillByKey(list, seen, VanillaFindBread);
             AppendSkillByKey(list, seen, VanillaThrowBread);
             cachedCatalog = list;
             return cachedCatalog;
+        }
+
+        /// <summary>
+        /// 猜图题库：所有带卡图的技能，含露西抽牌/稀有、通用、敌人技能。
+        /// </summary>
+        public static List<GDESkillData> GetPictureCatalog()
+        {
+            if (cachedPictureCatalog != null)
+            {
+                return cachedPictureCatalog;
+            }
+
+            List<GDESkillData> list = new List<GDESkillData>();
+            HashSet<string> seen = new HashSet<string>();
+            List<string> keys;
+            if (GDEDataManager.GetAllDataKeysBySchema(GDESchemaKeys.Skill, out keys) && keys != null)
+            {
+                for (int i = 0; i < keys.Count; i++)
+                {
+                    AppendSkillByKey(list, seen, keys[i]);
+                }
+            }
+            else
+            {
+                AppendCatalog(list, seen, PlayData.ALLSKILLLIST);
+                AppendCatalog(list, seen, PlayData.ALLRARESKILLLIST);
+            }
+            cachedPictureCatalog = list;
+            return cachedPictureCatalog;
         }
 
         public static bool HasSkillOwner(GDESkillData data)
@@ -254,9 +311,50 @@ namespace BossPhoenix
             return !string.IsNullOrEmpty(NormalizeOwnerKey(data));
         }
 
+        public static bool AllowModRiddle
+        {
+            get
+            {
+                try
+                {
+                    ModInfo info = ModManager.getModInfo("BossPhoenix");
+                    if (info == null)
+                    {
+                        return false;
+                    }
+                    return info.GetSetting<ToggleSetting>("BossPhoenix_ModRiddle").Value;
+                }
+                catch
+                {
+                    return false;
+                }
+            }
+        }
+
+        public static bool IsModSkill(GDESkillData data)
+        {
+            string key = GetSkillKey(data);
+            if (string.IsNullOrEmpty(key))
+            {
+                return false;
+            }
+            try
+            {
+                return ModManager.IsModAddedGDE(key);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public static bool CanImagine(GDESkillData data)
         {
-            if (data == null || IsBannedTarget(data.KeyID) || IsLucyDrawSkill(data) || !HasSkillOwner(data))
+            if (data == null || IsBannedTarget(data) || IsLucyDrawSkill(data) || !HasSkillOwner(data))
+            {
+                return false;
+            }
+            if (!AllowModRiddle && IsModSkill(data))
             {
                 return false;
             }
@@ -266,6 +364,295 @@ namespace BossPhoenix
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// 猜图出题：有卡图即可，含露西抽牌/稀有、通用、敌人技能。
+        /// 找/扔面包只在耍赖皮阶段指定，不随机出题。
+        /// </summary>
+        public static bool CanImaginePicture(GDESkillData data)
+        {
+            return CanSearchPicture(data) && !IsBannedTarget(data);
+        }
+
+        public static bool AnyRiddleOpen
+        {
+            get { return RiddleUI.IsOpen || PictureRiddleUI.IsOpen; }
+        }
+
+        /// <summary>
+        /// 按对象名清掉已打开的猜谜界面（跨程序集也能清，避免叠多层）。
+        /// </summary>
+        public static void DestroyExistingRiddleUi(string objectName)
+        {
+            if (string.IsNullOrEmpty(objectName))
+            {
+                return;
+            }
+            GameObject[] all = Resources.FindObjectsOfTypeAll<GameObject>();
+            for (int i = 0; i < all.Length; i++)
+            {
+                GameObject go = all[i];
+                if (go == null || go.name != objectName || !go.scene.IsValid())
+                {
+                    continue;
+                }
+                UnityEngine.Object.Destroy(go);
+            }
+        }
+
+        public static bool HasSkillImage(GDESkillData data)
+        {
+            return HasImagePath(data != null ? data.Image_0_Path : null);
+        }
+
+        public static bool HasImagePath(string path)
+        {
+            return !string.IsNullOrEmpty(path) && path != "null";
+        }
+
+        public static bool IsUsableSkillSprite(Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                return false;
+            }
+            Rect rect = sprite.rect;
+            return rect.width >= MinCardImageSize && rect.height >= MinCardImageSize;
+        }
+
+        public static Sprite LoadSkillImage(GDESkillData data)
+        {
+            return TryLoadUsableSprite(data != null ? data.Image_0_Path : null);
+        }
+
+        /// <summary>
+        /// 按路径加载卡图；路径无效、资源缺失或尺寸过小则返回 null。
+        /// </summary>
+        public static Sprite TryLoadUsableSprite(string path)
+        {
+            if (!HasImagePath(path))
+            {
+                return null;
+            }
+            if (imageLoadableCache != null)
+            {
+                bool known;
+                if (imageLoadableCache.TryGetValue(path, out known) && !known)
+                {
+                    return null;
+                }
+            }
+            Sprite sprite = null;
+            try
+            {
+                sprite = AddressableLoadManager.LoadAsyncCompletion<Sprite>(path, 0);
+            }
+            catch
+            {
+                sprite = null;
+            }
+            bool ok = IsUsableSkillSprite(sprite);
+            if (imageLoadableCache == null)
+            {
+                imageLoadableCache = new Dictionary<string, bool>();
+            }
+            imageLoadableCache[path] = ok;
+            return ok ? sprite : null;
+        }
+
+        public static string PickRandomImaginedKeyWithImage()
+        {
+            PictureArt art = PickRandomPictureArt();
+            if (art == null || string.IsNullOrEmpty(art.SkillKey))
+            {
+                return PickRandomImaginedKey();
+            }
+            return art.SkillKey;
+        }
+
+        /// <summary>
+        /// 随机抽一张能真正加载的卡图（含皮肤替换图）。加载失败则换下一张。
+        /// </summary>
+        public static PictureArt PickRandomPictureArt()
+        {
+            List<PictureArt> pool = GetPictureArtPool();
+            if (pool.Count == 0)
+            {
+                return PictureArtFromKey(PickRandomImaginedKey());
+            }
+
+            int attempts = pool.Count < PicturePickAttempts ? pool.Count : PicturePickAttempts;
+            for (int i = 0; i < attempts; i++)
+            {
+                PictureArt art = pool[UnityEngine.Random.Range(0, pool.Count)];
+                if (art != null && TryLoadUsableSprite(art.ImagePath) != null)
+                {
+                    return art;
+                }
+            }
+
+            int start = UnityEngine.Random.Range(0, pool.Count);
+            for (int i = 0; i < pool.Count; i++)
+            {
+                PictureArt art = pool[(start + i) % pool.Count];
+                if (art != null && TryLoadUsableSprite(art.ImagePath) != null)
+                {
+                    return art;
+                }
+            }
+            return PictureArtFromKey(PickRandomImaginedKey());
+        }
+
+        private static PictureArt PictureArtFromKey(string key)
+        {
+            GDESkillData data = FindSkill(key);
+            return new PictureArt
+            {
+                SkillKey = key ?? "",
+                ImagePath = data != null ? data.Image_0_Path : ""
+            };
+        }
+
+        private static List<PictureArt> GetPictureArtPool()
+        {
+            if (cachedPictureArtPool != null)
+            {
+                return cachedPictureArtPool;
+            }
+
+            List<PictureArt> pool = new List<PictureArt>();
+            HashSet<string> seen = new HashSet<string>();
+            List<GDESkillData> catalog = GetPictureCatalog();
+            Dictionary<string, List<string>> skinPaths = GetSkinCardPathMap();
+            for (int i = 0; i < catalog.Count; i++)
+            {
+                GDESkillData data = catalog[i];
+                if (!CanImaginePicture(data))
+                {
+                    continue;
+                }
+                string skillKey = GetSkillKey(data);
+                AddPictureArt(pool, seen, skillKey, data.Image_0_Path);
+                List<string> extras;
+                if (TryGetSkinPaths(skinPaths, data, out extras))
+                {
+                    for (int j = 0; j < extras.Count; j++)
+                    {
+                        AddPictureArt(pool, seen, skillKey, extras[j]);
+                    }
+                }
+            }
+            cachedPictureArtPool = pool;
+            return cachedPictureArtPool;
+        }
+
+        private static void AddPictureArt(List<PictureArt> pool, HashSet<string> seen, string skillKey, string path)
+        {
+            if (string.IsNullOrEmpty(skillKey) || !HasImagePath(path))
+            {
+                return;
+            }
+            if (!seen.Add(skillKey + "\n" + path))
+            {
+                return;
+            }
+            pool.Add(new PictureArt
+            {
+                SkillKey = skillKey,
+                ImagePath = path
+            });
+        }
+
+        /// <summary>
+        /// 皮肤 VFXChangeSkill 里替换的 Image_0。同一技能可有多套卡图。
+        /// </summary>
+        private static Dictionary<string, List<string>> GetSkinCardPathMap()
+        {
+            if (cachedSkinCardPaths != null)
+            {
+                return cachedSkinCardPaths;
+            }
+
+            Dictionary<string, List<string>> map = new Dictionary<string, List<string>>();
+            List<string> keys;
+            if (!GDEDataManager.GetAllDataKeysBySchema(GDESchemaKeys.Character_Skin, out keys) || keys == null)
+            {
+                cachedSkinCardPaths = map;
+                return cachedSkinCardPaths;
+            }
+
+            for (int i = 0; i < keys.Count; i++)
+            {
+                try
+                {
+                    GDECharacter_SkinData skin = new GDECharacter_SkinData(keys[i]);
+                    if (skin == null || skin.VFXChangeSkill == null)
+                    {
+                        continue;
+                    }
+                    for (int j = 0; j < skin.VFXChangeSkill.Count; j++)
+                    {
+                        GDEVFXSkillData vfx = skin.VFXChangeSkill[j];
+                        if (vfx == null || vfx.MySkill == null || vfx.SkillImage_Path == null || vfx.SkillImage_Path.Count <= 0)
+                        {
+                            continue;
+                        }
+                        string path = vfx.SkillImage_Path[0];
+                        if (!HasImagePath(path))
+                        {
+                            continue;
+                        }
+                        AddSkinPath(map, vfx.MySkill.KeyID, path);
+                        if (!string.IsNullOrEmpty(vfx.MySkill.Key) && vfx.MySkill.Key != vfx.MySkill.KeyID)
+                        {
+                            AddSkinPath(map, vfx.MySkill.Key, path);
+                        }
+                    }
+                }
+                catch
+                {
+                }
+            }
+            cachedSkinCardPaths = map;
+            return cachedSkinCardPaths;
+        }
+
+        private static void AddSkinPath(Dictionary<string, List<string>> map, string skillKey, string path)
+        {
+            if (string.IsNullOrEmpty(skillKey) || !HasImagePath(path))
+            {
+                return;
+            }
+            List<string> list;
+            if (!map.TryGetValue(skillKey, out list))
+            {
+                list = new List<string>();
+                map[skillKey] = list;
+            }
+            if (!list.Contains(path))
+            {
+                list.Add(path);
+            }
+        }
+
+        private static bool TryGetSkinPaths(Dictionary<string, List<string>> map, GDESkillData data, out List<string> extras)
+        {
+            extras = null;
+            if (map == null || data == null)
+            {
+                return false;
+            }
+            if (!string.IsNullOrEmpty(data.KeyID) && map.TryGetValue(data.KeyID, out extras) && extras != null)
+            {
+                return true;
+            }
+            if (!string.IsNullOrEmpty(data.Key) && map.TryGetValue(data.Key, out extras) && extras != null)
+            {
+                return true;
+            }
+            extras = null;
+            return false;
         }
 
         public static string PickRandomImaginedKey()
@@ -284,7 +671,7 @@ namespace BossPhoenix
             {
                 return VanillaFindBread;
             }
-            return pool[UnityEngine.Random.Range(0, pool.Count)].KeyID;
+            return GetSkillKey(pool[UnityEngine.Random.Range(0, pool.Count)]);
         }
 
         public static string PickRandomImaginedKeyExcept(string exceptKey)
@@ -293,7 +680,7 @@ namespace BossPhoenix
             List<GDESkillData> catalog = GetSkillCatalog();
             for (int i = 0; i < catalog.Count; i++)
             {
-                if (!CanImagine(catalog[i]) || catalog[i].KeyID == exceptKey)
+                if (!CanImagine(catalog[i]) || GetSkillKey(catalog[i]) == exceptKey)
                 {
                     continue;
                 }
@@ -303,29 +690,44 @@ namespace BossPhoenix
             {
                 return exceptKey;
             }
-            return pool[UnityEngine.Random.Range(0, pool.Count)].KeyID;
+            return GetSkillKey(pool[UnityEngine.Random.Range(0, pool.Count)]);
         }
 
         public static List<GDESkillData> SearchSkills(string pattern)
         {
+            return SearchInCatalog(pattern, GetSkillCatalog(), false);
+        }
+
+        public static List<GDESkillData> SearchPictureSkills(string pattern)
+        {
+            return SearchInCatalog(pattern, GetPictureCatalog(), true);
+        }
+
+        private static List<GDESkillData> SearchInCatalog(string pattern, List<GDESkillData> catalog, bool picture)
+        {
             List<GDESkillData> result = new List<GDESkillData>();
-            if (string.IsNullOrEmpty(pattern))
+            if (string.IsNullOrEmpty(pattern) || catalog == null)
             {
                 return result;
             }
 
             string trimmed = pattern.Trim();
-            List<GDESkillData> catalog = GetSkillCatalog();
-
             for (int i = 0; i < catalog.Count; i++)
             {
                 GDESkillData data = catalog[i];
-                if (IsHiddenFromSearch(data))
+                if (picture)
+                {
+                    if (!CanSearchPicture(data))
+                    {
+                        continue;
+                    }
+                }
+                else if (IsHiddenFromSearch(data))
                 {
                     continue;
                 }
                 if (string.Equals(GetSkillName(data), trimmed, StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(data.KeyID, trimmed, StringComparison.OrdinalIgnoreCase))
+                    || string.Equals(GetSkillKey(data), trimmed, StringComparison.OrdinalIgnoreCase))
                 {
                     result.Add(data);
                 }
@@ -349,18 +751,53 @@ namespace BossPhoenix
             for (int i = 0; i < catalog.Count; i++)
             {
                 GDESkillData data = catalog[i];
-                if (IsHiddenFromSearch(data))
+                if (picture)
+                {
+                    if (!CanSearchPicture(data))
+                    {
+                        continue;
+                    }
+                }
+                else if (IsHiddenFromSearch(data))
                 {
                     continue;
                 }
                 string name = GetSkillName(data);
+                string key = GetSkillKey(data);
                 if ((!string.IsNullOrEmpty(name) && regex.IsMatch(name))
-                    || (!string.IsNullOrEmpty(data.KeyID) && regex.IsMatch(data.KeyID)))
+                    || (!string.IsNullOrEmpty(key) && regex.IsMatch(key)))
                 {
                     regexHits.Add(data);
                 }
             }
             return regexHits;
+        }
+
+        private static bool CanSearchPicture(GDESkillData data)
+        {
+            if (data == null || !HasSkillImage(data))
+            {
+                return false;
+            }
+            if (!AllowModRiddle && IsModSkill(data))
+            {
+                return false;
+            }
+            if (IsUrgentSkill(data))
+            {
+                return false;
+            }
+            if (string.IsNullOrEmpty(GetSkillName(data)))
+            {
+                return false;
+            }
+            // 面包消化剂 / 找面包 / 扔面包：有卡图的凤凰衍生牌，必须能搜。
+            // 出题仍走 IsBannedTarget，不会随机抽到；耍赖皮阶段会指定找/扔面包。
+            if (IsPhoenixBreadCard(GetSkillKey(data)))
+            {
+                return true;
+            }
+            return !IsBannedTarget(data);
         }
 
         public static GDESkillData FindSkill(string key)
@@ -372,7 +809,7 @@ namespace BossPhoenix
             List<GDESkillData> catalog = GetSkillCatalog();
             for (int i = 0; i < catalog.Count; i++)
             {
-                if (catalog[i].KeyID == key)
+                if (GetSkillKey(catalog[i]) == key)
                 {
                     return catalog[i];
                 }
@@ -387,6 +824,26 @@ namespace BossPhoenix
             }
         }
 
+        /// <summary>
+        /// 技能主键：KeyID 为空时用 GDE Key（原版大量技能 KeyID 字段是空的）。
+        /// </summary>
+        public static string GetSkillKey(GDESkillData data)
+        {
+            if (data == null)
+            {
+                return "";
+            }
+            if (!string.IsNullOrEmpty(data.KeyID))
+            {
+                return data.KeyID;
+            }
+            if (!string.IsNullOrEmpty(data.Key))
+            {
+                return data.Key;
+            }
+            return "";
+        }
+
         public static string GetSkillName(GDESkillData data)
         {
             if (data == null)
@@ -397,7 +854,7 @@ namespace BossPhoenix
             {
                 return data.Name;
             }
-            return data.KeyID;
+            return GetSkillKey(data);
         }
 
         public static string FormatSkillOption(GDESkillData data)
@@ -407,11 +864,12 @@ namespace BossPhoenix
                 return "";
             }
             string name = GetSkillName(data);
-            if (string.IsNullOrEmpty(data.KeyID) || data.KeyID == name)
+            string key = GetSkillKey(data);
+            if (string.IsNullOrEmpty(key) || key == name)
             {
                 return name;
             }
-            return name + "  [" + data.KeyID + "]";
+            return name + "  [" + key + "]";
         }
 
         public static string GetOwnerName(GDESkillData data)
@@ -916,16 +1374,35 @@ namespace BossPhoenix
             {
                 return true;
             }
-            string key = data.KeyID ?? "";
+            if (!AllowModRiddle && IsModSkill(data))
+            {
+                return true;
+            }
+            string key = GetSkillKey(data);
             if (key == ModItemKeys.Skill_S_BossPhoenix_FindBread
                 || key == ModItemKeys.Skill_S_BossPhoenix_ThrowBread)
             {
                 return true;
             }
+            return IsUrgentSkill(data);
+        }
+
+        private static bool IsUrgentSkill(GDESkillData data)
+        {
             string name = GetSkillName(data);
             return !string.IsNullOrEmpty(name)
                 && (name.IndexOf("很急", StringComparison.Ordinal) >= 0
                     || name.IndexOf("Urgent", StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        private static bool IsPhoenixBreadCard(string key)
+        {
+            return key == "S_Phoenix_10" || key == VanillaFindBread || key == VanillaThrowBread;
+        }
+
+        private static bool IsBannedTarget(GDESkillData data)
+        {
+            return IsBannedTarget(GetSkillKey(data));
         }
 
         private static bool IsBannedTarget(string key)
@@ -971,7 +1448,8 @@ namespace BossPhoenix
             for (int i = 0; i < source.Count; i++)
             {
                 GDESkillData data = source[i];
-                if (data == null || string.IsNullOrEmpty(data.KeyID) || !seen.Add(data.KeyID) || IsHiddenFromSearch(data))
+                string skillKey = GetSkillKey(data);
+                if (data == null || string.IsNullOrEmpty(skillKey) || !seen.Add(skillKey) || IsHiddenFromSearch(data))
                 {
                     continue;
                 }

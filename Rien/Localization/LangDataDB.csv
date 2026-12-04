@@ -1,0 +1,151 @@
+﻿Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Buff/B_Rien_Addiction_Description,Text,,"단일 공격 스킬을 사용할 때마다 대상에게 추가 공격을 가해 &a 피해<color=#FF7A33>(공격력의 30%)</color>를 주고, (<sprite=1>90%)<sprite name=""FeiyapLib_Sinking""><color=#2EC4FF>침잠</color>을 부여한다.
+발동 시 1중첩 감소.","When a single-target attack skill is used, deal &a bonus damage <color=#FF7A33>(30% Attack)</color> to the target and inflict <sprite name=""FeiyapLib_Sinking""><color=#2EC4FF>Sinking</color> (90%). Lose 1 stack when this triggers.","単体攻撃スキルを使用するたび、対象に追加攻撃を行い &a ダメージ<color=#FF7A33>(攻撃力の30%)</color>を与え、(<sprite=1>90%)<sprite name=""FeiyapLib_Sinking""><color=#2EC4FF>沈潜</color>を付与する。
+発動時に1層減少する。","每当释放单体攻击技能时，对目标进行一次追加攻击，造成 &a 伤害<color=#FF7A33>(攻击力的30%)</color>，并施加(<sprite=1>90%)<sprite name=""FeiyapLib_Sinking""><color=#2EC4FF>沉沦</color>。
+触发时减少1层。","每當釋放單體攻擊技能時，對目標進行一次追加攻擊，造成 &a 傷害<color=#FF7A33>(攻擊力的30%)</color>，並施加(<sprite=1>90%)<sprite name=""FeiyapLib_Sinking""><color=#2EC4FF>沉淪</color>。
+觸發時減少1層。"
+Buff/B_Rien_Addiction_Name,Text,,"<sprite name=""Rien_Addiction""><color=#AF7AC5>지령 탐닉</color>","<sprite name=""Rien_Addiction""><color=#AF7AC5>Prescript Addiction</color>","<sprite name=""Rien_Addiction""><color=#AF7AC5>指令耽溺</color>","<sprite name=""Rien_Addiction""><color=#AF7AC5>指令成瘾</color>","<sprite name=""Rien_Addiction""><color=#AF7AC5>指令成癮</color>"
+Buff/B_Rien_Barrier_Description,Text,,,,,,
+Buff/B_Rien_Barrier_Name,Text,,<color=#5DADE2>보호막</color>,<color=#5DADE2>Barrier</color>,<color=#5DADE2>バリア</color>,<color=#5DADE2>保护罩</color>,<color=#5DADE2>保護罩</color>
+Buff/B_Rien_Fatigue_Description,Text,,「부족한 곳을 세 번 메워라」의 비용 +1.,Fill the Deficiency Three Times costs 1 more.,「足りぬところを三度埋めよ」のコスト+1。,「不足之处填补三次」的费用+1。,「不足之處填補三次」的費用+1。
+Buff/B_Rien_Fatigue_Name,Text,,"<sprite name=""Rien_Fatigue""><color=#E6C36A>지령 피로</color>","<sprite name=""Rien_Fatigue""><color=#E6C36A>Prescript Fatigue</color>","<sprite name=""Rien_Fatigue""><color=#E6C36A>指令の疲労</color>","<sprite name=""Rien_Fatigue""><color=#E6C36A>指令疲劳</color>","<sprite name=""Rien_Fatigue""><color=#E6C36A>指令疲勞</color>"
+Buff/B_Rien_Fortuna_Description,Text,,"이 효과 1중첩마다 방어력 -10%.
+2중첩마다 받는 피해량 +10%.
+4중첩마다 명중률 -10%.","For each stack, Defense -10%.
+For every 2 stacks, damage taken +10%.
+For every 4 stacks, Hit Rate -10%.","この効果1層ごとに、防御力-10%。
+2層ごとに、受けるダメージ量+10%。
+4層ごとに、命中率-10%。","每带有1层本效果，防御力-10%；
+每带有2层本效果，受到伤害量+10%；
+每带有4层本效果，命中率-10%。","每帶有1層本效果，防禦力-10%；
+每帶有2層本效果，受到傷害量+10%；
+每帶有4層本效果，命中率-10%。"
+Buff/B_Rien_Fortuna_Name,Text,,"<sprite name=""Rien_Fortuna""><color=#C0392B>업【포르투나】</color>","<sprite name=""Rien_Fortuna""><color=#C0392B>Karmic Consequence [Fortuna]</color>","<sprite name=""Rien_Fortuna""><color=#C0392B>業【フォルトゥナ】</color>","<sprite name=""Rien_Fortuna""><color=#C0392B>业【福尔图娜】</color>","<sprite name=""Rien_Fortuna""><color=#C0392B>業【福爾圖娜】</color>"
+Buff/B_Rien_Grace_Description,Text,,"3중첩마다 <sprite name=""Rien_Target""><color=#C0392B>검지의 지령 대상</color>에게 주는 피해가 5% 증가한다.
+9중첩일 때 <sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color>의 최대 중첩 +1, 그리고 더 이상 <sprite name=""Rien_Fortuna""><color=#C0392B>업【포르투나】</color>를 얻지 않는다.","For every 3 stacks, damage dealt to The Prescript's Target - The Index increases by 5%. At 9 stacks, the maximum stacks of Procuration [Hermes] increase by 1, and Karmic Consequence [Fortuna] is no longer gained.","3層ごとに、<sprite name=""Rien_Target""><color=#C0392B>人差し指の指令対象</color>に与えるダメージが5%増加する。
+9層のとき、<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>の最大層数+1。かつ、以後<sprite name=""Rien_Fortuna""><color=#C0392B>業【フォルトゥナ】</color>を得ない。","每有3层，对食指的指令对象造成的伤害提高5%。
+层数为9层时，<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>的最大层数+1，且不再会获得<sprite name=""Rien_Fortuna""><color=#C0392B>业【福尔图娜】</color>。","每有3層，對<sprite name=""Rien_Target""><color=#C0392B>食指的指令對象</color>造成的傷害提高5%。
+層數為9層時，<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>的最大層數+1，且不再會獲得<sprite name=""Rien_Fortuna""><color=#C0392B>業【福爾圖娜】</color>。"
+Buff/B_Rien_Grace_Name,Text,,"<sprite name=""Rien_Grace""><color=#E6C36A>지령의 가호</color>","<sprite name=""Rien_Grace""><color=#E6C36A>Grace of the Prescript</color>","<sprite name=""Rien_Grace""><color=#E6C36A>指令の加護</color>","<sprite name=""Rien_Grace""><color=#E6C36A>指令加护</color>","<sprite name=""Rien_Grace""><color=#E6C36A>指令加護</color>"
+Buff/B_Rien_Hermes_Description,Text,,,,,,
+Buff/B_Rien_Hermes_Name,Text,,"<sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color>","<sprite name=""Rien_Hermes""><color=#5DADE2>Procuration [Hermes]</color>","<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>","<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>","<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>"
+Buff/B_Rien_Imitate_Description,Text,,"자신이 보유한 <sprite name=""Rien_Grace""><color=#E6C36A>지령의 가호</color> 1중첩마다, <sprite name=""Rien_Mark""><color=#42DBFF>지령의 표식</color>이 있는 스킬의 피해가 2.5% 증가한다.
+공격 스킬 사용 후, 그 스킬이 소모한 마나만큼 <sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color>를 얻는다.
+턴 종료 시 <sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color>가 9중첩이면, 추방되며 2턴 후 버려지는 Furioso-Replica를 1장 생성한다.","For each stack of <sprite name=""Rien_Grace""><color=#E6C36A>Grace of the Prescript</color>, skills with <sprite name=""Rien_Mark""><color=#42DBFF>Mark of the Prescript</color> deal 2.5% more damage. After an attack skill is used, gain that much <sprite name=""Rien_Hermes""><color=#5DADE2>Procuration [Hermes]</color>, equal to the mana spent. At turn's end, if Procuration [Hermes] is at 9 stacks, create 1 Furioso-Replica with Exile, discarded after 2 turns.","自身の<sprite name=""Rien_Grace""><color=#E6C36A>指令の加護</color>1層ごとに、<sprite name=""Rien_Mark""><color=#42DBFF>指令の印</color>を持つスキルのダメージが2.5%増加する。
+攻撃スキル使用後、消費したマナに等しい層数の<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>を得る。
+ターン終了時、<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>が9層なら、追放・2ターン後に捨てるFurioso-Replicaを1枚生成する。","自身每带有1层<sprite name=""Rien_Grace""><color=#E6C36A>指令加护</color>，使带有<sprite name=""Rien_Mark""><color=#42DBFF>指令的印记</color>的技能造成的伤害提升2.5%。
+使用攻击技能后，根据技能消耗的法力值，获得等量层数的<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>。
+回合结束时，若<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>为9层，生成1个Furioso-Replica，附带放逐、2回合后弃牌。","自身每帶有1層<sprite name=""Rien_Grace""><color=#E6C36A>指令加護</color>，使帶有<sprite name=""Rien_Mark""><color=#42DBFF>指令的印記</color>的技能造成的傷害提升2.5%。
+使用攻擊技能後，根據技能消耗的法力值，獲得等量層數的<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>。
+回合結束時，若<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>為9層，生成1個Furioso-Replica，附帶放逐、2回合後棄牌。"
+Buff/B_Rien_Imitate_Name,Text,,<color=#C0392B>그 격분한 마음을 모방하라</color>,<color=#C0392B>Imitate That Indignant Heart</color>,<color=#C0392B>その憤りの心を模倣せよ</color>,<color=#C0392B>模仿那激愤之心</color>,<color=#C0392B>模仿那激憤之心</color>
+Buff/B_Rien_Prediction_Description,Text,,"공격받을 때 스킬 1장을 뽑고, 가능하면 이 약화 효과를 다른 적에게 옮긴다. 4회 발동 후 해제된다.","When attacked, draw 1 skill and, if possible, move this debuff to another enemy. Removed after triggering 4 times.",攻撃を受けたとき、スキルを1枚引き、可能ならこの弱体を他の敵へ移す。4回発動したあと解除される。,受到攻击时，抽取1个技能，并若可能的话、将此减益转移至其他敌方单位身上。触发4次后解除此减益。,受到攻擊時，抽取1個技能，並若可能的話、將此減益轉移至其他敵方單位身上。觸發4次後解除此減益。
+Buff/B_Rien_Prediction_Name,Text,,<color=#85929E>예측은 의미가 없다</color>,<color=#85929E>It's Pointless to Predict My Moves</color>,<color=#85929E>予測に意味はない</color>,<color=#85929E>预测是没有意义的</color>,<color=#85929E>預測是沒有意義的</color>
+Buff/B_Rien_Target_Description,Text,,부여한 이에게 받는 피해가 10% 증가한다.,Damage taken from the applier is increased by 10%.,付与者から受けるダメージが10%増加する。,受到施加者的伤害提高10%。,受到施加者的傷害提高10%。
+Buff/B_Rien_Target_Name,Text,,"<sprite name=""Rien_Target""><color=#C0392B>검지의 지령 대상</color>","<sprite name=""Rien_Target""><color=#C0392B>The Prescript's Target - The Index</color>","<sprite name=""Rien_Target""><color=#C0392B>人差し指の指令対象</color>","<sprite name=""Rien_Target""><color=#C0392B>食指的指令对象</color>","<sprite name=""Rien_Target""><color=#C0392B>食指的指令對象</color>"
+Character/Rien_CampSelectWord,Text,,결국…… 이 날이 오고 말았구나.,After all that's happened... This day has come.,結局……この日が来てしまった。,啊，结果……还是到了这一天啊。,啊，結果……還是到了這一天啊。
+Character/Rien_Name,Text,,뤼엔,Rien,リアン,里恩,里恩
+Character/Rien_PassiveDes,Text,,"고정 능력이 「부족한 곳을 세 번 메워라」로 고정된다.
+뤼엔 전용 스킬 사용 시 <sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color> 1중첩을 얻는다. 각 스킬은 한 번만 부여한다.
+턴 시작 시 손에 자신의 공격 스킬이 없으면, 고정 능력 「부족한 곳을 세 번 메워라」를 사용한다.
+턴 시작 시 <sprite name=""Rien_Mark""><color=#42DBFF>지령의 표식</color>으로 적 1명과 손패의 자신의 공격 스킬 1장에 표식을 남긴다.
+턴 종료 시 표식이 있는 스킬을 사용했다면 <sprite name=""Rien_Grace""><color=#E6C36A>지령의 가호</color> 1중첩을 얻는다. 그 스킬이 표식이 있는 적을 공격했다면 대신 3중첩을 얻는다.
+지령을 수행하지 못했다면 <sprite name=""Rien_Fortuna""><color=#C0392B>업【포르투나】</color> 1중첩을 얻는다. 턴 시작 시 손에 자신의 공격 스킬이 없어 표식을 남기지 못했다면, 그 턴에는 <sprite name=""Rien_Fortuna""><color=#C0392B>업【포르투나】</color>를 얻지 않는다.","The fixed skill is locked to Fill the Deficiency Three Times.
+When a Rien exclusive skill is used, gain 1 stack of <sprite name=""Rien_Hermes""><color=#5DADE2>Procuration [Hermes]</color>. Each skill can grant this only once.
+At the start of the turn, if you have none of your own attack skills in hand, use Fill the Deficiency Three Times.
+At the start of the turn, apply <sprite name=""Rien_Mark""><color=#42DBFF>Mark of the Prescript</color> to 1 enemy and 1 of your own attack skills in hand.
+At the end of the turn, if the marked skill was used, gain 1 stack of <sprite name=""Rien_Grace""><color=#E6C36A>Grace of the Prescript</color>. If that skill attacked the marked enemy, gain 3 stacks instead.
+If the prescript was not carried out, gain 1 stack of <sprite name=""Rien_Fortuna""><color=#C0392B>Karmic Consequence [Fortuna]</color>. If the turn began with no attack skill of yours to mark, Fortuna is not gained that turn.","固定能力は「足りぬところを三度埋めよ」に固定される。
+リアン専用スキル使用時、<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>を1層得る。各スキルにつき一度だけ。
+ターン開始時、手札に自分の攻撃スキルがなければ、固定能力「足りぬところを三度埋めよ」を使用する。
+ターン開始時、<sprite name=""Rien_Mark""><color=#42DBFF>指令の印</color>で敵1体と、手札にある自分の攻撃スキル1枚を印づける。
+ターン終了時、印づけたスキルを使用していれば<sprite name=""Rien_Grace""><color=#E6C36A>指令の加護</color>を1層得る。そのスキルが印づけた敵を攻撃していれば、代わりに3層得る。
+指令を遂行しなければ<sprite name=""Rien_Fortuna""><color=#C0392B>業【フォルトゥナ】</color>を1層得る。ターン開始時、手札に自分の攻撃スキルがなく印を付けられなかったターンは、<sprite name=""Rien_Fortuna""><color=#C0392B>業【フォルトゥナ】</color>を得ない。","固定能力锁定为【不足之处填补三次】。
+使用里恩专属技能时，可以获得1层<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>；每个技能仅可获得1次。
+回合开始时，若手中没有自己的攻击技能，使用固定能力【不足之处填补三次】。
+回合开始时，用<sprite name=""Rien_Mark""><color=#42DBFF>指令的印记</color>标记1个敌人和1个手中的自己的攻击技能。
+回合结束时，若使用了被标记的技能，获得1层<sprite name=""Rien_Grace""><color=#E6C36A>指令加护</color>；若该技能攻击了被标记的敌人，改为获得3层。
+若未执行指令，获得1层<sprite name=""Rien_Fortuna""><color=#C0392B>业【福尔图娜】</color>。回合开始时因手中没有自己的攻击技能而无法标记时，本回合不会获得<sprite name=""Rien_Fortuna""><color=#C0392B>业【福尔图娜】</color>。","固定能力鎖定為【不足之處填補三次】。
+使用里恩專屬技能時，可以獲得1層<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>；每個技能僅可獲得1次。
+回合開始時，若手中沒有自己的攻擊技能，使用固定能力【不足之處填補三次】。
+回合開始時，用<sprite name=""Rien_Mark""><color=#42DBFF>指令的印記</color>標記1個敵人和1個手中的自己的攻擊技能。
+回合結束時，若使用了被標記的技能，獲得1層<sprite name=""Rien_Grace""><color=#E6C36A>指令加護</color>；若該技能攻擊了被標記的敵人，改為獲得3層。
+若未執行指令，獲得1層<sprite name=""Rien_Fortuna""><color=#C0392B>業【福爾圖娜】</color>。回合開始時因手中沒有自己的攻擊技能而無法標記時，本回合不會獲得<sprite name=""Rien_Fortuna""><color=#C0392B>業【福爾圖娜】</color>。"
+Character/Rien_PassiveName,Text,,"<sprite name=""Rien_Mark""><color=#E6C36A>단말기가 전한 지령</color>","<sprite name=""Rien_Mark""><color=#E6C36A>Prescript Delivered by the Terminal</color>","<sprite name=""Rien_Mark""><color=#E6C36A>端末から伝えられた指令</color>","<sprite name=""Rien_Mark""><color=#E6C36A>由终端所传达的指令</color>","<sprite name=""Rien_Mark""><color=#E6C36A>由終端所傳達的指令</color>"
+Character/Rien_SelectInfo,Text,,거미집의 검지 아비.,"Rien, the Index Nursefather of the House of Spiders.",蜘蛛の巣の人差し指の親方。,蜘蛛巢中的食指父辈。,蜘蛛巢中的食指父輩。
+Character/Rien_Text_Battle_AllyND_0,Text,,"그 모습조차, 여전히 이렇게 아름답구나.",Tu es belle à force d'être.,あの姿でさえ、それでもこんなにも美しい。,就连那副模样，也依然如此美丽啊。,就連那副模樣，也依然如此美麗啊。
+Character/Rien_Text_Battle_Cri_0,Text,,네 버릇은 하나도 빠짐없이 알고 있지.,I know your habits inside and out.,お前の癖は、すべて見通している。,你的习惯我全都一清二楚。,你的習慣我全都一清二楚。
+Character/Rien_Text_Battle_Healed_0,Text,,아직 수행할 수 있다.,I can still carry it out.,まだ遂行できる。,还能继续执行。,還能繼續執行。
+Character/Rien_Text_Battle_Idle_0,Text,,지령이 도착했다. 그대로 하면 된다.,The prescript has arrived. Carry it out.,指令が届いた。その通りにすればいい。,指令已至。照做便是。,指令已至。照做便是。
+Character/Rien_Text_Battle_Kill_0,Text,,"꿈속을 헤매도, 자신은 어디에도 없다.","Wading through a dream, the self nowhere to be found.",夢の中を渡り、己はどこにもいない。,无我梦中。,在夢中跋涉，自我不知所在。
+Character/Rien_Text_Battle_Kill_1,Text,,아비지옥과 규환지옥처럼.,Like the Naraka of Avīci and Raurava.,阿鼻と叫喚の奈落のように。,阿鼻叫唤。,宛如阿鼻與叫喚之地獄。
+Character/Rien_Text_Battle_Kill_2,Text,,"갈기갈기 찢겨, 형태조차 무너질 때까지.",Severed and torn until even the form is undone.,引き裂かれ、形すら崩れ去るまで。,支离灭裂。,撕裂至連形態都不復存在。
+Character/Rien_Text_Battle_ND_0,Text,,하하하. 제법인데?,Haha. Impressive!,ははは。やるじゃないか。,哈哈哈。挺厉害的嘛？,哈哈哈。挺厲害的嘛？
+Character/Rien_Text_Battle_Start_0,Text,,"알고 있겠지, 사랑하는 딸아. 내 움직임을 예측하는 건 의미가 없어.","You know it, don't you, sweetheart? It's pointless to predict my moves.",分かっているだろう、愛しい娘よ。俺の動きを予測することに意味はない。,预测，是没有意义的。,你知道的，不是嗎，親愛的。預測我的行動是沒有意義的。
+Character/Rien_Text_Field_GetItem_0,Text,,"받아 두지. 지령과 어긋나면, 그때 버리마.","Accepted. If it conflicts with the prescript, it will be discarded.",受け取ろう。指令と食い違うなら、そのとき捨てる。,收下。若与指令冲突，再弃。,收下。若與指令衝突，再棄。
+Character/Rien_Text_Field_Idle_0,Text,,"지령이 오기 전에는, 손을 댈 필요가 없다.","Until the prescript arrives, there is no need to move.",指令が届くまで、手を出す必要はない。,在指令到来之前，不必动手。,在指令到來之前，不必動手。
+Character/Rien_Text_MasterTarget,Text,,만들어진 생애를 살아가는 어리석은 자. 그것이 바로 너다. 그리고 나 또한.,A dimwitted fool living a fabricated life. That's what you are. And who I am...,作られた人生を生きる愚かな者。それがお前だ。そして、俺も。,活在被定制的人生中的愚蠢之人。那正是你。也是我啊。,活在被定制的人生中的愚蠢之人。那正是你。也是我啊。
+Character/Rien_Text_PharosLeader_0,Text,,이 지옥이 네가 있어야 할 곳이다.,"You belong here, in this hell.",この地獄が、お前の居場所だ。,这奈落就是你该待的地方。,這奈落就是你該待的地方。
+Character/Rien_Text_PharosLeader_1,Text,,"그렇게 원망하지 말거라, 사랑하는 딸아. 그건 그것, 이건 이것이다.","Don't resent me so, my darling daughter. That's that, and this is this.",そう恨むな、愛しい娘よ。それはそれ、これはこれだ。,别怨恨我。一码归一码。,別怨恨我，親愛的女兒。一碼歸一碼。
+Character/Rien_Text_PharosLeader_2,Text,,하늘마저 벗겨 내고…… 내 딸을 빼앗으려는 것은 모조리 치워 버려라.,Peel back the very heavens... and cast aside all that seeks to steal my daughter from me.,天そのものを剥ぎ取り……娘を奪おうとするものを、すべて投げ捨てよ。,只有撕开天空……把那些想带走我女儿的东西统统清除。,只有撕開天空……把那些想帶走我女兒的東西統統清除。
+Character/Rien_Text_Witch_0,Text,,밖으로 헤맬 필요 없다. 여기가 네가 있어야 할 지옥이지 않느냐.,No need to wander outside. This is the hell where you should be.,外を彷徨う必要はない。ここが、お前のいるべき地獄だろう。,无需踏上旅途，这里就是你该待的地狱不是吗。,無需踏上旅途，這裡就是你該待的地獄不是嗎。
+Character/Rien_Text_Witch_1,Text,,이 지옥이 네가 있어야 할 곳이다.,"You belong here, in this hell.",この地獄が、お前の居場所だ。,这奈落就是你该待的地方。,這奈落就是你該待的地方。
+Character/Rien_name,Text,,뤼엔,Rien,リアン,里恩,里恩
+Skill/S_Rien_0_Description,Text,,"전용 일반 스킬 1장을 무작위로 보여주고, 그중 하나를 골라 생성한다. 추방되며, 2턴 후 버려진다.
+아직 사용하지 않은 스킬을 우선해 보여 준다.","Reveal 1 of your common skills, favoring one not yet used, and create the chosen skill with Exile, discarded after 2 turns.","専用の一般スキルを1枚無作為に提示し、その中から1枚を選んで生成する。追放され、2ターン後に捨てられる。
+まだ使っていないスキルを優先して提示する。","随机展示1张专属普通技能，选择其中一张生成，附带放逐、2回合后弃牌。
+优先展示还未使用的技能。","隨機展示1張專屬普通技能，選擇其中一張生成，附帶放逐、2回合後棄牌。
+優先展示還未使用的技能。"
+Skill/S_Rien_0_Name,Text,,부족한 곳을 세 번 메워라,Fill the Deficiency Three Times,足りぬところを三度埋めよ,不足之处填补三次,不足之處填補三次
+Skill/S_Rien_1_Description,Text,,"사용 시, 손패의 공격 스킬 1장에 무작위로 신속을 부여한다.","On use, a random attack skill in hand gains Swift.",使用時、手札の攻撃スキル1枚に無作為で迅速を付与する。,释放时，使手中的随机1个攻击技能附带迅速。,釋放時，使手中的隨機1個攻擊技能附帶迅速。
+Skill/S_Rien_1_Name,Text,,"중량을 내리찍어, 몸을 쓰러뜨려라","Slam Down with Weight, Topple the Body",重量を叩きつけ、身体を押し倒せ,施加重量下压，破坏身体,施加重量下壓，破壞身體
+Skill/S_Rien_2_Description,Text,,"사용 시, &a 보호막<color=#FF7A33>(공격력의 50%)</color>을 얻는다.","On use, gain &a Barrier <color=#FF7A33>(50% Attack)</color>.",使用時、&a バリア<color=#FF7A33>(攻撃力の50%)</color>を得る。,释放时，获得 &a 保护罩<color=#FF7A33>(攻击力的50%)</color>。,釋放時，獲得 &a 保護罩<color=#FF7A33>(攻擊力的50%)</color>。
+Skill/S_Rien_2_Name,Text,,"날끝을 세워, 심지까지 찔러 넣어라","Lay Vertical The End, Insert Up to the Wick",刃先を立て、芯まで突き入れよ,立起刃端，刺入至核心,立起刃端，刺入至核心
+Skill/S_Rien_3_Description,Text,,"적을 처치하면, 소모한 마나를 되돌려 받는다.","On kill, refund the mana spent.",敵を倒したとき、消費したマナを返還する。,击杀敌人时，返还消耗的法力值。,擊殺敵人時，返還消耗的法力值。
+Skill/S_Rien_3_Name,Text,,"칼날을 뉘어, 숨이 끊기듯 베어라","Lay the Blade on its Side, Slice Like a Severed Breath",刃を横たえ、絶息のように斬れ,横置刀刃，如绝息般斩切,橫置刀刃，如絕息般斬切
+Skill/S_Rien_4_Description,Text,,"모든 적의 도발 상태를 바꾼다.
+가능하면 자신의 스킬을 1장 우선해 뽑는다.","Toggle every enemy's Taunt.
+Draw 1 of your own skills if possible.","すべての敵の挑発状態を切り替える。
+可能なら、自分のスキルを1枚優先して引く。","改变所有敌人的嘲讽状态。
+优先抽取1个自己的技能。","改變所有敵人的嘲諷狀態。
+優先抽取1個自己的技能。"
+Skill/S_Rien_4_Name,Text,,"휘둘러 내리쳐, 땅에 엎드리게 하라","Swing to Fell, Have it Meet the Ground",振り下ろし、地に伏させよ,挥舞下压，令其倒伏于地,揮舞下壓，令其倒伏於地
+Skill/S_Rien_5_Applause_Description,Text,,대상의 방어력을 무시한다.,Ignore the target's Defense.,対象の防御力を無視する。,无视目标的防御力。,無視目標的防禦力。
+Skill/S_Rien_5_Applause_Name,Text,,"소리 없이 손뼉 치고, 목소리 없이 베어라","Clap without a Sound, Slash without a Voice",音もなく拍手し、声もなく斬れ,于无声之掌声中沉醉，无言而悲怆地贯穿,於無聲之掌聲中沉醉，無言而悲愴地貫穿
+Skill/S_Rien_5_Description,Text,,"사용 시, 「얼어붙은 피를 길게 감아라」를 생성한다. 추방되며, 2턴 후 버려진다.","On use, create ""Enwrap in Long Swaths of Frozen Blood"" with Exile, discarded after 2 turns.",使用時、「凍てついた血を長く巻きつけよ」を生成する。追放され、2ターン後に捨てられる。,释放时，生成一张「将冻结之血缠绕三百三十次」，附带放逐、2回合后弃牌。,釋放時，生成一張「將凍結之血纏繞三百三十次」，附帶放逐、2回合後棄牌。
+Skill/S_Rien_5_Frozen_Description,Text,,"사용 시, 「소리 없이 손뼉 치고, 목소리 없이 베어라」를 생성한다. 추방되며, 2턴 후 버려진다.","On use, create ""Clap without a Sound, Slash without a Voice"" with Exile, discarded after 2 turns.",使用時、「音もなく拍手し、声もなく斬れ」を生成する。追放され、2ターン後に捨てられる。,释放时，生成一张「于无声之掌声中沉醉，无言而悲怆地贯穿」，附带放逐、2回合后弃牌。,釋放時，生成一張「於無聲之掌聲中沉醉，無言而悲愴地貫穿」，附帶放逐、2回合後棄牌。
+Skill/S_Rien_5_Frozen_Name,Text,,얼어붙은 피를 길게 감아라,Enwrap in Long Swaths of Frozen Blood,凍てついた血を長く巻きつけよ,将冻结之血缠绕三百三十次,將凍結之血纏繞三百三十次
+Skill/S_Rien_5_Name,Text,,"한 점을 겨누어, 그 안에서 울리게 하라","Aim Toward a Point, Let it Echo Within",一点を狙い、その内に響かせよ,瞄准一点，使其内部震荡,瞄準一點，使其內部震盪
+Skill/S_Rien_6_Description,Text,,,,,,
+Skill/S_Rien_6_Name,Text,,"날길을 낮게 파고, 남은 것을 벗겨내라","Carve at a Low Slant, Peel What Remains",刃筋を低く刻み、残りを剥ぎ取れ,压低刃轨，剥离残留,壓低刃軌，剝離殘留
+Skill/S_Rien_7_Description,Text,,"(90%)<sprite=2>기절을 부여한다.
+카운트다운이 1 또는 9+인 적을 대상으로 하면, 기절 성공률이 155%가 된다.","Inflict <sprite=2>Stun (90%).
+Against an enemy whose countdown is 1 or 9+, the chance becomes 155%.","(90%)<sprite=2>スタンを付与する。
+カウントダウンが1、または9+の敵を対象にしたとき、スタン成功率は155%になる。","施加(90%)<sprite=2>眩晕。
+以倒计时为1或9+的敌人为目标时，眩晕成功率提升至155%。","施加(90%)<sprite=2>眩暈。
+以倒計時為1或9+的敵人為目標時，眩暈成功率提升至155%。"
+Skill/S_Rien_7_Name,Text,,"소리를 부수고, 사고를 짓밟아라","Destroy the Sound, Crush Flat the Thought",音を砕き、思考を踏み潰せ,粉碎声音，踏平思维,粉碎聲音，踏平思維
+Skill/S_Rien_8_Description,Text,,,,,,
+Skill/S_Rien_8_Name,Text,,"정적의 심장을 찌르고, 기억을 관통하라","Stab the Silence's Heart, Penetrate the Memory",静寂の心を刺し、記憶を貫け,刺入静寂的心，贯穿记忆,刺入靜寂的心，貫穿記憶
+Skill/S_Rien_9_Description,Text,,"적을 처치했을 때, 또는 적 하나만을 공격했을 때, 절반의 피해로 다시 사용한다.","On kill, or when this attack hits only one enemy, cast it again at half damage.",敵を倒したとき、または敵1体のみを攻撃したとき、半分のダメージでもう一度使用する。,击杀敌人时，或仅攻击一个敌人时，以一半的伤害再次释放。,擊殺敵人時，或僅攻擊一個敵人時，以一半的傷害再次釋放。
+Skill/S_Rien_9_Name,Text,,"벼려 낸 비밀로, 그 형태를 베어내라","With Tempered Secret, Cut the Form",鋭く研ぎ澄ました秘密で、形を切り落とせ,以淬炼锋利的秘技，斩落其形,以淬煉鋒利的秘技，斬落其形
+Skill/S_Rien_LucyD_Description,Text,,,,,,
+Skill/S_Rien_LucyD_Name,Text,,지령의 뜻을 받들라,Heed the Prescript's Intent,指令の意に従う,谨遵指令之意,謹遵指令之意
+Skill/S_Rien_Rare_1_Description,Text,,"전투 시작 시, 이 스킬을 덱의 맨 위에 놓는다.","At the start of battle, put this skill on top of the deck.",戦闘開始時、このスキルを山札の一番上に置く。,战斗开始时，将这个技能放在牌堆顶。,戰鬥開始時，將這個技能放在牌堆頂。
+Skill/S_Rien_Rare_1_Name,Text,,만들어진 생애,A Fabricated Life,作られた一生,仿造的一生,仿造的一生
+Skill/S_Rien_Rare_2_Description,Text,,"이 스킬에 <sprite name=""Rien_Mark""><color=#42DBFF>지령의 표식</color>이 있으면, 이 스킬의 피해 +20%.
+사용 후, <sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color>의 중첩만큼 이 스킬을 반복한다.
+그 후, <sprite name=""Rien_Hermes""><color=#5DADE2>대행【헤르메스】</color>의 중첩을 모두 제거한다.","If this skill has <sprite name=""Rien_Mark""><color=#42DBFF>Mark of the Prescript</color>, it deals 20% more damage.
+After use, repeat this skill once for each stack of <sprite name=""Rien_Hermes""><color=#5DADE2>Procuration [Hermes]</color>.
+Then, clear Procuration [Hermes].","このスキルに<sprite name=""Rien_Mark""><color=#42DBFF>指令の印</color>があるなら、このスキルのダメージ+20%。
+使用後、<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>の層数だけ、このスキルを繰り返す。
+そのあと、<sprite name=""Rien_Hermes""><color=#5DADE2>代行【ヘルメス】</color>の層数を空にする。","若本技能被<sprite name=""Rien_Mark""><color=#42DBFF>指令的印记</color>标记，则使本技能造成的伤害+20%。
+释放后，根据<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>的层数，重复释放该技能。
+那之后，清空<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫尔墨斯】</color>的层数。","若本技能被<sprite name=""Rien_Mark""><color=#42DBFF>指令的印記</color>標記，則使本技能造成的傷害+20%。
+釋放後，根據<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>的層數，重複釋放該技能。
+那之後，清空<sprite name=""Rien_Hermes""><color=#5DADE2>代行【赫爾墨斯】</color>的層數。"
+Skill/S_Rien_Rare_2_Name,Text,,Furioso-Replica,Furioso-Replica,Furioso-Replica,Furioso-Replica,Furioso-Replica
+SkillExtended/SE_Rien_Mark_Des,Text,,이번 턴의 지령. 이 스킬을 사용하면 지령을 수행한 것으로 간주한다.,This turn's prescript. Playing this skill counts as carrying it out.,このターンの指令。このスキルを出せば、指令を遂行したとみなす。,本回合的指令目标。打出这张技能即视为执行指令。,本回合的指令目標。打出這張技能即視為執行指令。
+SkillExtended/SE_Rien_Mark_Name,Text,,<color=#42DBFF>지령의 표식</color>,<color=#42DBFF>Mark of the Prescript</color>,<color=#42DBFF>指令の印</color>,<color=#42DBFF>指令的印记</color>,<color=#42DBFF>指令的印記</color>
+SkillKeyword/Keyword_Rien_Mark_Desc,Text,,이번 턴의 지령. 이 스킬을 사용하면 지령을 수행한 것으로 간주한다.,This turn's prescript. Playing this skill counts as carrying it out.,このターンの指令。このスキルを出せば、指令を遂行したとみなす。,本回合的指令目标。打出这张技能即视为执行指令。,本回合的指令目標。打出這張技能即視為執行指令。
+SkillKeyword/Keyword_Rien_Mark_Name,Text,,"<sprite name=""Rien_Mark""><color=#42DBFF>지령의 표식</color>","<sprite name=""Rien_Mark""><color=#42DBFF>Mark of the Prescript</color>","<sprite name=""Rien_Mark""><color=#42DBFF>指令の印</color>","<sprite name=""Rien_Mark""><color=#42DBFF>指令的印记</color>","<sprite name=""Rien_Mark""><color=#42DBFF>指令的印記</color>"

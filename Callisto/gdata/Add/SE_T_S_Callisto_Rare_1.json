@@ -1,0 +1,18 @@
+{
+    "SE_T_S_Callisto_Rare_1": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 65,
+        "CRI": 0,
+        "Buffs": [
+            "B_Callisto_Theater",
+            "B_Callisto_Theater",
+            "B_Callisto_Theater"
+        ],
+        "BuffPlusTagPer": [
+            0,
+            0,
+            0
+        ]
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "B_WisdomTrial_Round": {
+        "_gdeSchema": "Buff",
+        "ClassName": "WisdomTrial.B_WisdomTrial_Round",
+        "Name": "证明你不是！",
+        "Description": "抽牌改为从牌库展示4个技能，选择其中1个抽到手中。\n<color=red>浑圆将接管你的出牌阶段！</color>",
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_7icon/1_7 (2)",
+        "BuffTag": "null",
+        "Cantdisable": true,
+        "Hide": false,
+        "Debuff": false,
+        "LifeTime": 0,
+        "MaxStack": 0
+    }
+}

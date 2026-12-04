@@ -1,0 +1,23 @@
+{
+    "myKey": "Lucy_Zhu",
+    "myField": "FaceOriginChar",
+    "myValues": {
+        "path": "ZhuLucy.png",
+        "offsetMax": {
+            "x": 400,
+            "y": 282
+        },
+        "offsetMin": {
+            "x": -400,
+            "y": -281
+        },
+        "pivot": {
+            "x": 0.5,
+            "y": 0.5
+        }
+    },
+    "MyChangeType": "FaceOriginChar",
+    "myKeys": [
+        
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "myKey": "Rien",
+    "myField": "BattleChar",
+    "myValues": {
+        "path": "Rien\\RienBattleChar.png",
+        "offsetMax": {
+            "x": 323.688629,
+            "y": 282.3025
+        },
+        "offsetMin": {
+            "x": -352.725677,
+            "y": -2151.17847
+        },
+        "pivot": {
+            "x": 0.521463931,
+            "y": 0.8839923
+        }
+    },
+    "MyChangeType": "BattleChar",
+    "myKeys": [
+        ""
+    ]
+}

@@ -1,0 +1,133 @@
+{
+    "Rien": {
+        "_gdeSchema": "Character",
+        "Role": "Role_DPS",
+        "PassiveClassName": "Rien.P_Rien",
+        "PassiveUnlockLV1": true,
+        "face": "Rien\\RienBattleFace.png",
+        "name": "里恩",
+        "SelectInfo": "蜘蛛巢中的食指父辈。",
+        "Gender": 0,
+        "CollectionSprite_Cover": "Rien\\RienCollectionSprite_Cover.png",
+        "CollectionSprite_SkillFace": "Rien\\RienCollectionSprite_SkillFace.png",
+        "StatView_Atk": 3,
+        "StatView_Dot": 2,
+        "StatView_Difficult": 2,
+        "StatView_Def": 0,
+        "StatView_Debuff": 1,
+        "StatView_Sup": 0,
+        "StatView_CC": 1,
+        "MAXHP": {
+            "x": 23,
+            "y": 42
+        },
+        "ATK": {
+            "x": 16,
+            "y": 28
+        },
+        "REG": {
+            "x": 5,
+            "y": 9
+        },
+        "DODGE": {
+            "x": 2,
+            "y": 14
+        },
+        "DEF": {
+            "x": 0,
+            "y": 2
+        },
+        "HIT": {
+            "x": 95,
+            "y": 115
+        },
+        "CRI": {
+            "x": 3,
+            "y": 15
+        },
+        "RES_DEBUFF": {
+            "x": 0,
+            "y": 25
+        },
+        "RES_DOT": {
+            "x": 0,
+            "y": 15
+        },
+        "HIT_CC": {
+            "x": 0,
+            "y": 10
+        },
+        "RES_CC": {
+            "x": 0,
+            "y": 20
+        },
+        "HIT_DEBUFF": {
+            "x": 5,
+            "y": 30
+        },
+        "HIT_DOT": {
+            "x": 10,
+            "y": 40
+        },
+        "PassiveName": "<sprite name=\"Rien_Mark\"><color=#E6C36A>由终端所传达的指令</color>",
+        "PassiveIcon": "Rien\\RienPassiveIcon.png",
+        "PassiveDes": "固定能力锁定为【不足之处填补三次】。\n使用里恩专属技能时，可以获得1层<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>；每个技能仅可获得1次。\n回合开始时，若手中没有自己的攻击技能，使用固定能力【不足之处填补三次】。\n回合开始时，用<sprite name=\"Rien_Mark\"><color=#42DBFF>指令的印记</color>标记1个敌人和1个手中的自己的攻击技能。\n回合结束时，若使用了被标记的技能，获得1层<sprite name=\"Rien_Grace\"><color=#E6C36A>指令加护</color>；若该技能攻击了被标记的敌人，改为获得3层。\n若未执行指令，获得1层<sprite name=\"Rien_Fortuna\"><color=#C0392B>业【福尔图娜】</color>。回合开始时因手中没有自己的攻击技能而无法标记时，本回合不会获得<sprite name=\"Rien_Fortuna\"><color=#C0392B>业【福尔图娜】</color>。",
+        "FirstSkill": "S_Rien_0",
+        "CampSelectWord": "啊，结果……还是到了这一天啊。",
+        "Text_Battle_Idle": [
+            
+        ],
+        "Text_Battle_ND": [
+            "哈哈哈。挺厉害的嘛？"
+        ],
+        "Text_Battle_AllyND": [
+            "就连那副模样，也依然如此美丽啊。"
+        ],
+        "Text_Battle_Kill": [
+            "无我梦中。",
+            "阿鼻叫唤。",
+            "支离灭裂。"
+        ],
+        "Text_Battle_Start": [
+            "预测，是没有意义的。"
+        ],
+        "Text_Battle_Cri": [
+            "你的习惯我全都一清二楚。"
+        ],
+        "Text_Field_Idle": [
+            
+        ],
+        "Text_Battle_Healed": [
+            
+        ],
+        "Text_Field_GetItem": [
+            
+        ],
+        "CampSD": [
+            "Rien\\RienCampSD0.png",
+            "Rien\\RienCampSD1.png",
+            "Rien\\RienCampSD2.png",
+            "Rien\\RienCampSD3.png"
+        ],
+        "GoodGift": [
+            ""
+        ],
+        "CanFriendShip": false,
+        "_gdeType_GoodGift": "Item_Friendship",
+        "_gdeIsList_GoodGift": 1,
+        "Dialogue_FriendShipLVTalks": [
+            ""
+        ],
+        "Text_PharosLeader": [
+            "这奈落就是你该待的地方。",
+            "别怨恨我。一码归一码。",
+            "只有撕开天空……把那些想带走我女儿的东西统统清除。"
+        ],
+        "Text_MasterTarget": "活在被定制的人生中的愚蠢之人。那正是你。也是我啊。",
+        "Text_Witch": [
+            "无需踏上旅途，这里就是你该待的地狱不是吗。",
+            "这奈落就是你该待的地方。"
+        ],
+        "FixedBasicSkill": "S_Rien_0"
+    }
+}

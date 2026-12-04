@@ -1,0 +1,19 @@
+{
+    "B_Callisto_HurtWatch": {
+        "_gdeSchema": "Buff",
+        "Hide": true,
+        "ClassName": "Callisto.B_Callisto_HurtWatch",
+        "BuffTag": "null",
+        "Name": "受伤观察",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_HurtWatch\\B_Callisto_HurtWatch_Icon.png"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "S_Callisto_Close": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Rare": false,
+        "Target": "all_enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": true,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "闭馆-装置艺术第1号“各位四散的肉与骨将化作观众席”",
+        "Description": "回合开始时，这个技能的费用降低 2 点。\n任意调查员施加痛苦减益时，这个技能的费用降低 1 点。\n消耗所有<sprite name=\"Callisto_Material\"><color=#C0392B>活体材料</color>。\n每消耗 1 层<sprite name=\"Callisto_Material\"><color=#C0392B>活体材料</color>，这个技能的伤害增加 5%。\n使所有队友获得<sprite name=\"Callisto_Melody\"><color=#C9A227>以人体奏响的旋律</color>。",
+        "UseAp": 21,
+        "KeyID": "S_Callisto_Close",
+        "User": "",
+        "Image_0": "S_Callisto_Close\\S_Callisto_Close_Image_0.png",
+        "Image_1": "S_Callisto_Close\\S_Callisto_Close_Image_1.png",
+        "Image_2": "S_Callisto_Close\\S_Callisto_Close_Image_2.png",
+        "SkillExtended": [
+            "Callisto.S_Callisto_Close"
+        ],
+        "Effect_Target": "SE_T_S_Callisto_Close"
+    }
+}

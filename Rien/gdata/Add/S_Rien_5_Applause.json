@@ -1,0 +1,34 @@
+{
+    "S_Rien_5_Applause": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/SilverStein/SilverStein_1",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": true,
+        "IgnoreTaunt": true,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": true,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "于无声之掌声中沉醉，无言而悲怆地贯穿",
+        "Description": "无视目标的防御力。",
+        "UseAp": 2,
+        "User": "",
+        "Image_0": "S_Rien_5_Applause\\S_Rien_5_Applause_Image_0.png",
+        "Image_1": "S_Rien_5_Applause\\S_Rien_5_Applause_Image_1.png",
+        "Image_2": "S_Rien_5_Applause\\S_Rien_5_Applause_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_5_Applause"
+        ],
+        "Effect_Target": "SE_T_S_Rien_5_Applause"
+    }
+}

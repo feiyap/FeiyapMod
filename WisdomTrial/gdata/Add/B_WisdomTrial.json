@@ -1,0 +1,15 @@
+{
+    "B_WisdomTrial": {
+        "_gdeSchema": "Buff",
+        "ClassName": "WisdomTrial.B_WisdomTrial",
+        "Name": "智慧试炼",
+        "Description": "本场战斗结束后，我方生命恢复至战斗开始时的状态。",
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_7icon/1_7 (71)",
+        "BuffTag": "null",
+        "Cantdisable": true,
+        "Hide": false,
+        "Debuff": false,
+        "LifeTime": 0,
+        "MaxStack": 0
+    }
+}

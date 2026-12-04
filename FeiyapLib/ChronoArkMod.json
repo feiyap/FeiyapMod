@@ -4,13 +4,13 @@
     "Visibility": "Public",
     "Title": "FeiyapLib",
     "Author": "绯夜氏",
-    "Version": "v1.0",
+    "Version": "v1.2",
     "Cover": "FeiyapLibCover.png",
     "TagList": [
         "Modding Tools"
     ],
-    "Description": "提供一些通用增益与减益。也许以后派的上用场？请放在所有角色模组上方。\n\n目前包含：\n震颤、震颤引爆、振幅转换。\n流血、呼吸法、灼烧。",
-    "OnlyUploadFiles": false,
+    "Description": "提供一些通用增益与减益。也许以后派的上用场？请放在所有角色模组上方。\n\n目前包含：\n震颤、震颤引爆、振幅转换。\n流血、呼吸法、灼烧、沉沦。",
+    "OnlyUploadFiles": true,
     "ChangeNote": "",
     "WorkShopId": "3829249690"
 }

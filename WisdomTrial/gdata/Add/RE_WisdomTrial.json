@@ -1,0 +1,31 @@
+{
+    "RE_WisdomTrial": {
+        "_gdeSchema": "RandomEvent",
+        "Script": "WisdomTrial.RE_WisdomTrial",
+        "RareEvent": true,
+        "SpecialAppearance": false,
+        "ItemSlotView": true,
+        "UseItemSlot": 3,
+        "Name": "智慧试炼",
+        "Desc": "象征智慧的杖之徽章散发着充盈的光芒。\n面对试炼，证明自己的智慧吧。",
+        "Desc_2Stage": "",
+        "Desc_3Stage": "",
+        "EventDetails": "象征智慧的杖之徽章散发着充盈的光芒。\n面对试炼，证明自己的智慧吧。\n\n击杀的敌人越多，获得的奖励就越好。",
+        "UseButton": [
+            "挑战试炼（消耗500金币）"
+        ],
+        "UseButtonTooltip": [
+            
+        ],
+        "OrderStrings": [
+            "智慧试炼已结束。\n根据试炼中的表现获得了相应的奖励。"
+        ],
+        "DisableBackButton": false,
+        "MainImage": "Image/ObjectImage/Trial/ordeal_example_wisdom1",
+        "MainImage_2Stage": "Image/ObjectImage/Trial/ordeal_example_wisdom2",
+        "MainImage_3Stage": "Image/ObjectImage/Trial/ordeal_example_wisdom3",
+        "EventFieldObject": "FieldObject/RD1/TrialOfWisdom",
+        "EventFieldObject_2Stage": "FieldObject/RD2/TrialOfWisdom2",
+        "EventFieldObject_3Stage": "FieldObject/RD3/TrialOfWisdom3"
+    }
+}

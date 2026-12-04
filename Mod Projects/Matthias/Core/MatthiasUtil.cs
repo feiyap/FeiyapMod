@@ -139,8 +139,9 @@ namespace Matthias
 
         /// <summary>
         /// 切到指定剑阶段。grantExecution 为真时额外塞一张处刑牌到手牌。
+        /// grantBuff 为假时只清掉旧剑状态，新状态交给技能效果加上。
         /// </summary>
-        public static void EnterStage(BattleChar owner, int stage, bool grantExecution, Skill ignore)
+        public static void EnterStage(BattleChar owner, int stage, bool grantExecution, Skill ignore, bool grantBuff)
         {
             if (owner == null)
             {
@@ -164,8 +165,11 @@ namespace Matthias
                 return;
             }
             ClearSword(owner);
-            string buff = stage == 1 ? ModItemKeys.Buff_B_Matthias_Stage1 : stage == 2 ? ModItemKeys.Buff_B_Matthias_Stage2 : ModItemKeys.Buff_B_Matthias_Laevateinn;
-            owner.BuffAdd(buff, owner, false, 0, false, -1, false);
+            if (grantBuff)
+            {
+                string buff = stage == 1 ? ModItemKeys.Buff_B_Matthias_Stage1 : stage == 2 ? ModItemKeys.Buff_B_Matthias_Stage2 : ModItemKeys.Buff_B_Matthias_Laevateinn;
+                owner.BuffAdd(buff, owner, false, 0, false, -1, false);
+            }
             RemoveStaleUnwraps(owner, ignore);
             if (grantExecution)
             {
@@ -184,6 +188,7 @@ namespace Matthias
 
         /// <summary>
         /// 露西拆开一层：只推进阶段，不消耗纹身，也不打出拆包装牌。
+        /// 从二阶段拆开时，额外生成一张即刻处刑。
         /// </summary>
         public static void UnwrapOnce(BattleChar owner)
         {
@@ -192,7 +197,7 @@ namespace Matthias
             {
                 return;
             }
-            EnterStage(owner, stage + 1, false, null);
+            EnterStage(owner, stage + 1, stage == 2, null, true);
         }
 
         public static string UnwrapFor(int stage)

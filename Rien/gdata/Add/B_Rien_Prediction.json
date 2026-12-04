@@ -1,0 +1,19 @@
+{
+    "B_Rien_Prediction": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Prediction",
+        "BuffTag": "null",
+        "Name": "<color=#85929E>预测是没有意义的</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": true,
+        "TagPer": 0,
+        "Description": "受到攻击时，抽取1个技能，并若可能的话、将此减益转移至其他敌方单位身上。触发4次后解除此减益。",
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_2Newicons/Control_p",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Rien\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3043BF73-7E68-45E8-A42F-36602DACA847}|Rien.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\rien\\core\\rienmarkview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3043BF73-7E68-45E8-A42F-36602DACA847}|Rien.csproj|solutionrelative:core\\rienmarkview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3043BF73-7E68-45E8-A42F-36602DACA847}|Rien.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Rien\\buff\\rienbuffs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3043BF73-7E68-45E8-A42F-36602DACA847}|Rien.csproj|solutionrelative:buff\\rienbuffs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RienMarkView.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Rien\\Core\\RienMarkView.cs",
+              "RelativeDocumentMoniker": "Core\\RienMarkView.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Rien\\Core\\RienMarkView.cs",
+              "RelativeToolTip": "Core\\RienMarkView.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAcwA0AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T17:23:38.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RienBuffs.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Rien\\Buff\\RienBuffs.cs",
+              "RelativeDocumentMoniker": "Buff\\RienBuffs.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Rien\\Buff\\RienBuffs.cs",
+              "RelativeToolTip": "Buff\\RienBuffs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T17:23:38.505Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

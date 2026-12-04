@@ -1,0 +1,31 @@
+{
+    "S_Callisto_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/flare_lv1",
+        "Rare": false,
+        "Target": "ally",
+        "NODOD": false,
+        "NotCount": false,
+        "NotChuck": false,
+        "HealSkill": true,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "我们深爱着血与肉",
+        "Description": "",
+        "UseAp": 1,
+        "User": "Callisto",
+        "Image_0": "S_Callisto_1\\S_Callisto_1_Image_0.png",
+        "Image_1": "S_Callisto_1\\S_Callisto_1_Image_1.png",
+        "Image_2": "S_Callisto_1\\S_Callisto_1_Image_2.png",
+        "Effect_Target": "SE_T_S_Callisto_1"
+    }
+}

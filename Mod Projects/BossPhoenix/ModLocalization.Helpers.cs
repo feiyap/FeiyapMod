@@ -133,6 +133,7 @@ namespace BossPhoenix
         {
             { "Riddle/OwnerNone", new[] { "없음", "None", "なし", "无", "無" } },
             { "Riddle/WonHint", new[] { "정답! 확인을 누르세요.", "Correct! Press OK.", "正解！決定を押して。", "猜对了！点击确定继续。", "猜對了！點擊確定繼續。" } },
+            { "Riddle/Replay", new[] { "한 판 더", "Play Again", "もう一回", "重开一轮", "重開一輪" } },
             { "Riddle/GiveUpReveal", new[] { "봉황이 생각한 스킬: {0}", "Phoenix imagined: {0}", "鳳凰が思い浮かべたスキル：{0}", "凤凰想的是：{0}", "鳳凰想的是：{0}" } },
             { "Riddle/GiveUpRevealEmpty", new[] { "봉황이 생각한 스킬을 표시할 수 없습니다.", "Could not show the imagined skill.", "思い浮かべたスキルを表示できません。", "无法展示凤凰想象的技能。", "無法展示鳳凰想像的技能。" } },
             { "Riddle/InputHint", new[] { "정규식으로 스킬을 검색한 뒤 확인을 누르세요.", "Search a skill with regex, then press OK.", "正規表現でスキルを検索して決定。", "用正则搜索技能，然后按回车或点确定。", "用正則搜尋技能，然後按 Enter 或點確定。" } },
@@ -170,7 +171,14 @@ namespace BossPhoenix
             { "Riddle/Tip/Mult", new[] { "같으면 초록. 차이가 50 이하면 노랑.", "Green if same. Yellow if difference ≤ 50.", "同じなら緑。差が50以下なら黄。", "倍率相同为绿。相差不超过 50 为黄。箭头表示比目标更高或更低。", "倍率相同為綠。相差不超過 50 為黃。箭頭表示比目標更高或更低。" } },
             { "Riddle/Tip/Type", new[] { "같으면 초록. 아니면 회색. 노랑 없음.", "Green if same. Else gray. No yellow.", "同じなら緑。それ以外は灰。黄なし。", "技能类型相同为绿。否则为灰。没有黄色。", "技能類型相同為綠。否則為灰。沒有黃色。" } },
             { "Riddle/Tip/Timing", new[] { "신속/과부하. 같으면 초록. 아니면 회색.", "Swift or Overload. Green if same. Else gray.", "迅速／過負荷。同じなら緑。それ以外は灰。", "迅速技能或过载技能。相同为绿。否则为灰。", "迅速技能或過載技能。相同為綠。否則為灰。" } },
-            { "Riddle/Tip/Buff", new[] { "유무와 수가 같으면 초록. 둘 다 있고 수만 다르면 노랑.", "Green if presence and count match. Yellow if both have buffs but counts differ.", "有無と数が同じなら緑。両方あり数だけ違うなら黄。", "有无与层数都相同为绿。都有附加但层数不同为黄。箭头表示比目标更高或更低。", "有無與層數都相同為綠。都有附加但層數不同為黃。箭頭表示比目標更高或更低。" } }
+            { "Riddle/Tip/Buff", new[] { "유무와 수가 같으면 초록. 둘 다 있고 수만 다르면 노랑.", "Green if presence and count match. Yellow if both have buffs but counts differ.", "有無と数が同じなら緑。両方あり数だけ違うなら黄。", "有无与层数都相同为绿。都有附加但层数不同为黄。箭头表示比目标更高或更低。", "有無與層數都相同為綠。都有附加但層數不同為黃。箭頭表示比目標更高或更低。" } },
+            { "Picture/UiTitle", new[] { "스킬 그림 맞추기", "Guess the Art", "スキル絵当て", "猜技能图", "猜技能圖" } },
+            { "Picture/Subtitle", new[] { "Chrono Ark", "Chrono Ark", "Chrono Ark", "Chrono Ark", "Chrono Ark" } },
+            { "Picture/WrongCount", new[] { "오답 {0}/{1}회", "Wrong {0}/{1}", "不正解 {0}/{1} 回", "猜错 {0}/{1} 次", "猜錯 {0}/{1} 次" } },
+            { "Picture/PieceCount", new[] { "{0}/{1}칸", "{0}/{1} tiles", "{0}/{1} マス", "{0}/{1} 块", "{0}/{1} 塊" } },
+            { "Picture/JustRevealed", new[] { "방금 연 칸", "Just revealed", "今開いたマス", "刚翻开的这块", "剛翻開的這塊" } },
+            { "Picture/Guessed", new[] { "추측:", "Guessed:", "推測：", "已猜测：", "已猜測：" } },
+            { "Picture/InputHint", new[] { "정규식으로 스킬을 검색한 뒤 확인을 누르세요.", "Search a skill with regex, then press OK.", "正規表現でスキルを検索して決定。", "用正则搜索技能，然后按回车或点确定。", "用正則搜尋技能，然後按 Enter 或點確定。" } }
         };
     }
 }

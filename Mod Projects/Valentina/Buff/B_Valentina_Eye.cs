@@ -8,9 +8,14 @@ namespace Valentina
     /// <summary>
     /// 预知眼：回合开始加层，打出技能扣层，受击掉层，归零后转入过热。
     /// </summary>
-    public class B_Valentina_Eye : Buff, IP_PlayerTurn, IP_SkillUse_User, IP_Hit
+    public class B_Valentina_Eye : Buff, IP_PlayerTurn, IP_SkillUse_User, IP_Hit, IP_DamageTake
     {
         public bool ForesightUsed;
+
+        /// <summary>
+        /// 同一次结算里，伤害先到，命中通知后到。痛苦伤害也走命中通知，这里记下它。
+        /// </summary>
+        bool PainHit;
 
         public void Turn()
         {
@@ -39,9 +44,20 @@ namespace Valentina
             this.BChar.BuffAdd(ModItemKeys.Buff_B_Valentina_Future, this.BChar, false, 0, false, -1, false);
         }
 
+        public void DamageTake(BattleChar User, int Dmg, bool Cri, ref bool resist, bool Pain, bool NOEFFECT = false, BattleChar Target = null)
+        {
+            if (Target != null && Target != this.BChar)
+            {
+                return;
+            }
+            this.PainHit = Pain;
+        }
+
         public void Hit(SkillParticle SP, int Dmg, bool Cri)
         {
-            if (SP == null || SP.SkillData == null || Dmg <= 0 || SP.SkillData.Master == this.BChar)
+            bool pain = this.PainHit;
+            this.PainHit = false;
+            if (pain || SP == null || SP.SkillData == null || Dmg <= 0 || SP.SkillData.Master == this.BChar)
             {
                 return;
             }
@@ -49,10 +65,7 @@ namespace Valentina
             {
                 return;
             }
-            if (!this.DestroyBuff && this.StackNum > 0)
-            {
-                this.Consume(3);
-            }
+            this.Consume(3);
         }
 
         /// <summary>
@@ -182,42 +195,12 @@ namespace Valentina
             {
                 heat.Meter = 0;
             }
-            if (passive == null || passive.HeartPlayed || this.BChar.MyTeam == null || BattleSystem.instance == null)
+            if (passive == null || passive.HeartPlayed)
             {
                 return;
             }
             passive.HeartPlayed = true;
-            string key = ModItemKeys.Skill_S_Valentina_Rare_2;
-            Skill found = this.TakeSkill(this.BChar.MyTeam.Skills, key);
-            if (found == null)
-            {
-                found = this.TakeSkill(this.BChar.MyTeam.Skills_Deck, key);
-            }
-            if (found == null)
-            {
-                found = this.TakeSkill(this.BChar.MyTeam.Skills_UsedDeck, key);
-            }
-            if (found == null)
-            {
-                return;
-            }
-            found.FreeUse = true;
-            found.APChange = -1;
-            BattleSystem.DelayInput(BattleSystem.instance.ForceAction(found, this.BChar, false, false, false, null));
-        }
-
-        private Skill TakeSkill(List<Skill> pile, string key)
-        {
-            if (pile == null)
-            {
-                return null;
-            }
-            Skill found = pile.Find(skill => skill != null && skill.Master == this.BChar && skill.MySkill != null && skill.MySkill.KeyID == key);
-            if (found != null)
-            {
-                pile.Remove(found);
-            }
-            return found;
+            passive.TryPlayHeart();
         }
     }
 }

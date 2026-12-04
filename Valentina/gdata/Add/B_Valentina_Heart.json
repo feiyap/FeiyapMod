@@ -9,7 +9,7 @@
         "LifeTime": 0,
         "Debuff": false,
         "TagPer": 100,
-        "Description": "施加减益时额外施加 1 层。\n每层<sprite name=\"FeiyapLib_Breath\"><color=#3DDC97>呼吸法</color>使造成的伤害 +3%、受到的伤害 -3%，最多计算 10 层。",
+        "Description": "施加减益时额外施加 1 层，且持续时间翻倍。\n自身每有 1 层<sprite name=\"FeiyapLib_Breath\"><color=#3DDC97>呼吸法</color>，使造成的伤害 +3%、受到的伤害 -3%，这个增益最多生效 10 层。",
         "Icon": "B_Valentina_Heart\\B_Valentina_Heart_Icon.png",
         "Cantdisable": true
     }

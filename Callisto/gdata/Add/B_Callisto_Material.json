@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Material": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Material\"><color=#C0392B>活体材料</color>",
+        "MaxStack": 99,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "卡利斯托的素材。部分技能会消耗它。",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Material\\B_Callisto_Material_Icon.png"
+    }
+}

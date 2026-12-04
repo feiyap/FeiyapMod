@@ -462,8 +462,11 @@
   <!-- Compile ItemGroup End-->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CopyToModAssemblies" AfterTargets="Build">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\FeiyapDestination\Assemblies" />
-    <!-- 只保留 TempAssemblyName 一份 DLL，避免模组被加载两次导致 Addressable 异常 -->
-    <Delete Files="$(MSBuildProjectDirectory)\..\..\FeiyapDestination\Assemblies\FeiyapDestination.dll" Condition="Exists('$(MSBuildProjectDirectory)\..\..\FeiyapDestination\Assemblies\FeiyapDestination.dll')" />
+    <!-- 与模组编辑器一致：编译产物覆盖 Assemblies\FeiyapDestination.dll，不保留临时文件名 -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\..\..\FeiyapDestination\Assemblies\FeiyapDestination.dll" />
+    <ItemGroup>
+      <_StaleModDll Include="$(MSBuildProjectDirectory)\..\..\FeiyapDestination\Assemblies\FeiyapDestination*.dll" Exclude="$(MSBuildProjectDirectory)\..\..\FeiyapDestination\Assemblies\FeiyapDestination.dll" />
+    </ItemGroup>
+    <Delete Files="@(_StaleModDll)" />
   </Target>
 </Project>

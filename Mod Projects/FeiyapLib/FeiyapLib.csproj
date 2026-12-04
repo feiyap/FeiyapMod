@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <AssemblyName>FeiyapLib</AssemblyName>
+    <AssemblyName>FeiyapLib2026111302407</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
@@ -408,14 +408,15 @@
     <!-- Extra Reference Start-->
 <!-- Extra Reference End-->
   </ItemGroup>
-                                                                      <!-- Compile ItemGroup Start-->
+                                                                          <!-- Compile ItemGroup Start-->
   <ItemGroup>
     <Compile Include="FeiyapLib_ModDefinition.cs" />
     <Compile Include="FeiyapLib_ModItemKeys.cs" />
     <Compile Include="FeiyapLib_Plugin.cs" />
     <Compile Include="Buff\B_FeiyapLib_Breath.cs" />
-    <Compile Include="Buff\B_FeiyapLib_Paralysis.cs" />
     <Compile Include="Buff\B_FeiyapLib_Burn.cs" />
+    <Compile Include="Buff\B_FeiyapLib_Paralysis.cs" />
+    <Compile Include="Buff\B_FeiyapLib_Sinking.cs" />
     <Compile Include="Buff\B_FeiyapLib_Tremor.cs" />
     <Compile Include="Buff\B_FeiyapLib_TremorHeat.cs" />
     <Compile Include="Buff\TremorBuff.cs" />
@@ -424,6 +425,8 @@
   <!-- Compile ItemGroup End-->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CopyToModAssemblies" AfterTargets="Build">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\FeiyapLib\Assemblies" />
+    <!-- 与模组编辑器一致：编译产物覆盖 Assemblies\FeiyapLib.dll，不把临时文件名放进去 -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\..\..\FeiyapLib\Assemblies\FeiyapLib.dll" />
+    <Delete Files="$(MSBuildProjectDirectory)\..\..\FeiyapLib\Assemblies\$(AssemblyName).dll" Condition="'$(AssemblyName)' != 'FeiyapLib' and Exists('$(MSBuildProjectDirectory)\..\..\FeiyapLib\Assemblies\$(AssemblyName).dll')" />
   </Target>
 </Project>

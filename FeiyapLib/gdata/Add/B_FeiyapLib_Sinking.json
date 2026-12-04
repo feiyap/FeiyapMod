@@ -1,0 +1,20 @@
+{
+    "B_FeiyapLib_Sinking": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "FeiyapLib.B_FeiyapLib_Sinking",
+        "BuffTag": "DOT",
+        "Name": "<sprite name=\"FeiyapLib_Sinking\"><color=#2EC4FF>沉沦</color>",
+        "MaxStack": 10,
+        "LifeTime": 3,
+        "Debuff": true,
+        "TagPer": 100,
+        "Description": "受到攻击时，每层额外受到<color=purple> &a 痛苦伤害</color><color=#FF7A33>(&user攻击力的10%)</color>。",
+        "Tick": "SE_Tick_B_FeiyapLib_Sinking",
+        "Icon": "B_FeiyapLib_Sinking\\B_FeiyapLib_Sinking_Icon.png",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

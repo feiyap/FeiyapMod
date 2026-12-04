@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Transcend": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Transcend",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Transcend\"><color=#1ABC9C>超越人体</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "所有治疗量固定增加 &a 点<color=#FF7A33>(自身最大体力值的10%)</color>。回合治疗增益不增加。受到的<color=purple>痛苦伤害</color> -50%。回合结束时，解除自身的干扰减益。",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Transcend\\B_Callisto_Transcend_Icon.png"
+    }
+}

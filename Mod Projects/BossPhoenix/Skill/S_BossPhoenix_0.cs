@@ -6,7 +6,7 @@ namespace BossPhoenix
 {
     /// <summary>
     /// 猜谜游戏
-    /// 打开挡住下层的猜谜界面，用正则搜索技能并对照属性。
+    /// 随机打开猜卡或猜图界面。
     /// </summary>
     public class S_BossPhoenix_0 : Skill_Extended
     {
@@ -25,15 +25,30 @@ namespace BossPhoenix
             }
 
             state.ResetRiddle();
-            state.EnsureImagined();
-
-            RiddleUI.Open(state, this.BChar);
-            while (RiddleUI.IsOpen)
+            bool picture = UnityEngine.Random.Range(0, 2) == 1;
+            if (picture)
             {
-                yield return null;
+                state.EnsureImaginedPicture();
+                PictureRiddleUI.Open(state, this.BChar);
+                while (PictureRiddleUI.IsOpen)
+                {
+                    yield return null;
+                }
+            }
+            else
+            {
+                state.EnsureImagined();
+                RiddleUI.Open(state, this.BChar);
+                while (RiddleUI.IsOpen)
+                {
+                    yield return null;
+                }
             }
 
-            if (RiddleUI.LastResult == RiddleUI.Result.Won)
+            bool won = picture
+                ? PictureRiddleUI.LastResult == PictureRiddleUI.Result.Won
+                : RiddleUI.LastResult == RiddleUI.Result.Won;
+            if (won)
             {
                 string rewardKey = state.RewardKeyForGuess();
                 PhoenixSkillUtil.GiveSkillToOwner(rewardKey);

@@ -1,0 +1,35 @@
+{
+    "S_Callisto_6": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Public/Public_4",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": false,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "优良的素材来自于优良的肉体",
+        "Description": "这个技能的费用降低自身持有的所有痛苦减益层数之和。",
+        "UseAp": 3,
+        "User": "Callisto",
+        "Image_0": "S_Callisto_6\\S_Callisto_6_Image_0.png",
+        "Image_1": "S_Callisto_6\\S_Callisto_6_Image_1.png",
+        "Image_2": "S_Callisto_6\\S_Callisto_6_Image_2.png",
+        "SkillExtended": [
+            "Callisto.S_Callisto_6"
+        ],
+        "Effect_Target": "SE_T_S_Callisto_6",
+        "Effect_Self": "SE_S_S_Callisto_6"
+    }
+}

@@ -1,0 +1,131 @@
+{
+    "Callisto": {
+        "_gdeSchema": "Character",
+        "Role": "Role_Support",
+        "PassiveClassName": "Callisto.P_Callisto",
+        "PassiveUnlockLV1": false,
+        "face": "Callisto\\CallistoBattleFace.png",
+        "name": "卡利斯托",
+        "SelectInfo": "来自环指人体派的大师，武器“提比娅”使用自身骨血打造，是卡利斯托作为大师的一生之作。",
+        "Gender": 0,
+        "CollectionSprite_Cover": "Callisto\\CallistoCollectionSprite_Cover.png",
+        "CollectionSprite_SkillFace": "Callisto\\CallistoCollectionSprite_SkillFace.png",
+        "StatView_Atk": 1,
+        "StatView_Heal": 2,
+        "StatView_Def": 0,
+        "StatView_Sup": 2,
+        "StatView_Dot": 2,
+        "StatView_Debuff": 1,
+        "StatView_Difficult": 1,
+        "MAXHP": {
+            "x": 22,
+            "y": 40
+        },
+        "ATK": {
+            "x": 12,
+            "y": 20
+        },
+        "REG": {
+            "x": 10,
+            "y": 18
+        },
+        "DODGE": {
+            "x": 0,
+            "y": 8
+        },
+        "DEF": {
+            "x": 0,
+            "y": 4
+        },
+        "HIT": {
+            "x": 100,
+            "y": 110
+        },
+        "CRI": {
+            "x": 0,
+            "y": 8
+        },
+        "RES_DEBUFF": {
+            "x": 5,
+            "y": 25
+        },
+        "RES_DOT": {
+            "x": 5,
+            "y": 20
+        },
+        "HIT_CC": {
+            "x": 0,
+            "y": 10
+        },
+        "RES_CC": {
+            "x": 5,
+            "y": 25
+        },
+        "HIT_DEBUFF": {
+            "x": 10,
+            "y": 35
+        },
+        "HIT_DOT": {
+            "x": 15,
+            "y": 40
+        },
+        "PassiveName": "<sprite name=\"Callisto_Artwork\"><color=#C0392B>一生之作：提比娅</color>",
+        "PassiveIcon": "Callisto\\CallistoPassiveIcon.png",
+        "PassiveDes": "敌人受到<color=purple>痛苦伤害</color>时，获得 1 层<sprite name=\"Callisto_Material\"><color=#C0392B>活体材料</color>。\n战斗开始时，生成「闭馆-装置艺术第1号“各位四散的肉与骨将化作观众席”」。",
+        "FirstSkill": "S_Callisto_0",
+        "CampSelectWord": "啊，欢迎。我正在处理新鲜的材料，因此来迟了些。不知我的阿尔比娜有代我好好招待客人吗？",
+        "Text_Battle_Idle": [
+            "还没结束，我还有很多东西要展示给你看。"
+        ],
+        "Text_Battle_ND": [
+            
+        ],
+        "Text_Battle_AllyND": [
+            "如有任何不满，请找馆长我本人！",
+            "请勿破坏展品！"
+        ],
+        "Text_Battle_Kill": [
+            "观众的积极参与……不错呢！"
+        ],
+        "Text_Battle_Start": [
+            "让我们一起剖析，你身体中残存的美吧？"
+        ],
+        "Text_Battle_Cri": [
+            "我将为你生动呈现，人体派的艺术！"
+        ],
+        "Text_Field_Idle": [
+            "今天的画廊，还缺一件作品。"
+        ],
+        "Text_Battle_Healed": [
+            
+        ],
+        "Text_Field_GetItem": [
+            "优良的素材。"
+        ],
+        "CampSD": [
+            "Callisto\\CallistoCampSD0.png",
+            "Callisto\\CallistoCampSD1.png",
+            "Callisto\\CallistoCampSD2.png",
+            "Callisto\\CallistoCampSD3.png"
+        ],
+        "GoodGift": [
+            
+        ],
+        "CanFriendShip": false,
+        "_gdeType_GoodGift": "Item_Friendship",
+        "_gdeIsList_GoodGift": 1,
+        "Dialogue_FriendShipLVTalks": [
+            
+        ],
+        "Text_PharosLeader": [
+            "那双眼睛……那副肉体……就是你了。你将是为我的作品做出评价的贵宾！",
+            "不能再让各位观众看到如此丑态了。",
+            "静脉和动脉，当你流出的两种不同颜色的血交融之时，啊啊……！真是艺术啊！"
+        ],
+        "Text_Witch": [
+            "请把感想讲给我听，而不是对阿尔比娜！",
+            "请把感想讲给我听，而不是对阿尔比娜！"
+        ],
+        "Text_MasterTarget": "啊……我的目光……似乎太过短浅……"
+    }
+}

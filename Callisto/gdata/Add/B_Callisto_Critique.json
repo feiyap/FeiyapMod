@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Critique": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Critique",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Critique\"><color=#5D6D7E>大师的批评</color>",
+        "MaxStack": 1,
+        "LifeTime": 1,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "施加减益效果时，恢复 4 点体力，抽取 1 个技能（最多触发 4 次）。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Critique\\B_Callisto_Critique_Icon.png"
+    }
+}

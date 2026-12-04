@@ -1,0 +1,19 @@
+{
+    "B_Rien_Barrier": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Barrier",
+        "BuffTag": "null",
+        "Name": "<color=#5DADE2>保护罩</color>",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Icon": "Image/Buff/Skill_Icon_Pack/emerald/emerald_03",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

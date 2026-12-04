@@ -1,0 +1,19 @@
+{
+    "B_Matthias_Guard": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Matthias.B_Matthias_Guard",
+        "BuffTag": "null",
+        "Name": "<color=#5DADE2>援护防御</color>",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "下一次受到伤害时，由施加者代为承受。触发时解除。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Matthias_Guard\\B_Matthias_Guard_Icon.png"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "S_Callisto_5": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": false,
+        "Target": "ally",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": true,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "令人满意的艺术",
+        "Description": "若目标持有痛苦减益，超额治疗 &a 体力值<color=#FF7A33>(治疗力的20%)</color>。",
+        "UseAp": 1,
+        "User": "Callisto",
+        "Image_0": "S_Callisto_5\\S_Callisto_5_Image_0.png",
+        "Image_1": "S_Callisto_5\\S_Callisto_5_Image_1.png",
+        "Image_2": "S_Callisto_5\\S_Callisto_5_Image_2.png",
+        "SkillExtended": [
+            "Callisto.S_Callisto_5"
+        ],
+        "Effect_Target": "SE_T_S_Callisto_5"
+    }
+}

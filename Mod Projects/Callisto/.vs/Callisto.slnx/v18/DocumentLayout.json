@@ -1,0 +1,69 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8F73B007-E09C-4BA9-AB26-BF998E679B60}|Callisto.csproj|h:\\steamlibrary\\steamapps\\common\\chrono ark\\mod\\mod projects\\callisto\\character\\p_callisto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F73B007-E09C-4BA9-AB26-BF998E679B60}|Callisto.csproj|solutionrelative:character\\p_callisto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F73B007-E09C-4BA9-AB26-BF998E679B60}|Callisto.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\buff\\callistobuffs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F73B007-E09C-4BA9-AB26-BF998E679B60}|Callisto.csproj|solutionrelative:buff\\callistobuffs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F73B007-E09C-4BA9-AB26-BF998E679B60}|Callisto.csproj|H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\skill\\callistoskills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F73B007-E09C-4BA9-AB26-BF998E679B60}|Callisto.csproj|solutionrelative:skill\\callistoskills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "P_Callisto.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\Character\\P_Callisto.cs",
+              "RelativeDocumentMoniker": "Character\\P_Callisto.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\Character\\P_Callisto.cs",
+              "RelativeToolTip": "Character\\P_Callisto.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAArwCsAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T02:09:07.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CallistoBuffs.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\Buff\\CallistoBuffs.cs",
+              "RelativeDocumentMoniker": "Buff\\CallistoBuffs.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\Buff\\CallistoBuffs.cs",
+              "RelativeToolTip": "Buff\\CallistoBuffs.cs",
+              "ViewState": "AgIAADYBAAAAAAAAAAAUwC8BAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T02:09:07.309Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CallistoSkills.cs",
+              "DocumentMoniker": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\Skill\\CallistoSkills.cs",
+              "RelativeDocumentMoniker": "Skill\\CallistoSkills.cs",
+              "ToolTip": "H:\\SteamLibrary\\steamapps\\common\\Chrono Ark\\Mod\\Mod Projects\\Callisto\\Skill\\CallistoSkills.cs",
+              "RelativeToolTip": "Skill\\CallistoSkills.cs",
+              "ViewState": "AgIAAHsAAAAAmJmZmZkbwKEAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T02:09:07.31Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

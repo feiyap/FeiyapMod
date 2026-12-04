@@ -1,0 +1,19 @@
+{
+    "B_Rien_Addiction": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Addiction",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Rien_Addiction\"><color=#AF7AC5>指令成瘾</color>",
+        "MaxStack": 5,
+        "LifeTime": 4,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "每当释放单体攻击技能时，对目标进行一次追加攻击，造成 &a 伤害<color=#FF7A33>(攻击力的30%)</color>，并施加(<sprite=1>90%)<sprite name=\"FeiyapLib_Sinking\"><color=#2EC4FF>沉沦</color>。\n触发时减少1层。",
+        "Icon": "B_Rien_Addiction\\B_Rien_Addiction_Icon.png",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

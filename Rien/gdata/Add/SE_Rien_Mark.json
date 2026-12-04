@@ -1,0 +1,12 @@
+{
+    "SE_Rien_Mark": {
+        "_gdeSchema": "SkillExtended",
+        "Name": "<color=#42DBFF>指令的印记</color>",
+        "Des": "本回合的指令目标。打出这张技能即视为执行指令。",
+        "IsIcon": "SE_Rien_Mark\\SE_Rien_Mark_Icon.png",
+        "ClassName": "Rien.SE_Rien_Mark",
+        "IsOnesInit": false,
+        "Drop": false,
+        "Debuff": false
+    }
+}

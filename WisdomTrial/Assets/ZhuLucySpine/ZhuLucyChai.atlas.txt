@@ -1,0 +1,118 @@
+
+ZhuLucyChai.png
+size: 1035,547
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Body
+  rotate: false
+  xy: 486, 229
+  size: 449, 316
+  orig: 449, 316
+  offset: 0, 0
+  index: -1
+HairJiazi
+  rotate: false
+  xy: 832, 3
+  size: 54, 62
+  orig: 54, 62
+  offset: 0, 0
+  index: -1
+LeftBehindFoot
+  rotate: true
+  xy: 771, 67
+  size: 67, 135
+  orig: 67, 135
+  offset: 0, 0
+  index: -1
+LeftEar
+  rotate: true
+  xy: 941, 157
+  size: 103, 67
+  orig: 103, 67
+  offset: 0, 0
+  index: -1
+LeftFrontFoot
+  rotate: true
+  xy: 601, 4
+  size: 67, 136
+  orig: 67, 136
+  offset: 0, 0
+  index: -1
+RightBehindFoot
+  rotate: true
+  xy: 609, 150
+  size: 77, 172
+  orig: 77, 172
+  offset: 0, 0
+  index: -1
+RightEar
+  rotate: false
+  xy: 937, 262
+  size: 96, 89
+  orig: 96, 89
+  offset: 0, 0
+  index: -1
+RightFrontFoot
+  rotate: true
+  xy: 609, 73
+  size: 75, 160
+  orig: 75, 160
+  offset: 0, 0
+  index: -1
+WeiJinhou
+  rotate: false
+  xy: 2, 11
+  size: 436, 226
+  orig: 436, 226
+  offset: 0, 0
+  index: -1
+Weijin
+  rotate: false
+  xy: 2, 239
+  size: 482, 306
+  orig: 482, 306
+  offset: 0, 0
+  index: -1
+WeijinPiaoPiao
+  rotate: false
+  xy: 440, 76
+  size: 167, 151
+  orig: 167, 151
+  offset: 0, 0
+  index: -1
+Xianglian
+  rotate: false
+  xy: 908, 32
+  size: 125, 102
+  orig: 125, 102
+  offset: 0, 0
+  index: -1
+ZhuBizi
+  rotate: false
+  xy: 739, 2
+  size: 91, 63
+  orig: 91, 63
+  offset: 0, 0
+  index: -1
+ZhuEye
+  rotate: false
+  xy: 440, 3
+  size: 159, 71
+  orig: 159, 71
+  offset: 0, 0
+  index: -1
+ZhuEyeUp
+  rotate: true
+  xy: 937, 353
+  size: 192, 91
+  orig: 192, 91
+  offset: 0, 0
+  index: -1
+ZhuWeiba
+  rotate: false
+  xy: 783, 136
+  size: 156, 91
+  orig: 156, 91
+  offset: 0, 0
+  index: -1

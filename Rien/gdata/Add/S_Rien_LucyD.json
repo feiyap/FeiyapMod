@@ -1,0 +1,35 @@
+{
+    "S_Rien_LucyD": {
+        "_gdeSchema": "Skill",
+        "Category": "LucySkill",
+        "Particle": "Particle/impact",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "谨遵指令之意",
+        "Description": "",
+        "UseAp": 1,
+        "User": "LucyDraw",
+        "Image_0": "S_Rien_LucyD\\S_Rien_LucyD_Image_0.png",
+        "Image_1": "S_Rien_LucyD\\S_Rien_LucyD_Image_1.png",
+        "Image_2": "S_Rien_LucyD\\S_Rien_LucyD_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_LucyD"
+        ],
+        "Effect_Target": "SE_T_S_Rien_LucyD",
+        "LucyPartyDraw": "Rien"
+    }
+}

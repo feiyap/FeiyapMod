@@ -1,0 +1,99 @@
+Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Skill/S_Callisto_0_Name,Text,,해부,Anatomize,解剖,解剖,解剖
+Skill/S_Callisto_0_Description,Text,,이 스킬은 <color=purple>고통 피해</color>를 준다.,This skill deals <color=purple>Pain damage</color>.,このスキルは<color=purple>苦痛ダメージ</color>を与える。,这个技能造成<color=purple>痛苦伤害</color>。,這個技能造成<color=purple>痛苦傷害</color>。
+Skill/S_Callisto_1_Name,Text,,"오, 우리는 살과 피를 사랑한다","Oh, How We Love the Flesh and the Blood",ああ、我々は肉と血を愛している,我们深爱着血与肉,我們深愛著血與肉
+Skill/S_Callisto_1_Description,Text,,,,,,
+Skill/S_Callisto_2_Name,Text,,재료 수집-피에 젖은 오브제,Gather Ingredient - Blood-bathed Objet,材料採取-血に浴したオブジェ,材料获取-浴血之物,材料獲取-浴血之物
+Skill/S_Callisto_2_Description,Text,,"이 스킬은 <color=purple>고통 피해</color>를 준다.
+<sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color> 2중첩을 얻는다.","This skill deals <color=purple>Pain damage</color>.
+Gain 2 stacks of <sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color>.","このスキルは<color=purple>苦痛ダメージ</color>を与える。
+<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>を2スタック得る。","这个技能造成<color=purple>痛苦伤害</color>。
+获得 2 层<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>。","這個技能造成<color=purple>痛苦傷害</color>。
+獲得 2 層<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>。"
+Skill/S_Callisto_3_Name,Text,,"설치 미술 제3호 ""즉흥 흉곽""","Installation Art no. 3: Improvised Ribcage","装置芸術第3号「即興の肋骨」",装置艺术第3号“简易肋骨”,裝置藝術第3號「簡易肋骨」
+Skill/S_Callisto_3_Description,Text,,"이 스킬은 <color=purple>고통 피해</color>를 준다.
+<sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color> 2중첩을 얻는다.","This skill deals <color=purple>Pain damage</color>.
+Gain 2 stacks of <sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color>.","このスキルは<color=purple>苦痛ダメージ</color>を与える。
+<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>を2スタック得る。","这个技能造成<color=purple>痛苦伤害</color>。
+获得 2 层<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>。","這個技能造成<color=purple>痛苦傷害</color>。
+獲得 2 層<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>。"
+Skill/S_Callisto_4_Name,Text,,현장에서 재료를 거두고 다듬는 미학,The Aesthetics of Harvesting and Trimming the Ingredient On-site,現場で材料を採取し加工する美学,在现场获取并加工材料的美学,在現場獲取並加工材料的美學
+Skill/S_Callisto_4_Description,Text,,"이 스킬은 <color=purple>고통 피해</color>를 준다.
+<sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color> 3중첩을 얻는다.
+마나 1을 회복하고 스킬 1장을 뽑는다.","This skill deals <color=purple>Pain damage</color>.
+Gain 3 stacks of <sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color>.
+Gain 1 Mana and draw 1 skill.","このスキルは<color=purple>苦痛ダメージ</color>を与える。
+<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>を3スタック得る。
+マナを1回復し、スキルを1枚引く。","这个技能造成<color=purple>痛苦伤害</color>。
+获得 3 层<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>。
+获得 1 点法力值，抽取 1 个技能。","這個技能造成<color=purple>痛苦傷害</color>。
+獲得 3 層<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>。
+獲得 1 點法力值，抽取 1 個技能。"
+Skill/S_Callisto_5_Name,Text,,감각을 만족시키는 예술,Artwork Pleasing to the Senses,感覚を満たす芸術,令人满意的艺术,令人滿意的藝術
+Skill/S_Callisto_5_Description,Text,,대상이 고통 디버프를 보유하면 &a 체력을 초과 치유한다<color=#FF7A33>(치유력의 20%)</color>.,"If the target has a Pain debuff, overheal &a HP <color=#FF7A33>(20% of Healing Power)</color>.",対象が苦痛デバフを持つ場合、&a体力を超過回復する<color=#FF7A33>(治癒力の20%)</color>。,若目标持有痛苦减益，超额治疗 &a 体力值<color=#FF7A33>(治疗力的20%)</color>。,若目標持有痛苦減益，超額治療 &a 體力值<color=#FF7A33>(治療力的20%)</color>。
+Skill/S_Callisto_6_Name,Text,,좋은 재료는 좋은 육체에서 나온다,Fine Ingredients Come from Fine Flesh,良き材料は良き肉体から,优良的素材来自于优良的肉体,優良的素材來自於優良的肉體
+Skill/S_Callisto_6_Description,Text,,이 스킬의 비용은 자신이 보유한 모든 고통 디버프 중첩의 합만큼 감소한다.,This skill's cost is reduced by the sum of Pain debuff stacks on yourself.,このスキルのコストは、自身が持つすべての苦痛デバフのスタック合計だけ減少する。,这个技能的费用降低自身持有的所有痛苦减益层数之和。,這個技能的費用降低自身持有的所有痛苦減益層數之和。
+Skill/S_Callisto_7_Name,Text,,전시를 주최하는 이,Curating the Exhibition,展覧の主催者,展览的主办方,展覽的主辦方
+Skill/S_Callisto_7_Description,Text,,"자신이 고통 디버프를 보유하면 &a 체력을 추가로 치유한다<color=#FF7A33>(치유력의 25%)</color>.
+대상이 고통 디버프를 보유하면 &a 체력을 추가로 치유한다<color=#FF7A33>(치유력의 25%)</color>.","If you have a Pain debuff, heal an additional &a HP <color=#FF7A33>(25% of Healing Power)</color>.
+If the target has a Pain debuff, heal an additional &a HP <color=#FF7A33>(25% of Healing Power)</color>.","自身が苦痛デバフを持つ場合、追加で&a体力を回復する<color=#FF7A33>(治癒力の25%)</color>。
+対象が苦痛デバフを持つ場合、追加で&a体力を回復する<color=#FF7A33>(治癒力の25%)</color>。","若自身持有痛苦减益，额外治疗 &a 体力值<color=#FF7A33>(治疗力的25%)</color>。
+若目标持有痛苦减益，额外治疗 &a 体力值<color=#FF7A33>(治疗力的25%)</color>。","若自身持有痛苦減益，額外治療 &a 體力值<color=#FF7A33>(治療力的25%)</color>。
+若目標持有痛苦減益，額外治療 &a 體力值<color=#FF7A33>(治療力的25%)</color>。"
+Skill/S_Callisto_8_Name,Text,,작품을 훼손하지 마십시오.,Please. Vandalism is Prohibited.,展示品を壊さないでください,请勿破坏展品,請勿破壞展品
+Skill/S_Callisto_8_Description,Text,,,,,,
+Skill/S_Callisto_9_Name,Text,,인체를 중심으로 한 예술,Corpus-centric Art,人体を中心とした芸術,以人体为中心的艺术,以人體為中心的藝術
+Skill/S_Callisto_9_Description,Text,,,,,,
+Skill/S_Callisto_LucyD_Name,Text,,제자의 작품을 감상하게 해주게,Allow Me to Briefly Enjoy My Pupil's Exhibition,弟子の作品を鑑賞させてくれ,让我来欣赏一下徒弟的作品吧,讓我來欣賞一下徒弟的作品吧
+Skill/S_Callisto_LucyD_Description,Text,,,,,,
+Skill/S_Callisto_Rare_1_Name,Text,,티비아의 선율-해부된 것으로 해부되지 않은 것을 해부하다,Tibia's Melody - Anatomization of the Unanatomized by the Anatomized,ティビアの旋律-解剖されたもので未だ解剖されぬものを解剖する,提比娅的旋律-以被解剖之物解剖未被解剖之物,提比婭的旋律-以被解剖之物解剖未被解剖之物
+Skill/S_Callisto_Rare_1_Description,Text,,"모든 <sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color>를 소모한다.
+소모한 1개마다 모든 적에게 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color> 1중첩을 부여하고, 모든 아군을 &a 치유한다<color=#FF7A33>(치유력의 10%)</color>.","Consume all <sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color>.
+For each stack consumed, inflict 1 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on all enemies and heal all allies for &a HP <color=#FF7A33>(10% of Healing Power)</color>.","すべての<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>を消費する。
+1つ消費するたび、すべての敵に<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>を1スタック与え、すべての味方を&a回復する<color=#FF7A33>(治癒力の10%)</color>。","消耗所有<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>。
+每消耗 1 个<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>，对所有敌人施加 1 层<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，治疗所有队友 &a 体力值<color=#FF7A33>(治疗力的10%)</color>。","消耗所有<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>。
+每消耗 1 個<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>，對所有敵人施加 1 層<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，治療所有隊友 &a 體力值<color=#FF7A33>(治療力的10%)</color>。"
+Skill/S_Callisto_Rare_2_Name,Text,,나의 모든 신체 요소는 티비아에게 바쳤다,All of My Corpus has been Given to Tibia,私の身体要素はすべてティビアに与えた,我全部的身体要素已给予提比娅,我全部的身體要素已給予提比婭
+Skill/S_Callisto_Rare_2_Description,Text,,,,,,
+Skill/S_Callisto_Close_Name,Text,,"폐관-설치 미술 제1호 ""흩어진 살과 뼈는 객석이 되리""","Closing Time - Installation Art no. 1: Your Flesh and Bones as the Gallery's Seats","閉館-装置芸術第1号「散らばる肉と骨は観客席となる」",闭馆-装置艺术第1号“各位四散的肉与骨将化作观众席”,閉館-裝置藝術第1號「各位四散的肉與骨將化作觀眾席」
+Skill/S_Callisto_Close_Description,Text,,"턴 시작 시 이 스킬의 비용이 2 감소한다.
+임의의 조사관이 고통 디버프를 부여하면 이 스킬의 비용이 1 감소한다.
+모든 <sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color>를 소모한다.
+소모한 1중첩마다 이 스킬의 피해가 5% 증가한다.
+모든 아군에게 <sprite name=""Callisto_Melody""><color=#C9A227>인체로 연주하는 선율</color>을 부여한다.","At the start of the turn, this skill's cost is reduced by 2.
+Whenever an investigator inflicts a Pain debuff, this skill's cost is reduced by 1.
+Consume all <sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color>.
+For each stack consumed, this skill deals 5% more damage.
+All allies gain <sprite name=""Callisto_Melody""><color=#C9A227>Melody Played upon the Corpus</color>.","ターン開始時、このスキルのコストが2減少する。
+調査員が苦痛デバフを付与するたび、このスキルのコストが1減少する。
+すべての<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>を消費する。
+1スタック消費するごとに、このスキルのダメージが5%増加する。
+すべての味方は<sprite name=""Callisto_Melody""><color=#C9A227>人体で奏でる旋律</color>を得る。","回合开始时，这个技能的费用降低 2 点。
+任意调查员施加痛苦减益时，这个技能的费用降低 1 点。
+消耗所有<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>。
+每消耗 1 层<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>，这个技能的伤害增加 5%。
+使所有队友获得<sprite name=""Callisto_Melody""><color=#C9A227>以人体奏响的旋律</color>。","回合開始時，這個技能的費用降低 2 點。
+任意調查員施加痛苦減益時，這個技能的費用降低 1 點。
+消耗所有<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>。
+每消耗 1 層<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>，這個技能的傷害增加 5%。
+使所有隊友獲得<sprite name=""Callisto_Melody""><color=#C9A227>以人體奏響的旋律</color>。"
+Buff/B_Callisto_Material_Name,Text,,"<sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color>","<sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color>","<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>","<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>","<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>"
+Buff/B_Callisto_Material_Description,Text,,칼리스토의 재료. 일부 스킬이 이것을 소모한다.,Callisto's material. Some skills consume it.,カリストの素材。一部のスキルがこれを消費する。,卡利斯托的素材。部分技能会消耗它。,卡利斯托的素材。部分技能會消耗它。
+Buff/B_Callisto_Melody_Name,Text,,"<sprite name=""Callisto_Melody""><color=#C9A227>인체로 연주하는 선율</color>","<sprite name=""Callisto_Melody""><color=#C9A227>Melody Played upon the Corpus</color>","<sprite name=""Callisto_Melody""><color=#C9A227>人体で奏でる旋律</color>","<sprite name=""Callisto_Melody""><color=#C9A227>以人体奏响的旋律</color>","<sprite name=""Callisto_Melody""><color=#C9A227>以人體奏響的旋律</color>"
+Buff/B_Callisto_Melody_Description,Text,,"아무 유닛에게 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color>이 부여될 때, 이 버프의 보유자를 &a 초과 치유한다<color=#FF7A33>(&user 치유력의 20%)</color>.","Whenever any unit is inflicted with <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color>, overheal the holder of this buff for &a HP <color=#FF7A33>(20% of &user's Healing Power)</color>.","いずれかのユニットに<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>が付与されたとき、このバフの所持者を&a超過回復する<color=#FF7A33>(&userの治癒力の20%)</color>。","任意单位被施加<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>时，超额治疗这个增益的持有者 &a 体力值<color=#FF7A33>(&user治疗力的20%)</color>。","任意單位被施加<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>時，超額治療這個增益的持有者 &a 體力值<color=#FF7A33>(&user治療力的20%)</color>。"
+Buff/B_Callisto_Theater_Name,Text,,"<sprite name=""Callisto_Theater""><color=#8E44AD>인체 관극</color>","<sprite name=""Callisto_Theater""><color=#8E44AD>Corpus Theater</color>","<sprite name=""Callisto_Theater""><color=#8E44AD>人体観劇</color>","<sprite name=""Callisto_Theater""><color=#8E44AD>人体观剧</color>","<sprite name=""Callisto_Theater""><color=#8E44AD>人體觀劇</color>"
+Buff/B_Callisto_Theater_Description,Text,,"자신이 보유한 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color> 1중첩마다 이 디버프는 방어력 -10%를 얻는다. 공격받을 때마다 1중첩 감소한다.","For each stack of <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on the holder, this debuff gains -10% Defense. Lose 1 stack whenever attacked.","自身が持つ<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>1スタックごとに、このデバフは防御力-10%を得る。攻撃を受けるたびに1スタック減少する。","自身每持有 1 层<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，该减益获得“-10%防御力”。每次受到攻击时减少 1 层。","自身每持有 1 層<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，該減益獲得「-10%防禦力」。每次受到攻擊時減少 1 層。"
+Buff/B_Callisto_Artwork_Name,Text,,"<sprite name=""Callisto_Artwork""><color=#C0392B>작품명: 티비아</color>","<sprite name=""Callisto_Artwork""><color=#C0392B>Artwork: Tibia</color>","<sprite name=""Callisto_Artwork""><color=#C0392B>作品名：ティビア</color>","<sprite name=""Callisto_Artwork""><color=#C0392B>作品名：提比娅</color>","<sprite name=""Callisto_Artwork""><color=#C0392B>作品名：提比婭</color>"
+Buff/B_Callisto_Artwork_Description,Text,,"공격 스킬이 대상에게 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color>을 부여할 때, 2중첩을 추가로 부여한다.","When an attack skill inflicts <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on a target, inflict 2 additional stacks.","攻撃スキルが対象に<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>を付与するとき、追加で2スタック付与する。","攻击技能对目标施加<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>时，额外施加 2 层。","攻擊技能對目標施加<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>時，額外施加 2 層。"
+Buff/B_Callisto_Flesh_Name,Text,,"<sprite name=""Callisto_Flesh""><color=#E74C3C>생체 재료(골)</color>","<sprite name=""Callisto_Flesh""><color=#E74C3C>Corpus Ingredient (Bone)</color>","<sprite name=""Callisto_Flesh""><color=#E74C3C>生体材料（骨）</color>","<sprite name=""Callisto_Flesh""><color=#E74C3C>活体材料（骨）</color>","<sprite name=""Callisto_Flesh""><color=#E74C3C>活體材料（骨）</color>"
+Buff/B_Callisto_Flesh_Description,Text,,"피해를 받으면 &user가 공격자에게 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color> 1중첩을 부여한다.","When damaged, &user inflicts 1 stack of <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on the attacker.","ダメージを受けたとき、&userは攻撃者に<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>を1スタック付与する。","受到伤害时，&user对攻击者施加 1 层<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>。","受到傷害時，&user對攻擊者施加 1 層<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>。"
+Buff/B_Callisto_Wound_Name,Text,,"<sprite name=""Callisto_Wound""><color=#A93226>재료가 떨어지는 상처</color>","<sprite name=""Callisto_Wound""><color=#A93226>Ingredient-shedding Wound</color>","<sprite name=""Callisto_Wound""><color=#A93226>材料が剥がれ落ちる傷</color>","<sprite name=""Callisto_Wound""><color=#A93226>材料脱落的伤口</color>","<sprite name=""Callisto_Wound""><color=#A93226>材料脫落的傷口</color>"
+Buff/B_Callisto_Wound_Description,Text,,"임의의 조사관이 피해를 받으면 <sprite name=""Callisto_Material""><color=#C0392B>생체 재료</color> 1중첩을 소모하고, 대상을 &a 치유한다<color=#FF7A33>(치유력의 40%)</color>.","Whenever an investigator takes damage, consume 1 <sprite name=""Callisto_Material""><color=#C0392B>Corpus Ingredient</color> and heal the target for &a HP <color=#FF7A33>(40% of Healing Power)</color>.","調査員がダメージを受けるたび、<sprite name=""Callisto_Material""><color=#C0392B>生体材料</color>を1スタック消費し、対象を&a回復する<color=#FF7A33>(治癒力の40%)</color>。","任意调查员受到伤害时，消耗 1 层<sprite name=""Callisto_Material""><color=#C0392B>活体材料</color>，治疗目标 &a 体力值<color=#FF7A33>(治疗力的40%)</color>。","任意調查員受到傷害時，消耗 1 層<sprite name=""Callisto_Material""><color=#C0392B>活體材料</color>，治療目標 &a 體力值<color=#FF7A33>(治療力的40%)</color>。"
+Buff/B_Callisto_Critique_Name,Text,,"<sprite name=""Callisto_Critique""><color=#5D6D7E>거장의 비평</color>","<sprite name=""Callisto_Critique""><color=#5D6D7E>Master's Critique</color>","<sprite name=""Callisto_Critique""><color=#5D6D7E>巨匠の批評</color>","<sprite name=""Callisto_Critique""><color=#5D6D7E>大师的批评</color>","<sprite name=""Callisto_Critique""><color=#5D6D7E>大師的批評</color>"
+Buff/B_Callisto_Critique_Description,Text,,디버프를 부여할 때 체력 4를 회복하고 스킬 1장을 뽑는다(최대 4회).,"When inflicting a debuff, restore 4 HP and draw 1 skill (up to 4 times).",デバフを付与したとき、体力を4回復しスキルを1枚引く（最大4回）。,施加减益效果时，恢复 4 点体力，抽取 1 个技能（最多触发 4 次）。,施加減益效果時，恢復 4 點體力，抽取 1 個技能（最多觸發 4 次）。
+Buff/B_Callisto_Transcend_Name,Text,,"<sprite name=""Callisto_Transcend""><color=#1ABC9C>인체를 초월하다</color>","<sprite name=""Callisto_Transcend""><color=#1ABC9C>Transcend the Corpus</color>","<sprite name=""Callisto_Transcend""><color=#1ABC9C>人体を超越する</color>","<sprite name=""Callisto_Transcend""><color=#1ABC9C>超越人体</color>","<sprite name=""Callisto_Transcend""><color=#1ABC9C>超越人體</color>"
+Buff/B_Callisto_Transcend_Description,Text,,"모든 치유량이 &a 고정 증가한다<color=#FF7A33>(자신의 최대 체력의 10%)</color>. 턴 치유 버프는 증가하지 않는다. 받는 <color=purple>고통 피해</color> -50%. 턴 종료 시 자신의 방해 디버프를 해제한다.","All healing is increased by a flat &a <color=#FF7A33>(10% of your max HP)</color>. Turn-based healing buffs are not increased. <color=purple>Pain damage</color> taken -50%. At the end of the turn, remove your own Interference debuffs.","すべての回復量が&a固定で増加する<color=#FF7A33>(自身の最大体力の10%)</color>。ターン回復バフは増加しない。受ける<color=purple>苦痛ダメージ</color>-50%。ターン終了時、自身の妨害デバフを解除する。","所有治疗量固定增加 &a 点<color=#FF7A33>(自身最大体力值的10%)</color>。回合治疗增益不增加。受到的<color=purple>痛苦伤害</color> -50%。回合结束时，解除自身的干扰减益。","所有治療量固定增加 &a 點<color=#FF7A33>(自身最大體力值的10%)</color>。回合治療增益不增加。受到的<color=purple>痛苦傷害</color> -50%。回合結束時，解除自身的干擾減益。"
+Buff/B_Callisto_PainWatch_Name,Text,,고통 관찰,Pain Watch,苦痛の観察,痛苦观察,痛苦觀察
+Buff/B_Callisto_PainWatch_Description,Text,,,,,,
+Buff/B_Callisto_HurtWatch_Name,Text,,부상 관찰,Injury Watch,負傷の観察,受伤观察,受傷觀察
+Buff/B_Callisto_HurtWatch_Description,Text,,,,,,

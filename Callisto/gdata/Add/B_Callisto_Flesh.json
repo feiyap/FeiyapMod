@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Flesh": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Flesh",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Flesh\"><color=#E74C3C>活体材料（骨）</color>",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "受到伤害时，&user对攻击者施加 1 层<sprite name=\"FeiyapLib_Bleed\"><color=#E23B3B>流血</color>。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Flesh\\B_Callisto_Flesh_Icon.png"
+    }
+}

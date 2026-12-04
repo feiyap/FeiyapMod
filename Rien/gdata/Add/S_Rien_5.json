@@ -1,0 +1,35 @@
+{
+    "S_Rien_5": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/SilverStein/SilverStein_new_3",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": true,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "瞄准一点，使其内部震荡",
+        "Description": "释放时，生成一张「将冻结之血缠绕三百三十次」，附带放逐、2回合后弃牌。",
+        "UseAp": 0,
+        "User": "Rien",
+        "Image_0": "S_Rien_5\\S_Rien_5_Image_0.png",
+        "Image_1": "S_Rien_5\\S_Rien_5_Image_1.png",
+        "Image_2": "S_Rien_5\\S_Rien_5_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_5"
+        ],
+        "PlusSkillView": "S_Rien_5_Frozen",
+        "Effect_Target": "SE_T_S_Rien_5"
+    }
+}

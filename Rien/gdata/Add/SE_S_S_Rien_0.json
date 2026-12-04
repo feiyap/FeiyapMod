@@ -1,0 +1,11 @@
+{
+    "SE_S_S_Rien_0": {
+        "_gdeSchema": "SkillEffect",
+        "Buffs": [
+            "B_Rien_Fatigue"
+        ],
+        "BuffPlusTagPer": [
+            0
+        ]
+    }
+}

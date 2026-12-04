@@ -87,8 +87,31 @@ namespace Matthias
             {
                 return;
             }
+            bool alreadyHigher = MatthiasUtil.Stage(this.BChar) > this.NextStage;
             MatthiasUtil.ConsumeAll(this.BChar, ModItemKeys.Buff_B_Matthias_Tattoo);
-            MatthiasUtil.EnterStage(this.BChar, this.NextStage, this.GrantExecution, this.MySkill);
+            MatthiasUtil.EnterStage(this.BChar, this.NextStage, this.GrantExecution, this.MySkill, false);
+            if (alreadyHigher && BattleSystem.instance != null)
+            {
+                BattleSystem.DelayInput(this.RemoveLowerStage());
+            }
+        }
+
+        /// <summary>
+        /// 已经在更高阶段时，技能效果仍会加上较低的剑状态，粒子结束后把它拿掉。
+        /// </summary>
+        private IEnumerator RemoveLowerStage()
+        {
+            yield return null;
+            while (BattleSystem.instance != null && (BattleSystem.instance.Particles.Count != 0 || GameObject.FindGameObjectsWithTag("EffectView").Length != 0))
+            {
+                yield return new WaitForSeconds(0.05f);
+            }
+            if (this.BChar == null || MatthiasUtil.Stage(this.BChar) <= this.NextStage)
+            {
+                yield break;
+            }
+            string key = this.NextStage == 1 ? ModItemKeys.Buff_B_Matthias_Stage1 : this.NextStage == 2 ? ModItemKeys.Buff_B_Matthias_Stage2 : ModItemKeys.Buff_B_Matthias_Laevateinn;
+            MatthiasUtil.ConsumeAll(this.BChar, key);
         }
     }
 
@@ -292,49 +315,20 @@ namespace Matthias
     }
 
     /// <summary>
-    /// 看来都不用打开账簿了：已受伤的友军获得攻击力提升，自己获得 2 层纹身。
+    /// 看来都不用打开账簿了：全体队友的为了家人、以及自身纹身，都由技能效果赋予。
     /// </summary>
-    public class S_Matthias_6 : Skill_Extended
-    {
-        public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
-        {
-            base.SkillUseSingle(SkillD, Targets);
-            if (this.BChar == null || this.BChar.MyTeam == null || this.BChar.MyTeam.AliveChars == null)
-            {
-                return;
-            }
-            foreach (BattleChar ally in this.BChar.MyTeam.AliveChars)
-            {
-                if (ally == null || ally.IsDead || ally.HP >= ally.GetStat.maxhp)
-                {
-                    continue;
-                }
-                ally.BuffAdd(ModItemKeys.Buff_B_Matthias_Family, this.BChar, false, 0, false, -1, false);
-            }
-            MatthiasUtil.AddStacks(this.BChar, this.BChar, ModItemKeys.Buff_B_Matthias_Tattoo, 2, 0);
-        }
-    }
+    public class S_Matthias_6 : Skill_Extended { }
 
     public class S_Matthias_7 : Skill_Extended { }
 
     /// <summary>
-    /// 仇怨纹身最大输出：耗尽纹身，直接进入莱瓦汀，并给自己 5 层必中烧伤。
+    /// 仇怨纹身最大输出：耗尽纹身。莱瓦汀和必中烧伤由技能效果赋予。
     /// </summary>
     public class S_Matthias_Rare_0 : MatthiasDiscountSkill
     {
         protected override int BaseCost { get { return 4; } }
         protected override int NextStage { get { return 3; } }
         protected override bool GrantExecution { get { return true; } }
-
-        public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
-        {
-            base.SkillUseSingle(SkillD, Targets);
-            if (this.BChar == null)
-            {
-                return;
-            }
-            MatthiasUtil.AddStacks(this.BChar, this.BChar, FeiyapLib.ModItemKeys.Buff_B_FeiyapLib_Burn, 5, 20);
-        }
     }
 
     public class S_Matthias_Rare_1 : Skill_Extended { }

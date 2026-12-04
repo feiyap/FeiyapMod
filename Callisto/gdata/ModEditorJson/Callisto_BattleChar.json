@@ -1,0 +1,23 @@
+{
+    "myKey": "Callisto",
+    "myField": "BattleChar",
+    "myValues": {
+        "path": "Callisto\\CallistoBattleChar.png",
+        "offsetMax": {
+            "x": 738.4987,
+            "y": 355.015
+        },
+        "offsetMin": {
+            "x": -737.701355,
+            "y": -1530.38513
+        },
+        "pivot": {
+            "x": 0.499729931,
+            "y": 0.8117031
+        }
+    },
+    "MyChangeType": "BattleChar",
+    "myKeys": [
+        ""
+    ]
+}

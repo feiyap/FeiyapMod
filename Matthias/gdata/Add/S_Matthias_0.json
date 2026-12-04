@@ -15,7 +15,7 @@
         "Except": false,
         "NoBasicSkill": false,
         "Basic": false,
-        "Track": true,
+        "Track": false,
         "Fatal": false,
         "EnemyPreview": false,
         "UnknownTarget": false,

@@ -1,0 +1,20 @@
+{
+    "id": "Rien",
+    "Uploader": "Feiyap",
+    "Visibility": "Public",
+    "Title": "【CN/EN/JP/KR】食指护父 里恩",
+    "Author": "绯夜氏",
+    "Version": "v1.2",
+    "Cover": "RienCover.png",
+    "Description": "伤口上……一定要好好贴上创口贴，才不会留疤。\n\n—— 里恩",
+    "TagList": [
+        "Characters"
+    ],
+    "Dependencies": [
+        "FeiyapLib"
+    ],
+    "DefaultAssetBundlePath": "rien_skillfx.asset",
+    "OnlyUploadFiles": true,
+    "ChangeNote": "2026/11/29\n修复 - 修复了送礼卡死的BUG。",
+    "WorkShopId": "3838492431"
+}

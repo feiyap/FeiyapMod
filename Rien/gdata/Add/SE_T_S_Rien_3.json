@@ -1,0 +1,14 @@
+{
+    "SE_T_S_Rien_3": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 145,
+        "CRI": 8,
+        "Buffs": [
+            
+        ],
+        "BuffPlusTagPer": [
+            
+        ]
+    }
+}

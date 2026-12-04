@@ -1,0 +1,34 @@
+{
+    "S_Rien_Rare_2": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Assets/Roland/Skill/S_Roland_7/SP_Roland_7.prefab",
+        "Rare": true,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": false,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": true,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": true,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "Furioso-Replica",
+        "Description": "若本技能被<sprite name=\"Rien_Mark\"><color=#42DBFF>指令的印记</color>标记，则使本技能造成的伤害+20%。\n释放后，根据<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>的层数，重复释放该技能。\n那之后，清空<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>的层数。",
+        "UseAp": 3,
+        "User": "Rien",
+        "Image_0": "S_Rien_Rare_2\\S_Rien_Rare_2_Image_0.png",
+        "Image_1": "S_Rien_Rare_2\\S_Rien_Rare_2_Image_1.png",
+        "Image_2": "S_Rien_Rare_2\\S_Rien_Rare_2_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_Rare_2"
+        ],
+        "Effect_Target": "SE_T_S_Rien_Rare_2"
+    }
+}

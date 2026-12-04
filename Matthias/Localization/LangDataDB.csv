@@ -1,12 +1,12 @@
 ﻿Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
-Buff/B_Matthias_Anger_Description,Text,,약한 도발.,Weak Taunt.,弱挑発。,弱嘲讽。,弱嘲諷。
-Buff/B_Matthias_Anger_Name,Text,,<color=#E67E22>분노</color>,<color=#E67E22>Enraged</color>,<color=#E67E22>怒り</color>,<color=#E67E22>发怒</color>,<color=#E67E22>發怒</color>
-Buff/B_Matthias_Family_Description,Text,,,,,,
+Buff/B_Matthias_Family_Description,Text,,공격받으면 마티아스의 복수의 장부를 발동합니다.,"When attacked, trigger Matthias's Book of Vengeance.",攻撃を受けたとき、マティアスの復讐の帳簿を発動する。,受到攻击时，触发马蒂亚斯的复仇账簿。,受到攻擊時，觸發馬蒂亞斯的復仇帳簿。
 Buff/B_Matthias_Family_Name,Text,,<color=#27AE60>가족을 위하여</color>,<color=#27AE60>For the Family</color>,<color=#27AE60>家族のために</color>,<color=#27AE60>为了家人</color>,<color=#27AE60>為了家人</color>
+Buff/B_Matthias_Guard_Description,Text,,다음으로 받는 피해를 부여자가 대신 받습니다. 발동하면 해제됩니다.,"The next time you take damage, the applier takes it instead. Removed when triggered.",次にダメージを受けたとき、付与者が代わりに受ける。発動すると解除される。,下一次受到伤害时，由施加者代为承受。触发时解除。,下一次受到傷害時，由施加者代為承受。觸發時解除。
+Buff/B_Matthias_Guard_Name,Text,,<color=#5DADE2>엄호 방어</color>,<color=#5DADE2>Covering Guard</color>,<color=#5DADE2>援護防御</color>,<color=#5DADE2>援护防御</color>,<color=#5DADE2>援護防禦</color>
 Buff/B_Matthias_Fragile_Description,Text,,,,,,
 Buff/B_Matthias_Fragile_Name,Text,,<color=#9B59B6>취약</color>,<color=#9B59B6>Fragile</color>,<color=#9B59B6>脆弱</color>,<color=#9B59B6>易损</color>,<color=#9B59B6>易損</color>
 Buff/B_Matthias_Guts_Description,Text,,받는 피해가 1이 됩니다.,Damage taken is reduced to 1.,受けるダメージが1になる。,受到的伤害降低为 1 点。,受到的傷害降低為 1 點。
-Buff/B_Matthias_Guts_Name,Text,,"<sprite name=""Matthias_Guts""><color=#F4D03F>비범한 투지</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>Superhuman Guts</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>人並み外れた気迫</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>过人的毅力</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>過人的毅力</color>"
+Buff/B_Matthias_Guts_Name,Text,,"<sprite name=""Matthias_Guts""><color=#F4D03F>비범한 투지</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>Ridiculous Grit</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>人並み外れた気迫</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>过人的毅力</color>","<sprite name=""Matthias_Guts""><color=#F4D03F>過人的毅力</color>"
 Buff/B_Matthias_Laevateinn_Description,Text,,"검의 상태에 따라 특정 스킬을 사용할 수 있습니다.
 턴 시작 시, 자신과 모든 적에게 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color> 3중첩을 부여합니다.","Certain skills can be used depending on the sword's state.
 At the start of the turn, apply 3 stacks of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> to yourself and all enemies.","剣の状態に応じて特定のスキルを使用できる。
@@ -16,42 +16,42 @@ At the start of the turn, apply 3 stacks of <sprite name=""FeiyapLib_Burn""><col
 Buff/B_Matthias_Laevateinn_Name,Text,,"<sprite name=""Matthias_Laevateinn""><color=#F1C40F>레바테인</color>","<sprite name=""Matthias_Laevateinn""><color=#F1C40F>Laevateinn</color>","<sprite name=""Matthias_Laevateinn""><color=#F1C40F>レーヴァテイン</color>","<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>","<sprite name=""Matthias_Laevateinn""><color=#F1C40F>萊瓦汀</color>"
 Buff/B_Matthias_Ledger_Description,Text,,"받는 <color=purple>고통 피해</color>가 30% 감소합니다.
 공격받으면, 그 공격자가 아직 기록되지 않았으면 기록합니다. 이미 기록되어 있으면 현재 단계의 반칙을 그 공격자에게 사용하고 기록을 제거합니다.","<color=purple>Pain damage</color> taken is reduced by 30%.
-When attacked, if that attacker has not been recorded, record them. If they have already been recorded, cast the current stage's Foul on them and remove the record.","受ける<color=purple>苦痛ダメージ</color>が30%減少する。
+When attacked, if that attacker has not been recorded, record them. If they have already been recorded, cast the current stage's Rule Violation on them and remove the record.","受ける<color=purple>苦痛ダメージ</color>が30%減少する。
 攻撃を受けたとき、その攻撃者がまだ記録されていなければ記録する。すでに記録されていれば、現在の段階の反則をその攻撃者に放ち、記録を消す。","受到的<color=purple>痛苦伤害</color>降低 30%。
 受到攻击时，若该攻击者尚未被记录，则记录该攻击者。若已被记录，则对其释放当前阶段的犯规，并移除记录。","受到的<color=purple>痛苦傷害</color>降低 30%。
 受到攻擊時，若該攻擊者尚未被記錄，則記錄該攻擊者。若已被記錄，則對其釋放當前階段的犯規，並移除記錄。"
-Buff/B_Matthias_Ledger_Name,Text,,"<sprite name=""Matthias_Ledger""><color=#C0392B>복수의 장부</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>Vengeance Ledger</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>复仇账簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復仇帳簿</color>"
-Buff/B_Matthias_Seal_Description,Text,,"턴 시작 시, 손에 「포장을 열어 볼까!」가 없으면 하나를 생성합니다.","At the start of the turn, if ""I'm Unwrapping It!"" is not in hand, create one.",ターン開始時、手札に「包装を開けるぞ！」がなければ1つ生成する。,回合开始时，若手中没有「我要打开包装咯！」，则生成一个。,回合開始時，若手中沒有「我要打開包裝咯！」，則生成一個。
+Buff/B_Matthias_Ledger_Name,Text,,"<sprite name=""Matthias_Ledger""><color=#C0392B>복수의 장부</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>The Book of Vengeance</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>复仇账簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復仇帳簿</color>"
+Buff/B_Matthias_Seal_Description,Text,,"턴 시작 시, 손에 「포장을 열어 볼까!」가 없으면 하나를 생성합니다.","At the start of the turn, if ""Gonna Unbox a Layer of Packaging!"" is not in hand, create one.",ターン開始時、手札に「包装を開けるぞ！」がなければ1つ生成する。,回合开始时，若手中没有「我要打开包装咯！」，则生成一个。,回合開始時，若手中沒有「我要打開包裝咯！」，則生成一個。
 Buff/B_Matthias_Seal_Name,Text,,"<sprite name=""Matthias_Seal""><color=#95A5A6>봉인의 검</color>","<sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color>","<sprite name=""Matthias_Seal""><color=#95A5A6>封印の剣</color>","<sprite name=""Matthias_Seal""><color=#95A5A6>封印之剑</color>","<sprite name=""Matthias_Seal""><color=#95A5A6>封印之劍</color>"
 Buff/B_Matthias_Stage1_Description,Text,,"검의 상태에 따라 특정 스킬을 사용할 수 있습니다.
 턴 시작 시, 손에 「두 번째 포장지까지 뜯어야 하나.」가 없으면 하나를 생성합니다.","Certain skills can be used depending on the sword's state.
-At the start of the turn, if ""Even the Second Layer."" is not in hand, create one.","剣の状態に応じて特定のスキルを使用できる。
+At the start of the turn, if ""Looks Like I Gotta Unbox the Second Layer, too."" is not in hand, create one.","剣の状態に応じて特定のスキルを使用できる。
 ターン開始時、手札に「二枚目の包装紙まで剥がすのか。」がなければ1つ生成する。","根据剑的状态可以使用特定技能。
 回合开始时，若手中没有「连第二层包装纸也得拆开吗。」，则生成一个。","根據劍的狀態可以使用特定技能。
 回合開始時，若手中沒有「連第二層包裝紙也得拆開嗎。」，則生成一個。"
-Buff/B_Matthias_Stage1_Name,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>"
+Buff/B_Matthias_Stage1_Name,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>First Seal Removed</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>","<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>"
 Buff/B_Matthias_Stage2_Description,Text,,"검의 상태에 따라 특정 스킬을 사용할 수 있습니다.
 턴 시작 시, 손에 「이 정도까지 해방시킨 건 오래간만이군!」이 없으면 하나를 생성합니다.","Certain skills can be used depending on the sword's state.
-At the start of the turn, if ""Haven't Let It Loose This Far in Ages!"" is not in hand, create one.","剣の状態に応じて特定のスキルを使用できる。
+At the start of the turn, if ""Laevateinn - Been a While Since I Had to Unbox the Whole Thing!"" is not in hand, create one.","剣の状態に応じて特定のスキルを使用できる。
 ターン開始時、手札に「ここまで解放したのは久しぶりだ！」がなければ1つ生成する。","根据剑的状态可以使用特定技能。
 回合开始时，若手中没有「好久没让它解放到这个程度了！」，则生成一个。","根據劍的狀態可以使用特定技能。
 回合開始時，若手中沒有「好久沒讓它解放到這個程度了！」，則生成一個。"
-Buff/B_Matthias_Stage2_Name,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>"
+Buff/B_Matthias_Stage2_Name,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>Second Seal Removed</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>"
 Buff/B_Matthias_Tattoo_Description,Text,,,,,,
-Buff/B_Matthias_Tattoo_Name,Text,,"<sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>"
+Buff/B_Matthias_Tattoo_Name,Text,,"<sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>","<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>"
 Buff/B_Matthias_Watch_Description,Text,,"피해를 주면 중첩이 1 오르고, 피해를 받으면 중첩이 1 내립니다.","Gain 1 stack when dealing damage, and lose 1 stack when taking damage.",ダメージを与えると1ストック増え、ダメージを受けると1ストック減る。,造成伤害时提升 1 层，受到伤害时降低 1 层。,造成傷害時提升 1 層，受到傷害時降低 1 層。
-Buff/B_Matthias_Watch_Name,Text,,"<sprite name=""Matthias_Watch""><color=#F39C12>똑똑히 봐, 딸아!</color>","<sprite name=""Matthias_Watch""><color=#F39C12>Watch Closely, My Girl!</color>","<sprite name=""Matthias_Watch""><color=#F39C12>よく見とけ、娘よ！</color>","<sprite name=""Matthias_Watch""><color=#F39C12>仔细看好，闺女！</color>","<sprite name=""Matthias_Watch""><color=#F39C12>仔細看好，閨女！</color>"
+Buff/B_Matthias_Watch_Name,Text,,"<sprite name=""Matthias_Watch""><color=#F39C12>똑똑히 봐, 딸아!</color>","<sprite name=""Matthias_Watch""><color=#F39C12>Check This Out, Kiddo!</color>","<sprite name=""Matthias_Watch""><color=#F39C12>よく見とけ、娘よ！</color>","<sprite name=""Matthias_Watch""><color=#F39C12>仔细看好，闺女！</color>","<sprite name=""Matthias_Watch""><color=#F39C12>仔細看好，閨女！</color>"
 Character/Matthias_CampSelectWord,Text,,딸아. 마음에 안 드는 일이 있으면 언제든 말해라. 어떤 수단이든…… 반드시 그대로 갚아 주마.,"My girl. If anything's rubbing you the wrong way, tell me anytime. No matter the means... I'll pay every bit of it back.",娘よ。気に入らないことがあれば、いつでも言え。どんな手段でも……必ずそっくり返してやる。,闺女啊。要是有什么让你不顺心的，随时告诉我。不管用什么方式……我一定会替你如数奉还。,閨女啊。要是有什麼讓你不順心的，隨時告訴我。不管用什麼方式……我一定會替你如數奉還。
 Character/Matthias_Name,Text,,마티아스,Matthias,マティアス,马蒂亚斯,馬蒂亞斯
 Character/Matthias_PassiveDes,Text,,"전투 시작 시, <sprite name=""Matthias_Ledger""><color=#C0392B>복수의 장부</color>와 <sprite name=""Matthias_Seal""><color=#95A5A6>봉인의 검</color>을 얻습니다.
 
 <sprite name=""Matthias_Ledger""><color=#C0392B>복수의 장부</color>: 받는 <color=purple>고통 피해</color>가 30% 감소합니다. 공격받으면, 대상의 이름이 복수의 장부에 없으면 그 이름을 기록합니다. 이미 있으면 대상에게 「반칙」을 사용하고, 장부에서 그 이름을 제거합니다.
 
-<sprite name=""Matthias_Seal""><color=#95A5A6>봉인의 검</color>: 턴 시작 시, 손에 「포장을 열어 볼까!」가 없으면 하나를 생성합니다.","At the start of battle, gain <sprite name=""Matthias_Ledger""><color=#C0392B>Vengeance Ledger</color> and <sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color>.
+<sprite name=""Matthias_Seal""><color=#95A5A6>봉인의 검</color>: 턴 시작 시, 손에 「포장을 열어 볼까!」가 없으면 하나를 생성합니다.","At the start of battle, gain <sprite name=""Matthias_Ledger""><color=#C0392B>The Book of Vengeance</color> and <sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color>.
 
-<sprite name=""Matthias_Ledger""><color=#C0392B>Vengeance Ledger</color>: <color=purple>Pain damage</color> taken is reduced by 30%. When attacked, if the target has no name in the Vengeance Ledger, record their name in the Vengeance Ledger. If the target's name is already in the Vengeance Ledger, cast ""Foul"" on them and remove their name from the Vengeance Ledger.
+<sprite name=""Matthias_Ledger""><color=#C0392B>The Book of Vengeance</color>: <color=purple>Pain damage</color> taken is reduced by 30%. When attacked, if the target has no name in The Book of Vengeance, record their name in The Book of Vengeance. If the target's name is already in The Book of Vengeance, cast ""Rule Violation"" on them and remove their name from The Book of Vengeance.
 
-<sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color>: At the start of the turn, if ""I'm Unwrapping It!"" is not in hand, create one.","戦闘開始時、<sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>と<sprite name=""Matthias_Seal""><color=#95A5A6>封印の剣</color>を得る。
+<sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color>: At the start of the turn, if ""Gonna Unbox a Layer of Packaging!"" is not in hand, create one.","戦闘開始時、<sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>と<sprite name=""Matthias_Seal""><color=#95A5A6>封印の剣</color>を得る。
 
 <sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>：受ける<color=purple>苦痛ダメージ</color>が30%減少する。攻撃を受けたとき、対象の名が復讐の帳簿になければその名を記録する。すでに名があれば対象に「反則」を放ち、帳簿からその名を消す。
 
@@ -64,21 +64,21 @@ Character/Matthias_PassiveDes,Text,,"전투 시작 시, <sprite name=""Matthias_
 <sprite name=""Matthias_Ledger""><color=#C0392B>復仇帳簿</color>：受到的<color=purple>痛苦傷害</color>降低 30%。受到攻擊時，若目標在「復仇帳簿」中沒有名字，則在「復仇帳簿」中記錄目標的名字。若目標在「復仇帳簿」中有名字，則對其釋放「犯規」，並移除目標在「復仇帳簿」中的名字。
 
 <sprite name=""Matthias_Seal""><color=#95A5A6>封印之劍</color>：回合開始時，若手中沒有「我要打開包裝咯！」，則生成一個。"
-Character/Matthias_PassiveName,Text,,"<sprite name=""Matthias_Ledger""><color=#C0392B>복수의 장부</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>Vengeance Ledger</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>复仇账簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復仇帳簿</color>"
+Character/Matthias_PassiveName,Text,,"<sprite name=""Matthias_Ledger""><color=#C0392B>복수의 장부</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>The Book of Vengeance</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復讐の帳簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>复仇账簿</color>","<sprite name=""Matthias_Ledger""><color=#C0392B>復仇帳簿</color>"
 Character/Matthias_SelectInfo,Text,,"거미둥지의 중지 부형. 한때 중지의 장남이었으며, 유물 「레바테인」을 지녔지만 이 검을 제대로 다루지 못한다.
-다른 중지 식구들과 폐허를 탐험하다 한 동굴에서 「레바테인」을 발견했다. 전설의 검 앞에서 마티아스는 타오르는 욕망과 질투를 억누르지 못하고, 큰형과 큰누나를 죽인 뒤 검을 빼앗았다. 흔적은 충분히 감췄지만, 중지의 다른 식구들은 여전히 그가 충의를 배신했다고 의심해 거미둥지로 떨어뜨렸다.","Matthias, a Capo of the Middle from the Spider's Nest, was once the eldest brother of the Middle. He holds the relic ""Laevateinn"", but cannot wield the sword well.
-He once explored the ruins with the other members of the Middle, and found ""Laevateinn"" in a cave. Faced with the legendary sword, Matthias could not suppress the burning desire and jealousy in his heart. He killed the Big Brother and Big Sister and took the sword. Though he covered his tracks, the other members of the Middle still suspected him of betraying their loyalty, and cast him into the Spider's Nest.","蜘蛛の巣の中指の親分。かつては中指の長兄であり、遺物「レーヴァテイン」を持つが、この剣をうまく使いこなせない。
+다른 중지 식구들과 폐허를 탐험하다 한 동굴에서 「레바테인」을 발견했다. 전설의 검 앞에서 마티아스는 타오르는 욕망과 질투를 억누르지 못하고, 큰형과 큰누나를 죽인 뒤 검을 빼앗았다. 흔적은 충분히 감췄지만, 중지의 다른 식구들은 여전히 그가 충의를 배신했다고 의심해 거미둥지로 떨어뜨렸다.","The Middle Nursefather Matthias was once a Great Brother of the Middle. He holds the Relic Laevateinn, but cannot wield it to its fullest.
+A trio of siblings journeyed into the Ruins and found a sword in a sweltering cavern—hardly a sword, more a hunk of white-hot metal. The eldest claimed it. Desire and envy drove Matthias to kill his brother and sister and take the sword. He left no evidence, but the others still doubted him, and cast him into this hell.","蜘蛛の巣の中指の親分。かつては中指の長兄であり、遺物「レーヴァテイン」を持つが、この剣をうまく使いこなせない。
 かつて他の中指の者たちと廃墟を探索し、ある洞窟で「レーヴァテイン」を見つけた。伝説の剣を前にしたマティアスは、胸に燃える欲望と嫉妬を抑えきれず、兄貴と姉貴を殺して剣を奪った。十分に偽装したつもりだったが、中指の他の者たちはなおも忠義を裏切ったと疑い、彼を蜘蛛の巣へ落とした。","蜘蛛巢的中指父辈，曾为中指的长兄，持有遗物“莱瓦汀”，但不能很好的驾驭这把剑。
 曾经与其他中指成员一同前往废墟探索，在一处洞窟里发现了“莱瓦汀”。面对传说之剑的马蒂亚斯压抑不住心中燃烧的欲望与嫉妒，杀死了大哥大姐夺走了那把剑。虽然做足了伪装，但中指的其他成员仍怀疑他背叛了忠义，将他坠入蜘蛛巢。","蜘蛛巢的中指父輩，曾為中指的長兄，持有遺物「萊瓦汀」，但不能很好地駕馭這把劍。
 曾經與其他中指成員一同前往廢墟探索，在一處洞窟裡發現了「萊瓦汀」。面對傳說之劍的馬蒂亞斯壓抑不住心中燃燒的慾望與嫉妒，殺死了大哥大姐奪走了那把劍。雖然做足了偽裝，但中指的其他成員仍懷疑他背叛了忠義，將他墜入蜘蛛巢。"
 Character/Matthias_Text_Battle_AllyND_0,Text,,지켜야 할 사람 앞에서 쓰러져도 된다고 누가 허락했지?,Who said you could fall in front of the ones you're meant to protect?,守るべき者の前で倒れる許可を、誰が出した？,谁准你倒在需要保护的人面前？,誰准你倒在需要保護的人面前？
-Character/Matthias_Text_Battle_Cri_0,Text,,이제! 놀기! 지겹다!,I've! Had! Enough!,もう！遊びは！飽きた！,已经！玩！腻了！,已經！玩！膩了！
-Character/Matthias_Text_Battle_Cri_1,Text,,이리 와!,Get over here!,こっちへ来い！,给我过来！,給我過來！
+Character/Matthias_Text_Battle_Cri_0,Text,,이제! 놀기! 지겹다!,These toys... ain't fun... no more!,もう！遊びは！飽きた！,已经！玩！腻了！,已經！玩！膩了！
+Character/Matthias_Text_Battle_Cri_1,Text,,이리 와!,C'mere!,こっちへ来い！,给我过来！,給我過來！
 Character/Matthias_Text_Battle_Healed_0,Text,,됐다. 아직 설 수 있다.,That's enough. I can still stand.,もういい。まだ立っていられる。,行了。还能站。,行了。還能站。
 Character/Matthias_Text_Battle_Idle_0,Text,,장부는 아직 안 끝났다. 내 뒤에 서라.,The ledger isn't settled. Get behind me.,帳簿はまだ終わってない。俺の後ろにいろ。,账还没算完。站到我后面。,帳還沒算完。站到我後面。
-Character/Matthias_Text_Battle_Kill_0,Text,,정중앙이다!,Bullseye!,ど真ん中だ！,正中靶心啊！,正中靶心啊！
+Character/Matthias_Text_Battle_Kill_0,Text,,정중앙이다!,Hah! Bullseye!,ど真ん中だ！,正中靶心啊！,正中靶心啊！
 Character/Matthias_Text_Battle_ND_0,Text,,네 이……!,You...!,貴様……！,你这……！,你這……！
-Character/Matthias_Text_Battle_Start_0,Text,,하아…… 장부를 열 필요는 없겠군.,Hah... Looks like there's no need to open the ledger.,はあ……帳簿を開くまでもなさそうだ。,哈啊……看来没有打开账簿的必要了。,哈啊……看來沒有打開帳簿的必要了。
+Character/Matthias_Text_Battle_Start_0,Text,,하아…… 장부를 열 필요는 없겠군.,*sigh* ...Not even gonna write that down. That's a summary execution!,はあ……帳簿を開くまでもなさそうだ。,哈啊……看来没有打开账簿的必要了。,哈啊……看來沒有打開帳簿的必要了。
 Character/Matthias_Text_Field_GetItem_0,Text,,일단 챙겨 둬. 돌아가서 정산하지.,Pocket it for now. We'll settle up when we get back.,先にしまっておけ。帰ってから精算する。,先收好。回去再算。,先收好。回去再算。
 Character/Matthias_Text_Field_Idle_0,Text,,검은 아직 봉인되어 있다. 사람이 먼저다.,The sword's still sealed. People first.,剣はまだ封じてある。人を先に通す。,剑还封着。人先走。,劍還封著。人先走。
 Character/Matthias_Text_MasterTarget,Text,,……내 검은…… 네게 넘기지 않는다…… 절대……,...My sword... I won't let you take it... Never...,……俺の剣は……渡さない……絶対に……,……我的剑……不会让你拿走……绝对不会……,……我的劍……不會讓你拿走……絕對不會……
@@ -88,156 +88,126 @@ Character/Matthias_Text_PharosLeader_2,Text,,"딸아, 기억하나? 가족끼리
 Character/Matthias_Text_Witch_0,Text,,준비한 수가 고작 이거냐?,Is that all the tricks you brought?,用意した手がこれだけか？,就准备了这点花招吗？,就準備了這點花招嗎？
 Character/Matthias_Text_Witch_1,Text,,"가족이란 그런 거다. 다른 가족을 위해서라면, 자신이 조금 희생해도 고통스럽지 않다.","That's what family means. So long as it's for the rest of the family, even giving up a little of yourself doesn't hurt.",家族とはそういうものだ。ほかの家族のためなら、自分が少し犠牲になっても苦しくはない。,所谓家人就是那样。只要是为了其他家人，就算自己稍微牺牲一点也不会感到痛苦。,所謂家人就是那樣。只要是為了其他家人，就算自己稍微犧牲一點也不會感到痛苦。
 Character/Matthias_name,Text,,마티아스,Matthias,マティアス,马蒂亚斯,馬蒂亞斯
-Skill/S_Matthias_0_1_Description,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「즉결 처형 내리찍기!」로 진화합니다.","In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color> state, evolves into ""Execution Stomp!"".","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「即刻処刑・重踏！」に進化する。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「即刻处刑重踏！」。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「即刻處刑重踏！」。"
-Skill/S_Matthias_0_1_Name,Text,,원한의 내리찍기,Resentful Stomp,怨嗟の重踏,仇怨重踏,仇怨重踏
+Skill/S_Matthias_0_1_Description,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「즉결 처형 내리찍기!」로 진화합니다.","In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Second Seal Removed</color> state, evolves into ""Stamp of Complete and Total Extermination!"".","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「即刻処刑・重踏！」に進化する。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「即刻处刑重踏！」。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「即刻處刑重踏！」。"
+Skill/S_Matthias_0_1_Name,Text,,원한의 내리찍기,Stamp of Vengeance,怨嗟の重踏,仇怨重踏,仇怨重踏
 Skill/S_Matthias_0_2_Description,Text,,,,,,
-Skill/S_Matthias_0_2_Name,Text,,즉결 처형 내리찍기!,Execution Stomp!,即刻処刑・重踏！,即刻处刑重踏！,即刻處刑重踏！
-Skill/S_Matthias_0_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「원한의 내리찍기」로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color> state, evolves into ""Resentful Stomp"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「怨嗟の重踏」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「仇怨重踏」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「仇怨重踏」。"
-Skill/S_Matthias_0_Name,Text,,짓밟기,Crush,踏み砕く,踏碎,踏碎
-Skill/S_Matthias_1_1_Description,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「녹아내려 죽을 시간이다」로 진화합니다.","In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color> state, evolves into ""Time to Melt and Die"".","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「溶けて死ぬ時間だ」に進化する。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「该到融化而死的时间了」。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「該到融化而死的時間了」。"
-Skill/S_Matthias_1_1_Name,Text,,뜨겁지 않냐?!,Feeling the Heat Yet?!,熱くなってきたんじゃないか？！,不觉得很热乎吗？！,不覺得很熱乎嗎？！
+Skill/S_Matthias_0_2_Name,Text,,즉결 처형 내리찍기!,Stamp of Complete and Total Extermination!,即刻処刑・重踏！,即刻处刑重踏！,即刻處刑重踏！
+Skill/S_Matthias_0_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「원한의 내리찍기」로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>First Seal Removed</color> state, evolves into ""Stamp of Vengeance"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「怨嗟の重踏」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「仇怨重踏」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「仇怨重踏」。"
+Skill/S_Matthias_0_Name,Text,,짓밟기,Stomping,踏み砕く,踏碎,踏碎
+Skill/S_Matthias_1_1_Description,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「녹아내려 죽을 시간이다」로 진화합니다.","In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Second Seal Removed</color> state, evolves into ""Time to Melt Away and Die"".","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「溶けて死ぬ時間だ」に進化する。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「该到融化而死的时间了」。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「該到融化而死的時間了」。"
+Skill/S_Matthias_1_1_Name,Text,,뜨겁지 않냐?!,Are Ya Feelin' the Heat?!,熱くなってきたんじゃないか？！,不觉得很热乎吗？！,不覺得很熱乎嗎？！
 Skill/S_Matthias_1_2_Description,Text,,,,,,
-Skill/S_Matthias_1_2_Name,Text,,녹아내려 죽을 시간이다,Time to Melt and Die,溶けて死ぬ時間だ,该到融化而死的时间了,該到融化而死的時間了
-Skill/S_Matthias_1_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「뜨겁지 않냐?!」로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color> state, evolves into ""Feeling the Heat Yet?!"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「熱くなってきたんじゃないか？！」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「不觉得很热乎吗？！」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「不覺得很熱乎嗎？！」。"
-Skill/S_Matthias_1_Name,Text,,걷어차기,Kick Aside,蹴り飛ばし,踢飞,踢飛
-Skill/S_Matthias_2_1_Description,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「반칙!!」으로 진화합니다.","In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color> state, evolves into ""Foul!!"".","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「反則！！」に進化する。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「犯规！！」。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「犯規！！」。"
-Skill/S_Matthias_2_1_Name,Text,,반칙!,Foul!,反則！,犯规！,犯規！
+Skill/S_Matthias_1_2_Name,Text,,녹아내려 죽을 시간이다,Time to Melt Away and Die,溶けて死ぬ時間だ,该到融化而死的时间了,該到融化而死的時間了
+Skill/S_Matthias_1_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「뜨겁지 않냐?!」로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>First Seal Removed</color> state, evolves into ""Are Ya Feelin' the Heat?!"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「熱くなってきたんじゃないか？！」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「不觉得很热乎吗？！」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「不覺得很熱乎嗎？！」。"
+Skill/S_Matthias_1_Name,Text,,걷어차기,Punting,蹴り飛ばし,踢飞,踢飛
+Skill/S_Matthias_2_1_Description,Text,,"<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「반칙!!」으로 진화합니다.","In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Second Seal Removed</color> state, evolves into ""Rule Violation!!"".","<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「反則！！」に進化する。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「犯规！！」。","在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「犯規！！」。"
+Skill/S_Matthias_2_1_Name,Text,,반칙!,Rule Violation!,反則！,犯规！,犯規！
 Skill/S_Matthias_2_2_Description,Text,,,,,,
-Skill/S_Matthias_2_2_Name,Text,,반칙!!,Foul!!,反則！！,犯规！！,犯規！！
-Skill/S_Matthias_2_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「반칙!」으로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color> state, evolves into ""Foul!"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「反則！」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「犯规！」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「犯規！」。"
-Skill/S_Matthias_2_Name,Text,,반칙,Foul,反則,犯规,犯規
-Skill/S_Matthias_3_1_Description,Text,,"대상이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color>과 <sprite name=""Matthias_Bleed""><color=#E23B3B>출혈</color> 중첩 1당, 추가로 &a 피해를 줍니다<color=#FF7A33>(공격력의 10%)</color>.
-<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「복부 관통[레바테인]」으로 진화합니다.","For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> and <sprite name=""Matthias_Bleed""><color=#E23B3B>Bleed</color> on the target, deal &a extra damage<color=#FF7A33>(10% of Attack)</color>.
-In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color> state, evolves into ""Gutpierce [Laevateinn]"".","対象が持つ<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>と<sprite name=""Matthias_Bleed""><color=#E23B3B>出血</color>1ストックにつき、追加で&aのダメージを与える<color=#FF7A33>(攻撃力の10%)</color>。
-<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「穿腹[レーヴァテイン]」に進化する。","目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。
-在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「穿腹[莱瓦汀]」。","目標每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，額外造成 &a 傷害<color=#FF7A33>(攻擊力的10%)</color>。
+Skill/S_Matthias_2_2_Name,Text,,반칙!!,Rule Violation!!,反則！！,犯规！！,犯規！！
+Skill/S_Matthias_2_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「반칙!」으로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>First Seal Removed</color> state, evolves into ""Rule Violation!"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「反則！」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「犯规！」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「犯規！」。"
+Skill/S_Matthias_2_Name,Text,,반칙,Rule Violation,反則,犯规,犯規
+Skill/S_Matthias_3_1_Description,Text,,"대상이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color>과 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color> 중첩 1당, 추가로 &a 피해를 줍니다<color=#FF7A33>(공격력의 10%)</color>.
+<sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color> 상태일 때, 「복부 관통[레바테인]」으로 진화합니다.","For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> and <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on the target, deal &a extra damage<color=#FF7A33>(10% of Attack)</color>.
+In the <sprite name=""Matthias_Stage2""><color=#E74C3C>Second Seal Removed</color> state, evolves into ""Gut Stab [Laevateinn]"".","対象が持つ<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>と<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>1ストックにつき、追加で&aのダメージを与える<color=#FF7A33>(攻撃力の10%)</color>。
+<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>状態で、「穿腹[レーヴァテイン]」に進化する。","目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。
+在<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>状态，进化为「穿腹[莱瓦汀]」。","目標每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>和<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，額外造成 &a 傷害<color=#FF7A33>(攻擊力的10%)</color>。
 在<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>狀態，進化為「穿腹[萊瓦汀]」。"
-Skill/S_Matthias_3_1_Name,Text,,배를 갈라 주마!,I'll Split Your Gut Open!,腹を裂いてやる！,剖开你的肚子！,剖開你的肚子！
-Skill/S_Matthias_3_2_Description,Text,,"대상이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color>과 <sprite name=""Matthias_Bleed""><color=#E23B3B>출혈</color> 중첩 1당, 추가로 &a 피해를 줍니다<color=#FF7A33>(공격력의 10%)</color>.
+Skill/S_Matthias_3_1_Name,Text,,배를 갈라 주마!,I'll Gut Ya Like a Fish,腹を裂いてやる！,剖开你的肚子！,剖開你的肚子！
+Skill/S_Matthias_3_2_Description,Text,,"대상이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color>과 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color> 중첩 1당, 추가로 &a 피해를 줍니다<color=#FF7A33>(공격력의 10%)</color>.
 자신이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color> 중첩 1당, 추가로 &b 피해를 줍니다<color=#FF7A33>(공격력의 25%)</color>.
-<sprite name=""Matthias_Laevateinn""><color=#F1C40F>레바테인</color> 상태일 때, 「…즉결 처형[레바테인]」으로 진화합니다.","For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> and <sprite name=""Matthias_Bleed""><color=#E23B3B>Bleed</color> on the target, deal &a extra damage<color=#FF7A33>(10% of Attack)</color>.
+<sprite name=""Matthias_Laevateinn""><color=#F1C40F>레바테인</color> 상태일 때, 「…즉결 처형[레바테인]」으로 진화합니다.","For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> and <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on the target, deal &a extra damage<color=#FF7A33>(10% of Attack)</color>.
 For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> on yourself, deal &b extra damage<color=#FF7A33>(25% of Attack)</color>.
-In the <sprite name=""Matthias_Laevateinn""><color=#F1C40F>Laevateinn</color> state, evolves into ""...Immediate Execution [Laevateinn]"".","対象が持つ<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>と<sprite name=""Matthias_Bleed""><color=#E23B3B>出血</color>1ストックにつき、追加で&aのダメージを与える<color=#FF7A33>(攻撃力の10%)</color>。
+In the <sprite name=""Matthias_Laevateinn""><color=#F1C40F>Laevateinn</color> state, evolves into ""... Complete and Total Extermination [Laevateinn]"".","対象が持つ<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>と<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>1ストックにつき、追加で&aのダメージを与える<color=#FF7A33>(攻撃力の10%)</color>。
 自身の<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>1ストックにつき、追加で&bのダメージを与える<color=#FF7A33>(攻撃力の25%)</color>。
-<sprite name=""Matthias_Laevateinn""><color=#F1C40F>レーヴァテイン</color>状態で、「…即刻処刑[レーヴァテイン]」に進化する。","目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。
+<sprite name=""Matthias_Laevateinn""><color=#F1C40F>レーヴァテイン</color>状態で、「…即刻処刑[レーヴァテイン]」に進化する。","目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。
 自身每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>，额外造成 &b 伤害<color=#FF7A33>(攻击力的25%)</color>。
-在<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>状态，进化为「…即刻处刑[莱瓦汀]」。","目標每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，額外造成 &a 傷害<color=#FF7A33>(攻擊力的10%)</color>。
+在<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>状态，进化为「…即刻处刑[莱瓦汀]」。","目標每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>和<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，額外造成 &a 傷害<color=#FF7A33>(攻擊力的10%)</color>。
 自身每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>，額外造成 &b 傷害<color=#FF7A33>(攻擊力的25%)</color>。
 在<sprite name=""Matthias_Laevateinn""><color=#F1C40F>萊瓦汀</color>狀態，進化為「…即刻處刑[萊瓦汀]」。"
-Skill/S_Matthias_3_2_Name,Text,,복부 관통[레바테인],Gutpierce [Laevateinn],穿腹[レーヴァテイン],穿腹[莱瓦汀],穿腹[萊瓦汀]
-Skill/S_Matthias_3_3_Description,Text,,"대상이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color>과 <sprite name=""Matthias_Bleed""><color=#E23B3B>출혈</color> 중첩 1당, 추가로 &a 피해를 줍니다<color=#FF7A33>(공격력의 10%)</color>.
+Skill/S_Matthias_3_2_Name,Text,,복부 관통[레바테인],Gut Stab [Laevateinn],穿腹[レーヴァテイン],穿腹[莱瓦汀],穿腹[萊瓦汀]
+Skill/S_Matthias_3_3_Description,Text,,"대상이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color>과 <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>출혈</color> 중첩 1당, 추가로 &a 피해를 줍니다<color=#FF7A33>(공격력의 10%)</color>.
 자신이 가진 <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color> 중첩 1당, 이 스킬을 1회 반복합니다.
 자신이 빈사 상태라면 이 스킬의 비용이 3 감소하지만, 사용할 때 체력이 가장 높은 다른 아군도 대상으로 지정합니다.
-이 스킬로 아군을 처치하면, 자신이 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 4중첩을 얻습니다.","For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> and <sprite name=""Matthias_Bleed""><color=#E23B3B>Bleed</color> on the target, deal &a extra damage<color=#FF7A33>(10% of Attack)</color>.
+이 스킬로 아군을 처치하면, 자신이 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 4중첩을 얻습니다.","For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> and <sprite name=""FeiyapLib_Bleed""><color=#E23B3B>Bleed</color> on the target, deal &a extra damage<color=#FF7A33>(10% of Attack)</color>.
 For each stack of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color> on yourself, repeat this skill once.
 If you are at Death's Door, this skill's cost is reduced by 3, but playing it also targets the other ally with the highest health.
-If this skill kills an ally, gain 4 stacks of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color>.","対象が持つ<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>と<sprite name=""Matthias_Bleed""><color=#E23B3B>出血</color>1ストックにつき、追加で&aのダメージを与える<color=#FF7A33>(攻撃力の10%)</color>。
+If this skill kills an ally, gain 4 stacks of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color>.","対象が持つ<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>と<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>出血</color>1ストックにつき、追加で&aのダメージを与える<color=#FF7A33>(攻撃力の10%)</color>。
 自身の<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>1ストックにつき、このスキルを1回繰り返す。
 自身が瀕死状態なら、このスキルのコストが3減少するが、使用時に体力が最も高い他の味方も対象にする。
-このスキルで味方を倒すと、自身は<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>を4ストック得る。","目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。
+このスキルで味方を倒すと、自身は<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>を4ストック得る。","目标每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>和<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。
 自身每持有 1 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>，重复释放这个技能 1 次。
 自身若处于濒死状态，则这个技能的费用降低 3 点，但是打出时同时指定体力值最高的其他友军为目标。
-若这个技能击杀了友军，则使自身获得 4 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。","目標每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>和<sprite name=""Matthias_Bleed""><color=#E23B3B>流血</color>，額外造成 &a 傷害<color=#FF7A33>(攻擊力的10%)</color>。
+若这个技能击杀了友军，则使自身获得 4 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。","目標每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>和<sprite name=""FeiyapLib_Bleed""><color=#E23B3B>流血</color>，額外造成 &a 傷害<color=#FF7A33>(攻擊力的10%)</color>。
 自身每持有 1 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>，重複釋放這個技能 1 次。
 自身若處於瀕死狀態，則這個技能的費用降低 3 點，但是打出時同時指定體力值最高的其他友軍為目標。
 若這個技能擊殺了友軍，則使自身獲得 4 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>。"
-Skill/S_Matthias_3_3_Name,Text,,…즉결 처형[레바테인],...Immediate Execution [Laevateinn],…即刻処刑[レーヴァテイン],…即刻处刑[莱瓦汀],…即刻處刑[萊瓦汀]
-Skill/S_Matthias_3_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「배를 갈라 주마!」로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color> state, evolves into ""I'll Split Your Gut Open!"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「腹を裂いてやる！」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「剖开你的肚子！」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「剖開你的肚子！」。"
-Skill/S_Matthias_3_Name,Text,,이 정도로 망가지지 마!,Don't Break So Easily!,これくらいで壊れんなよ！,别这样就被玩坏了！,別這樣就被玩壞了！
+Skill/S_Matthias_3_3_Name,Text,,…즉결 처형[레바테인],... Complete and Total Extermination [Laevateinn],…即刻処刑[レーヴァテイン],…即刻处刑[莱瓦汀],…即刻處刑[萊瓦汀]
+Skill/S_Matthias_3_Description,Text,,"<sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color> 상태일 때, 「배를 갈라 주마!」로 진화합니다.","In the <sprite name=""Matthias_Stage1""><color=#E67E22>First Seal Removed</color> state, evolves into ""I'll Gut Ya Like a Fish"".","<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>状態で、「腹を裂いてやる！」に進化する。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>状态，进化为「剖开你的肚子！」。","在<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>狀態，進化為「剖開你的肚子！」。"
+Skill/S_Matthias_3_Name,Text,,이 정도로 망가지지 마!,Don't Let Somethin' Like This Break Ya!,これくらいで壊れんなよ！,别这样就被玩坏了！,別這樣就被玩壞了！
 Skill/S_Matthias_4_Description,Text,,,,,,
-Skill/S_Matthias_4_Name,Text,,딸의 교육,My Girl's Lesson,娘の教育,闺女的教育,閨女的教育
+Skill/S_Matthias_4_Name,Text,,딸의 교육,My Daughter's Education,娘の教育,闺女的教育,閨女的教育
 Skill/S_Matthias_5_Description,Text,,스킬을 2개 뽑습니다.,Draw 2 skills.,スキルを2個引く。,抽取 2 个技能。,抽取 2 個技能。
 Skill/S_Matthias_5_Name,Text,,조금의 이타적 희생은 아무것도 아니다,A Little Sacrifice Is Nothing,少しの利他的な犠牲など何でもない,一点利他的牺牲不算什么,一點利他的犧牲不算什麼
-Skill/S_Matthias_6_Description,Text,,"부상 입은 모든 아군이 3턴 동안 <color=#27AE60>가족을 위하여</color>를 얻습니다.
-<sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 2중첩을 얻습니다.","All injured allies gain <color=#27AE60>For the Family</color> for 3 turns.
-Gain 2 stacks of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color>.","負傷しているすべての味方が3ターンの間<color=#27AE60>家族のために</color>を得る。
-<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>を2ストック得る。","所有已受伤的队友获得<color=#27AE60>为了家人</color>，持续 3 回合。
-获得 2 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。","所有已受傷的隊友獲得<color=#27AE60>為了家人</color>，持續 3 回合。
-獲得 2 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>。"
+Skill/S_Matthias_6_Description,Text,,,,,,
 Skill/S_Matthias_6_Name,Text,,장부를 열 필요도 없겠군,No Need to Open the Ledger,帳簿を開くまでもなさそうだ,看来都不用打开账簿了,看來都不用打開帳簿了
 Skill/S_Matthias_7_Description,Text,,,,,,
 Skill/S_Matthias_7_Name,Text,,이 모든 건 가족을 위해서다!,This Is All for Family!,これも全部家族のためだ！,这都是为了家人！,這都是為了家人！
 Skill/S_Matthias_Echo_Description,Text,,,,,,
 Skill/S_Matthias_Echo_Name,Text,,처형 추격,Execution Follow-Up,処刑追撃,处刑追击,處刑追擊
 Skill/S_Matthias_LucyD_Description,Text,,"스킬을 2개 뽑습니다.
-마티아스가 살아 있다면: 포장지를 한 겹 벗깁니다.","Draw 2 skills.
-If Matthias is alive: unwrap one layer of the wrapping.","スキルを2個引く。
-マティアスが生存している場合：包装紙を一枚剥がす。","抽取 2 个技能。
-若马蒂亚斯存活：拆开一层包装纸。","抽取 2 個技能。
-若馬蒂亞斯存活：拆開一層包裝紙。"
-Skill/S_Matthias_LucyD_Name,Text,,빨간 꽃 한 송이,A Little Red Flower,赤い花を一輪,给你一朵小红花,給你一朵小紅花
+마티아스가 살아 있다면: 포장지를 한 겹 벗깁니다!","Draw 2 skills.
+If Matthias is alive: unwrap one layer of the wrapping!","スキルを2個引く。
+マティアスが生存している場合：包装紙を一枚剥がす！","抽取 2 个技能。
+若马蒂亚斯存活：拆开一层包装纸！","抽取 2 個技能。
+若馬蒂亞斯存活：拆開一層包裝紙！"
+Skill/S_Matthias_LucyD_Name,Text,,빨간 꽃 한 송이,Here's a Good-job Sticker for Ya,赤い花を一輪,给你一朵小红花,給你一朵小紅花
 Skill/S_Matthias_Rare_0_Description,Text,,"자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 중첩 1당, 이 스킬의 비용이 1 감소합니다.
 사용하면 자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color>을 모두 소모합니다.
-「…즉결 처형[레바테인]」을 1개 생성합니다.
-<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>화상</color> 5중첩을 부여합니다.
-자신이 <sprite name=""Matthias_Laevateinn""><color=#F1C40F>레바테인</color>을 얻습니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> you have.
-When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> you have.
-Create 1 ""...Immediate Execution [Laevateinn]"".
-Apply 5 stacks of <sprite name=""FeiyapLib_Burn""><color=#FF5A3C>Burn</color>.
-Gain <sprite name=""Matthias_Laevateinn""><color=#F1C40F>Laevateinn</color>.","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
+「…즉결 처형[레바테인]」을 1개 생성합니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> you have.
+When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> you have.
+Create 1 ""... Complete and Total Extermination [Laevateinn]"".","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
 使用時、自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>をすべて消費する。
-「…即刻処刑[レーヴァテイン]」を1つ生成する。
-<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>火傷</color>を5ストック付与する。
-自身は<sprite name=""Matthias_Laevateinn""><color=#F1C40F>レーヴァテイン</color>を得る。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+「…即刻処刑[レーヴァテイン]」を1つ生成する。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
 打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>。
-生成 1 个「…即刻处刑[莱瓦汀]」。
-施加 5 层<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>烧伤</color>。
-自身获得<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>。","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
+生成 1 个「…即刻处刑[莱瓦汀]」。","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
 打出時消耗自身擁有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>。
-生成 1 個「…即刻處刑[萊瓦汀]」。
-施加 5 層<sprite name=""FeiyapLib_Burn""><color=#FF5A3C>燒傷</color>。
-自身獲得<sprite name=""Matthias_Laevateinn""><color=#F1C40F>萊瓦汀</color>。"
-Skill/S_Matthias_Rare_0_Name,Text,,원한 문신 최대 출력…레바테인 봉인 해제!,"Resentment Tattoo, Maximum Output... Laevateinn Unsealed!",怨嗟の刺青、最大出力…レーヴァテイン封印解除！,仇怨纹身最大输出…莱瓦汀封印解除！,仇怨紋身最大輸出…萊瓦汀封印解除！
+生成 1 個「…即刻處刑[萊瓦汀]」。"
+Skill/S_Matthias_Rare_0_Name,Text,,원한 문신 최대 출력…레바테인 봉인 해제!,Vengeance Tattoos Max Output... Unseal Laevateinn!,怨嗟の刺青、最大出力…レーヴァテイン封印解除！,仇怨纹身最大输出…莱瓦汀封印解除！,仇怨紋身最大輸出…萊瓦汀封印解除！
 Skill/S_Matthias_Rare_1_Description,Text,,,,,,
-Skill/S_Matthias_Rare_1_Name,Text,,비범한 투지,Superhuman Guts,人並み外れた気迫,过人的毅力,過人的毅力
+Skill/S_Matthias_Rare_1_Name,Text,,비범한 투지,Ridiculous Grit,人並み外れた気迫,过人的毅力,過人的毅力
 Skill/S_Matthias_Unwrap1_Description,Text,,"자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 중첩 1당, 이 스킬의 비용이 1 감소합니다.
 사용하면 자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color>과 <sprite name=""Matthias_Seal""><color=#95A5A6>봉인의 검</color>을 모두 소모합니다.
-「두 번째 포장지까지 뜯어야 하나.」를 1개 생성합니다.
-자신이 <sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color>를 얻습니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> you have.
-When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> and <sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color> you have.
-Create 1 ""Even the Second Layer.""
-Gain <sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color>.","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
+「두 번째 포장지까지 뜯어야 하나.」를 1개 생성합니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> you have.
+When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> and <sprite name=""Matthias_Seal""><color=#95A5A6>Sealed Sword</color> you have.
+Create 1 ""Looks Like I Gotta Unbox the Second Layer, too.""","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
 使用時、自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>と<sprite name=""Matthias_Seal""><color=#95A5A6>封印の剣</color>をすべて消費する。
-「二枚目の包装紙まで剥がすのか。」を1つ生成する。
-自身は<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>を得る。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+「二枚目の包装紙まで剥がすのか。」を1つ生成する。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
 打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=""Matthias_Seal""><color=#95A5A6>封印之剑</color>。
-生成 1 个「连第二层包装纸也得拆开吗。」
-自身获得<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>。","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
+生成 1 个「连第二层包装纸也得拆开吗。」","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
 打出時消耗自身擁有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>以及<sprite name=""Matthias_Seal""><color=#95A5A6>封印之劍</color>。
-生成 1 個「連第二層包裝紙也得拆開嗎。」
-自身獲得<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>。"
-Skill/S_Matthias_Unwrap1_Name,Text,,포장을 열어 볼까!,I'm Unwrapping It!,包装を開けるぞ！,我要打开包装咯！,我要打開包裝咯！
+生成 1 個「連第二層包裝紙也得拆開嗎。」"
+Skill/S_Matthias_Unwrap1_Name,Text,,포장을 열어 볼까!,Gonna Unbox a Layer of Packaging!,包装を開けるぞ！,我要打开包装咯！,我要打開包裝咯！
 Skill/S_Matthias_Unwrap2_Description,Text,,"자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 중첩 1당, 이 스킬의 비용이 1 감소합니다.
 사용하면 자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color>과 <sprite name=""Matthias_Stage1""><color=#E67E22>1단계 봉인 해제</color>를 모두 소모합니다.
-「이 정도까지 해방시킨 건 오래간만이군!」을 1개 생성합니다.
-자신이 <sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color>를 얻습니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> you have.
-When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> and <sprite name=""Matthias_Stage1""><color=#E67E22>Stage 1 Unsealed</color> you have.
-Create 1 ""Haven't Let It Loose This Far in Ages!"".
-Gain <sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color>.","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
+「이 정도까지 해방시킨 건 오래간만이군!」을 1개 생성합니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> you have.
+When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> and <sprite name=""Matthias_Stage1""><color=#E67E22>First Seal Removed</color> you have.
+Create 1 ""Laevateinn - Been a While Since I Had to Unbox the Whole Thing!"".","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
 使用時、自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>と<sprite name=""Matthias_Stage1""><color=#E67E22>1段階 封印解除</color>をすべて消費する。
-「ここまで解放したのは久しぶりだ！」を1つ生成する。
-自身は<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>を得る。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+「ここまで解放したのは久しぶりだ！」を1つ生成する。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
 打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=""Matthias_Stage1""><color=#E67E22>1阶段 封印解除</color>。
-生成 1 个「好久没让它解放到这个程度了！」
-自身获得<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>。","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
+生成 1 个「好久没让它解放到这个程度了！」","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
 打出時消耗自身擁有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>以及<sprite name=""Matthias_Stage1""><color=#E67E22>1階段 封印解除</color>。
-生成 1 個「好久沒讓它解放到這個程度了！」
-自身獲得<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>。"
-Skill/S_Matthias_Unwrap2_Name,Text,,두 번째 포장지까지 뜯어야 하나.,Even the Second Layer.,二枚目の包装紙まで剥がすのか。,连第二层包装纸也得拆开吗。,連第二層包裝紙也得拆開嗎。
+生成 1 個「好久沒讓它解放到這個程度了！」"
+Skill/S_Matthias_Unwrap2_Name,Text,,두 번째 포장지까지 뜯어야 하나.,"Looks Like I Gotta Unbox the Second Layer, too.",二枚目の包装紙まで剥がすのか。,连第二层包装纸也得拆开吗。,連第二層包裝紙也得拆開嗎。
 Skill/S_Matthias_Unwrap3_Description,Text,,"자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color> 중첩 1당, 이 스킬의 비용이 1 감소합니다.
 사용하면 자신이 가진 <sprite name=""Matthias_Tattoo""><color=#E74C3C>중지-원한 문신</color>과 <sprite name=""Matthias_Stage2""><color=#E74C3C>2단계 봉인 해제</color>를 모두 소모합니다.
-「…즉결 처형[레바테인]」을 1개 생성합니다.
-자신이 <sprite name=""Matthias_Laevateinn""><color=#F1C40F>레바테인</color>을 얻습니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> you have.
-When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Resentment Tattoo</color> and <sprite name=""Matthias_Stage2""><color=#E74C3C>Stage 2 Unsealed</color> you have.
-Create 1 ""...Immediate Execution [Laevateinn]"".
-Gain <sprite name=""Matthias_Laevateinn""><color=#F1C40F>Laevateinn</color>.","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
+「…즉결 처형[레바테인]」을 1개 생성합니다.","This skill's cost is reduced by 1 for each stack of <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> you have.
+When played, consume all <sprite name=""Matthias_Tattoo""><color=#E74C3C>The Middle - Vengeance Tattoo -Great Brother-</color> and <sprite name=""Matthias_Stage2""><color=#E74C3C>Second Seal Removed</color> you have.
+Create 1 ""... Complete and Total Extermination [Laevateinn]"".","自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>1ストックにつき、このスキルのコストが1減少する。
 使用時、自身の<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-怨嗟の刺青</color>と<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>をすべて消費する。
-「…即刻処刑[レーヴァテイン]」を1つ生成する。
-自身は<sprite name=""Matthias_Laevateinn""><color=#F1C40F>レーヴァテイン</color>を得る。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
+「…即刻処刑[レーヴァテイン]」を1つ生成する。","每拥有 1 层<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。
 打出时消耗自身拥有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨纹身</color>以及<sprite name=""Matthias_Stage2""><color=#E74C3C>2阶段 封印解除</color>。
-生成 1 个「…即刻处刑[莱瓦汀]」。
-自身获得<sprite name=""Matthias_Laevateinn""><color=#F1C40F>莱瓦汀</color>。","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
+生成 1 个「…即刻处刑[莱瓦汀]」。","每擁有 1 層<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>，這個技能的費用降低 1 點。
 打出時消耗自身擁有的所有<sprite name=""Matthias_Tattoo""><color=#E74C3C>中指-仇怨紋身</color>以及<sprite name=""Matthias_Stage2""><color=#E74C3C>2段階 封印解除</color>。
-生成 1 個「…即刻處刑[萊瓦汀]」。
-自身獲得<sprite name=""Matthias_Laevateinn""><color=#F1C40F>萊瓦汀</color>。"
-Skill/S_Matthias_Unwrap3_Name,Text,,이 정도까지 해방시킨 건 오래간만이군!,Haven't Let It Loose This Far in Ages!,ここまで解放したのは久しぶりだ！,好久没让它解放到这个程度了！,好久沒讓它解放到這個程度了！
+生成 1 個「…即刻處刑[萊瓦汀]」。"
+Skill/S_Matthias_Unwrap3_Name,Text,,이 정도까지 해방시킨 건 오래간만이군!,Laevateinn - Been a While Since I Had to Unbox the Whole Thing!,ここまで解放したのは久しぶりだ！,好久没让它解放到这个程度了！,好久沒讓它解放到這個程度了！

@@ -1,0 +1,23 @@
+{
+    "myKey": "Rien",
+    "myField": "FaceOriginChar",
+    "myValues": {
+        "path": "Rien\\RienFaceOriginChar.png",
+        "offsetMax": {
+            "x": 272.085724,
+            "y": 171.487778
+        },
+        "offsetMin": {
+            "x": -286.9343,
+            "y": -1839.65356
+        },
+        "pivot": {
+            "x": 0.5107765,
+            "y": 0.912058949
+        }
+    },
+    "MyChangeType": "FaceOriginChar",
+    "myKeys": [
+        ""
+    ]
+}

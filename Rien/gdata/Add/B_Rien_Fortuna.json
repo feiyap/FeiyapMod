@@ -1,0 +1,19 @@
+{
+    "B_Rien_Fortuna": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Fortuna",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Rien_Fortuna\"><color=#C0392B>业【福尔图娜】</color>",
+        "MaxStack": 20,
+        "LifeTime": 0,
+        "Debuff": true,
+        "TagPer": 0,
+        "Description": "每带有1层本效果，防御力-10%；\n每带有2层本效果，受到伤害量+10%；\n每带有4层本效果，命中率-10%。",
+        "Icon": "B_Rien_Fortuna\\B_Rien_Fortuna_Icon.png",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

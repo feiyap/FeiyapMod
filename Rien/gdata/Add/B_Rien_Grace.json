@@ -1,0 +1,19 @@
+{
+    "B_Rien_Grace": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Grace",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Rien_Grace\"><color=#E6C36A>指令加护</color>",
+        "MaxStack": 9,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "每有3层，对食指的指令对象造成的伤害提高5%。\n层数为9层时，<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>的最大层数+1，且不再会获得<sprite name=\"Rien_Fortuna\"><color=#C0392B>业【福尔图娜】</color>。",
+        "Icon": "B_Rien_Grace\\B_Rien_Grace_Icon.png",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

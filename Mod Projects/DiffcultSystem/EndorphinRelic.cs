@@ -1,17 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using System;
-using System.Linq;
-using System.Collections;
 using System.Collections.Generic;
-using GameDataEditor;
-using I2.Loc;
-using DarkTonic.MasterAudio;
-using ChronoArkMod;
-using ChronoArkMod.Plugin;
-using ChronoArkMod.Template;
-using Debug = UnityEngine.Debug;
-using ChronoArkMod.ModData;
 using HarmonyLib;
 using UnityEngine.Events;
 
@@ -19,7 +8,8 @@ namespace DiffcultSystem
 {
     class EndorphinRelic
     {
-        //游戏开始时添加内啡肽
+        static float lastOpenTime = -10f;
+
         [HarmonyPatch(typeof(FieldSystem))]
         class FieldSystem_Patch
         {
@@ -31,23 +21,11 @@ namespace DiffcultSystem
             }
         }
 
-        // 内啡肽按钮仅在领地（ArkPartsUI）可用
         static bool CanUseEndorphinButton()
         {
             return BattleSystem.instance == null;
         }
 
-        static void RefreshEndorphinButton(ArkItemView view)
-        {
-            if (view?.Item?.itemkey != "Endorphin")
-                return;
-
-            Button button = view.gameObject?.GetComponent<Button>();
-            if (button != null)
-                button.interactable = CanUseEndorphinButton();
-        }
-
-        //注册点击事件
         [HarmonyPatch(typeof(ArkItemView))]
         class ArkItemView_Patch
         {
@@ -55,71 +33,92 @@ namespace DiffcultSystem
             [HarmonyPatch(nameof(ArkItemView.Init))]
             static void InitPostfix(ArkItemView __instance)
             {
-                if (__instance.Item.itemkey == "Endorphin")
+                if (__instance.Item == null || __instance.Item.itemkey != "Endorphin")
                 {
-                    Button button = __instance.gameObject?.GetComponent<Button>();
-                    if (button == null)
-                    {
-                        button = __instance.gameObject.AddComponent<Button>();
-                        button.onClick.AddListener(new UnityAction(EndorphinRelic.Call));
-                    }
-                    else
-                    {
-                        button.onClick.RemoveAllListeners();
-                        button.onClick.AddListener(new UnityAction(EndorphinRelic.Call));
-                    }
-                    RefreshEndorphinButton(__instance);
+                    return;
                 }
+
+                // 清掉旧的 PointerClick，避免与 Button 双触发
+                EndorphinArkClick[] old = __instance.GetComponentsInChildren<EndorphinArkClick>(true);
+                for (int i = 0; i < old.Length; i++)
+                {
+                    Object.Destroy(old[i]);
+                }
+
+                Button button = __instance.gameObject.GetComponent<Button>();
+                if (button == null)
+                {
+                    button = __instance.gameObject.AddComponent<Button>();
+                }
+
+                button.enabled = true;
+                button.transition = Selectable.Transition.None;
+
+                // Button 需要同物体上的 Graphic 才能稳定接到点击
+                Image hit = __instance.gameObject.GetComponent<Image>();
+                if (hit == null)
+                {
+                    hit = __instance.gameObject.AddComponent<Image>();
+                    hit.color = new Color(1f, 1f, 1f, 0.01f);
+                }
+                hit.raycastTarget = true;
+                button.targetGraphic = hit;
+
+                if (__instance.Icon != null)
+                {
+                    __instance.Icon.raycastTarget = true;
+                }
+
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(new UnityAction(Call));
+                button.interactable = CanUseEndorphinButton();
             }
         }
 
-        //点击事件
+        // 兼容旧组件名，仅用于销毁
+        public class EndorphinArkClick : MonoBehaviour { }
+
         public static void Call()
         {
             if (!CanUseEndorphinButton())
-                return;
-
-            SelectItemUI component = UIManager.InstantiateActive(UIManager.inst.SelectItemUI).GetComponent<SelectItemUI>();
-            List<ItemBase> list = new List<ItemBase>();
-            foreach (string str in endorphinList)
             {
-                list.Add(ItemBase.GetItem(str, 1));
+                Debug.Log("[DiffcultSystem] Endorphin Call blocked (in battle)");
+                return;
             }
-            component.Init(list, new RandomItemBtn.SelectItemClickDel(setEndorphinUpdate), true);
 
-            Action<UI> close = ui => ui.SelfDestroy();
-            component.BackButtonFunc = close;
-            component.BackButton.GetComponent<Button>().onClick.AddListener(() => close(component));
+            if (Time.unscaledTime - lastOpenTime < 0.25f)
+            {
+                return;
+            }
+
+            lastOpenTime = Time.unscaledTime;
+            Debug.Log("[DiffcultSystem] Endorphin Call -> Open");
+            EndorphinMistUI.Open();
         }
 
-        //更新内啡肽状态
-        public static void setEndorphinUpdate(ItemBase item)
+        public static void EnableEndorphin(string key)
         {
-            if (EndorphinSave.Instance.endorphinActiveList.Find(a => a == item.itemkey) != null)
+            if (EndorphinSave.Instance.endorphinActiveList.Exists(a => a == key))
             {
-                EndorphinSave.Instance.endorphinActiveList.Remove(item.itemkey);
-                EndorphinSave.Instance.updateEndorphin(item.itemkey, false);
+                return;
             }
-            else
-            {
-                EndorphinSave.Instance.endorphinActiveList.Add(item.itemkey);
-                EndorphinSave.Instance.updateEndorphin(item.itemkey, true);
-            }
-            
+
+            EndorphinSave.Instance.endorphinActiveList.Add(key);
+            EndorphinSave.Instance.updateEndorphin(key, true);
         }
 
         public static List<string> endorphinList = new List<string>
         {
-            "Endorphin_Addicted",    //食髓知味
-            "Endorphin_Paranoid",    //疑神疑鬼
-            "Endorphin_Sly",         //鬼祟玲珑
-            "Endorphin_InlandEmpire",//内陆帝国
-            "Endorphin_Mystical",    //天人感应
-            "Endorphin_Unified",     //同舟共济
-            "Endorphin_Innovative",  //标新立异
-            "Endorphin_Composed",    //平心定气
-            "Endorphin_Guiding",     //循循善诱
-            "Endorphin_Persistent"   //坚韧不拔
+            "Endorphin_Addicted",
+            "Endorphin_Paranoid",
+            "Endorphin_Sly",
+            "Endorphin_InlandEmpire",
+            "Endorphin_Mystical",
+            "Endorphin_Unified",
+            "Endorphin_Innovative",
+            "Endorphin_Composed",
+            "Endorphin_Guiding",
+            "Endorphin_Persistent"
         };
     }
 }

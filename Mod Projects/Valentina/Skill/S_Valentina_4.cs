@@ -22,7 +22,8 @@ namespace Valentina
 
         public void AttackEffect(BattleChar hit, SkillParticle SP, int DMG, bool Cri)
         {
-            if (hit == null || !Cri)
+            // 手牌脚本会进入每个队友的受击结算。只处理解鹿自己的暴击。
+            if (hit == null || !Cri || SP == null || SP.SkillData != this.MySkill)
             {
                 return;
             }

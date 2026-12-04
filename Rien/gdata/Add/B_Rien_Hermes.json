@@ -1,0 +1,19 @@
+{
+    "B_Rien_Hermes": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Hermes",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Rien_Hermes\"><color=#5DADE2>代行【赫尔墨斯】</color>",
+        "MaxStack": 8,
+        "LifeTime": 0,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "",
+        "Icon": "B_Rien_Hermes\\B_Rien_Hermes_Icon.png",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

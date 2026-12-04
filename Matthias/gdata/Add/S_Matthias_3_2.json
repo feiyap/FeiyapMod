@@ -20,7 +20,7 @@
         "EnemyPreview": false,
         "UnknownTarget": false,
         "Name": "穿腹[莱瓦汀]",
-        "Description": "目标每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"Matthias_Bleed\"><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。\n自身每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>，额外造成 &b 伤害<color=#FF7A33>(攻击力的25%)</color>。\n在<sprite name=\"Matthias_Laevateinn\"><color=#F1C40F>莱瓦汀</color>状态，进化为「…即刻处刑[莱瓦汀]」。",
+        "Description": "目标每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>和<sprite name=\"FeiyapLib_Bleed\"><color=#E23B3B>流血</color>，额外造成 &a 伤害<color=#FF7A33>(攻击力的10%)</color>。\n自身每持有 1 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>，额外造成 &b 伤害<color=#FF7A33>(攻击力的25%)</color>。\n在<sprite name=\"Matthias_Laevateinn\"><color=#F1C40F>莱瓦汀</color>状态，进化为「…即刻处刑[莱瓦汀]」。",
         "UseAp": 3,
         "Image_0": "S_Matthias_3_2\\S_Matthias_3_2_Image_0.png",
         "Image_1": "S_Matthias_3_2\\S_Matthias_3_2_Image_1.png",

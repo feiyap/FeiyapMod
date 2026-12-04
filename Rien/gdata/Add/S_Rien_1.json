@@ -1,0 +1,35 @@
+{
+    "S_Rien_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Public/Public_3",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": true,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "施加重量下压，破坏身体",
+        "Description": "释放时，使手中的随机1个攻击技能附带迅速。",
+        "UseAp": 1,
+        "User": "Rien",
+        "Image_0": "S_Rien_1\\S_Rien_1_Image_0.png",
+        "Image_1": "S_Rien_1\\S_Rien_1_Image_1.png",
+        "Image_2": "S_Rien_1\\S_Rien_1_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_1"
+        ],
+        "Effect_Self": "SE_S_S_Rien_1",
+        "Effect_Target": "SE_T_S_Rien_1"
+    }
+}

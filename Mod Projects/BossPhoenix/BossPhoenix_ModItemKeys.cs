@@ -167,6 +167,97 @@ namespace BossPhoenix
         public static string BattleDiaBoss_PhoenixText3 => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("BattleDia/Boss_Phoenix/Text3");
 		/// <summary>
 		/// Korean:
+		/// 추측:
+		/// English:
+		/// Guessed:
+		/// Japanese:
+		/// 推測：
+		/// Chinese:
+		/// 已猜测：
+		/// Chinese-TW:
+		/// 已猜測：
+		/// </summary>
+        public static string PictureGuessed => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/Guessed");
+		/// <summary>
+		/// Korean:
+		/// 정규식으로 스킬을 검색한 뒤 확인을 누르세요.
+		/// English:
+		/// Search a skill with regex
+		/// Japanese:
+		///  then press OK.
+		/// Chinese:
+		/// 正規表現でスキルを検索して決定。
+		/// Chinese-TW:
+		/// 用正则搜索技能，然后按回车或点确定。
+		/// </summary>
+        public static string PictureInputHint => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/InputHint");
+		/// <summary>
+		/// Korean:
+		/// 방금 연 칸
+		/// English:
+		/// Just revealed
+		/// Japanese:
+		/// 今開いたマス
+		/// Chinese:
+		/// 刚翻开的这块
+		/// Chinese-TW:
+		/// 剛翻開的這塊
+		/// </summary>
+        public static string PictureJustRevealed => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/JustRevealed");
+		/// <summary>
+		/// Korean:
+		/// {0}/{1}칸
+		/// English:
+		/// {0}/{1} tiles
+		/// Japanese:
+		/// {0}/{1} マス
+		/// Chinese:
+		/// {0}/{1} 块
+		/// Chinese-TW:
+		/// {0}/{1} 塊
+		/// </summary>
+        public static string PicturePieceCount => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/PieceCount");
+		/// <summary>
+		/// Korean:
+		/// Chrono Ark
+		/// English:
+		/// Chrono Ark
+		/// Japanese:
+		/// Chrono Ark
+		/// Chinese:
+		/// Chrono Ark
+		/// Chinese-TW:
+		/// Chrono Ark
+		/// </summary>
+        public static string PictureSubtitle => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/Subtitle");
+		/// <summary>
+		/// Korean:
+		/// 스킬 그림 맞추기
+		/// English:
+		/// Guess the Art
+		/// Japanese:
+		/// スキル絵当て
+		/// Chinese:
+		/// 猜技能图
+		/// Chinese-TW:
+		/// 猜技能圖
+		/// </summary>
+        public static string PictureUiTitle => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/UiTitle");
+		/// <summary>
+		/// Korean:
+		/// 오답 {0}/{1}회
+		/// English:
+		/// Wrong {0}/{1}
+		/// Japanese:
+		/// 不正解 {0}/{1} 回
+		/// Chinese:
+		/// 猜错 {0}/{1} 次
+		/// Chinese-TW:
+		/// 猜錯 {0}/{1} 次
+		/// </summary>
+        public static string PictureWrongCount => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/WrongCount");
+		/// <summary>
+		/// Korean:
 		/// 없음
 		/// English:
 		/// No

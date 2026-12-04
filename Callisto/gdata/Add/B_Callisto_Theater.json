@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Theater": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Theater",
+        "BuffTag": "Debuff",
+        "Name": "<sprite name=\"Callisto_Theater\"><color=#8E44AD>人体观剧</color>",
+        "MaxStack": 3,
+        "LifeTime": 9,
+        "Debuff": true,
+        "TagPer": 180,
+        "Description": "自身每持有 1 层<sprite name=\"FeiyapLib_Bleed\"><color=#E23B3B>流血</color>，该减益获得“-10%防御力”。每次受到攻击时减少 1 层。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Theater\\B_Callisto_Theater_Icon.png"
+    }
+}

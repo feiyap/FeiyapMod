@@ -1,0 +1,28 @@
+{
+    "myKey": "WisdomTrial_Pig",
+    "myField": "BattleObject",
+    "myValues": {
+        "path": "WisdomTrial_Pig\\WisdomTrial_PigMainImage.png",
+        "Animation": "Move Up and Down",
+        "Pivot": {
+            "x": 0.5,
+            "y": 0.08
+        },
+        "Head": {
+            "x": 0.32,
+            "y": 0.78
+        },
+        "Center": {
+            "x": 0.52,
+            "y": 0.5
+        },
+        "UI": {
+            "x": 0.5,
+            "y": 0.02
+        }
+    },
+    "MyChangeType": "EnemyBattleObject",
+    "myKeys": [
+        
+    ]
+}

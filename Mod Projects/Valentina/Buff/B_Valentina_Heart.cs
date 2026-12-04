@@ -3,9 +3,9 @@ using ChronoArkMod.Template;
 namespace Valentina
 {
     /// <summary>
-    /// 心-不光彩：速度+1，施加减益时多 1 层，呼吸法提高伤害并减伤。
+    /// 心-不光彩：速度 +1。施加减益时多 1 层且持续时间翻倍。呼吸法提高伤害并减伤，最多计 10 层。
     /// </summary>
-    public class B_Valentina_Heart : Buff, IP_BuffAdd
+    public class B_Valentina_Heart : Buff, IP_BuffAddAfter
     {
         private static bool AddingExtra;
 
@@ -29,9 +29,9 @@ namespace Valentina
             this.PlusStat.DMGTaken = -3 * breath;
         }
 
-        public void Buffadded(BattleChar BuffUser, BattleChar BuffTaker, Buff addedbuff)
+        public void BuffaddedAfter(BattleChar BuffUser, BattleChar BuffTaker, Buff addedbuff, StackBuff stackBuff)
         {
-            if (AddingExtra || BuffUser != this.BChar || addedbuff == null || addedbuff.BuffData == null)
+            if (AddingExtra || BuffUser != this.BChar || addedbuff == null || addedbuff.DestroyBuff || addedbuff.BuffData == null || stackBuff == null)
             {
                 return;
             }
@@ -39,8 +39,14 @@ namespace Valentina
             {
                 return;
             }
+            int remain = stackBuff.RemainTime;
+            if (remain > 0)
+            {
+                remain *= 2;
+                stackBuff.RemainTime = remain;
+            }
             AddingExtra = true;
-            BuffTaker.BuffAdd(addedbuff.BuffData.Key, this.BChar, false, 0, false, 1, false);
+            BuffTaker.BuffAdd(addedbuff.BuffData.Key, this.BChar, false, 0, false, remain > 0 ? remain : -1, false);
             AddingExtra = false;
         }
     }

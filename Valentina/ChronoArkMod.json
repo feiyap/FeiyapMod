@@ -4,7 +4,7 @@
     "Visibility": "Public",
     "Title": "【CN/EN/JP/KR】拇指护父 瓦伦希娜",
     "Author": "绯夜氏",
-    "Version": "v1.1",
+    "Version": "v1.3",
     "Cover": "ValentinaCover.png",
     "Description": "如果想让我们的良秀多记起哪怕一件我教过的事情，那么课本就不应该有任何瑕疵。\r\n\r\n—— 瓦伦希娜\r",
     "TagList": [
@@ -14,6 +14,6 @@
         "FeiyapLib"
     ],
     "OnlyUploadFiles": true,
-    "ChangeNote": "2026/11/1\n增加 - 机翻JP、KR。",
+    "ChangeNote": "2026/11/29\n修复 - 瓦伦希娜在受到“转变为痛苦伤害”的技能伤害时仍旧会失去3层预知眼的BUG。",
     "WorkShopId": "3822154689"
 }

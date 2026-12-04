@@ -1,0 +1,23 @@
+{
+    "myKey": "Rien",
+    "myField": "FaceSmallChar",
+    "myValues": {
+        "path": "Rien\\RienFaceSmallChar.png",
+        "offsetMax": {
+            "x": 143.5633,
+            "y": 77.30195
+        },
+        "offsetMin": {
+            "x": -143.302338,
+            "y": -954.731262
+        },
+        "pivot": {
+            "x": 0.492461532,
+            "y": 0.9196812
+        }
+    },
+    "MyChangeType": "FaceSmallChar",
+    "myKeys": [
+        ""
+    ]
+}

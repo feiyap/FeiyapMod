@@ -1,0 +1,19 @@
+{
+    "B_Rien_Fatigue": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Fatigue",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Rien_Fatigue\"><color=#E6C36A>指令疲劳</color>",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": true,
+        "TagPer": 0,
+        "Description": "「不足之处填补三次」的费用+1。",
+        "Icon": "B_Rien_Fatigue\\B_Rien_Fatigue_Icon.png",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

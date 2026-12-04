@@ -1,0 +1,19 @@
+{
+    "B_Rien_Target": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Rien.B_Rien_Target",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Rien_Target\"><color=#C0392B>食指的指令对象</color>",
+        "MaxStack": 1,
+        "LifeTime": 0,
+        "Debuff": true,
+        "TagPer": 0,
+        "Description": "受到施加者的伤害提高10%。",
+        "Icon": "B_Rien_Target\\B_Rien_Target_Icon.png",
+        "Cantdisable": true,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false
+    }
+}

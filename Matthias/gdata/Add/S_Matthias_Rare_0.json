@@ -20,7 +20,7 @@
         "EnemyPreview": false,
         "UnknownTarget": false,
         "Name": "仇怨纹身最大输出…莱瓦汀封印解除！",
-        "Description": "每拥有 1 层<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。\n打出时消耗自身拥有的所有<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>。\n生成 1 个「…即刻处刑[莱瓦汀]」。\n施加 5 层<sprite name=\"FeiyapLib_Burn\"><color=#FF5A3C>烧伤</color>。\n自身获得<sprite name=\"Matthias_Laevateinn\"><color=#F1C40F>莱瓦汀</color>。",
+        "Description": "每拥有 1 层<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>，这个技能的费用降低 1 点。\n打出时消耗自身拥有的所有<sprite name=\"Matthias_Tattoo\"><color=#E74C3C>中指-仇怨纹身</color>。\n生成 1 个「…即刻处刑[莱瓦汀]」。",
         "UseAp": 4,
         "User": "Matthias",
         "Image_0": "S_Matthias_Rare_0\\S_Matthias_Rare_0_Image_0.png",
@@ -29,6 +29,8 @@
         "SkillExtended": [
             "Matthias.S_Matthias_Rare_0"
         ],
+        "Effect_Target": "SE_T_S_Matthias_Rare_0",
+        "Effect_Self": "SE_S_S_Matthias_Rare_0",
         "PlusSkillView": "S_Matthias_3_3"
     }
 }

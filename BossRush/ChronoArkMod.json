@@ -1,0 +1,12 @@
+{
+    "id": "BossRush",
+    "Uploader": "Feiyap",
+    "Visibility": "Public",
+    "Title": "BOSS RUSH",
+    "Author": "绯夜氏",
+    "Version": "v1.0",
+    "Description": "通关后记录阵容、装备、遗物和牌库。在城镇与钢铁之心交谈可选择记录、敌人队列和区域重新挑战。",
+    "Dependencies": [
+        
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "WisdomTrial_Pig": {
+        "_gdeSchema": "Enemy",
+        "name": "猪",
+        "SubName": "浑圆",
+        "maxhp": 75,
+        "atk": 13,
+        "def": 15,
+        "reg": 0,
+        "hit": 100,
+        "dodge": 0,
+        "cri": 5,
+        "RES_DEBUFF": 10,
+        "RES_CC": 50,
+        "RES_DOT": 10,
+        "spd": 1,
+        "Boss": false,
+        "NotCursed": false,
+        "EnemyCate": "ECategory_TrialEnemy",
+        "AI": "WisdomTrial.WisdomTrial_Pig",
+        "Skills": [
+            "S_WisdomTrial_Charge"
+        ],
+        "Passives": [
+            "B_WisdomTrial",
+            "B_WisdomTrial_Round"
+        ],
+        "PlusActCount": [
+            
+        ],
+        "EnemyStory": "浑圆的猪挡住了去路。它要接管你的出牌，看看你还能不能证明自己的智慧。"
+    }
+}

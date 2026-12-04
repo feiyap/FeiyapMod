@@ -16,7 +16,6 @@ namespace Matthias
 
         private readonly List<string> recordedNames = new List<string>();
         private readonly Dictionary<BattleChar, GameObject> marks = new Dictionary<BattleChar, GameObject>();
-        private Skill lastAttack;
         private static UnityEngine.Sprite tattoo;
         private static bool tattooTried;
 
@@ -60,11 +59,18 @@ namespace Matthias
             {
                 return;
             }
-            if (SP.SkillData == this.lastAttack)
+            this.NoteAttacker(attacker);
+        }
+
+        /// <summary>
+        /// 把攻击者写入这本账簿。已有名字则删掉，并由账簿持有者打出犯规。
+        /// </summary>
+        public void NoteAttacker(BattleChar attacker)
+        {
+            if (attacker == null || attacker == this.BChar || attacker.IsDead || attacker.Info == null || attacker.Info.Ally)
             {
                 return;
             }
-            this.lastAttack = SP.SkillData;
             string name = attacker.Info.Name;
             if (string.IsNullOrEmpty(name))
             {
@@ -519,17 +525,6 @@ namespace Matthias
     }
 
     /// <summary>
-    /// 发怒：弱嘲讽，把攻击引向施加者。
-    /// </summary>
-    public class B_Matthias_Anger : B_Taunt
-    {
-        public override void Init()
-        {
-            base.Init();
-        }
-    }
-
-    /// <summary>
     /// 易损：每层受到的伤害 +10%。
     /// </summary>
     public class B_Matthias_Fragile : Buff
@@ -594,20 +589,90 @@ namespace Matthias
     }
 
     /// <summary>
-    /// 为了家人：攻击力 +25%。
+    /// 援护防御：下一次伤害改由施加者承受，然后解除。
     /// </summary>
-    public class B_Matthias_Family : Buff
+    public class B_Matthias_Guard : Buff, IP_DamageTakeChange
+    {
+        private bool spent;
+
+        public int DamageTakeChange(BattleChar Hit, BattleChar User, int Dmg, bool Cri, bool Pain = false, bool NOEFFECT = false, bool Preview = false)
+        {
+            if (Preview || this.spent || Dmg <= 0)
+            {
+                return Dmg;
+            }
+            BattleChar guard = this.Usestate_L;
+            if (guard == null || guard.IsDead || guard == this.BChar || User == null)
+            {
+                return Dmg;
+            }
+            this.spent = true;
+            guard.Damage(User, Dmg, Cri, Pain);
+            this.SelfDestroy();
+            return 0;
+        }
+    }
+
+    /// <summary>
+    /// 为了家人：保护体力极限。受击时读写马蒂亚斯身上的复仇账簿，犯规也由他打出。
+    /// </summary>
+    public class B_Matthias_Family : Buff, IP_Hit
     {
         public override void Init()
         {
             base.Init();
-            this.PlusPerStat.Damage = 25;
+            this.PlusStat.Strength = true;
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            this.PlusPerStat.Damage = 25;
+            this.PlusStat.Strength = true;
+        }
+
+        public void Hit(SkillParticle SP, int Dmg, bool Cri)
+        {
+            if (SP == null || SP.SkillData == null || Dmg <= 0)
+            {
+                return;
+            }
+            BattleChar attacker = SP.SkillData.Master;
+            BattleChar matthias = this.LedgerOwner();
+            if (matthias == null || matthias == this.BChar)
+            {
+                return;
+            }
+            Buff buff = matthias.BuffReturn(ModItemKeys.Buff_B_Matthias_Ledger, false);
+            B_Matthias_Ledger ledger = buff as B_Matthias_Ledger;
+            if (ledger == null)
+            {
+                return;
+            }
+            ledger.NoteAttacker(attacker);
+        }
+
+        /// <summary>
+        /// 优先用施加者。施加者不在时，从队友里找马蒂亚斯。
+        /// </summary>
+        private BattleChar LedgerOwner()
+        {
+            BattleChar user = this.Usestate_L;
+            if (user != null && !user.IsDead && user.Info != null && user.Info.KeyData == ModItemKeys.Character_Matthias)
+            {
+                return user;
+            }
+            if (this.BChar == null || this.BChar.MyTeam == null || this.BChar.MyTeam.AliveChars == null)
+            {
+                return null;
+            }
+            foreach (BattleChar ally in this.BChar.MyTeam.AliveChars)
+            {
+                if (ally != null && !ally.IsDead && ally.Info != null && ally.Info.KeyData == ModItemKeys.Character_Matthias)
+                {
+                    return ally;
+                }
+            }
+            return null;
         }
     }
 

@@ -1,0 +1,50 @@
+Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+RandomEvent/RE_WisdomTrial_Name,Text,,지혜의 시련,Trial of Wisdom,知恵の試練,智慧试炼,智慧試煉
+RandomEvent/RE_WisdomTrial_Desc,Text,,"500골드를 지불하고 시련에 도전한다.
+돼지를 많이 처치할수록 더 좋은 보상을 얻는다.","Pay 500 Gold and attempt the trial.
+The more pigs you defeat, the better the reward.","500ゴールドを支払って試練に挑む。
+豚を多く倒すほど良い報酬が得られる。","支付500金币挑战试炼。
+击杀的猪越多，获得的奖励就越好。","支付500金幣挑戰試煉。
+擊殺的豬越多，獲得的獎勵就越好。"
+RandomEvent/RE_WisdomTrial_EventDetails,Text,,"지혜를 상징하는 지팡이 문장이 충만한 빛으로 빛나고 있다.
+시련을 마주하고 자신의 지혜를 증명해 보자.
+
+처치한 적이 많을수록 더 좋은 보상을 얻는다.","A staff emblem that symbolizes wisdom shines with a full light.
+Face the trial and prove your wisdom.
+
+The more enemies you defeat, the better the reward.","知恵を象徴する杖の紋章が満ちた光を放っている。
+試練に立ち向かい、自分の知恵を証明せよ。
+
+倒した敵が多いほど、得られる報酬は良くなる。","象征智慧的杖之徽章散发着充盈的光芒。
+面对试炼，证明自己的智慧吧。
+
+击杀的敌人越多，获得的奖励就越好。","象徵智慧的杖之徽章散發著充盈的光芒。
+面對試煉，證明自己的智慧吧。
+
+擊殺的敵人越多，獲得的獎勵就越好。"
+RandomEvent/RE_WisdomTrial_UseButton_0,Text,,시련에 도전한다 (500골드 소모),Attempt Trial (Pay 500 Gold),試練に挑む(500ゴールド),挑战试炼（消耗500金币）,挑戰試煉（消耗500金幣）
+RandomEvent/RE_WisdomTrial_OrderStrings_0,Text,,"지혜의 시련이 종료되었다.
+시련에서의 활약에 걸맞은 보상을 얻었다.","The Trial of Wisdom has ended.
+You received a reward matching your performance.","知恵の試練が終わった。
+試練での活躍に応じた報酬を得た。","智慧试炼已结束。
+根据试炼中的表现获得了相应的奖励。","智慧試煉已結束。
+根據試煉中的表現獲得了相應的獎勵。"
+Enemy/WisdomTrial_Pig_name,Text,,돼지,Pig,豚,猪,豬
+Enemy/WisdomTrial_Pig_SubName,Text,,둥글둥글,Round,まんまる,浑圆,渾圓
+Enemy/WisdomTrial_Pig_EnemyStory,Text,,"둥글둥글한 돼지가 길을 막았다.
+너의 카드 사용을 대신하며, 아직도 지혜를 증명할 수 있는지 보려 한다.","A round pig blocks the path.
+It takes over your card plays to see if you can still prove your wisdom.","まんまるな豚が道を塞いだ。
+カードを代わりに使い、まだ知恵を証明できるか見ている。","浑圆的猪挡住了去路。它要接管你的出牌，看看你还能不能证明自己的智慧。","渾圓的豬擋住了去路。它要接管你的出牌，看看你還能不能證明自己的智慧。"
+Buff/B_WisdomTrial_Name,Text,,지혜의 시련,Trial of Wisdom,知恵の試練,智慧试炼,智慧試煉
+Buff/B_WisdomTrial_Description,Text,,이 전투가 끝나면 아군의 체력이 전투 시작 시의 상태로 돌아간다.,"When this battle ends, ally health returns to its state at the start of battle.",この戦闘が終わると、味方の体力は戦闘開始時の状態に戻る。,本场战斗结束后，我方生命恢复至战斗开始时的状态。,本場戰鬥結束後，我方生命恢復至戰鬥開始時的狀態。
+Buff/B_WisdomTrial_Round_Name,Text,,네가 아니라는 걸 증명해!,Prove You Aren't!,お前じゃないと証明しろ！,证明你不是！,證明你不是！
+Buff/B_WisdomTrial_Round_Description,Text,,"드로우가 변경된다. 덱에서 스킬 4개를 보여주고 그중 1개를 선택해 패로 가져온다.
+<color=red>둥글둥글이 카드 사용 페이즈를 대신한다!</color>","Draw is changed: reveal 4 skills from your deck and choose 1 to add to your hand.
+<color=red>Round will take over your play phase!</color>","ドローが変更される。山札からスキル4枚を見せ、そのうち1枚を選んで手札に加える。
+<color=red>まんまるがあなたのカード使用フェイズを代わりに行う！</color>","抽牌改为从牌库展示4个技能，选择其中1个抽到手中。
+<color=red>浑圆将接管你的出牌阶段！</color>","抽牌改為從牌庫展示4個技能，選擇其中1個抽到手中。
+<color=red>渾圓將接管你的出牌階段！</color>"
+Skill/S_WisdomTrial_Charge_Name,Text,,환영 돌진,Phantom Charge,幻影突進,幻影冲撞,幻影衝撞
+Character_Skin/Lucy_Zhu_SkinName,Text,,돼지 루시,Pig Lucy,豚ルーシー,猪露西,豬露西
+Character_Skin/Lucy_Zhu_SkinDesc,Text,,지혜의 시련에서 돼지를 한 마리도 쓰러뜨리지 못하면 루시는 이렇게 변한다.,"If you fail the Trial of Wisdom without defeating a single pig, Lucy turns into this.","知恵の試練で豚を1匹も倒せなかったとき、ルーシーはこの姿になる。",智慧试炼中一只猪都没打倒时，露西就会变成这副样子。,智慧試煉中一隻豬都沒打倒時，露西就會變成這副樣子。
+Character_Skin/Lucy_Zhu_UnlockString,Text,,지혜의 시련에서 승리하면 해금된다.,Unlocked by winning the Trial of Wisdom.,知恵の試練に勝利すると解放される。,在智慧试炼中获胜后解锁。,在智慧試煉中獲勝後解鎖。

@@ -5,7 +5,9 @@ Let's play a riddle game!","*フェニックス
 クイズしよう！","*凤凰
 来玩猜谜游戏吧！","*鳳凰
 來玩猜謎遊戲吧！"
-Dialogue/Phoenix_Ark/001_Option1,Text,,예,Yes,はい,是,是
-Dialogue/Phoenix_Ark/001_Option2,Text,,아니요,No,いいえ,否,否
+Dialogue/Phoenix_Ark/001_Option1,Text,,수수께끼 놀이,Card Riddle,クイズ遊び,猜谜游戏,猜謎遊戲
+Dialogue/Phoenix_Ark/001_Option2,Text,,떠나기,Leave,離れる,离开,離開
+Dialogue/Phoenix_Ark/001_Option3,Text,,그림 맞추기,Picture Riddle,絵当てゲーム,猜图游戏,猜圖遊戲
 Dialogue/Phoenix_Ark/002,Text,, , , , , 
 Dialogue/Phoenix_Ark/003,Text,, , , , , 
+Dialogue/Phoenix_Ark/004,Text,, , , , , 

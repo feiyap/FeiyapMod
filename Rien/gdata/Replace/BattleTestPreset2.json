@@ -1,0 +1,36 @@
+{
+    "BattleTestPreset2": {
+        "_gdeSchema": "Preset",
+        "AP": 10,
+        "Level": 6,
+        "Party": [
+            "Rien"
+        ],
+        "PartyBasicSkill": [
+            "S_Rien_0"
+        ],
+        "PartySkills": [
+            [
+                "S_Rien_1",
+                "S_Rien_2",
+                "S_Rien_3",
+                "S_Rien_4",
+                "S_Rien_5",
+                "S_Rien_6",
+                "S_Rien_7",
+                "S_Rien_8",
+                "S_Rien_9",
+                "S_Rien_Rare_1",
+                "S_Rien_Rare_2"
+            ]
+        ],
+        "PartyEquip": [
+            [
+                
+            ]
+        ],
+        "LucySkill": [
+            "S_Rien_LucyD"
+        ]
+    }
+}

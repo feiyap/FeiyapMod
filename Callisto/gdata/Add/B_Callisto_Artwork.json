@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Artwork": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Artwork",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Artwork\"><color=#C0392B>作品名：提比娅</color>",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "攻击技能对目标施加<sprite name=\"FeiyapLib_Bleed\"><color=#E23B3B>流血</color>时，额外施加 2 层。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Artwork\\B_Callisto_Artwork_Icon.png"
+    }
+}

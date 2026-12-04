@@ -1,0 +1,31 @@
+{
+    "S_Callisto_Rare_2": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": true,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": true,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "我全部的身体要素已给予提比娅",
+        "Description": "",
+        "UseAp": 2,
+        "User": "Callisto",
+        "Image_0": "S_Callisto_Rare_2\\S_Callisto_Rare_2_Image_0.png",
+        "Image_1": "S_Callisto_Rare_2\\S_Callisto_Rare_2_Image_1.png",
+        "Image_2": "S_Callisto_Rare_2\\S_Callisto_Rare_2_Image_2.png",
+        "Effect_Self": "SE_S_S_Callisto_Rare_2"
+    }
+}

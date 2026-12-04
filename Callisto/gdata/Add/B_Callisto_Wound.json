@@ -1,0 +1,19 @@
+{
+    "B_Callisto_Wound": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "ClassName": "Callisto.B_Callisto_Wound",
+        "BuffTag": "null",
+        "Name": "<sprite name=\"Callisto_Wound\"><color=#A93226>材料脱落的伤口</color>",
+        "MaxStack": 1,
+        "LifeTime": 2,
+        "Debuff": false,
+        "TagPer": 100,
+        "Description": "任意调查员受到伤害时，消耗 1 层<sprite name=\"Callisto_Material\"><color=#C0392B>活体材料</color>，治疗目标 &a 体力值<color=#FF7A33>(治疗力的40%)</color>。",
+        "Cantdisable": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "Icon": "B_Callisto_Wound\\B_Callisto_Wound_Icon.png"
+    }
+}

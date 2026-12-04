@@ -9,7 +9,7 @@ using UnityEngine;
 namespace BossPhoenix
 {
     /// <summary>
-    /// 城镇凤凰：邀请猜谜，选项「是 / 否」。
+    /// 城镇凤凰：选项「猜谜游戏 / 猜图游戏 / 离开」。
     /// </summary>
     public class Dia_City
     {
@@ -68,6 +68,7 @@ namespace BossPhoenix
                     return new List<Type>
                     {
                         typeof(Dia_City.Phoenix_Ark_Yes),
+                        typeof(Dia_City.Phoenix_Ark_Picture),
                         typeof(Dia_City.Phoenix_Ark_No)
                     };
                 }
@@ -89,6 +90,25 @@ namespace BossPhoenix
                 get
                 {
                     return typeof(Dia_City.Phoenix_Ark_Node_2);
+                }
+            }
+        }
+
+        public class Phoenix_Ark_Picture : DialogueNodeOptionCreator
+        {
+            public override DialogueNodeOptionParameter SetDialogueNodeOptionParameter()
+            {
+                return new DialogueNodeOptionParameter
+                {
+                    Text = ModManager.getModInfo("BossPhoenix").localizationInfo.DialogueLocalizeUpdate("Dialogue/Phoenix_Ark/001_Option3")
+                };
+            }
+
+            public override Type TargetDialogueNodeCreatorType
+            {
+                get
+                {
+                    return typeof(Dia_City.Phoenix_Ark_Node_4);
                 }
             }
         }
@@ -131,6 +151,18 @@ namespace BossPhoenix
                 return new DialogueNodeParameter
                 {
                     Text = ModManager.getModInfo("BossPhoenix").localizationInfo.DialogueLocalizeUpdate("Dialogue/Phoenix_Ark/003"),
+                    Standing_Path = ""
+                };
+            }
+        }
+
+        public class Phoenix_Ark_Node_4 : DialogueNodeCreator
+        {
+            public override DialogueNodeParameter SetDialogueNodeParameter()
+            {
+                return new DialogueNodeParameter
+                {
+                    Text = ModManager.getModInfo("BossPhoenix").localizationInfo.DialogueLocalizeUpdate("Dialogue/Phoenix_Ark/004"),
                     Standing_Path = ""
                 };
             }

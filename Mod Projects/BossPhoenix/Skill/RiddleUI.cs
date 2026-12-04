@@ -56,6 +56,7 @@ namespace BossPhoenix
         private InputField input;
         private Text statusText;
         private Button giveUpButton;
+        private Button replayButton;
         private RectTransform tableRoot;
         private RectTransform dropdownRoot;
         private RectTransform tipPanel;
@@ -84,7 +85,9 @@ namespace BossPhoenix
             if (instance != null)
             {
                 Object.Destroy(instance.gameObject);
+                instance = null;
             }
+            PhoenixSkillUtil.DestroyExistingRiddleUi("BossPhoenix_RiddleUI");
 
             LastResult = Result.None;
             GameObject root = new GameObject("BossPhoenix_RiddleUI");
@@ -186,6 +189,15 @@ namespace BossPhoenix
             giveUpRt.anchoredPosition = new Vector2(530f, 28f);
             giveUpRt.sizeDelta = new Vector2(140f, 48f);
 
+            this.replayButton = CreateButton(this.transform, "ReplayButton", PhoenixLoc.Loc("Riddle/Replay"), this.OnReplayClicked);
+            RectTransform replayRt = this.replayButton.GetComponent<RectTransform>();
+            replayRt.anchorMin = new Vector2(0.5f, 0f);
+            replayRt.anchorMax = new Vector2(0.5f, 0f);
+            replayRt.pivot = new Vector2(0.5f, 0f);
+            replayRt.anchoredPosition = new Vector2(530f, 28f);
+            replayRt.sizeDelta = new Vector2(140f, 48f);
+            this.replayButton.gameObject.SetActive(false);
+
             this.BuildTip();
             this.input.ActivateInputField();
             this.input.Select();
@@ -277,6 +289,15 @@ namespace BossPhoenix
                 return;
             }
             this.TrySubmit(this.input != null ? this.input.text : "");
+        }
+
+        private void OnReplayClicked()
+        {
+            if (!this.casual || !this.waitingConfirm)
+            {
+                return;
+            }
+            OpenCasual();
         }
 
         private void OnGiveUpClicked()
@@ -538,9 +559,10 @@ namespace BossPhoenix
         {
             this.EnsureImaginedNow();
             bool firstTry = this.CurrentWrong == 0 && this.tableRoot.childCount <= 1;
-            if (firstTry && !this.casual && guess.KeyID == this.CurrentImaginedKey && !B_BossPhoenix_P.IsStubborn(this.phoenix))
+            string guessKey = PhoenixSkillUtil.GetSkillKey(guess);
+            if (firstTry && !this.casual && guessKey == this.CurrentImaginedKey && !B_BossPhoenix_P.IsStubborn(this.phoenix))
             {
-                this.CurrentImaginedKey = PhoenixSkillUtil.PickRandomImaginedKeyExcept(guess.KeyID);
+                this.CurrentImaginedKey = PhoenixSkillUtil.PickRandomImaginedKeyExcept(guessKey);
             }
 
             GDESkillData target = PhoenixSkillUtil.FindSkill(this.CurrentImaginedKey);
@@ -550,7 +572,7 @@ namespace BossPhoenix
                 return;
             }
 
-            if (guess.KeyID == this.CurrentImaginedKey)
+            if (guessKey == this.CurrentImaginedKey)
             {
                 this.AddRow(this.tableRoot, false, guess, target);
                 this.WaitForConfirm();
@@ -631,6 +653,10 @@ namespace BossPhoenix
                 this.dropdownRoot.gameObject.SetActive(false);
             }
             this.previewHits.Clear();
+            if (this.casual && this.replayButton != null)
+            {
+                this.replayButton.gameObject.SetActive(true);
+            }
         }
 
         private void CloseAfterWait()
@@ -670,6 +696,10 @@ namespace BossPhoenix
             {
                 this.statusText.color = new Color(0.55f, 0.92f, 0.58f, 1f);
                 this.statusText.text = PhoenixLoc.Loc("Riddle/WonHint");
+            }
+            if (this.casual && this.replayButton != null)
+            {
+                this.replayButton.gameObject.SetActive(true);
             }
         }
 

@@ -1,0 +1,7 @@
+{
+    "Keyword_Rien_Mark": {
+        "_gdeSchema": "SkillKeyword",
+        "Name": "<sprite name=\"Rien_Mark\"><color=#42DBFF>指令的印记</color>",
+        "Desc": "本回合的指令目标。打出这张技能即视为执行指令。"
+    }
+}

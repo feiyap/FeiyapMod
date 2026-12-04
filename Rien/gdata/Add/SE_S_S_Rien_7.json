@@ -1,0 +1,16 @@
+{
+    "SE_S_S_Rien_7": {
+        "_gdeSchema": "SkillEffect",
+        "HIT": 100,
+        "DMG_Per": 0,
+        "CRI": 0,
+        "Buffs": [
+            "B_FeiyapLib_Breath",
+            "B_FeiyapLib_Breath"
+        ],
+        "BuffPlusTagPer": [
+            100,
+            100
+        ]
+    }
+}

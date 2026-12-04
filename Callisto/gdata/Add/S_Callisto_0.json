@@ -1,0 +1,35 @@
+{
+    "S_Callisto_0": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/LastBoss/S_LBossFirst_0",
+        "Rare": false,
+        "Target": "enemy",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": false,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": true,
+        "Track": true,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "解剖",
+        "Description": "这个技能造成<color=purple>痛苦伤害</color>。",
+        "UseAp": 1,
+        "User": "Callisto",
+        "Image_0": "S_Callisto_0\\S_Callisto_0_Image_0.png",
+        "Image_1": "S_Callisto_0\\S_Callisto_0_Image_1.png",
+        "Image_2": "S_Callisto_0\\S_Callisto_0_Image_2.png",
+        "PlusSkillView": "S_Callisto_Close",
+        "SkillExtended": [
+            "Callisto.S_Callisto_0"
+        ],
+        "Effect_Target": "SE_T_S_Callisto_0"
+    }
+}

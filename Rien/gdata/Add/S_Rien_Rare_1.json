@@ -1,0 +1,35 @@
+{
+    "S_Rien_Rare_1": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": true,
+        "Target": "self",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": true,
+        "NoDrop": false,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": true,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "仿造的一生",
+        "Description": "战斗开始时，将这个技能放在牌堆顶。",
+        "UseAp": 0,
+        "User": "Rien",
+        "Image_0": "S_Rien_Rare_1\\S_Rien_Rare_1_Image_0.png",
+        "Image_1": "S_Rien_Rare_1\\S_Rien_Rare_1_Image_1.png",
+        "Image_2": "S_Rien_Rare_1\\S_Rien_Rare_1_Image_2.png",
+        "SkillExtended": [
+            "Rien.S_Rien_Rare_1"
+        ],
+        "PlusSkillView": "S_Rien_Rare_2",
+        "Effect_Target": "SE_T_S_Rien_Rare_1"
+    }
+}

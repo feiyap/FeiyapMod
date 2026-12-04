@@ -34,6 +34,12 @@ namespace BossPhoenix
             base.OnModLoaded();
             this.OnModSettingUpdate();
         }
+
+        public override void OnModSettingUpdate()
+        {
+            base.OnModSettingUpdate();
+            PhoenixSkillUtil.InvalidateCatalog();
+        }
     }
 
     [HarmonyPatch(typeof(FieldEventSelect))]
@@ -99,7 +105,7 @@ namespace BossPhoenix
     }
 
     /// <summary>
-    /// 城镇凤凰：先邀请猜谜，选「是」开 8 次闲聊猜谜，选「否」走原版对话。
+    /// 城镇凤凰：猜谜游戏=猜卡，猜图游戏=猜图，离开=原版对话。
     /// </summary>
     [HarmonyPatch(typeof(ArkCode))]
     [HarmonyPatch("Start")]
@@ -152,13 +158,14 @@ namespace BossPhoenix
         private static DialogueTree inviteTree;
         private static bool playingInvite;
         private static bool passthroughOriginal;
-        private static bool choseYes;
+        private static int inviteChoice = -1;
         private static bool handlingOver;
 
         public static void BindFromArk(ArkCode ark)
         {
             bound = null;
             originalTree = null;
+            inviteTree = null;
             playingInvite = false;
             passthroughOriginal = false;
             if (ark == null || ark.UnlockMainNPCList == null)
@@ -210,7 +217,7 @@ namespace BossPhoenix
             {
                 return true;
             }
-            if (RiddleUI.IsOpen)
+            if (PhoenixSkillUtil.AnyRiddleOpen)
             {
                 return false;
             }
@@ -230,7 +237,7 @@ namespace BossPhoenix
 
             dialogue.tree = inviteTree;
             playingInvite = true;
-            choseYes = false;
+            inviteChoice = -1;
             return true;
         }
 
@@ -241,8 +248,46 @@ namespace BossPhoenix
                 return true;
             }
 
-            choseYes = option.id == 0;
+            inviteChoice = ParseInviteChoice(option);
             AccessTools.Property(typeof(Dialogue), "conversationIsOver").SetValue(dialogue, true, null);
+            return false;
+        }
+
+        private static int ParseInviteChoice(ConversationOption option)
+        {
+            string text = option.optionText ?? "";
+            if (ContainsAny(text, "猜图", "猜圖", "Picture", "그림", "絵当て"))
+            {
+                return 1;
+            }
+            if (ContainsAny(text, "离开", "離開", "Leave", "떠나", "離れ"))
+            {
+                return 2;
+            }
+            if (option.id == 1)
+            {
+                return 1;
+            }
+            if (option.id == 2)
+            {
+                return 2;
+            }
+            return 0;
+        }
+
+        private static bool ContainsAny(string text, params string[] parts)
+        {
+            if (string.IsNullOrEmpty(text) || parts == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(parts[i]) && text.IndexOf(parts[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
             return false;
         }
 
@@ -260,13 +305,18 @@ namespace BossPhoenix
                 dialogue.tree = originalTree;
             }
 
-            bool yes = choseYes;
-            choseYes = false;
+            int choice = inviteChoice;
+            inviteChoice = -1;
             handlingOver = false;
 
-            if (yes)
+            if (choice == 0)
             {
                 RiddleUI.OpenCasual();
+                return;
+            }
+            if (choice == 1)
+            {
+                PictureRiddleUI.OpenCasual();
                 return;
             }
 

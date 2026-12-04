@@ -4,7 +4,7 @@
     "Visibility": "Public",
     "Title": "【CN/EN/JP/KR】中指护父 马蒂亚斯",
     "Author": "绯夜氏",
-    "Version": "v1.1",
+    "Version": "v1.3",
     "Cover": "MatthiasCover.png",
     "Description": "所谓家人就是那样。只要是为了其他家人，就算自己稍微牺牲一点也不会感到痛苦。\r\n\r\n—— 马蒂亚斯",
     "TagList": [
@@ -14,6 +14,6 @@
         "FeiyapLib"
     ],
     "OnlyUploadFiles": true,
-    "ChangeNote": "",
+    "ChangeNote": "2026/11/29\n修复 - 在「2阶段 封印解除」时使用「给你一朵小红花」，现在会额外生成 1 张「…即刻处刑[莱瓦汀]」。",
     "WorkShopId": "3829250372"
 }
