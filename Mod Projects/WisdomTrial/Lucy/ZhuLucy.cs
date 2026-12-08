@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using ChronoArkMod;
 using HarmonyLib;
 using Spine.Unity;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace WisdomTrial
 {
@@ -55,19 +55,34 @@ namespace WisdomTrial
 
         private static Sprite portrait;
 
-        private static Texture2D portraitTexture;
+        // 原版 LucyM/Lucy 槽位立绘标准画布尺寸（与 Lucy_Swimsuit / Lucy_Casino 一致）。
+        // 屏幕左下角可见区域对应此画布的 x=[105, 370]、距顶 y=[0, 322]。
+        private const int PortraitCanvasWidth = 370;
 
-        private static Canvas portraitCanvas;
+        private const int PortraitCanvasHeight = 1055;
 
-        private static RawImage portraitImage;
+        // 略微放大靠左贴边构图：猪头与前半身占满左下角，猪背和尾巴自然延伸出屏幕左边界。
+        private const int PortraitDrawX = 0;
 
-        private static int shownFrame = -1;
+        private const int PortraitDrawTop = 65;
 
-        private const string PortraitObjectName = "ZhuLucyPortrait";
+        private const int PortraitDrawWidth = 362;
 
-        private static readonly Dictionary<int, Color> savedColor = new Dictionary<int, Color>();
+        // ZhuLucy_WakeUp 总长 3.70s：0~2.03s 躺睡动耳，2.03~2.80s 翻身坐起并睁眼。
+        private const float SleepLoopEnd = 1.9f;
 
-        private static readonly Dictionary<int, Image> hiddenImages = new Dictionary<int, Image>();
+        // 普通起床（LucyWakeUp 中 "wake up" 到黑屏约 1.85s）起播偏移。
+        private const float WakeUpStartTime = 1.65f;
+
+        // 噩梦惊醒（LucyDreamWakeUp 中 "wake up2" 到黑屏约 1.06s）起播偏移与倍速。
+        private const float DreamWakeStartTime = 1.85f;
+
+        private const float DreamWakeTimeScale = 1.25f;
+
+        // 其他过场起身（"get up"）起播偏移。
+        private const float GetUpStartTime = 1.55f;
+
+        private static readonly FieldInfo SpineAnimNameField = AccessTools.Field(typeof(SkeletonAnimation), "_animationName");
 
         public static string ModDirectory { get; set; }
 
@@ -123,238 +138,45 @@ namespace WisdomTrial
         }
 
         /// <summary>
-        /// 把界面上的露西立绘换成猪露西。换走这套皮肤时交还原版比例。
+        /// 将猪露西立绘注册进原版 SkinSystem，使领地与战斗左下角头像走原生 UI 管线切换。
         /// </summary>
-        public static void ApplyPortrait(SkinSystem skin)
+        public static void EnsurePortraitRegistered(SkinSystem skin)
         {
-            if (skin == null || !skin.Lucy || skin.MainSpriteImage == null)
+            if (skin == null || !skin.Lucy)
             {
                 return;
             }
 
-            Image image = skin.MainSpriteImage;
-            if (SaveManager.NowData != null && SaveManager.NowData.LucySkin == SkinKey)
-            {
-                Sprite sprite = LoadPortrait();
-                if (sprite == null)
-                {
-                    return;
-                }
-
-                // 不改原图的精灵。原图一换成就画不出来，布局也会把这块收成空白。
-                // 原图只负责占住位置，猪的立绘画在它里面。
-                ShowPortrait(image, sprite);
-                return;
-            }
-
-            HidePortrait(image);
-        }
-
-        private static void ShowPortrait(Image image, Sprite sprite)
-        {
-            if (portraitTexture == null || image.canvas == null || !image.gameObject.activeInHierarchy)
+            Sprite sprite = LoadPortrait();
+            if (sprite == null)
             {
                 return;
             }
 
-            if (!TryGetScreenRect(image, out Vector2 bottomLeft, out Vector2 size))
+            if (skin.SkinNames == null)
             {
+                skin.SkinNames = new List<string>();
+            }
+
+            if (skin.Skins == null)
+            {
+                skin.Skins = new List<Sprite>();
+            }
+
+            while (skin.Skins.Count < skin.SkinNames.Count)
+            {
+                skin.Skins.Add(skin.NomalSkin);
+            }
+
+            int index = skin.SkinNames.IndexOf(SkinKey);
+            if (index >= 0)
+            {
+                skin.Skins[index] = sprite;
                 return;
             }
 
-            size *= PortraitScale;
-            FitInside(bottomLeft, size, FacePixelWidth, FacePixelHeight, out bottomLeft, out size);
-            if (bottomLeft.x >= Screen.width || bottomLeft.y >= Screen.height || bottomLeft.x + size.x <= 0f || bottomLeft.y + size.y <= 0f)
-            {
-                return;
-            }
-            EnsurePortraitCanvas();
-            RectTransform rect = portraitImage.rectTransform;
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.zero;
-            rect.pivot = Vector2.zero;
-            rect.anchoredPosition = bottomLeft;
-            rect.sizeDelta = size;
-            portraitImage.texture = portraitTexture;
-            portraitImage.uvRect = FaceUv;
-            portraitImage.color = Color.white;
-            portraitImage.enabled = true;
-            portraitCanvas.gameObject.SetActive(true);
-            shownFrame = Time.frameCount;
-
-            int id = image.GetInstanceID();
-            if (!savedColor.ContainsKey(id))
-            {
-                savedColor[id] = image.color;
-                hiddenImages[id] = image;
-            }
-
-            Color hidden = savedColor[id];
-            hidden.a = 0f;
-            image.color = hidden;
-        }
-
-        private const float PortraitScale = 0.8f;
-
-        private const float FacePixelWidth = 273f;
-
-        private const float FacePixelHeight = 250f;
-
-        /// <summary>
-        /// 只取贴图右上角的脸。范围是 573×403 里的 (300,10)-(573,260)，v 从下往上。
-        /// </summary>
-        private static readonly Rect FaceUv = new Rect(300f / 573f, (403f - 260f) / 403f, FacePixelWidth / 573f, FacePixelHeight / 403f);
-
-        /// <summary>
-        /// 位置沿用屏幕投影的左下角。尺寸用界面矩形；投影被摄像机放大时不用那个尺寸。
-        /// </summary>
-        private static bool TryGetScreenRect(Image image, out Vector2 bottomLeft, out Vector2 size)
-        {
-            bottomLeft = Vector2.zero;
-            size = Vector2.zero;
-            Canvas canvas = image.canvas;
-            Vector3[] corners = new Vector3[4];
-            image.rectTransform.GetWorldCorners(corners);
-            Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            Vector2 projectedBottomLeft = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
-            Vector2 projectedTopRight = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
-            Vector2 projected = new Vector2(Mathf.Abs(projectedTopRight.x - projectedBottomLeft.x), Mathf.Abs(projectedTopRight.y - projectedBottomLeft.y));
-
-            float scale = canvas.scaleFactor < 0.01f ? 1f : canvas.scaleFactor;
-            Vector2 layout = image.rectTransform.rect.size * scale;
-            layout.x = Mathf.Abs(layout.x);
-            layout.y = Mathf.Abs(layout.y);
-
-            if (IsSanePortrait(layout))
-            {
-                size = layout;
-            }
-            else if (IsSanePortrait(projected))
-            {
-                size = projected;
-            }
-            else
-            {
-                float height = Screen.height * 0.26f;
-                float aspect = portraitTexture.width / Mathf.Max(1f, portraitTexture.height);
-                size = new Vector2(height * aspect, height);
-            }
-
-            bottomLeft = new Vector2(Mathf.Min(projectedBottomLeft.x, projectedTopRight.x), Mathf.Min(projectedBottomLeft.y, projectedTopRight.y));
-            if (bottomLeft.x < 0f)
-            {
-                bottomLeft.x = 0f;
-            }
-
-            if (bottomLeft.y < 0f)
-            {
-                bottomLeft.y = 0f;
-            }
-
-            if (bottomLeft.x > Screen.width * 0.45f || bottomLeft.y > Screen.height * 0.45f)
-            {
-                bottomLeft = new Vector2(8f, 8f);
-            }
-
-            return size.x >= 8f && size.y >= 8f;
-        }
-
-        private static bool IsSanePortrait(Vector2 size)
-        {
-            return size.x >= 32f && size.y >= 32f && size.x <= Screen.width * 0.45f && size.y <= Screen.height * 0.45f;
-        }
-
-        /// <summary>
-        /// 整张猪图放进原来的立绘框里，不拉伸、不裁切。
-        /// </summary>
-        private static void FitInside(Vector2 bottomLeft, Vector2 slot, float textureWidth, float textureHeight, out Vector2 fittedPosition, out Vector2 fittedSize)
-        {
-            float slotAspect = slot.x / slot.y;
-            float textureAspect = textureWidth / Mathf.Max(1f, textureHeight);
-            fittedSize = slot;
-            if (textureAspect > slotAspect)
-            {
-                fittedSize.y = slot.x / textureAspect;
-            }
-            else
-            {
-                fittedSize.x = slot.y * textureAspect;
-            }
-
-            fittedPosition = bottomLeft + (slot - fittedSize) * 0.5f;
-        }
-
-        private static void EnsurePortraitCanvas()
-        {
-            if (portraitCanvas != null)
-            {
-                return;
-            }
-
-            GameObject canvasObject = new GameObject("ZhuLucyPortraitCanvas");
-            canvasObject.layer = 5;
-            UnityEngine.Object.DontDestroyOnLoad(canvasObject);
-            portraitCanvas = canvasObject.AddComponent<Canvas>();
-            portraitCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            portraitCanvas.sortingOrder = 5000;
-            canvasObject.AddComponent<GraphicRaycaster>();
-            canvasObject.AddComponent<PortraitCanvasTick>();
-
-            GameObject imageObject = new GameObject(PortraitObjectName, typeof(RectTransform));
-            imageObject.layer = 5;
-            imageObject.transform.SetParent(canvasObject.transform, false);
-            portraitImage = imageObject.AddComponent<RawImage>();
-            portraitImage.raycastTarget = false;
-        }
-
-        private static void HidePortrait(Image image)
-        {
-            RestoreImage(image);
-            if (portraitCanvas != null && hiddenImages.Count == 0)
-            {
-                portraitCanvas.gameObject.SetActive(false);
-            }
-        }
-
-        private static void RestoreImage(Image image)
-        {
-            if (image == null)
-            {
-                return;
-            }
-
-            int id = image.GetInstanceID();
-            if (savedColor.TryGetValue(id, out Color color))
-            {
-                image.color = color;
-            }
-
-            savedColor.Remove(id);
-            hiddenImages.Remove(id);
-        }
-
-        private static void HideStalePortrait()
-        {
-            if (portraitCanvas == null || Time.frameCount == shownFrame)
-            {
-                return;
-            }
-
-            List<Image> images = new List<Image>(hiddenImages.Values);
-            for (int i = 0; i < images.Count; i++)
-            {
-                RestoreImage(images[i]);
-            }
-
-            portraitCanvas.gameObject.SetActive(false);
-        }
-
-        private sealed class PortraitCanvasTick : MonoBehaviour
-        {
-            private void LateUpdate()
-            {
-                ZhuLucy.HideStalePortrait();
-            }
+            skin.SkinNames.Add(SkinKey);
+            skin.Skins.Add(sprite);
         }
 
         private static void RefreshPortraits()
@@ -363,6 +185,16 @@ namespace WisdomTrial
             for (int i = 0; i < systems.Length; i++)
             {
                 systems[i].SkinUpdate();
+            }
+
+            if (FieldSystem.instance != null && FieldSystem.instance.LucyM != null && FieldSystem.instance.LucyM.Skin != null)
+            {
+                FieldSystem.instance.LucyM.Skin.SkinUpdate();
+            }
+
+            if (BattleSystem.instance != null && BattleSystem.instance.lucyM != null && BattleSystem.instance.lucyM.Skin != null)
+            {
+                BattleSystem.instance.lucyM.Skin.SkinUpdate();
             }
         }
 
@@ -380,19 +212,102 @@ namespace WisdomTrial
                 return null;
             }
 
-            Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            if (!texture.LoadImage(File.ReadAllBytes(path)))
+            Texture2D source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            if (!source.LoadImage(File.ReadAllBytes(path)))
             {
+                UnityEngine.Object.Destroy(source);
                 Debug.LogError("猪露西立绘读取失败：" + path);
                 return null;
             }
 
-            texture.filterMode = FilterMode.Bilinear;
-            texture.wrapMode = TextureWrapMode.Clamp;
-            portraitTexture = texture;
-            portrait = Misc.CreatSprite(texture);
+            Texture2D canvas = BuildPortraitCanvasTexture(source);
+            UnityEngine.Object.Destroy(source);
+            portrait = Sprite.Create(
+                canvas,
+                new Rect(0f, 0f, PortraitCanvasWidth, PortraitCanvasHeight),
+                new Vector2(0.5f, 0.5f),
+                100f,
+                0u,
+                SpriteMeshType.FullRect);
             portrait.name = "ZhuLucy";
             return portrait;
+        }
+
+        /// <summary>
+        /// 将 ZhuLucy.png 按预乘 Alpha 双线性缩放到与原版立绘同规格的 370×1055 透明画布顶部可见区域。
+        /// </summary>
+        private static Texture2D BuildPortraitCanvasTexture(Texture2D source)
+        {
+            int srcW = source.width;
+            int srcH = source.height;
+            Color[] srcPixels = source.GetPixels();
+            Color[] dstPixels = new Color[PortraitCanvasWidth * PortraitCanvasHeight];
+
+            int drawW = PortraitDrawWidth;
+            int drawH = Mathf.Max(1, Mathf.RoundToInt(drawW * (float)srcH / Mathf.Max(1, srcW)));
+            int startX = PortraitDrawX;
+            int startYFromBottom = PortraitCanvasHeight - PortraitDrawTop - drawH;
+
+            for (int dy = 0; dy < drawH; dy++)
+            {
+                int dstY = startYFromBottom + dy;
+                if (dstY < 0 || dstY >= PortraitCanvasHeight)
+                {
+                    continue;
+                }
+
+                float sy = ((dy + 0.5f) / drawH) * srcH - 0.5f;
+                int y0 = Mathf.Clamp(Mathf.FloorToInt(sy), 0, srcH - 1);
+                int y1 = Mathf.Clamp(y0 + 1, 0, srcH - 1);
+                float ty = Mathf.Clamp01(sy - y0);
+
+                int dstRow = dstY * PortraitCanvasWidth;
+                int srcRow0 = y0 * srcW;
+                int srcRow1 = y1 * srcW;
+
+                for (int dx = 0; dx < drawW; dx++)
+                {
+                    int dstX = startX + dx;
+                    if (dstX < 0 || dstX >= PortraitCanvasWidth)
+                    {
+                        continue;
+                    }
+
+                    float sx = ((dx + 0.5f) / drawW) * srcW - 0.5f;
+                    int x0 = Mathf.Clamp(Mathf.FloorToInt(sx), 0, srcW - 1);
+                    int x1 = Mathf.Clamp(x0 + 1, 0, srcW - 1);
+                    float tx = Mathf.Clamp01(sx - x0);
+
+                    Color c00 = srcPixels[srcRow0 + x0];
+                    Color c10 = srcPixels[srcRow0 + x1];
+                    Color c01 = srcPixels[srcRow1 + x0];
+                    Color c11 = srcPixels[srcRow1 + x1];
+
+                    float w00 = (1f - tx) * (1f - ty);
+                    float w10 = tx * (1f - ty);
+                    float w01 = (1f - tx) * ty;
+                    float w11 = tx * ty;
+
+                    float a = c00.a * w00 + c10.a * w10 + c01.a * w01 + c11.a * w11;
+                    if (a <= 0.0001f)
+                    {
+                        continue;
+                    }
+
+                    float r = (c00.r * c00.a * w00 + c10.r * c10.a * w10 + c01.r * c01.a * w01 + c11.r * c11.a * w11) / a;
+                    float g = (c00.g * c00.a * w00 + c10.g * c10.a * w10 + c01.g * c01.a * w01 + c11.g * c11.a * w11) / a;
+                    float b = (c00.b * c00.a * w00 + c10.b * c10.a * w10 + c01.b * c01.a * w01 + c11.b * c11.a * w11) / a;
+                    dstPixels[dstRow + dstX] = new Color(r, g, b, a);
+                }
+            }
+
+            Texture2D canvas = new Texture2D(PortraitCanvasWidth, PortraitCanvasHeight, TextureFormat.RGBA32, false);
+            canvas.name = "ZhuLucyPortraitCanvasTex";
+            canvas.filterMode = FilterMode.Bilinear;
+            canvas.wrapMode = TextureWrapMode.Clamp;
+            canvas.SetPixels(dstPixels);
+            canvas.Apply(false, false);
+            return canvas;
         }
 
         private static string FindPortrait()
@@ -440,6 +355,14 @@ namespace WisdomTrial
                 }
 
                 SkeletonAnimation spine = player.Spinedata;
+                bool keepBedSleep = inBedSleep;
+                bool alreadyPigWake = spine.skeletonDataAsset == asset && IsPlayingWakeUp(spine);
+                if (alreadyPigWake)
+                {
+                    ApplyShadow(player);
+                    return;
+                }
+
                 if (spine.state != null)
                 {
                     // 旧的 standing 动画槽位对不上猪的骨架，换骨架前先清掉。
@@ -455,8 +378,16 @@ namespace WisdomTrial
                     spine.state.Event += player.Event;
                 }
 
-                spine.loop = true;
-                spine.AnimationName = Wait;
+                if (keepBedSleep)
+                {
+                    PlayWakeSegment(spine, true, 0f, SleepLoopEnd, 1f, false);
+                }
+                else
+                {
+                    spine.loop = true;
+                    spine.AnimationName = Wait;
+                }
+
                 ApplyShadow(player);
             }
             catch (Exception ex)
@@ -523,6 +454,7 @@ namespace WisdomTrial
         /// </summary>
         public static void RestoreBeforeVanilla(string skinKey)
         {
+            inBedSleep = false;
             PlayerController player = FieldSystem.instance != null ? FieldSystem.instance.Playercontrol : null;
             if (player == null)
             {
@@ -544,52 +476,47 @@ namespace WisdomTrial
             player.Spinedata.initialSkinName = string.IsNullOrEmpty(skinKey) ? "skin_1" : skinKey;
         }
 
-        private static bool IsPlayerSpine(SkeletonAnimation spine)
-        {
-            if (spine == null || SaveManager.NowData == null || SaveManager.NowData.LucySkin != SkinKey)
-            {
-                return false;
-            }
-
-            FieldSystem field = FieldSystem.instance;
-            return field != null && field.Playercontrol != null && field.Playercontrol.Spinedata == spine;
-        }
-
         private static bool applyingWake;
 
-        private static readonly Dictionary<int, float> wakeLockUntil = new Dictionary<int, float>();
+        private static bool inBedSleep;
 
-        private static Spine.AnimationState wakeState;
-
-        private static float wakeStateUntil;
+        private static bool inCutsceneAniChange;
 
         private static bool IsPigSkin()
         {
             return SaveManager.NowData != null && SaveManager.NowData.LucySkin == SkinKey;
         }
 
-        private static void LockWake(SkeletonAnimation spine)
+        private static bool IsSpecialWakeAnim(string name)
         {
-            if (spine == null)
-            {
-                return;
-            }
-
-            // 起床动画约 3.7 秒，这段时间不要被随后的待机打断。
-            float until = Time.unscaledTime + 3.8f;
-            wakeLockUntil[spine.GetInstanceID()] = until;
-            wakeState = spine.state;
-            wakeStateUntil = until;
+            return name == "sleeping" || name == "wake up" || name == "wake up2" || name == "get up";
         }
 
-        private static bool IsWakeLocked(SkeletonAnimation spine, string name)
+        /// <summary>
+        /// 当前骨骼是否正在播放猪露西的躺睡/起床动画（此期间需保持 localScale.x = +1，抵消原版床位 PlayerPos 的 -1 翻转）。
+        /// </summary>
+        private static bool IsPlayingWakeUp(SkeletonAnimation spine)
         {
-            if (spine == null || (name != "standing" && name != "walking" && name != Wait))
+            if (!IsPigSkin() || spine == null)
             {
                 return false;
             }
 
-            return wakeLockUntil.TryGetValue(spine.GetInstanceID(), out float until) && Time.unscaledTime < until;
+            if (inBedSleep && UsesLucyFieldSkeleton(spine))
+            {
+                return true;
+            }
+
+            if (spine.state != null)
+            {
+                Spine.TrackEntry current = spine.state.GetCurrent(0);
+                if (current != null && current.Animation != null && current.Animation.Name == WakeUp)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static SkeletonAnimation FindSpine(Spine.AnimationState state)
@@ -640,6 +567,16 @@ namespace WisdomTrial
             }
 
             SwapSpine(cutscene.Player);
+            // 方舟起床过场刚启用时立即切入躺睡姿态，避免 0.05s 前或被初始化重设回 standing 时横站在床上。
+            if (cutscene.Player != null && cutscene.MainAni != null)
+            {
+                AnimatorStateInfo stateInfo = cutscene.MainAni.GetCurrentAnimatorStateInfo(0);
+                if (stateInfo.IsName("LucyWakeUp") || stateInfo.IsName("Base Layer.LucyWakeUp"))
+                {
+                    TryHandleSpecialAnimation(cutscene.Player, "sleeping", false);
+                }
+            }
+
             SkeletonAnimation[] spines = cutscene.CharSkeletons;
             if (spines == null)
             {
@@ -663,7 +600,7 @@ namespace WisdomTrial
         }
 
         /// <summary>
-        /// 不管当前能不能认出露西骨架，起床时都换成猪骨架。
+        /// 确认骨骼为露西或猪露西后换成猪骨架。
         /// </summary>
         private static void ForceSwap(SkeletonAnimation spine)
         {
@@ -691,7 +628,16 @@ namespace WisdomTrial
                 spine.skeletonDataAsset = asset;
                 spine.initialSkinName = "default";
                 spine.Initialize(true);
-                Debug.Log("猪露西已替换起床骨骼。");
+                if (player != null && player.Spinedata == spine)
+                {
+                    if (spine.state != null)
+                    {
+                        spine.state.Event -= player.Event;
+                        spine.state.Event += player.Event;
+                    }
+
+                    ApplyShadow(player);
+                }
             }
             catch (Exception ex)
             {
@@ -710,36 +656,116 @@ namespace WisdomTrial
                 return false;
             }
 
-            if (spine.skeletonDataAsset == pigAsset)
+            if (pigAsset != null && spine.skeletonDataAsset == pigAsset)
             {
                 return true;
             }
 
+            FieldSystem field = FieldSystem.instance;
+            if (field != null)
+            {
+                if (field.AzarSpineData != null && spine.skeletonDataAsset == field.AzarSpineData)
+                {
+                    return false;
+                }
+
+                if (field.LucySpineData != null && spine.skeletonDataAsset == field.LucySpineData)
+                {
+                    return true;
+                }
+
+                if (field.Playercontrol != null && field.Playercontrol.Spinedata == spine)
+                {
+                    return true;
+                }
+            }
+
             Spine.SkeletonData data = spine.skeletonDataAsset != null ? spine.skeletonDataAsset.GetSkeletonData(false) : null;
-            return data != null && data.FindAnimation("get up") != null && data.FindAnimation("standing") != null;
+            return data != null
+                && data.FindAnimation("standing") != null
+                && (data.FindAnimation("wake up") != null || data.FindAnimation("sleeping") != null || data.FindAnimation("get up") != null);
         }
 
-        private static void PlayMappedOnce(SkeletonAnimation spine, string name)
+        /// <summary>
+        /// 统一接管露西的躺床与起床动画（sleeping / wake up / wake up2 / get up）。
+        /// </summary>
+        private static bool TryHandleSpecialAnimation(SkeletonAnimation spine, string rawName, bool queueWaitAfterWake)
         {
+            if (!IsPigSkin() || !IsSpecialWakeAnim(rawName) || !UsesLucyFieldSkeleton(spine))
+            {
+                return false;
+            }
+
             ForceSwap(spine);
             if (spine == null || spine.state == null)
             {
-                return;
+                return false;
             }
 
-            LockWake(spine);
+            if (rawName == "sleeping")
+            {
+                inBedSleep = true;
+                PlayWakeSegment(spine, true, 0f, SleepLoopEnd, 1f, false);
+                return true;
+            }
+
+            if (rawName == "wake up")
+            {
+                inBedSleep = false;
+                PlayWakeSegment(spine, false, WakeUpStartTime, -1f, 1f, queueWaitAfterWake);
+                return true;
+            }
+
+            if (rawName == "wake up2")
+            {
+                inBedSleep = false;
+                PlayWakeSegment(spine, false, DreamWakeStartTime, -1f, DreamWakeTimeScale, queueWaitAfterWake);
+                return true;
+            }
+
+            // "get up"
+            inBedSleep = false;
+            PlayWakeSegment(spine, false, GetUpStartTime, -1f, 1f, true);
+            return true;
+        }
+
+        private static void PlayWakeSegment(SkeletonAnimation spine, bool loop, float startTime, float endTime, float timeScale, bool queueWait)
+        {
             applyingWake = true;
             try
             {
-                spine.state.SetAnimation(0, MapAnimationName(name), false);
-                spine.state.AddAnimation(0, Wait, true, 0f);
+                // ZhuLucy_WakeUp 内置了 ZhuBody.scale.x = -1，骨骼外层需保持 +1 才是正确朝向（面向床前坐起）。
+                Vector3 scale = spine.transform.localScale;
+                if (scale.x < 0f)
+                {
+                    spine.transform.localScale = new Vector3(Mathf.Abs(scale.x), scale.y, scale.z);
+                }
+
+                Spine.TrackEntry entry = spine.state.SetAnimation(0, WakeUp, loop);
+                if (entry != null)
+                {
+                    entry.AnimationStart = 0f;
+                    entry.AnimationEnd = endTime > 0f ? endTime : entry.Animation.Duration;
+                    entry.TrackTime = startTime;
+                    entry.TimeScale = timeScale;
+                }
+
+                if (queueWait)
+                {
+                    spine.state.AddAnimation(0, Wait, true, 0f);
+                }
+
+                // 同步组件内部的 _animationName 与 loop，避免后续切回 standing 时被 SkeletonAnimation 去重跳过。
+                spine.loop = loop;
+                if (SpineAnimNameField != null)
+                {
+                    SpineAnimNameField.SetValue(spine, WakeUp);
+                }
             }
             finally
             {
                 applyingWake = false;
             }
-
-            Debug.Log("猪露西播放起床动画。");
         }
 
         /// <summary>
@@ -757,7 +783,7 @@ namespace WisdomTrial
                 return Wait;
             }
 
-            if (name == "get up")
+            if (IsSpecialWakeAnim(name))
             {
                 return WakeUp;
             }
@@ -909,6 +935,18 @@ namespace WisdomTrial
             }
         }
 
+        [HarmonyPatch(typeof(PlayerController), "set_Right")]
+        public static class ZhuLucyWakeFacingPatch
+        {
+            public static void Prefix(PlayerController __instance, ref bool value)
+            {
+                if (__instance != null && ZhuLucy.IsPlayingWakeUp(__instance.Spinedata))
+                {
+                    value = true;
+                }
+            }
+        }
+
         [HarmonyPatch(typeof(SkeletonAnimation), "set_AnimationName")]
         public static class ZhuLucyAnimPatch
         {
@@ -919,17 +957,22 @@ namespace WisdomTrial
                     return true;
                 }
 
-                if (ZhuLucy.IsWakeLocked(__instance, value))
+                if (ZhuLucy.TryHandleSpecialAnimation(__instance, value, false))
                 {
                     return false;
                 }
 
-                if (value == "get up")
+                // 床上躺睡期间拦截外部（如 LoopScript / 初始化逻辑）把动画误重置回 standing。
+                if (ZhuLucy.inBedSleep && !ZhuLucy.inCutsceneAniChange
+                    && (value == "standing" || value == ZhuLucy.Wait)
+                    && ZhuLucy.UsesLucyFieldSkeleton(__instance))
                 {
-                    ZhuLucy.ForceSwap(__instance);
-                    ZhuLucy.LockWake(__instance);
-                    value = ZhuLucy.WakeUp;
-                    return true;
+                    return false;
+                }
+
+                if (ZhuLucy.inCutsceneAniChange && (value == "standing" || value == ZhuLucy.Wait))
+                {
+                    ZhuLucy.inBedSleep = false;
                 }
 
                 if (__instance.skeletonDataAsset == ZhuLucy.pigAsset || ZhuLucy.ShouldMapState(__instance.state))
@@ -941,42 +984,64 @@ namespace WisdomTrial
             }
         }
 
+        [HarmonyPatch(typeof(CutSceneMain), "PlayerAniChange")]
+        public static class ZhuLucyCutscenePlayerAniPatch
+        {
+            public static void Prefix()
+            {
+                ZhuLucy.inCutsceneAniChange = true;
+            }
+
+            public static void Finalizer()
+            {
+                ZhuLucy.inCutsceneAniChange = false;
+            }
+        }
+
+        [HarmonyPatch(typeof(CutSceneMain), "CutSceneEnd")]
+        public static class ZhuLucyCutsceneEndPatch
+        {
+            public static void Postfix()
+            {
+                ZhuLucy.inBedSleep = false;
+            }
+        }
+
+        [HarmonyPatch(typeof(CutSceneMain), "CutSceneEndSort")]
+        public static class ZhuLucyCutsceneEndSortPatch
+        {
+            public static void Postfix()
+            {
+                ZhuLucy.inBedSleep = false;
+            }
+        }
+
+        [HarmonyPatch(typeof(CutSceneMain), "CutSceneEndAniplay")]
+        public static class ZhuLucyCutsceneEndAniplayPatch
+        {
+            public static void Postfix()
+            {
+                ZhuLucy.inBedSleep = false;
+            }
+        }
+
         [HarmonyPatch(typeof(Spine.AnimationState), nameof(Spine.AnimationState.SetAnimation), typeof(int), typeof(string), typeof(bool))]
         public static class ZhuLucySetAnimationPatch
         {
             public static bool Prefix(Spine.AnimationState __instance, ref string animationName)
             {
-                if (ZhuLucy.applyingWake)
-                {
-                    if (animationName == "get up")
-                    {
-                        animationName = ZhuLucy.WakeUp;
-                    }
-
-                    return true;
-                }
-
-                if (!ZhuLucy.IsPigSkin() || string.IsNullOrEmpty(animationName))
+                if (ZhuLucy.applyingWake || !ZhuLucy.IsPigSkin() || string.IsNullOrEmpty(animationName))
                 {
                     return true;
                 }
 
-                if (animationName == "get up")
+                if (ZhuLucy.IsSpecialWakeAnim(animationName))
                 {
                     SkeletonAnimation spine = ZhuLucy.FindSpine(__instance);
-                    if (spine == null)
+                    if (spine != null && ZhuLucy.TryHandleSpecialAnimation(spine, animationName, false))
                     {
-                        Debug.LogWarning("猪露西找不到正在起床的骨骼。");
-                        return true;
+                        return false;
                     }
-
-                    ZhuLucy.PlayMappedOnce(spine, animationName);
-                    return false;
-                }
-
-                if (ZhuLucy.wakeState == __instance && Time.unscaledTime < ZhuLucy.wakeStateUntil && (animationName == "standing" || animationName == "walking"))
-                {
-                    return false;
                 }
 
                 if (ZhuLucy.ShouldMapState(__instance))
@@ -1014,7 +1079,7 @@ namespace WisdomTrial
         {
             public static bool Prefix(CutSceneMain __instance, AnimationEvent MyEvent)
             {
-                if (!ZhuLucy.IsPigSkin() || MyEvent == null || MyEvent.stringParameter != "get up")
+                if (!ZhuLucy.IsPigSkin() || MyEvent == null || !ZhuLucy.IsSpecialWakeAnim(MyEvent.stringParameter))
                 {
                     return true;
                 }
@@ -1026,13 +1091,12 @@ namespace WisdomTrial
                 }
 
                 SkeletonAnimation spine = __instance.CharSkeletons[index];
-                if (spine == null)
+                if (ZhuLucy.TryHandleSpecialAnimation(spine, MyEvent.stringParameter, true))
                 {
-                    return true;
+                    return false;
                 }
 
-                ZhuLucy.PlayMappedOnce(spine, MyEvent.stringParameter);
-                return false;
+                return true;
             }
         }
 
@@ -1041,13 +1105,17 @@ namespace WisdomTrial
         {
             public static bool Prefix(CutSceneMain __instance, AnimationEvent MyEvent)
             {
-                if (!ZhuLucy.IsPigSkin() || MyEvent == null || MyEvent.stringParameter != "get up" || __instance.Player == null)
+                if (!ZhuLucy.IsPigSkin() || MyEvent == null || !ZhuLucy.IsSpecialWakeAnim(MyEvent.stringParameter) || __instance.Player == null)
                 {
                     return true;
                 }
 
-                ZhuLucy.PlayMappedOnce(__instance.Player, MyEvent.stringParameter);
-                return false;
+                if (ZhuLucy.TryHandleSpecialAnimation(__instance.Player, MyEvent.stringParameter, true))
+                {
+                    return false;
+                }
+
+                return true;
             }
         }
 
@@ -1074,21 +1142,9 @@ namespace WisdomTrial
         [HarmonyPatch(typeof(SkinSystem), "SkinUpdate")]
         public static class ZhuLucyPortraitPatch
         {
-            public static void Postfix(SkinSystem __instance)
+            public static void Prefix(SkinSystem __instance)
             {
-                ZhuLucy.ApplyPortrait(__instance);
-            }
-        }
-
-        [HarmonyPatch(typeof(LucyM), "LateUpdate")]
-        public static class ZhuLucyPortraitTick
-        {
-            public static void Postfix(LucyM __instance)
-            {
-                if (__instance != null && __instance.Skin != null)
-                {
-                    ZhuLucy.ApplyPortrait(__instance.Skin);
-                }
+                ZhuLucy.EnsurePortraitRegistered(__instance);
             }
         }
 

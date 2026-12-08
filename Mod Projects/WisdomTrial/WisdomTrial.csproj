@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <AssemblyName>WisdomTrial2026113005436</AssemblyName>
+    <AssemblyName>WisdomTrial202612513421</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
@@ -408,7 +408,7 @@
     <!-- Extra Reference Start-->
 <!-- Extra Reference End-->
   </ItemGroup>
-                                                                        <!-- Compile ItemGroup Start-->
+                                                                                <!-- Compile ItemGroup Start-->
   <ItemGroup>
     <Compile Include="WisdomTrial_ModDefinition.cs" />
     <Compile Include="WisdomTrial_ModItemKeys.cs" />
@@ -421,6 +421,7 @@
     <Compile Include="Lucy\ZhuLucy.cs" />
     <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
     <Compile Include="RandomEvent\RE_WisdomTrial.cs" />
+    <Compile Include="Skill\S_Lucy_Zhu.cs" />
   </ItemGroup>
   <!-- Compile ItemGroup End-->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

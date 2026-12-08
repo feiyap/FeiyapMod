@@ -10,7 +10,7 @@ H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\bin\Deb
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTrial.csproj.AssemblyReference.cache
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTrial.csproj.CoreCompileInputs.cache
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTr.C24F5562.Up2Date
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\bin\Debug\WisdomTrial2026113005436.dll
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\bin\Debug\WisdomTrial2026113005436.pdb
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTrial2026113005436.dll
-H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTrial2026113005436.pdb
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\bin\Debug\WisdomTrial202612513421.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\bin\Debug\WisdomTrial202612513421.pdb
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTrial202612513421.dll
+H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\WisdomTrial\obj\Debug\WisdomTrial202612513421.pdb

@@ -6,6 +6,7 @@
         "UnlockString": "在智慧试炼中获胜后解锁。",
         "Character": "null",
         "LucySkinKey": "ZhuLucy",
+        "OnlySkinSkill": "S_Lucy_Zhu",
         "SkinType": "Normal",
         "FaceOriginChar": "CharImagePrefebs/Face/Face_Lucy",
         "Face_SmallButton": "ZhuLucy.png",

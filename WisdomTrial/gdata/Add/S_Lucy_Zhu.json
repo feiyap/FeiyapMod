@@ -1,0 +1,34 @@
+{
+    "S_Lucy_Zhu": {
+        "_gdeSchema": "Skill",
+        "Category": "LucySkill",
+        "Particle": "Particle/Buff",
+        "Rare": true,
+        "Target": "Misc",
+        "NODOD": false,
+        "NotCount": true,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Disposable": true,
+        "NoDrop": true,
+        "IgnoreTaunt": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Name": "哼唧！",
+        "Description": "抽到时立即释放。\n抽取 3 个技能。\n浑圆将在本回合接管你的出牌阶段！",
+        "UseAp": 0,
+        "User": "",
+        "PlusSkillView": "S_Lucy_Zhu_Plus",
+        "SkillExtended": [
+            "WisdomTrial.S_Lucy_Zhu"
+        ],
+        "Image_0": "S_Lucy_Zhu\\S_Lucy_Zhu_Image_0.png",
+        "Image_1": "S_Lucy_Zhu\\S_Lucy_Zhu_Image_1.png",
+        "Image_2": "S_Lucy_Zhu\\S_Lucy_Zhu_Image_2.png"
+    }
+}

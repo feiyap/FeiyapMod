@@ -26,6 +26,20 @@ namespace WisdomTrial
         public static string RandomEvent_RE_WisdomTrial = "RE_WisdomTrial";
         public static string SkillEffect_SE_T_S_WisdomTrial_Charge = "SE_T_S_WisdomTrial_Charge";
 		/// <summary>
+		/// 哼唧！
+		/// 抽到时立即释放。
+		/// 抽取 3 个技能。
+		/// 浑圆将在本回合接管你的出牌阶段！
+		/// </summary>
+        public static string Skill_S_Lucy_Zhu = "S_Lucy_Zhu";
+		/// <summary>
+		/// 哼唧！+
+		/// 抽到时立即释放。
+		/// 抽取 3 个技能，恢复 3 点法力值。
+		/// 浑圆将在本回合接管你的出牌阶段！
+		/// </summary>
+        public static string Skill_S_Lucy_Zhu_Plus = "S_Lucy_Zhu_Plus";
+		/// <summary>
 		/// 幻影冲撞
 		/// </summary>
         public static string Skill_S_WisdomTrial_Charge = "S_WisdomTrial_Charge";

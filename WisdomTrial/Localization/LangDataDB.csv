@@ -48,3 +48,27 @@ Skill/S_WisdomTrial_Charge_Name,Text,,환영 돌진,Phantom Charge,幻影突進,
 Character_Skin/Lucy_Zhu_SkinName,Text,,돼지 루시,Pig Lucy,豚ルーシー,猪露西,豬露西
 Character_Skin/Lucy_Zhu_SkinDesc,Text,,지혜의 시련에서 돼지를 한 마리도 쓰러뜨리지 못하면 루시는 이렇게 변한다.,"If you fail the Trial of Wisdom without defeating a single pig, Lucy turns into this.","知恵の試練で豚を1匹も倒せなかったとき、ルーシーはこの姿になる。",智慧试炼中一只猪都没打倒时，露西就会变成这副样子。,智慧試煉中一隻豬都沒打倒時，露西就會變成這副樣子。
 Character_Skin/Lucy_Zhu_UnlockString,Text,,지혜의 시련에서 승리하면 해금된다.,Unlocked by winning the Trial of Wisdom.,知恵の試練に勝利すると解放される。,在智慧试炼中获胜后解锁。,在智慧試煉中獲勝後解鎖。
+Skill/S_Lucy_Zhu_Name,Text,,꿀꿀!,Oink!,ブヒッ！,哼唧！,哼唧！
+Skill/S_Lucy_Zhu_Description,Text,,"뽑았을 때 즉시 시전한다.
+스킬을 3개 뽑는다.
+둥글둥글이 이번 턴 동안 카드 사용 페이즈를 대신한다!","Cast immediately when drawn.
+Draw 3 skills.
+Round will take over your play phase this turn!","ドローしたとき即座に発動する。
+スキルを3つ引く。
+まんまるがこのターンのカード使用フェイズを代わりに行う！","抽到时立即释放。
+抽取 3 个技能。
+浑圆将在本回合接管你的出牌阶段！","抽到時立即釋放。
+抽取 3 個技能。
+渾圓將在本回合接管你的出牌階段！"
+Skill/S_Lucy_Zhu_Plus_Name,Text,,꿀꿀!+,Oink!+,ブヒッ！+,哼唧！+,哼唧！+
+Skill/S_Lucy_Zhu_Plus_Description,Text,,"뽑았을 때 즉시 시전한다.
+스킬을 3개 뽑고 마나를 3 회복한다.
+둥글둥글이 이번 턴 동안 카드 사용 페이즈를 대신한다!","Cast immediately when drawn.
+Draw 3 skills and restore 3 Mana.
+Round will take over your play phase this turn!","ドローしたとき即座に発動する。
+スキルを3つ引き、マナを3回復する。
+まんまるがこのターンのカード使用フェイズを代わりに行う！","抽到时立即释放。
+抽取 3 个技能，恢复 3 点法力值。
+浑圆将在本回合接管你的出牌阶段！","抽到時立即釋放。
+抽取 3 個技能，恢復 3 點法力值。
+渾圓將在本回合接管你的出牌階段！"
