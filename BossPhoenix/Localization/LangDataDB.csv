@@ -8,30 +8,30 @@ Can clever Lucy find a way to coax it?","体力1になってもだだをこね�
 聰明的露西有沒有辦法哄好它呢？"
 Buff/B_BossPhoenix_Pain_Name,Text,,아야…,Oww...,痛い…,好疼…,好疼…
 Buff/B_BossPhoenix_Pain_Description,Text,,받는 고통 피해가 100% 증가한다.,Pain Damage taken is increased by 100%.,受ける苦痛ダメージが100%増加する。,受到痛苦伤害增加100%。,受到痛苦傷害增加100%。
-Enemy/Boss_Phoenix_name,Text,,봉황,Phoenix,鳳凰,凤凰,鳳凰
+Enemy/Boss_Phoenix_name,Text,,피닉스,Phoenix,フェニックス,凤凰,鳳凰
 Enemy/Boss_Phoenix_SubName,Text,,길을 막는 자,The Blocker,行く手を阻む者,拦路者,攔路者
-Enemy/Boss_Phoenix_EnemyStory,Text,,"어디선가 나타난 봉황이 길을 막았다.
+Enemy/Boss_Phoenix_EnemyStory,Text,,"어디선가 나타난 피닉스가 길을 막았다.
 심심하다며 수수께끼 놀이를 강요한다. 이기면 보상, 지면 벌.
 숨이 붙어 있는 한 생떼를 부리며 쓰러지지 않는다. 똑똑한 루시, 달랠 수 있을까?","A phoenix appeared from nowhere and blocked your path.
 It claims to be bored and insists on a riddle game — win for a reward, lose for a punishment.
-Even at its last breath, it throws a tantrum and refuses to fall. Can clever Lucy coax it?","どこからともなく現れた鳳凰が行く手を阻んだ。
+Even at its last breath, it throws a tantrum and refuses to fall. Can clever Lucy coax it?","どこからともなく現れたフェニックスが行く手を阻んだ。
 退屈だからクイズをしろと言う。勝てば褒美、負ければ罰。
 息があってもだだをこねて倒れない。賢いルーシー、なだめられる？","不知从何处出现的凤凰拦住了你们。
 它声称自己很无聊，非要拉着你们玩猜谜游戏——赢了有奖励，输了有惩罚。
 就算被打到只剩一口气，它也会耍性子赖着不死。聪明的露西，有没有办法哄好它呢？","不知從何處出現的鳳凰攔住了你們。
 它聲稱自己很無聊，非要拉著你們玩猜謎遊戲——贏了有獎勵，輸了有懲罰。
 就算被打到只剩一口氣，它也會耍性子賴著不死。聰明的露西，有沒有辦法哄好它呢？"
-RandomEvent/RE_BossPhoenix_Name,Text,,길을 막는 봉황,The Blocking Phoenix,行く手を阻む鳳凰,拦路的凤凰,攔路的鳳凰
+RandomEvent/RE_BossPhoenix_Name,Text,,길을 막는 피닉스,The Blocking Phoenix,行く手を阻むフェニックス,拦路的凤凰,攔路的鳳凰
 RandomEvent/RE_BossPhoenix_Desc_2Stage,Text,,"심심해!
 그러니까 수수께끼 놀이 하자?
 이기면 보상, 지면 벌!
-「어디선가 나타난 봉황이 너희를 가로막았다……」","I'm so bored!
+「어디선가 나타난 피닉스가 너희를 가로막았다……」","I'm so bored!
 That's why we should play a riddle game, right?
 Win and get a reward, lose and get a punishment!
 「A phoenix appeared from nowhere and blocked your path...」","つまんない！
 だからクイズしよう？
 勝てば褒美、負ければ罰！
-「どこからともなく現れた鳳凰がお前たちを阻んだ……」","好无聊啊！
+「どこからともなく現れたフェニックスがお前たちを阻んだ……」","好无聊啊！
 正因如此，我们来玩猜谜游戏吧？
 赢了的话有奖励，输了的话有惩罚！
 「不知从何处出现的凤凰拦住了你们……」","好無聊啊！
@@ -42,36 +42,36 @@ RandomEvent/RE_BossPhoenix_Desc_3Stage,Text,,,,,,
 RandomEvent/RE_BossPhoenix_EventDetails,Text,,"심심해!
 그러니까 수수께끼 놀이 하자?
 이기면 보상, 지면 벌!
-「어디선가 나타난 봉황이 너희를 가로막았다……」","I'm so bored!
+「어디선가 나타난 피닉스가 너희를 가로막았다……」","I'm so bored!
 That's why we should play a riddle game, right?
 Win and get a reward, lose and get a punishment!
 「A phoenix appeared from nowhere and blocked your path...」","つまんない！
 だからクイズしよう？
 勝てば褒美、負ければ罰！
-「どこからともなく現れた鳳凰がお前たちを阻んだ……」","好无聊啊！
+「どこからともなく現れたフェニックスがお前たちを阻んだ……」","好无聊啊！
 正因如此，我们来玩猜谜游戏吧？
 赢了的话有奖励，输了的话有惩罚！
 「不知从何处出现的凤凰拦住了你们……」","好無聊啊！
 正因如此，我們來玩猜謎遊戲吧？
 贏了的話有獎勵，輸了的話有懲罰！
 「不知從何處出現的鳳凰攔住了你們……」"
-RandomEvent/RE_BossPhoenix_OrderStrings_0,Text,,봉황은 날개를 치고 떠나갔다…,The phoenix flapped its wings and left...,鳳凰は羽ばたいて去っていった…,凤凰拍拍翅膀离开了……这里已经没有东西了。,鳳凰拍拍翅膀離開了……這裡已經沒有東西了。
+RandomEvent/RE_BossPhoenix_OrderStrings_0,Text,,피닉스는 날개를 치고 떠나갔다…… 이제 여기엔 아무것도 없다.,The phoenix flapped its wings and left... There is nothing left here.,フェニックスは羽ばたいて去っていった……もうここには何もない。,凤凰拍拍翅膀离开了……这里已经没有东西了。,鳳凰拍拍翅膀離開了……這裡已經沒有東西了。
 RandomEvent/RE_BossPhoenix_UseButton_0,Text,,맞서 싸워라!,Fight!,戦おう！,与之一战！,與之一戰！
 RandomEvent/RE_BossPhoenix_UseButton_1,Text,,떠난다.,Leave.,離れる。,离开,離開
-RandomEvent/RE_BossPhoenix_UseButtonTooltip_0,Text,,이벤트 보스 「봉황」과 전투한다.,Engage the event boss Phoenix.,イベントボス「鳳凰」と交戦する。,迎战事件Boss“凤凰”。,迎戰事件Boss「鳳凰」。
+RandomEvent/RE_BossPhoenix_UseButtonTooltip_0,Text,,이벤트 보스 「피닉스」와 전투한다.,Engage the event boss Phoenix.,イベントボス「フェニックス」と交戦する。,迎战事件Boss“凤凰”。,迎戰事件Boss「鳳凰」。
 RandomEvent/RE_BossPhoenix_UseButtonTooltip_1,Text,,이곳을 떠난다.,Leave this place.,ここを離れる。,离开此处。,離開此處。
 Skill/S_BossPhoenix_0_Name,Text,,수수께끼 놀이,Riddle Game,クイズ遊び,猜谜游戏,猜謎遊戲
-Skill/S_BossPhoenix_0_Description,Text,,"위대한 봉황 님께서 마음속으로 스킬을 하나 상상한다! 8번 안에 맞춰라.
+Skill/S_BossPhoenix_0_Description,Text,,"위대한 피닉스 님께서 마음속으로 스킬을 하나 상상한다! 8번 안에 맞춰라.
 틀리면 현재 틀린 횟수만큼 전체 아군이 고통 피해를 받는다.
-자비로운 봉황 님께서 관련된 정보를 알려 주신다.
+자비로운 피닉스 님께서 관련된 정보를 알려 주신다.
 맞히면 그 스킬을 선물한다(대응 소유자가 없으면 무작위).
 퀴즈를 3번 지면 대충 한다고 여겨 전투를 즉시 끝내고 침대로 돌려보낸다!","The great Phoenix imagines a skill! Guess it within 8 tries.
 A wrong guess deals Pain Damage equal to the current miss count to the whole party.
 Merciful Phoenix will mercifully share some related information.
 Guess correctly, and Phoenix gifts you that skill (a random owner if none matches).
-Lose 3 riddle games, and Phoenix decides you're brushing it off, ends the battle at once, and sends you back to bed!","偉大なる鳳凰様が心の中でスキルを1つ思い浮かべる！8回以内に当てなさい。
+Lose 3 riddle games, and Phoenix decides you're brushing it off, ends the battle at once, and sends you back to bed!","偉大なるフェニックス様が心の中でスキルを1つ思い浮かべる！8回以内に当てなさい。
 外すと、現在の失敗回数分の苦痛ダメージを味方全体が受ける。
-慈悲深い鳳凰様が関連情報を教えてくれる。
+慈悲深いフェニックス様が関連情報を教えてくれる。
 当てればそのスキルをくれる（対応する所有者がいなければランダム）。
 クイズに3回負ければ、適当にしていると判断して戦闘を直ちに終了し、ベッドに叩き返す！","伟大的凤凰大人在心中想象一个技能！请在8次机会之内猜中凤凰大人想的那个技能。
 若是猜错，则全队受到当前猜错次数的痛苦伤害；
@@ -90,7 +90,7 @@ Skill/S_BossPhoenix_FindBread_Name,Text,,빵 찾기 (급함!),Find Bread (Urgent
 Skill/S_BossPhoenix_FindBread_Description,Text,,빵을 1개 얻는다.,Gain 1 Bread.,パンを1つ得る。,获得1个面包。,獲得1個麵包。
 Skill/S_BossPhoenix_ThrowBread_Name,Text,,빵 던지기 (급함!),Throw Bread (Urgent!),パン投げ（超急ぎ！）,扔面包（很急！）,扔麵包（很急！）
 Skill/S_BossPhoenix_ThrowBread_Description,Text,,빵을 1개 소비한다.,Consume 1 Bread.,パンを1つ消費する。,消耗1个面包。,消耗1個麵包。
-Skill/S_BossPhoenix_SmallWorld_Name,Text,,小さな世界現象,Small-World Phenomenon,小さな世界現象,小世界现象,小世界現象
+Skill/S_BossPhoenix_SmallWorld_Name,Text,,작은 세계 현상,Small-World Phenomenon,小さな世界現象,小世界现象,小世界現象
 Skill/S_BossPhoenix_SmallWorld_Description,Text,,"대상 스킬을 추방한다.
 드로우 더미와 버린 더미에서 그 스킬과 속성이 정확히 1개만 같은 스킬을 공개한다(비교: 코스트, 대상, 소유자, 배율). 1개를 선택해 추방한다.
 방금 추방한 스킬을 기준으로 같은 방식으로 다시 공개하고, 1개를 선택해 손으로 가져온다.","Exile the targeted skill.

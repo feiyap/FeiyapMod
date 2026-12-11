@@ -1392,7 +1392,9 @@ namespace BossPhoenix
             string name = GetSkillName(data);
             return !string.IsNullOrEmpty(name)
                 && (name.IndexOf("很急", StringComparison.Ordinal) >= 0
-                    || name.IndexOf("Urgent", StringComparison.OrdinalIgnoreCase) >= 0);
+                    || name.IndexOf("Urgent", StringComparison.OrdinalIgnoreCase) >= 0
+                    || name.IndexOf("超急ぎ", StringComparison.Ordinal) >= 0
+                    || name.IndexOf("급함", StringComparison.Ordinal) >= 0);
         }
 
         private static bool IsPhoenixBreadCard(string key)

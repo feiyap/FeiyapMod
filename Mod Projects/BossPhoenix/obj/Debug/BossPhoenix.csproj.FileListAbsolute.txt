@@ -14,3 +14,12 @@ H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossPhoenix\bin\Deb
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossPhoenix\obj\Debug\BossPhoe.D52FB080.Up2Date
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossPhoenix\obj\Debug\BossPhoenix202612182715.dll
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossPhoenix\obj\Debug\BossPhoenix202612182715.pdb
+F:\FeiyapMod\Mod Projects\BossPhoenix\obj\Debug\BossPhoenix.csproj.AssemblyReference.cache
+F:\FeiyapMod\Mod Projects\BossPhoenix\obj\Debug\BossPhoenix.csproj.CoreCompileInputs.cache
+F:\FeiyapMod\Mod Projects\BossPhoenix\obj\Debug\BossPhoenix202612182715.dll
+F:\FeiyapMod\Mod Projects\BossPhoenix\obj\Debug\BossPhoenix202612182715.pdb
+F:\FeiyapMod\Mod Projects\BossPhoenix\bin\Debug\BossPhoenix202612182715.dll
+F:\FeiyapMod\Mod Projects\BossPhoenix\bin\Debug\BossPhoenix202612182715.pdb
+F:\FeiyapMod\Mod Projects\BossPhoenix\bin\Debug\Mono.Cecil.dll
+F:\FeiyapMod\Mod Projects\BossPhoenix\bin\Debug\System.Core.dll
+F:\FeiyapMod\Mod Projects\BossPhoenix\obj\Debug\BossPhoe.D52FB080.Up2Date

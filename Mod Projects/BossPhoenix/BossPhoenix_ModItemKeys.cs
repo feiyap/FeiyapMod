@@ -141,11 +141,11 @@ namespace BossPhoenix
         public static string BattleDiaBoss_PhoenixText1 => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("BattleDia/Boss_Phoenix/Text1");
 		/// <summary>
 		/// Korean:
-		/// 그러니까 수수께끼 놀이 하자! 이기면 보상
+		/// 그러니까 수수께끼 놀이 하자! 이기면 보상!
 		/// English:
-		///  So let's play a riddle game! Win and get a reward!
+		/// So let's play a riddle game! Win and get a reward!
 		/// Japanese:
-		/// だからクイズしよう！勝てばご褒美
+		/// だからクイズしよう！勝てばご褒美！
 		/// Chinese:
 		/// 正因如此，我们来玩猜谜游戏吧？赢了有奖励！
 		/// Chinese-TW:
@@ -182,13 +182,13 @@ namespace BossPhoenix
 		/// Korean:
 		/// 정규식으로 스킬을 검색한 뒤 확인을 누르세요.
 		/// English:
-		/// Search a skill with regex
+		/// Search a skill with regex, then press OK.
 		/// Japanese:
-		///  then press OK.
-		/// Chinese:
 		/// 正規表現でスキルを検索して決定。
-		/// Chinese-TW:
+		/// Chinese:
 		/// 用正则搜索技能，然后按回车或点确定。
+		/// Chinese-TW:
+		/// 用正則搜尋技能，然後按 Enter 或點確定。
 		/// </summary>
         public static string PictureInputHint => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Picture/InputHint");
 		/// <summary>
@@ -449,13 +449,13 @@ namespace BossPhoenix
 		/// Korean:
 		/// 정규식으로 스킬을 검색한 뒤 확인을 누르세요.
 		/// English:
-		/// Search a skill with regex
+		/// Search a skill with regex, then press OK.
 		/// Japanese:
-		///  then press OK.
-		/// Chinese:
 		/// 正規表現でスキルを検索して決定。
-		/// Chinese-TW:
+		/// Chinese:
 		/// 用正则搜索技能，然后按回车或点确定。
+		/// Chinese-TW:
+		/// 用正則搜尋技能，然後按 Enter 或點確定。
 		/// </summary>
         public static string RiddleInputHint => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Riddle/InputHint");
 		/// <summary>
@@ -551,11 +551,11 @@ namespace BossPhoenix
         public static string RiddleSame => ModManager.getModInfo("BossPhoenix").localizationInfo.SystemLocalizationUpdate("Riddle/Same");
 		/// <summary>
 		/// Korean:
-		/// 봉황이 상상한 스킬을 고르세요.
+		/// 피닉스가 상상한 스킬을 고르세요.
 		/// English:
 		/// Pick the skill Phoenix imagined.
 		/// Japanese:
-		/// 鳳凰が思い浮かべたスキルを選んで。
+		/// フェニックスが思い浮かべたスキルを選んで。
 		/// Chinese:
 		/// 请选择凤凰大人想象中的那个技能。
 		/// Chinese-TW:

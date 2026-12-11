@@ -29,6 +29,7 @@
         
     ],
     "Description": "在2-1血色公园1添加了一个稀有事件：拦路的凤凰。触发后可与事件Boss“凤凰”进行对战。\n战胜“凤凰”后，能获得黄金技能书x1和露西技能书“小世界现象”x1。\nMOD内置一个选项，开启后会在2-1必定出现事件“拦路的凤凰”。",
+    "NeedRestartWhenEnabled": true,
     "OnlyUploadFiles": true,
     "ChangeNote": "v1.6\n修复 - 修复了无法输入“扔面包”、“找面包”的BUG。",
     "WorkShopId": "3796101194"

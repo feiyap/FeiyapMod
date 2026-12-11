@@ -4,10 +4,10 @@ BattleDia/Boss_Phoenix/Fail,Text,,대충 하는 거지?,You're just brushing me 
 BattleDia/Boss_Phoenix/Soothe,Text,,빵이다! 흥… 이번엔 봐줄게.,Bread! Hmph... I'll let you win this time.,パンだ！ふん…今回は特別に許してあげる。,是面包！哼……这次就特别饶了你们吧。,是麵包！哼……這次就特別饒了你們吧。
 BattleDia/Boss_Phoenix/Stubborn,Text,,1 남았다고 죽지 않아! ,I won't die at 1 HP! ,1残っても死なないよ！,才1血我才不倒下呢！,才1血我才不倒下呢！
 BattleDia/Boss_Phoenix/Text1,Text,,심심해!,I'm so bored!,つまんない!,好无聊啊！,好無聊啊！
-BattleDia/Boss_Phoenix/Text2,Text,,그러니까 수수께끼 놀이 하자! 이기면 보상, So let's play a riddle game! Win and get a reward!,だからクイズしよう！勝てばご褒美,正因如此，我们来玩猜谜游戏吧？赢了有奖励！,正因如此，我們來玩猜謎遊戲吧？贏了有獎勵！
+BattleDia/Boss_Phoenix/Text2,Text,,그러니까 수수께끼 놀이 하자! 이기면 보상!,So let's play a riddle game! Win and get a reward!,だからクイズしよう！勝てばご褒美！,正因如此，我们来玩猜谜游戏吧？赢了有奖励！,正因如此，我們來玩猜謎遊戲吧？贏了有獎勵！
 BattleDia/Boss_Phoenix/Text3,Text,,지면 벌이야!,Lose and get a punishment!,負けたら罰ゲーム!,输了的话有惩罚！,輸了的話有懲罰！
 Picture/Guessed,Text,,추측:,Guessed:,推測：,已猜测：,已猜測：
-Picture/InputHint,Text,,정규식으로 스킬을 검색한 뒤 확인을 누르세요.,Search a skill with regex, then press OK.,正規表現でスキルを検索して決定。,用正则搜索技能，然后按回车或点确定。
+Picture/InputHint,Text,,정규식으로 스킬을 검색한 뒤 확인을 누르세요.,"Search a skill with regex, then press OK.",正規表現でスキルを検索して決定。,用正则搜索技能，然后按回车或点确定。,用正則搜尋技能，然後按 Enter 或點確定。
 Picture/JustRevealed,Text,,방금 연 칸,Just revealed,今開いたマス,刚翻开的这块,剛翻開的這塊
 Picture/PieceCount,Text,,{0}/{1}칸,{0}/{1} tiles,{0}/{1} マス,{0}/{1} 块,{0}/{1} 塊
 Picture/Subtitle,Text,,Chrono Ark,Chrono Ark,Chrono Ark,Chrono Ark,Chrono Ark
@@ -20,11 +20,15 @@ Riddle/ColCost,Text,,코스트,Cost,コスト,费用,費用
 Riddle/ColMult,Text,,배율,Multiplier,倍率,倍率,倍率
 Riddle/ColName,Text,,스킬명,Name,スキル名,技能名,技能名
 Riddle/ColOwner,Text,,소유자,Owner,所有者,持有者,持有者
+Riddle/ColRole,Text,,직업,Role,職業,职业,職業
 Riddle/ColTarget,Text,,대상,Target,対象,目标,目標
+Riddle/ColTiming,Text,,신속/과부하,Timing,迅速/過負荷,是否过载,是否過載
 Riddle/ColType,Text,,유형,Type,タイプ,技能类型,技能類型
 Riddle/Confirm,Text,,확인,OK,決定,确定,確定
 Riddle/Different,Text,,다름,Different,違う,不同,不同
 Riddle/GiveUp,Text,,포기,Give Up,諦める,放弃,放棄
+Riddle/GiveUpReveal,Text,,피닉스가 생각한 스킬: {0},Phoenix imagined: {0},フェニックスが思い浮かべたスキル：{0},凤凰想的是：{0},鳳凰想的是：{0}
+Riddle/GiveUpRevealEmpty,Text,,피닉스가 생각한 스킬을 표시할 수 없습니다.,Could not show the imagined skill.,思い浮かべたスキルを表示できません。,无法展示凤凰想象的技能。,無法展示鳳凰想像的技能。
 Riddle/Hint,Text,,"틀렸어! ({0}번째)
 코스트: {1}
 대상: {2}
@@ -46,18 +50,27 @@ Multiplier: {4}","はずれ！（{0}回目）
 指向：{2}
 持有者：{3}
 倍率：{4}"
-Riddle/InputHint,Text,,정규식으로 스킬을 검색한 뒤 확인을 누르세요.,Search a skill with regex, then press OK.,正規表現でスキルを検索して決定。,用正则搜索技能，然后按回车或点确定。
+Riddle/InputHint,Text,,정규식으로 스킬을 검색한 뒤 확인을 누르세요.,"Search a skill with regex, then press OK.",正規表現でスキルを検索して決定。,用正则搜索技能，然后按回车或点确定。,用正則搜尋技能，然後按 Enter 或點確定。
+Riddle/MoreMatches,Text,,검색 결과 {0}개,{0} matches,{0}件ヒット,还有更多匹配（共 {0} 个）,還有更多匹配（共 {0} 個）
 Riddle/NoMatch,Text,,검색 결과 없음,No matches,一致なし,无匹配结果,無匹配結果
 Riddle/NotExist,Text,,해당하는 스킬이 없습니다. 다시 입력하세요.,No such skill. Try again.,該当スキルがありません。再入力して。,没有找到对应技能，请重新输入。,沒有找到對應技能，請重新輸入。
 Riddle/NotUnique,Text,,{0}개가 검색되었습니다. 더 구체적으로 입력하세요.,{0} skills matched. Be more specific.,{0}件ヒット。もっと具体的に入力して。,匹配到 {0} 个技能，请输入更精确的条件。,匹配到 {0} 個技能，請輸入更精確的條件。
 Riddle/OwnerLucy,Text,,루시,Lucy,ルーシー,露西,露西
+Riddle/OwnerNone,Text,,없음,None,なし,无,無
 Riddle/Placeholder,Text,,스킬 이름 / 정규식,Skill name / regex,スキル名 / 正規表現,技能名 / 正则表达式,技能名 / 正則表達式
+Riddle/Replay,Text,,한 판 더,Play Again,もう一回,重开一轮,重開一輪
+Riddle/Role/DPS,Text,,딜러,DPS,アタッカー,输出,輸出
+Riddle/Role/None,Text,,없음,None,なし,无,無
+Riddle/Role/Support,Text,,힐러,Healer,ヒーラー,治疗,治療
+Riddle/Role/Tank,Text,,탱커,Tank,タンク,坦克,坦克
 Riddle/RoundLost,Text,,이번 퀴즈는 패배. ({0}/{1}),You lost this riddle. ({0}/{1}),このクイズは負け。({0}/{1}),这局猜谜你输了。（{0}/{1}）,這局猜謎你輸了。（{0}/{1}）
 Riddle/Same,Text,,같음,Same,同じ,相同,相同
-Riddle/SelectTitle,Text,,봉황이 상상한 스킬을 고르세요.,Pick the skill Phoenix imagined.,鳳凰が思い浮かべたスキルを選んで。,请选择凤凰大人想象中的那个技能。,請選擇鳳凰大人想像中的那個技能。
+Riddle/SelectTitle,Text,,피닉스가 상상한 스킬을 고르세요.,Pick the skill Phoenix imagined.,フェニックスが思い浮かべたスキルを選んで。,请选择凤凰大人想象中的那个技能。,請選擇鳳凰大人想像中的那個技能。
 Riddle/Target/Misc,Text,,무대상,No Target,対象なし,无指向,無指向
+Riddle/Target/all,Text,,모든 대상,All Targets,全対象,所有目标,所有目標
 Riddle/Target/all_ally,Text,,아군 전체,All Allies,味方全体,全体友军,全體友軍
 Riddle/Target/all_enemy,Text,,적 전체,All Enemies,敵全体,全体敌人,全體敵人
+Riddle/Target/all_onetarget,Text,,단일 대상,Single Target,単一対象,单个目标,單個目標
 Riddle/Target/allskill,Text,,모든 스킬,All Skills,全スキル,全体技能,全體技能
 Riddle/Target/ally,Text,,아군 하나,Single Ally,味方単体,指向友军,指向友軍
 Riddle/Target/choiceskill,Text,,선택,Option,選択,选项,選項
@@ -67,11 +80,37 @@ Riddle/Target/otherally,Text,,다른 아군,Other Ally,他の味方,其他友军
 Riddle/Target/random_enemy,Text,,무작위 적,Random Enemy,ランダムな敵,随机敌人,隨機敵人
 Riddle/Target/self,Text,,자신,Self,自身,自身,自身
 Riddle/Target/skill,Text,,스킬,Skill,スキル,指向技能,指向技能
+Riddle/Timing/Overload,Text,,과부하,Overload,過負荷,过载技能,過載技能
+Riddle/Timing/Swift,Text,,신속,Swift,迅速,迅速技能,迅速技能
+Riddle/Tip/Buff,Text,,유무와 수가 같으면 초록. 둘 다 있고 수만 다르면 노랑. 화살표는 목표보다 높거나 낮음.,Green if presence and count match. Yellow if both have buffs but counts differ. Arrows show higher/lower than the target.,有無と数が同じなら緑。両方あり数だけ違うなら黄。矢印は目標より高い／低い。,有无与层数都相同为绿。都有附加但层数不同为黄。箭头表示比目标更高或更低。,有無與層數都相同為綠。都有附加但層數不同為黃。箭頭表示比目標更高或更低。
+Riddle/Tip/Cost,Text,,같으면 초록. 1 차이면 노랑. 화살표는 목표보다 높거나 낮음.,Green if same. Yellow if off by 1. Arrows show higher/lower than the target.,同じなら緑。差が1なら黄。矢印は目標より高い／低い。,费用相同为绿。相差 1 为黄。箭头表示比目标更高或更低。,費用相同為綠。相差 1 為黃。箭頭表示比目標更高或更低。
+Riddle/Tip/Mult,Text,,같으면 초록. 차이가 50 이하면 노랑. 화살표는 목표보다 높거나 낮음.,Green if same. Yellow if difference ≤ 50. Arrows show higher/lower than the target.,同じなら緑。差が50以下なら黄。矢印は目標より高い／低い。,倍率相同为绿。相差不超过 50 为黄。箭头表示比目标更高或更低。,倍率相同為綠。相差不超過 50 為黃。箭頭表示比目標更高或更低。
+Riddle/Tip/Name,Text,,같으면 초록. 이름이 일부 같으면 노랑. 아니면 회색.,Green if same. Yellow if names partly match. Else gray.,同じなら緑。名前の一部が同じなら黄。それ以外は灰。,相同为绿。技能名有部分相同为黄。否则为灰。,相同為綠。技能名有部分相同為黃。否則為灰。
+Riddle/Tip/Owner,Text,,같으면 초록. 성별이 같으면 노랑. 다르거나 없으면 회색. 소유자 없으면 「없음」.,Green if same owner. Yellow if same gender. Gray if different/unknown. No owner shows None.,同じなら緑。性別が同じなら黄。違う／不明は灰。所有者がいなければ「なし」。,持有者相同为绿。性别相同为黄。性别不同或无法判断为灰。无持有者显示「无」。,持有者相同為綠。性別相同為黃。性別不同或無法判斷為灰。無持有者顯示「無」。
+Riddle/Tip/Role,Text,,딜러/힐러/탱커/없음. 모드 직업은 해당 LangSystem. 같으면 초록. 노랑 없음.,DPS / Healer / Tank / None. Mod roles use that mod's LangSystem. Green if same. No yellow.,アタッカー／ヒーラー／タンク／なし。MOD職業はそのLangSystem。同じなら緑。黄なし。,输出、治疗、坦克或无。模组职业读其 LangSystem。相同为绿。没有黄色。,輸出、治療、坦克或無。模組職業讀其 LangSystem。相同為綠。沒有黃色。
+Riddle/Tip/Target,Text,,"같으면 초록.
+적 하나↔적 전체↔무작위 적, 아군 하나↔아군 전체, 단일 대상↔모든 대상은 노랑.
+무대상·선택·스킬은 노랑 없음.","Green if same.
+Single enemy↔all enemies↔random enemy, single ally↔all allies, single target↔all targets are yellow.
+No target, Option and Skill never yellow.","同じなら緑。
+敵単体↔敵全体↔ランダムな敵、味方単体↔味方全体、単一対象↔全対象は黄。
+対象なし・選択・スキルは黄なし。","目标相同为绿。
+「指向敌人」「所有敌人」「随机敌人」互为黄色；「指向队友」与「所有队友」、「单个目标」与「所有目标」互为黄色。
+「无指向」「选项」「指向技能」不与任何标签互为黄色。","目標相同為綠。
+「指向敵人」「所有敵人」「隨機敵人」互為黃色；「指向隊友」與「所有隊友」、「單個目標」與「所有目標」互為黃色。
+「無指向」「選項」「指向技能」不與任何標籤互為黃色。"
+Riddle/Tip/Timing,Text,,신속/과부하. 같으면 초록. 아니면 회색.,Swift or Overload. Green if same. Else gray.,迅速／過負荷。同じなら緑。それ以外は灰。,迅速技能或过载技能。相同为绿。否则为灰。,迅速技能或過載技能。相同為綠。否則為灰。
+Riddle/Tip/Type,Text,,같으면 초록. 아니면 회색. 노랑 없음.,Green if same. Else gray. No yellow.,同じなら緑。それ以外は灰。黄なし。,技能类型相同为绿。否则为灰。没有黄色。,技能類型相同為綠。否則為灰。沒有黃色。
 Riddle/Type/Attack,Text,,공격,Attack,攻撃,攻击,攻擊
+Riddle/Type/Curse,Text,,저주,Curse,呪い,诅咒,詛咒
 Riddle/Type/Heal,Text,,회복,Heal,回復,治疗,治療
 Riddle/Type/Lucy,Text,,루시,Lucy,ルーシー,露西,露西
+Riddle/Type/Normal,Text,,일반,Common,通常,普通,普通
+Riddle/Type/Public,Text,,공용,Public,汎用,通用,通用
+Riddle/Type/Rare,Text,,레어,Rare,レア,稀有,稀有
 Riddle/Type/Support,Text,,지원,Support,支援,辅助,輔助
 Riddle/UiTitle,Text,,수수께끼 놀이,Riddle Game,クイズ遊び,猜谜游戏,猜謎遊戲
+Riddle/WonHint,Text,,정답! 확인을 누르세요.,Correct! Press OK.,正解！決定を押して。,猜对了！点击确定继续。,猜對了！點擊確定繼續。
 Riddle/WrongCount,Text,,오답 {0}/{1},Wrong {0}/{1},不正解 {0}/{1},猜错 {0}/{1},猜錯 {0}/{1}
 SmallWorld/DrawSelect,Text,,조건에 맞는 스킬 1장을 손으로.,Add 1 matching skill to your hand.,条件に合うスキルを1枚手札へ。,选择 1 个满足条件的技能拿到手中。,選擇 1 個滿足條件的技能拿到手中。
 SmallWorld/ExileSelect,Text,,조건에 맞는 스킬 1개를 추방하세요.,Exile 1 skill that matches the condition.,条件に合うスキルを1つ除外して。,选择并放逐 1 个满足条件的技能。,選擇並放逐 1 個滿足條件的技能。
