@@ -7,6 +7,9 @@
         "UnknownTarget": true,
         "Name": "思念",
         "Description": "什么都不做……。",
-        "Particle": "Particle/Buff"
+        "Particle": "Particle/Buff",
+        "Image_0": "S_Boss_Cirno_P1_1\\S_Boss_Cirno_P1_1_Image_0.png",
+        "Image_1": "S_Boss_Cirno_P1_1\\S_Boss_Cirno_P1_1_Image_1.png",
+        "Image_2": "S_Boss_Cirno_P1_1\\S_Boss_Cirno_P1_1_Image_2.png"
     }
 }

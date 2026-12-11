@@ -10,6 +10,9 @@
         "Effect_Target": "null",
         "SkillExtended": [
             "CirnoBlizzard.S_Boss_Cirno_P3_2"
-        ]
+        ],
+        "Image_0": "S_Boss_Cirno_P3_2\\S_Boss_Cirno_P3_2_Image_0.png",
+        "Image_1": "S_Boss_Cirno_P3_2\\S_Boss_Cirno_P3_2_Image_1.png",
+        "Image_2": "S_Boss_Cirno_P3_2\\S_Boss_Cirno_P3_2_Image_2.png"
     }
 }

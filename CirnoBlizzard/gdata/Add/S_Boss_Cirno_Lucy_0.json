@@ -13,6 +13,9 @@
         "NoDrop": true,
         "SkillExtended": [
             "CirnoBlizzard.S_Boss_Cirno_Lucy_0"
-        ]
+        ],
+        "Image_0": "S_Boss_Cirno_Lucy_0\\S_Boss_Cirno_Lucy_0_Image_0.png",
+        "Image_1": "S_Boss_Cirno_Lucy_0\\S_Boss_Cirno_Lucy_0_Image_1.png",
+        "Image_2": "S_Boss_Cirno_Lucy_0\\S_Boss_Cirno_Lucy_0_Image_2.png"
     }
 }

@@ -11,6 +11,9 @@
         "UnknownTarget": false,
         "SkillExtended": [
             "CirnoBlizzard.S_Boss_Cirno_P3_3"
-        ]
+        ],
+        "Image_0": "S_Boss_Cirno_P3_3\\S_Boss_Cirno_P3_3_Image_0.png",
+        "Image_1": "S_Boss_Cirno_P3_3\\S_Boss_Cirno_P3_3_Image_1.png",
+        "Image_2": "S_Boss_Cirno_P3_3\\S_Boss_Cirno_P3_3_Image_2.png"
     }
 }

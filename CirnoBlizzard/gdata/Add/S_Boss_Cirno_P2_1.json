@@ -9,6 +9,9 @@
         "Description": "召唤三个“冰封魔印”。",
         "SkillExtended": [
             "CirnoBlizzard.S_Boss_Cirno_P2_1"
-        ]
+        ],
+        "Image_0": "S_Boss_Cirno_P2_1\\S_Boss_Cirno_P2_1_Image_0.png",
+        "Image_1": "S_Boss_Cirno_P2_1\\S_Boss_Cirno_P2_1_Image_1.png",
+        "Image_2": "S_Boss_Cirno_P2_1\\S_Boss_Cirno_P2_1_Image_2.png"
     }
 }

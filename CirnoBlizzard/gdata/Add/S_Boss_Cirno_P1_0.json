@@ -20,6 +20,9 @@
         "EnemyPreview": true,
         "UnknownTarget": true,
         "Name": "我心如冰",
-        "Description": "什么都不做……。"
+        "Description": "什么都不做……。",
+        "Image_0": "S_Boss_Cirno_P1_0\\S_Boss_Cirno_P1_0_Image_0.png",
+        "Image_1": "S_Boss_Cirno_P1_0\\S_Boss_Cirno_P1_0_Image_1.png",
+        "Image_2": "S_Boss_Cirno_P1_0\\S_Boss_Cirno_P1_0_Image_2.png"
     }
 }
