@@ -7,6 +7,9 @@
         "EnemyPreview": true,
         "Name": "冰封魔印",
         "Description": "召唤一个“冰封魔印”。",
-        "Effect_Target": "null"
+        "Effect_Target": "null",
+        "SkillExtended": [
+            "CirnoBlizzard.S_Boss_Cirno_P3_2"
+        ]
     }
 }

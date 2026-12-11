@@ -21,7 +21,7 @@ namespace CirnoBlizzard
     {
         public override string DescInit()
         {
-            return base.DescInit().Replace("&a", ((int)(base.Usestate_F.GetStat.atk * 0.25f)).ToString());
+            return base.DescInit().Replace("&a", ((int)(base.Usestate_F.GetStat.atk * 0.25f) * base.StackNum).ToString());
         }
         
         public IEnumerator Damage(int damage)
@@ -36,7 +36,7 @@ namespace CirnoBlizzard
         {
             if (BuffTaker == this.BChar && addedbuff.BuffData.Debuff && addedbuff.BuffData.Key != "B_Neardeath")
             {
-                BattleSystem.DelayInput(this.Damage((int)(base.Usestate_F.GetStat.atk * 0.25f)));
+                BattleSystem.DelayInput(this.Damage((int)(base.Usestate_F.GetStat.atk * 0.25f) * base.StackNum));
             }
         }
     }

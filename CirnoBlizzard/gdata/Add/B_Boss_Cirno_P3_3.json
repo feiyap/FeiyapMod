@@ -1,0 +1,19 @@
+{
+    "B_Boss_Cirno_P3_3": {
+        "_gdeSchema": "Buff",
+        "ClassName": "CirnoBlizzard.B_Boss_Cirno_P3_3",
+        "BuffTag": "Debuff",
+        "Name": "疯狂之冬",
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_7_buff (7)",
+        "Description": "受到伤害后解除。",
+        "Debuff": true,
+        "TagPer": 120,
+        "LifeTime": 1,
+        "MaxStack": 0,
+        "Cantdisable": false,
+        "Hide": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": true
+    }
+}

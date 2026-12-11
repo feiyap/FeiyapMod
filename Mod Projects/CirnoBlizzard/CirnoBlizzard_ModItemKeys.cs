@@ -219,6 +219,25 @@ namespace CirnoBlizzard
 		/// 按下回合结束按钮时，立即结算剩余所有的“九连环”效果和伤害。
 		/// </summary>
         public static string Skill_S_Boss_Cirno_P3_S = "S_Boss_Cirno_P3_S";
+		/// <summary>
+		/// 疯狂之冬
+		/// 受到伤害量+1000%，受到伤害后解除。
+		/// </summary>
+        public static string Buff_B_Boss_Cirno_P3_3 = "B_Boss_Cirno_P3_3";
+		/// <summary>
+		/// 冰晶片
+		/// 完美防御，受到攻击后解除。
+		/// </summary>
+        public static string Buff_B_Boss_Cirno_IceShard = "B_Boss_Cirno_IceShard";
+        public static string SkillEffect_SE_T_S_Boss_Cirno_IceShard = "SE_T_S_Boss_Cirno_IceShard";
+		/// <summary>
+		/// 雪符「完美的冰晶片」
+		/// </summary>
+        public static string Skill_S_Boss_Cirno_IceShard = "S_Boss_Cirno_IceShard";
+		/// <summary>
+		/// 九连环
+		/// </summary>
+        public static string SkillExtended_SE_Boss_Cirno_NineLink = "SE_Boss_Cirno_NineLink";
 
     }
 

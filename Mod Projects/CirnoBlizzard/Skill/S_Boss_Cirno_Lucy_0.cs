@@ -21,7 +21,10 @@ namespace CirnoBlizzard
     {
         public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
         {
-            BattleSystem.instance.AllyTeam.CharacterDraw(this.BChar, null);
+            if (Targets != null && Targets.Count > 0)
+            {
+                BattleSystem.instance.AllyTeam.CharacterDraw(Targets[0], null);
+            }
         }
     }
 }

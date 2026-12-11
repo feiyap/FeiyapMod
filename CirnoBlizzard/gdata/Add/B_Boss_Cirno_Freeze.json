@@ -6,7 +6,7 @@
         "Name": "完美冻结",
         "Description": "无法行动。\n受到攻击后解除。",
         "Debuff": true,
-        "TagPer": 500,
+        "TagPer": 200,
         "Icon": "Image/Buff/Skill_Icon_Pack/blue/blue_26",
         "LifeTime": 2,
         "Hide": false,

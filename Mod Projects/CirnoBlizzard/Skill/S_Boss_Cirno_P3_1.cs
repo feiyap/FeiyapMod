@@ -19,7 +19,7 @@ namespace CirnoBlizzard
 	/// 将伤害分摊给非濒死状态的所有调查员。
 	/// 若全部处于濒死状态，则击杀所有调查员。
 	/// </summary>
-    public class S_Boss_Cirno_P3_1:Skill_Extended
+    public class S_Boss_Cirno_P3_1 : Skill_Extended, IP_TargetAI
     {
         public int NowDamage
         {
@@ -48,13 +48,30 @@ namespace CirnoBlizzard
             }
             if (list.Count == 0)
             {
+                this.SkillBasePlus.Target_BaseDMG = 0;
                 list.AddRange(BattleSystem.instance.AllyTeam.AliveChars);
                 return list;
             }
-            int num = this.NowDamage;
-            num /= list.Count;
+            int num = this.NowDamage / list.Count;
             this.SkillBasePlus.Target_BaseDMG = num;
             return list;
+        }
+
+        public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
+        {
+            base.SkillUseSingle(SkillD, Targets);
+            List<BattleChar> alive = BattleSystem.instance.AllyTeam.AliveChars;
+            bool allNearDeath = alive.Count > 0 && alive.All(bc => bc.BuffFind(GDEItemKeys.Buff_B_Neardeath, false));
+            if (allNearDeath)
+            {
+                foreach (BattleChar bc in new List<BattleChar>(alive))
+                {
+                    if (!bc.IsDead)
+                    {
+                        bc.Dead(false, false);
+                    }
+                }
+            }
         }
     }
 }

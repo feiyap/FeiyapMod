@@ -13,3 +13,12 @@ H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\CirnoBlizzard\bin\D
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\CirnoBlizzard\bin\Debug\CirnoBlizzard20251018174124.pdb
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBlizzard20251018174124.dll
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBlizzard20251018174124.pdb
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBlizzard.csproj.AssemblyReference.cache
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBlizzard.csproj.CoreCompileInputs.cache
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\bin\Debug\CirnoBlizzard2025101903141.dll
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\bin\Debug\CirnoBlizzard2025101903141.pdb
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\bin\Debug\Mono.Cecil.dll
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\bin\Debug\System.Core.dll
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBli.68537312.Up2Date
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBlizzard2025101903141.dll
+F:\FeiyapMod\Mod Projects\CirnoBlizzard\obj\Debug\CirnoBlizzard2025101903141.pdb

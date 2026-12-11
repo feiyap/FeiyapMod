@@ -70,5 +70,10 @@ namespace CirnoBlizzard
             BattleSystem.instance.EnemyCastEnqueue(this.BChar as BattleEnemy, skill, list, BattleSystem.instance.AllyTeam.TurnActionNum + 9, false);
             yield break;
         }
+
+        public override string DescExtended()
+        {
+            return base.DescExtended().Replace("&a", Healnum.ToString());
+        }
     }
 }

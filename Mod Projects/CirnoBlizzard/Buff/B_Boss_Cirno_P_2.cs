@@ -19,34 +19,45 @@ namespace CirnoBlizzard
 	/// 触发 3 次后，这个增益的“攻击力+50%”会转变为“受到伤害量+20%”，持续到回合结束。
 	/// 仅有一次，体力值不会低于999。触发时，转变为“爱与妖精之心”。
 	/// </summary>
-    public class B_Boss_Cirno_P_2:Buff, IP_DamageTake, IP_HPChange
+    public class B_Boss_Cirno_P_2 : Buff, IP_PlayerTurn, IP_DamageTake, IP_HPChange
     {
         public override void Init()
         {
             base.Init();
             this.HP = this.MAXHP;
+            this.PlusPerStat.Damage = 50;
+            this.PlusStat.DMGTaken = 0;
         }
         
         public void Turn()
         {
             count = 0;
             this.HP = this.MAXHP;
+            this.PlusPerStat.Damage = 50;
+            this.PlusStat.DMGTaken = 0;
         }
 
         public void DamageTake(BattleChar User, int Dmg, bool Cri, ref bool resist, bool NODEF = false, bool NOEFFECT = false, BattleChar Target = null)
         {
+            if (Target != this.BChar || Dmg <= 0)
+            {
+                return;
+            }
             if (count < 3)
             {
                 this.HP -= Dmg;
             }
-            while (this.HP <= 0)
+            while (this.HP <= 0 && count < 3)
             {
                 this.HP = this.MAXHP + this.HP;
-                if (count < 3)
+                Skill tmpSkill = Skill.TempSkill("S_Boss_Cirno_Lucy_0", BattleSystem.instance.AllyTeam.LucyChar, BattleSystem.instance.AllyTeam);
+                BattleSystem.instance.AllyTeam.Add(tmpSkill, true);
+                count++;
+                if (count >= 3)
                 {
-                    Skill tmpSkill = Skill.TempSkill("S_Boss_Cirno_Lucy_0", BattleSystem.instance.AllyTeam.LucyChar, BattleSystem.instance.AllyTeam);
-                    BattleSystem.instance.AllyTeam.Add(tmpSkill, true);
-                    count++;
+                    this.HP = 0;
+                    this.PlusPerStat.Damage = 0;
+                    this.PlusStat.DMGTaken = 20;
                 }
             }
         }
@@ -66,7 +77,7 @@ namespace CirnoBlizzard
 
         public void HPChange(BattleChar Char, bool Healed)
         {
-            if (BattleEvent_CirnoBlizzard.MainP.Phase == 1 && this.BChar.HP <= this.BChar.GetStat.maxhp * 0.5)
+            if (BattleEvent_CirnoBlizzard.MainP.Phase == 2 && this.BChar.HP <= this.BChar.GetStat.maxhp * 0.5)
             {
                 this.BChar.Info.Hp = (int)(this.BChar.GetStat.maxhp * 0.5);
                 BattleEvent_CirnoBlizzard.MainP.Phase = 3;

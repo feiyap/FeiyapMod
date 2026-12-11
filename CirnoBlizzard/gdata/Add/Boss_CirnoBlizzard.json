@@ -35,8 +35,7 @@
         "spd": 9,
         "Passives": [
             "B_Boss_Cirno_P",
-            "B_Boss_Cirno_P_1",
-            "B_Boss_Cirno_P_3_1"
+            "B_Boss_Cirno_P_1"
         ],
         "PlusActCount": [
             1,

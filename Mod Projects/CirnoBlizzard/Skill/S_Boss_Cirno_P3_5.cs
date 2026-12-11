@@ -21,10 +21,10 @@ namespace CirnoBlizzard
     {
         public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
         {
-            List<BattleChar> result = BattleSystem.instance.AllyList.Except(Targets).ToList();
+            List<BattleChar> result = BattleSystem.instance.AllyTeam.AliveChars.Except(Targets).ToList();
 
             Targets.Clear();
-            Targets = result;
+            Targets.AddRange(result);
         }
     }
 }

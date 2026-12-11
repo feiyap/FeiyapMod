@@ -419,7 +419,9 @@
     <Compile Include="Buff\B_Boss_Cirno_P3_0.cs" />
     <Compile Include="Buff\B_Boss_Cirno_P3_0_1.cs" />
     <Compile Include="Buff\B_Boss_Cirno_P3_0_2.cs" />
+    <Compile Include="Buff\B_Boss_Cirno_IceShard.cs" />
     <Compile Include="Buff\B_Boss_Cirno_P3_0_3.cs" />
+    <Compile Include="Buff\B_Boss_Cirno_P3_3.cs" />
     <Compile Include="Buff\B_Boss_Cirno_P_1.cs" />
     <Compile Include="Buff\B_Boss_Cirno_P_2.cs" />
     <Compile Include="Buff\B_Boss_Cirno_P_3.cs" />
@@ -429,9 +431,8 @@
     <Compile Include="Enemy\BattleEvent_CirnoBlizzard.cs" />
     <Compile Include="Enemy\Boss_CirnoBlizzard.cs" />
     <Compile Include="Enemy\Enemy_Sigil.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
+    <Compile Include="Skill\SE_Boss_Cirno_NineLink.cs" />
+    <Compile Include="Skill\S_Boss_Cirno_IceShard.cs" />
     <Compile Include="Skill\S_Boss_Cirno_Lucy_0.cs" />
     <Compile Include="Skill\S_Boss_Cirno_P2_0.cs" />
     <Compile Include="Skill\S_Boss_Cirno_P2_1.cs" />
@@ -450,4 +451,12 @@
   </ItemGroup>
   <!-- Compile ItemGroup End-->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="CopyToModAssemblies" AfterTargets="Build">
+    <!-- 与模组编辑器一致：编译产物覆盖 Assemblies\CirnoBlizzard.dll，不保留临时文件名 -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\..\..\CirnoBlizzard\Assemblies\CirnoBlizzard.dll" />
+    <ItemGroup>
+      <_StaleModDll Include="$(MSBuildProjectDirectory)\..\..\CirnoBlizzard\Assemblies\CirnoBlizzard*.dll" Exclude="$(MSBuildProjectDirectory)\..\..\CirnoBlizzard\Assemblies\CirnoBlizzard.dll" />
+    </ItemGroup>
+    <Delete Files="@(_StaleModDll)" />
+  </Target>
 </Project>

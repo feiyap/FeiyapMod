@@ -26,15 +26,15 @@ namespace CirnoBlizzard
 
             this.TargetBuff = null;
 
-            foreach (BattleChar bc in BattleSystem.instance.AllyList)
+            foreach (BattleChar bc in BattleSystem.instance.AllyTeam.AliveChars)
             {
                 if (bc.Info.GetData.Role.Key == GDEItemKeys.CharRole_Role_DPS)
                 {
-                    bc.BuffAdd("B_Boss_Cirno_P3_0", this.BChar);
+                    bc.BuffAdd("B_Boss_Cirno_P3_0_1", this.BChar, false, 0, false, -1, false);
                 }
                 else
                 {
-                    bc.BuffAdd("B_Boss_Cirno_P3_0_0", this.BChar);
+                    bc.BuffAdd("B_Boss_Cirno_P3_0", this.BChar, false, 0, false, -1, false);
                 }
             }
         }

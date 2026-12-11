@@ -141,27 +141,15 @@ namespace CirnoBlizzard
             {
                 return 3;
             }
+            if (ActionCount == 3)
+            {
+                return 4;
+            }
             return base.SpeedChange(skill, ActionCount, OriginSpeed);
         }
 
         public override List<BattleChar> TargetSelect(Skill SelectedSkill)
         {
-            if (SelectedSkill.MySkill.KeyID == "Boss_S_Tenshi_2")
-            {
-                List<BattleChar> list = new List<BattleChar>();
-                int max = 0;
-                BattleChar temp = new BattleChar();
-                foreach (BattleChar bc in BattleSystem.instance.AllyList)
-                {
-                    if (max < bc.GetBuffs(BattleChar.GETBUFFTYPE.BUFF, false, false).Count)
-                    {
-                        max = bc.GetBuffs(BattleChar.GETBUFFTYPE.BUFF, false, false).Count;
-                        temp = bc;
-                    }
-                }
-                list.Add(temp);
-                return list;
-            }
             return base.TargetSelect(SelectedSkill);
         }
     }

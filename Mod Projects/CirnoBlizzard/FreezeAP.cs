@@ -28,7 +28,8 @@ namespace CirnoBlizzard
                 {
                     ani.transform.Find("On").GetComponent<Image>().color = new UnityEngine.Color(1f, 1f, 1f);
                 }
-                for (int i = 0; i < BattleEvent_CirnoBlizzard.FreezeAP; i++)
+                int freezeCount = Math.Min(10, Math.Max(0, BattleEvent_CirnoBlizzard.FreezeAP));
+                for (int i = 0; i < freezeCount; i++)
                 {
                     __instance.Crystals[9 - i].SetBool("Lock", false);
                     __instance.Crystals[9 - i].SetBool("On", true);

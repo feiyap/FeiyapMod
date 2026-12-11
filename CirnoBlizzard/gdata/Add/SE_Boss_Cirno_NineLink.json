@@ -1,0 +1,11 @@
+{
+    "SE_Boss_Cirno_NineLink": {
+        "_gdeSchema": "SkillExtended",
+        "AlwaysParticle": false,
+        "IsOnesInit": false,
+        "Name": "<color=#66CCFF>九连环</color>：每次推进倒计时爆炸，对持有者造成12点痛苦伤害并向上移动1格；按下回合结束按钮时立即结算剩余全部爆炸。",
+        "Drop": false,
+        "NoClone": true,
+        "ClassName": "CirnoBlizzard.SE_Boss_Cirno_NineLink"
+    }
+}

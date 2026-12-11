@@ -8,6 +8,9 @@
         "UnknownTarget": false,
         "Name": "浅冬",
         "Description": "攻击目标以及相邻的调查员。",
-        "Effect_Target": "SE_T_S_Boss_Cirno_P3_4"
+        "Effect_Target": "SE_T_S_Boss_Cirno_P3_4",
+        "SkillExtended": [
+            "CirnoBlizzard.S_Boss_Cirno_P3_4"
+        ]
     }
 }

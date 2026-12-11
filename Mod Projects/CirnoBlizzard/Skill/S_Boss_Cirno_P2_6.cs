@@ -35,24 +35,18 @@ namespace CirnoBlizzard
                             num = i;
                         }
                     }
-                    List<BattleAlly> allyList = BattleSystem.instance.AllyList;
+                    List<BattleChar> alive = BattleSystem.instance.AllyTeam.AliveChars;
                     List<BattleChar> list = new List<BattleChar>();
-                    if (allyList.Count > num + 1)
+                    BattleChar right = alive.Count > num + 1 ? alive[num + 1] : alive[0];
+                    if (right != Targets[0] && !list.Contains(right))
                     {
-                        list.Add(allyList[num + 1]);
-                    }
-                    else
-                    {
-                        list.Add(allyList[0]);
+                        list.Add(right);
                     }
 
-                    if (num != 0)
+                    BattleChar left = num != 0 ? alive[num - 1] : alive[alive.Count - 1];
+                    if (left != Targets[0] && !list.Contains(left))
                     {
-                        list.Add(allyList[num - 1]);
-                    }
-                    else
-                    {
-                        list.Add(allyList[BattleSystem.instance.AllyTeam.AliveChars.Count - 1]);
+                        list.Add(left);
                     }
 
                     if (list.Count != 0)

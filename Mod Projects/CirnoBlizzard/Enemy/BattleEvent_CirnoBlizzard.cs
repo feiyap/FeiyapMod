@@ -22,6 +22,7 @@ namespace CirnoBlizzard
         {
             BattleEvent_CirnoBlizzard.Boss = null;
             BattleEvent_CirnoBlizzard.MainP = null;
+            BattleEvent_CirnoBlizzard.FreezeAP = 0;
         }
 
         public static BattleEnemy Boss;
