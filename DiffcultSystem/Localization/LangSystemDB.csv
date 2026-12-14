@@ -1,1 +1,13 @@
 Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Endorphin/Title,Text,,엔도르핀,Endorphin,エンドルフィン,脑啡肽,腦啡肽
+Endorphin/Desc,Text,,해당 엔도르핀을 활성화하면 이번 조사 동안 다음과 같은 효과를 얻습니다.,Enabling an Endorphin grants the following effects for the rest of this run.,対応するエンドルフィンを有効にすると、今回の調査中、以下の効果を得ます。,启用对应脑啡肽后，本次调查期间获得如下效果。,啟用對應腦啡肽後，本次調查期間獲得如下效果。
+Endorphin/BtnApply,Text,,적용,Apply,適用,应用,應用
+Endorphin/BtnActive,Text,,활성화됨,Enabled,有効済み,已启用,已啟用
+Endorphin/BtnLeave,Text,,나가기,Leave,離れる,离开,離開
+Endorphin/CampTooltipEmpty,Text,,"클릭하여 엔도르핀 효과를 활성화하거나 확인합니다.
+현재 활성화된 엔도르핀이 없습니다.","Click to enable or view Endorphin effects.
+No Endorphin is currently enabled.","クリックしてエンドルフィン効果の有効化・確認ができます。
+現在有効なエンドルフィンはありません。","点击开启或查看脑啡肽效果。
+当前未启用任何脑啡肽。","點擊開啟或查看腦啡肽效果。
+目前未啟用任何腦啡肽。"
+Endorphin/CampTooltipActiveHeader,Text,,활성화된 엔도르핀:,Active Endorphins:,有効中のエンドルフィン：,已启用的脑啡肽：,已啟用的腦啡肽：

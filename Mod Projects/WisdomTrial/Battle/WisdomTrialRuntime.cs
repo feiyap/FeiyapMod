@@ -18,7 +18,7 @@ namespace WisdomTrial
         public static bool BlockWaste;
 
         /// <summary>
-        /// 浑圆接管结束后为 true，玩家可以再出牌、使用固定能力。
+        /// 猪！接管结束后为 true，玩家可以再出牌、使用固定能力。
         /// </summary>
         public static bool PlayerMayPlay;
 
@@ -30,11 +30,13 @@ namespace WisdomTrial
         internal static bool CallingOriginalDraw;
 
         /// <summary>
-        /// 本回合因“哼唧！”触发的浑圆出牌接管（仅接管出牌，不改变抽牌）。
+        /// 本回合因“哼唧！”触发的猪！出牌接管（仅接管出牌，不改变抽牌）。
         /// </summary>
         public static bool PigTakeoverActive;
 
         private static bool autoPlayRunning;
+
+        private static bool pigTakeoverQueued;
 
         private static readonly List<Skill> skipped = new List<Skill>();
 
@@ -80,8 +82,10 @@ namespace WisdomTrial
             PlayerChoosing = false;
             PigTakeoverActive = false;
             autoPlayRunning = false;
+            pigTakeoverQueued = false;
             lastReady = false;
             skipped.Clear();
+            WisdomTrialPigActor.ResetForNewBattle();
         }
 
         public static void BeginTurn()
@@ -110,15 +114,67 @@ namespace WisdomTrial
             PlayerChoosing = false;
             PigTakeoverActive = false;
             autoPlayRunning = false;
+            pigTakeoverQueued = false;
             lastReady = false;
             skipped.Clear();
+            WisdomTrialPigActor.CleanupImmediate();
         }
 
         /// <summary>
-        /// 由“哼唧！”/“哼唧！+”触发：本回合由浑圆接管出牌阶段，打完可打手牌后交还控制权。
+        /// 排入 EffectDelaysAfter：等当前所有抽牌与连环自动施放技能（如“战旗”）彻底结算后再锁定操作并启动猪！代打。
+        /// </summary>
+        public static void QueuePigTakeover()
+        {
+            BattleSystem battle = BattleSystem.instance;
+            if (battle == null || battle.BattleEndBool)
+            {
+                return;
+            }
+
+            if (autoPlayRunning)
+            {
+                PigTakeoverActive = true;
+                return;
+            }
+
+            if (pigTakeoverQueued)
+            {
+                return;
+            }
+
+            pigTakeoverQueued = true;
+            BattleSystem.DelayInputAfter(BeginPigTakeoverWhenQueueDrained());
+        }
+
+        public static void CancelQueuedTakeover()
+        {
+            pigTakeoverQueued = false;
+        }
+
+        private static IEnumerator BeginPigTakeoverWhenQueueDrained()
+        {
+            if (!pigTakeoverQueued)
+            {
+                yield break;
+            }
+
+            pigTakeoverQueued = false;
+            BattleSystem battle = BattleSystem.instance;
+            if (battle == null || battle.BattleEndBool)
+            {
+                yield break;
+            }
+
+            TriggerPigTakeover();
+            yield break;
+        }
+
+        /// <summary>
+        /// 由“哼唧！”/“哼唧！+”触发：本回合由猪！接管出牌阶段，打完可打手牌后交还控制权。
         /// </summary>
         public static void TriggerPigTakeover()
         {
+            pigTakeoverQueued = false;
             BattleSystem battle = BattleSystem.instance;
             if (battle == null || battle.BattleEndBool)
             {
@@ -158,8 +214,9 @@ namespace WisdomTrial
                         current = routine.Current;
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    Debug.LogWarning("[WisdomTrial] AutoPlayWhenReady 异常，交还回合控制权: " + ex);
                     autoPlayRunning = false;
                     ReleaseTurn();
                     yield break;
@@ -174,6 +231,11 @@ namespace WisdomTrial
             }
 
             autoPlayRunning = false;
+            if (!IsTrial && WisdomTrialPigActor.IsPresent && !WisdomTrialPigActor.IsLeavingOrLeft)
+            {
+                yield return Pump(WisdomTrialPigActor.PlayOutroAndLeaveCoroutine());
+            }
+
             ReleaseTurn();
         }
 
@@ -183,6 +245,7 @@ namespace WisdomTrial
             AllowClick = false;
             BlockWaste = false;
             PigTakeoverActive = false;
+            pigTakeoverQueued = false;
             PlayerMayPlay = true;
             BattleSystem battle = BattleSystem.instance;
             if (battle == null)
@@ -204,11 +267,24 @@ namespace WisdomTrial
         }
 
         /// <summary>
-        /// 从手牌列表开头往后找第一张能打的牌，打出后重新从头扫描，直到一手都打不出。
+        /// 从手牌列表开头往后找第一张能打的牌，由猪跳起抓起并朝敌人丢出后结算，循环直到一手都打不出。
         /// 选牌界面打开时停下来，等玩家选完再继续。
         /// </summary>
         private static IEnumerator AutoPlayHand()
         {
+            yield return Pump(WaitUntilReady());
+            BattleSystem initialBattle = BattleSystem.instance;
+            if (initialBattle == null || initialBattle.BattleEndBool || !IsAutoPlayActive || !lastReady)
+            {
+                yield break;
+            }
+
+            // 抽到“哼唧！”时（以及兜底情况），猪从屏幕左边平移进场并弹出开场对话。
+            if (!WisdomTrialPigActor.IsPresent)
+            {
+                yield return Pump(WisdomTrialPigActor.PlayIntroCoroutine());
+            }
+
             int safety = 0;
             while (safety < 30)
             {
@@ -226,8 +302,21 @@ namespace WisdomTrial
                 }
 
                 safety++;
-                yield return Pump(PlayOne(next));
-                ClearUnfinishedTarget(next);
+                BattleChar plannedChar = PreselectCharTarget(next);
+                yield return Pump(WisdomTrialPigActor.PlayGrabAndThrowCoroutine(next, plannedChar));
+
+                battle = BattleSystem.instance;
+                if (battle == null || battle.BattleEndBool || !IsAutoPlayActive)
+                {
+                    yield break;
+                }
+
+                if (battle.AllyTeam != null && battle.AllyTeam.Skills.Contains(next) && CanPlay(next))
+                {
+                    yield return Pump(PlayOne(next, plannedChar));
+                    ClearUnfinishedTarget(next);
+                }
+
                 yield return Pump(WaitUntilReady());
                 battle = BattleSystem.instance;
                 if (battle == null || battle.BattleEndBool || !IsAutoPlayActive || !lastReady)
@@ -264,8 +353,9 @@ namespace WisdomTrial
                         current = routine.Current;
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    Debug.LogWarning("[WisdomTrial] Pump 子协程异常: " + ex);
                     yield break;
                 }
 
@@ -293,7 +383,33 @@ namespace WisdomTrial
             return null;
         }
 
-        private static IEnumerator PlayOne(Skill skill)
+        private static BattleChar PreselectCharTarget(Skill skill)
+        {
+            if (skill == null)
+            {
+                return null;
+            }
+
+            string key = skill.TargetTypeKey;
+            if (key == GDEItemKeys.s_targettype_Misc
+                || key == GDEItemKeys.s_targettype_choiceskill
+                || key == GDEItemKeys.s_targettype_skill
+                || key == GDEItemKeys.s_targettype_allskill)
+            {
+                return null;
+            }
+
+            try
+            {
+                return FindCharTarget(skill);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        private static IEnumerator PlayOne(Skill skill, BattleChar plannedTarget = null)
         {
             BattleSystem battle = BattleSystem.instance;
             if (battle == null || skill == null || skill.MyButton == null || SelectionOpen())
@@ -339,7 +455,7 @@ namespace WisdomTrial
 
             try
             {
-                AssignRandomTarget(battle);
+                AssignRandomTarget(battle, plannedTarget);
             }
             catch (Exception)
             {
@@ -401,7 +517,7 @@ namespace WisdomTrial
             yield return null;
         }
 
-        private static void AssignRandomTarget(BattleSystem battle)
+        private static void AssignRandomTarget(BattleSystem battle, BattleChar plannedTarget = null)
         {
             Skill selected = battle.SelectedSkill;
             string targetKey = selected.TargetTypeKey;
@@ -420,7 +536,16 @@ namespace WisdomTrial
                 return;
             }
 
-            BattleChar target = FindCharTarget(selected);
+            BattleChar target = null;
+            if (plannedTarget != null && !plannedTarget.IsDead && BattleSystem.IsSelect(plannedTarget, selected))
+            {
+                target = plannedTarget;
+            }
+            else
+            {
+                target = FindCharTarget(selected);
+            }
+
             if (target == null)
             {
                 battle.TargetSelectCancel();
@@ -481,6 +606,8 @@ namespace WisdomTrial
         {
             lastReady = false;
             float busyTime = 0f;
+            bool loggedSlowWait = false;
+            bool triedRecoverActWindow = false;
             while (true)
             {
                 BattleSystem battle = BattleSystem.instance;
@@ -494,6 +621,8 @@ namespace WisdomTrial
                 {
                     PlayerChoosing = true;
                     busyTime = 0f;
+                    loggedSlowWait = false;
+                    triedRecoverActWindow = false;
                     yield return null;
                     continue;
                 }
@@ -505,8 +634,9 @@ namespace WisdomTrial
                     {
                         AssignRandomTarget(battle);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
+                        Debug.LogWarning("[WisdomTrial] WaitUntilReady 自动选目标异常: " + ex);
                     }
 
                     BattleSystem after = BattleSystem.instance;
@@ -532,8 +662,33 @@ namespace WisdomTrial
                 }
 
                 busyTime += Time.unscaledDeltaTime;
-                if (busyTime > 60f)
+                if (!loggedSlowWait && busyTime > 8f)
                 {
+                    loggedSlowWait = true;
+                    Debug.LogWarning("[WisdomTrial] WaitUntilReady 等待超过 8s: " + FormatBattleState(battle));
+                }
+
+                if (!triedRecoverActWindow
+                    && busyTime > 12f
+                    && !battle.DelayWait
+                    && !battle.ListWait
+                    && !battle.TargetSelecting
+                    && !battle.EnemyCheck
+                    && battle.Particles.Count == 0
+                    && battle.ActWindow != null
+                    && !battle.ActWindow.On
+                    && !battle.ActWindow.Cast)
+                {
+                    triedRecoverActWindow = true;
+                    Debug.LogWarning("[WisdomTrial] 检测到 ActWindow.On 异常保持为 false，尝试恢复行动窗口: " + FormatBattleState(battle));
+                    battle.ActWindow.On = true;
+                    yield return null;
+                    continue;
+                }
+
+                if (busyTime > 20f)
+                {
+                    Debug.LogWarning("[WisdomTrial] WaitUntilReady 超时(20s)，放弃接管并交还控制权: " + FormatBattleState(battle));
                     if (battle.TargetSelecting)
                     {
                         try
@@ -551,6 +706,35 @@ namespace WisdomTrial
 
                 yield return null;
             }
+        }
+
+        private static string FormatBattleState(BattleSystem battle)
+        {
+            if (battle == null)
+            {
+                return "battle=null";
+            }
+
+            int effCount = battle.EffectDelays != null ? battle.EffectDelays.Count : -1;
+            int effAfterCount = battle.EffectDelaysAfter != null ? battle.EffectDelaysAfter.Count : -1;
+            int dlgCount = battle.DialogueDelays != null ? battle.DialogueDelays.Count : -1;
+            int waitListCount = battle.BattleWaitList != null ? battle.BattleWaitList.Count : -1;
+            int particlesCount = battle.Particles != null ? battle.Particles.Count : -1;
+            bool actOn = battle.ActWindow != null && battle.ActWindow.On;
+            bool actCast = battle.ActWindow != null && battle.ActWindow.Cast;
+            return "DelayWait=" + battle.DelayWait
+                + ", ListWait=" + battle.ListWait
+                + ", EnemyCheck=" + battle.EnemyCheck
+                + ", TargetSelecting=" + battle.TargetSelecting
+                + ", ActWindow.On=" + actOn
+                + ", ActWindow.Cast=" + actCast
+                + ", Particles=" + particlesCount
+                + ", EffectDelays=" + effCount
+                + ", EffectDelaysAfter=" + effAfterCount
+                + ", DialogueDelays=" + dlgCount
+                + ", BattleWaitList=" + waitListCount
+                + ", IsDialogue=" + UIManager.GetIsdialogue
+                + ", SelectionOpen=" + SelectionOpen();
         }
 
         private static bool CanPlay(Skill skill)
@@ -715,7 +899,7 @@ namespace WisdomTrial
             Skill picked = null;
             SelectSkillList.NewSelectSkillList(
                 false,
-                "从牌库展示的技能中选择 1 个抽到手中。",
+                WisdomTrialLoc.Get(WisdomTrialLoc.KeyChooseDraw),
                 shown,
                 delegate(SkillButton button)
                 {
@@ -823,7 +1007,8 @@ namespace WisdomTrial
         }
     }
 
-    [HarmonyPatch(typeof(SkillButton), "Waste")]
+    // 仅拦截玩家手动交换/弃牌（ClickWaste），不拦截系统或技能效果调用的 Waste()，避免 Skill.Delete() 失效甚至死循环。
+    [HarmonyPatch(typeof(SkillButton), "ClickWaste")]
     public static class WisdomTrialWastePatch
     {
         public static bool Prefix()
@@ -837,6 +1022,15 @@ namespace WisdomTrial
         }
     }
 
+    [HarmonyPatch(typeof(BattleSystem), "BattleInit")]
+    public static class WisdomTrialPigBattleInitPatch
+    {
+        public static void Prefix()
+        {
+            WisdomTrialRuntime.ResetTurn();
+        }
+    }
+
     [HarmonyPatch(typeof(BattleSystem), "TurnEnd")]
     public static class WisdomTrialPigTurnEndPatch
     {
@@ -845,6 +1039,7 @@ namespace WisdomTrial
             if (!WisdomTrialRuntime.IsTrial)
             {
                 WisdomTrialRuntime.PigTakeoverActive = false;
+                WisdomTrialRuntime.CancelQueuedTakeover();
             }
         }
     }
@@ -857,6 +1052,19 @@ namespace WisdomTrial
             if (!WisdomTrialRuntime.IsTrial)
             {
                 WisdomTrialRuntime.PigTakeoverActive = false;
+                WisdomTrialRuntime.CancelQueuedTakeover();
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(BattleSystem), "StepStartEndBattle")]
+    public static class WisdomTrialStepEndBattlePatch
+    {
+        public static void Prefix()
+        {
+            if (WisdomTrialPigActor.IsPresent && !WisdomTrialPigActor.IsLeavingOrLeft)
+            {
+                WisdomTrialPigActor.EnsureOutroOnBattleEnd();
             }
         }
     }
@@ -866,10 +1074,7 @@ namespace WisdomTrial
     {
         public static void Prefix()
         {
-            if (!WisdomTrialRuntime.IsTrial)
-            {
-                WisdomTrialRuntime.EndBattle();
-            }
+            WisdomTrialRuntime.EndBattle();
         }
     }
 }

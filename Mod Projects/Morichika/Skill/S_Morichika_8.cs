@@ -33,22 +33,39 @@ namespace Morichika
                     list.Add(skill);
                 }
             }
-            BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(list, new SkillButton.SkillClickDel(this.Del), ScriptLocalization.System_SkillSelect.ShowMySkill, true, true, true, false, true));
-
-            for (int i = list.Count - 1; i >= 0; i--)
+            if (list.Count == 0)
             {
-                Skill tmpskill = BattleSystem.instance.AllyTeam.Skills_Deck[i];
+                return;
+            }
+
+            BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(list, new SkillButton.SkillClickDel(this.Del), ScriptLocalization.System_SkillSelect.ShowMySkill, true, true, true, false, true));
+            BattleSystem.instance.EffectDelays.Enqueue(this.ReorganizeDeck(list));
+        }
+
+        private IEnumerator ReorganizeDeck(List<Skill> list)
+        {
+            int moveCount = Math.Min(list.Count, BattleSystem.instance.AllyTeam.Skills_Deck.Count);
+            List<Skill> toDiscard = new List<Skill>();
+            for (int i = 0; i < moveCount; i++)
+            {
+                toDiscard.Add(BattleSystem.instance.AllyTeam.Skills_Deck[i]);
+            }
+            foreach (Skill tmpskill in toDiscard)
+            {
                 BattleSystem.instance.AllyTeam.Skills_Deck.Remove(tmpskill);
                 BattleSystem.instance.AllyTeam.Skills_UsedDeck.Insert(0, tmpskill);
             }
 
             foreach (Skill skill in list)
             {
-                BattleSystem.instance.AllyTeam.Skills_UsedDeck.Remove(skill);
-                BattleSystem.instance.AllyTeam.Skills_Deck.Insert(0, skill);
+                if (BattleSystem.instance.AllyTeam.Skills_UsedDeck.Remove(skill))
+                {
+                    BattleSystem.instance.AllyTeam.Skills_Deck.Insert(0, skill);
+                }
             }
 
             this.BChar.MyTeam.ShuffleDeck();
+            yield break;
         }
 
         public void Del(SkillButton Mybutton)

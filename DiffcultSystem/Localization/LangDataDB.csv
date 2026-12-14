@@ -1,0 +1,244 @@
+Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Buff/B_Endorphin_Addicted_Name,Text,,탐닉,Addicted,耽溺,食髓知味,食髓知味
+Buff/B_Endorphin_PersistentResist_Name,Text,,불굴,Persistent,堅忍不抜,坚韧不拔,堅韌不拔
+Buff/B_UnifiedDebuff_Name,Text,,동주공제,Unified,同舟共済,同舟共济,同舟共濟
+Item_Passive/Endorphin_Addicted_name,Text,,탐닉,Addicted,耽溺,食髓知味,食髓知味
+Item_Passive/Endorphin_Addicted_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 속도 +2.
++ 매 턴 스킬을 6장 드로우하며, 턴 종료 시 손의 모든 스킬을 버립니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 속도가 3 미만일 때, 턴 종료 시 모든 아군이 「탐닉」을 얻습니다 (2턴 지속, 받는 피해 +33%).","<color=#98F5FF><b>+ Synergy</b></color>
++ Speed +2.
++ Draw 6 skills each turn, and discard all skills at the end of the turn.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- If Speed is below 3, all allies gain ""Addicted"" at the end of the turn (2 turns, Damage Taken +33%).","<color=#98F5FF><b>+ 協調</b></color>
++ 速度+2。
++ 毎ターンスキルを6枚ドローし、ターン終了時に手札のスキルをすべて捨てる。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 速度が3未満の時、ターン終了時に味方全員が「耽溺」を獲得する（2ターン持続、受けるダメージ+33%）。","<color=#98F5FF><b>+ 协调</b></color>
++ 速度+2。
++ 每回合抽取6个技能，回合结束时丢弃所有技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 速度小于3时，回合结束所有队员获得「食髓知味」（持续2回合，受到伤害+33%）。","<color=#98F5FF><b>+ 協調</b></color>
++ 速度+2。
++ 每回合抽取6個技能，回合結束時丟棄所有技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 速度小於3時，回合結束時所有隊員獲得「食髓知味」（持續2回合，受到傷害+33%）。"
+Item_Passive/Endorphin_Composed_name,Text,,평정심,Composed,平心静気,平心定气,平心定氣
+Item_Passive/Endorphin_Composed_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 과부하가 스킬 마나 비용 변동에 영향을 주지 않습니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 신속 스킬도 행동 카운트에 영향을 줍니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ Overload no longer affects skill Mana cost.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- Swiftness skills also affect enemy Action Count.","<color=#98F5FF><b>+ 協調</b></color>
++ 過負荷がスキルのマナコスト変動に影響しなくなる。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 迅速スキルも敵の行動カウントに影響を与えるようになる。","<color=#98F5FF><b>+ 协调</b></color>
++ 过载值不会影响技能法力值变动。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 迅速技能将同时影响倒计时。","<color=#98F5FF><b>+ 協調</b></color>
++ 過負荷值不會影響技能法力值變動。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 迅速技能將同時影響行動計數。"
+Item_Passive/Endorphin_Guiding_name,Text,,이끌림,Guiding,導き,循循善诱,循循善誘
+Item_Passive/Endorphin_Guiding_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 지나온 지역 1곳마다 전투 시작 시 마나를 1 얻습니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 보스 전투를 제외한 모든 전투가 이벤트 칸에서 발생합니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ Gain 1 Mana at the start of battle for each area cleared.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- All non-Boss battles occur on Event tiles instead.","<color=#98F5FF><b>+ 協調</b></color>
++ 通過したエリア1つごとに、戦闘開始時にマナを1獲得する。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- ボス戦を除き、すべての戦闘がイベントマスで発生するようになる。","<color=#98F5FF><b>+ 协调</b></color>
++ 每经过一个区域，战斗开始时获得1点法力值。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 除去BOSS战斗外，所有战斗改为发生在事件格。","<color=#98F5FF><b>+ 協調</b></color>
++ 每經過一個區域，戰鬥開始時獲得1點法力值。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 除去BOSS戰鬥外，所有戰鬥改為發生在事件格。"
+Item_Passive/Endorphin_InlandEmpire_name,Text,,내륙 제국,Inland Empire,内陸帝国,内陆帝国,內陸帝國
+Item_Passive/Endorphin_InlandEmpire_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 전투 종료 시 추가 전리품 4개를 획득합니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 인벤토리 칸 수 -3.","<color=#98F5FF><b>+ Synergy</b></color>
++ Gain 4 extra loot items at the end of battle.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- Inventory slots -3.","<color=#98F5FF><b>+ 協調</b></color>
++ 戦闘終了時、追加で戦利品を4個獲得する。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- インベントリ枠-3。","<color=#98F5FF><b>+ 协调</b></color>
++ 战斗时结束获得4个额外的战利品。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 背包格子数-3。","<color=#98F5FF><b>+ 協調</b></color>
++ 戰鬥結束時獲得4個額外的戰利品。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 背包格子數-3。"
+Item_Passive/Endorphin_Innovative_name,Text,,독창성,Innovative,新機軸,标新立异,標新立異
+Item_Passive/Endorphin_Innovative_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 조사단원이 레벨업할 때 스킬을 1회 추가로 선택합니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 전투 시작 시 아군 1명의 스킬만 드로우합니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ When an investigator levels up, choose an additional skill.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- At the start of battle, only draw skills belonging to 1 investigator.","<color=#98F5FF><b>+ 協調</b></color>
++ 調査団員のレベルアップ時、追加で1回スキルを選択できる。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 戦闘開始時、味方1人のスキルのみをドローする。","<color=#98F5FF><b>+ 协调</b></color>
++ 队员升级时，额外选择一次技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 战斗开始时，只会抽取1名队员的技能。","<color=#98F5FF><b>+ 協調</b></color>
++ 隊員升級時，額外選擇一次技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 戰鬥開始時，只會抽取1名隊員的技能。"
+Item_Passive/Endorphin_Mystical_name,Text,,천인감응,Mystical,天人感応,天人感应,天人感應
+Item_Passive/Endorphin_Mystical_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 선택 가능한 이벤트 수 +1.
++ 이벤트 선택지 수 +1.
+
+<color=#FFDEAD><b>- 길항</b></color>","<color=#98F5FF><b>+ Synergy</b></color>
++ Available event choices +1.
++ Event options +1.
+
+<color=#FFDEAD><b>- Antagonism</b></color>","<color=#98F5FF><b>+ 協調</b></color>
++ 選択可能なイベント数+1。
++ イベント選択肢数+1。
+
+<color=#FFDEAD><b>- 拮抗</b></color>","<color=#98F5FF><b>+ 协调</b></color>
++ 可选事件数+1。
++ 可选选项数+1。
+
+<color=#FFDEAD><b>- 拮抗</b></color>","<color=#98F5FF><b>+ 協調</b></color>
++ 可選事件數+1。
++ 可選選項數+1。
+
+<color=#FFDEAD><b>- 拮抗</b></color>"
+Item_Passive/Endorphin_Paranoid_name,Text,,의심암귀,Paranoid,疑心暗鬼,疑神疑鬼,疑神疑鬼
+Item_Passive/Endorphin_Paranoid_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 전투 시작 시 덱에 무작위 루시 스킬 1장을 추가합니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 전투 중 모든 수치 정보가 보이지 않게 됩니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ At the start of battle, add a random Lucy Skill to the deck.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- Numerical information during battle is hidden.","<color=#98F5FF><b>+ 協調</b></color>
++ 戦闘開始時、山札にランダムなルシーのスキルを1枚追加する。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 戦闘中の数値情報がすべて非表示になる。","<color=#98F5FF><b>+ 协调</b></color>
++ 战斗开始时，在抽牌堆中随机加入一张露西技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 战斗部分的数字信息均不可视。","<color=#98F5FF><b>+ 協調</b></color>
++ 戰鬥開始時，在抽牌堆中隨機加入一張露西技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 戰鬥部分的數字資訊均不可視。"
+Item_Passive/Endorphin_Persistent_name,Text,,불굴,Persistent,堅忍不抜,坚韧不拔,堅韌不拔
+Item_Passive/Endorphin_Persistent_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 아군 전체 받는 피해 -10%
++ 전장에 적이 3명 이상일 때 회복게이지 보호를 얻습니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 적이 30%의 빈사 저항을 가집니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ Party Damage Taken -10%.
++ Gain Healing Gauge Protection while there are 3 or more enemies on the field.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- Enemies have 30% Death's Door resistance.","<color=#98F5FF><b>+ 協調</b></color>
++ パーティの受けるダメージ-10%。
++ 場に敵が3体以上いる時、回復ゲージ保護を獲得する。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 敵が30%の瀕死レジストを持つ。","<color=#98F5FF><b>+ 协调</b></color>
++ 队伍受到伤害-10%
++ 场上有3个及以上敌人时获得保护体力极限。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 敌人拥有30%濒死抵抗。","<color=#98F5FF><b>+ 協調</b></color>
++ 隊伍受到傷害-10%
++ 場上有3個及以上敵人時獲得保護體力極限。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 敵人擁有30%瀕死抵抗。"
+Item_Passive/Endorphin_Sly_name,Text,,교활함,Sly,狡猾,鬼祟玲珑,鬼祟玲瓏
+Item_Passive/Endorphin_Sly_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 루시 스킬의 마나 비용이 0으로 고정됩니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 최대 마나가 3으로 제한됩니다.
+- 공격 시 무작위로 마나를 얻습니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ Lucy Skills have their Mana cost fixed at 0.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- Max Mana is capped at 3.
+- Gain a random amount of Mana when attacking.","<color=#98F5FF><b>+ 協調</b></color>
++ ルシーのスキルのマナコストが0に固定される。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 最大マナの上限が3になる。
+- 攻撃時、ランダムにマナを獲得する。","<color=#98F5FF><b>+ 协调</b></color>
++ 露西技能法力值固定为0。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 法力值上限为3。
+- 攻击时，随机获得法力值。","<color=#98F5FF><b>+ 協調</b></color>
++ 露西技能法力值固定為0。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 法力值上限為3。
+- 攻擊時，隨機獲得法力值。"
+Item_Passive/Endorphin_Unified_name,Text,,동주공제,Unified,同舟共済,同舟共济,同舟共濟
+Item_Passive/Endorphin_Unified_Description,Text,,"<color=#98F5FF><b>+ 조화</b></color>
++ 조사단원 최대 체력 +5.
++ 빈사 상태인 아군이 공격받을 때마다 스킬을 1장 드로우합니다.
+
+<color=#FFDEAD><b>- 길항</b></color>
+- 턴 시작 시 적이 매우 높은 확률로 체력이 가장 낮은 아군을 공격 대상으로 삼습니다.","<color=#98F5FF><b>+ Synergy</b></color>
++ Allies' Max HP +5.
++ Draw 1 skill whenever an ally at Death's Door is attacked.
+
+<color=#FFDEAD><b>- Antagonism</b></color>
+- At the start of the turn, enemies are much more likely to target the ally with the lowest HP.","<color=#98F5FF><b>+ 協調</b></color>
++ 味方の最大HP+5。
++ 瀕死状態の味方が攻撃を受けるたびにスキルを1枚ドローする。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- ターン開始時、敵が極めて高い確率で最もHPの低い味方を対象にする。","<color=#98F5FF><b>+ 协调</b></color>
++ 队员最大体力值+5。
++ 濒死状态队员每受到攻击时抽取1个技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 回合开始时，敌人极大概率以体力值最低的队员作为技能对象。","<color=#98F5FF><b>+ 協調</b></color>
++ 隊員最大體力值+5。
++ 瀕死狀態隊員每受到攻擊時抽取1個技能。
+
+<color=#FFDEAD><b>- 拮抗</b></color>
+- 回合開始時，敵人極大機率以體力值最低的隊員作為技能對象。"

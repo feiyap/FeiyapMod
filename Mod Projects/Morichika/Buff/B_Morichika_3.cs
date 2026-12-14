@@ -21,14 +21,25 @@ namespace Morichika
     {
         public void Turn()
         {
-            if (BattleSystem.instance.GetBattleValue<BV_Morichika>() == null)
+            BV_Morichika bv = BattleSystem.instance.GetBattleValue<BV_Morichika>();
+            if (bv == null)
             {
-                BattleSystem.instance.BattleValues.Add(new BV_Morichika());
+                bv = new BV_Morichika();
+                BattleSystem.instance.BattleValues.Add(bv);
             }
 
-            if (BattleSystem.instance.GetBattleValue<BV_Morichika>().morichika_3_skill != null)
+            if (bv.morichika_3_skills != null && bv.morichika_3_skills.Count > 0)
             {
-                BattleSystem.instance.AllyTeam.Add(BattleSystem.instance.GetBattleValue<BV_Morichika>().morichika_3_skill, true);
+                List<Skill> pending = new List<Skill>(bv.morichika_3_skills);
+                bv.morichika_3_skills.Clear();
+                foreach (Skill skill in pending)
+                {
+                    if (skill != null)
+                    {
+                        BattleSystem.instance.AllyTeam.Add(skill, true);
+                        BattleSystem.instance.AllyTeam.AP--;
+                    }
+                }
             }
 
             this.SelfDestroy();
@@ -40,7 +51,13 @@ namespace Morichika
 
             if (BattleSystem.instance != null)
             {
-                skillname = BattleSystem.instance.GetBattleValue<BV_Morichika>().morichika_3_skill.MySkill.Name;
+                BV_Morichika bv = BattleSystem.instance.GetBattleValue<BV_Morichika>();
+                if (bv != null && bv.morichika_3_skills != null && bv.morichika_3_skills.Count > 0)
+                {
+                    skillname = string.Join("、", bv.morichika_3_skills
+                        .Where(s => s != null && s.MySkill != null)
+                        .Select(s => s.MySkill.Name));
+                }
             }
 
             return this.BuffData.Description.Replace("&skill", skillname);

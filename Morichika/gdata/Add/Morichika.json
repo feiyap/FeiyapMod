@@ -6,7 +6,7 @@
         "PassiveUnlockLV1": true,
         "name": "森近霖之助",
         "face": "Morichika\\MorichikaBattleFace.png",
-        "SelectInfo": "",
+        "SelectInfo": "森近霖之助是专精于提供支援、无法战斗的坦克型角色。\r\n\r\n身为香霖堂的店主，作为商人的森近霖之助并不想、也没有能力亲自参与战斗。但凭借他的能力，可以辨别出各种道具的使用方法，也能察觉到敌人的弱点。稍加利用的话，也能增强伙伴们的能力。当然，霖之助最重要的能力是使用商人的手段、任意调度手中的技能资源。\r\n\r\n目前，这位商人似乎被委托前往扭曲之地寻找某个宝物。那会是什么呢？",
         "MAXHP": {
             "x": 25,
             "y": 47
@@ -59,14 +59,55 @@
             "x": 0,
             "y": 40
         },
-        "PassiveDes": "<b>知足不辱的旧货店</b> - 每当使用卷轴时，自身最大体力值 + 1。\r\n\r\n<b>判别物品名字和用途程度的能力</b> - 所有卷轴不再需要鉴定。每个区域开始时，获得 1 个“地图制作卷轴”、1 个“鉴定卷轴”、1 个“点金术卷轴”和 1 个“诅咒解除卷轴”。",
+        "PassiveDes": "<b>知足不辱的旧货店</b> - 每当使用卷轴时，自身最大体力值永久提升 1 点。\r\n\r\n<b>判别物品名字和用途程度的能力</b> - 所有卷轴不再需要鉴定。每个区域开始时，随机从“地图制作卷轴”、“点金术卷轴”和“诅咒解除卷轴”中获得 1 个。",
         "PassiveName": "不动的旧货店",
+        "PassiveIcon": "Morichika\\MorichikaPassiveIcon.png",
         "CollectionSprite_Cover": "Morichika\\MorichikaCollectionSprite_Cover.png",
         "CollectionSprite_SkillFace": "Morichika\\MorichikaCollectionSprite_SkillFace.png",
         "StatView_Def": 1,
         "StatView_Sup": 3,
         "StatView_Debuff": 1,
         "StatView_CC": 1,
-        "StatView_Difficult": 1
+        "StatView_Difficult": 1,
+        "FirstSkill": "S_Morichika_0",
+        "CampSelectWord": "什么都不想买而只是到商店里看看东西这叫做只看不买，而不想交钱就要把东西拿走，这种行为该叫它什么呢？",
+        "CampSD": [
+            "Morichika\\MorichikaCampSD0.png",
+            "Morichika\\MorichikaCampSD1.png",
+            "Morichika\\MorichikaCampSD2.png",
+            "Morichika\\MorichikaCampSD3.png"
+        ],
+        "Text_Battle_ND": [
+            "啊，糟了……",
+            "这可不好笑啊……"
+        ],
+        "Text_Battle_Cri": [
+            
+        ],
+        "Text_Battle_Kill": [
+            "真的假的？我吗？"
+        ],
+        "Text_Battle_Idle": [
+            "不做点什么的话可是会挨揍的哦？虽然我能做的也就只是看着而已。"
+        ],
+        "Text_Battle_Start": [
+            "哈啊，又是怪物啊。"
+        ],
+        "Text_Field_GetItem": [
+            "不是什么值钱的东西……但也凑合着能用吧。"
+        ],
+        "Text_PharosLeader": [
+            "嗯……这招对我没用啊。",
+            "啊、眼镜有些碎了……",
+            "不是吧？"
+        ],
+        "Text_Witch": [
+            "就算交给我也……",
+            "不不，不管怎么说还是算了吧？"
+        ],
+        "Text_MasterTarget": "嗯……这一次就到此为止了吗？",
+        "Text_Field_Idle": [
+            "我闻到了宝物的气息。是在那里吗？还是那里呢？"
+        ]
     }
 }

@@ -1,0 +1,14 @@
+{
+    "B_Morichika_Curse_4": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": true,
+        "ClassName": "Morichika.B_Morichika_Curse_4",
+        "BuffTag": "null",
+        "Name": "<color=red>诅咒：刽子手</color>",
+        "Description": "对体力值低于 25% 的目标额外造成 30% 伤害。",
+        "LifeTime": 0,
+        "Icon": "Image/Buff/Skill_Icon_Pack/Buff"
+    }
+}

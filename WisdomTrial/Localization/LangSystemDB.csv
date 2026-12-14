@@ -1,1 +1,7 @@
 Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+WisdomTrial/ChooseDraw,Text,,덱에서 공개된 스킬 중 1개를 선택해 패로 가져온다.,Choose 1 of the revealed skills from your deck to draw.,山札から公開されたスキルの中から1枚選んで手札に加える。,从牌库展示的技能中选择 1 个抽到手中。,從牌庫展示的技能中選擇 1 個抽到手中。
+WisdomTrial/PigIntro,Text,,내가 대신 싸워줄게!,Let me fight for you!,代わりに戦わせてよ！,请让我帮你战斗吧！,請讓我幫你戰鬥吧！
+WisdomTrial/PigOutro,Text,,또 필요하면 언제든 불러줘!,Call me whenever you need me again!,また用があったら呼んでね！,还有需要就呼唤我吧！,還有需要就呼喚我吧！
+WisdomTrial/PigOutroZeroKill,Text,,어이쿠! 저 녀석들의 분노는 나 대신 좀 받아줘! 난 먼저 실례할게!,Oops! Please take their wrath for me! I'll be taking my leave now!,おっと！あいつらの怒りは代わりに受けてね！じゃあお先に失礼するよ！,哎呀！麻烦你代替我承受它们的怒火！我要先告辞了！,哎呀！麻煩你代替我承受牠們的怒火！我要先告辭了！
+WisdomTrial/TurnEnd,Text,,지혜의 시련 · 시련 종료,Trial of Wisdom · Trial Ended,知恵の試練・試練終了,智慧试炼 · 试炼结束,智慧試煉 · 試煉結束
+WisdomTrial/TurnLeft,Text,,지혜의 시련 · 남은 턴: {0},Trial of Wisdom · Turns Left: {0},知恵の試練・残りターン：{0},智慧试炼 · 剩余回合：{0},智慧試煉 · 剩餘回合：{0}

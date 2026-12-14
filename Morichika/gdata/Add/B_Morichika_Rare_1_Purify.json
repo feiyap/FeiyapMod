@@ -1,0 +1,14 @@
+{
+    "B_Morichika_Rare_1_Purify": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": false,
+        "ClassName": "Morichika.B_Morichika_Rare_1_Purify",
+        "BuffTag": "null",
+        "Name": "卷轴净化",
+        "Description": "",
+        "LifeTime": 1,
+        "Icon": "Image/Buff/Skill_Icon_Pack/1_7icon/1_7 (51)"
+    }
+}

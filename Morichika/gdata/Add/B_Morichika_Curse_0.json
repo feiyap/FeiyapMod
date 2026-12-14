@@ -1,0 +1,14 @@
+{
+    "B_Morichika_Curse_0": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": true,
+        "ClassName": "Morichika.B_Morichika_Curse_0",
+        "BuffTag": "null",
+        "Name": "<color=red>诅咒：凶残的</color>",
+        "Description": "",
+        "LifeTime": 0,
+        "Icon": "Image/Buff/Skill_Icon_Pack/Buff"
+    }
+}

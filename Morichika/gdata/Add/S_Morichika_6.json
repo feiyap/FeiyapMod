@@ -2,13 +2,18 @@
     "S_Morichika_6": {
         "_gdeSchema": "Skill",
         "Category": "null",
-        "Particle": "Particle/Buff",
-        "Target": "self",
+        "Particle": "Particle/impact",
+        "Target": "Misc",
         "NotCount": true,
+        "Disposable": true,
         "NoBasicSkill": false,
-        "Name": "门庭若市",
+        "UseAp": 0,
+        "Name": "伪作神器",
+        "Image_0": "S_Morichika_6\\S_Morichika_6_Image_0.png",
+        "Image_1": "S_Morichika_6\\S_Morichika_6_Image_1.png",
+        "Image_2": "S_Morichika_6\\S_Morichika_6_Image_2.png",
+        "Description": "选择并丢弃手中的 3 个技能。\r\n那之后，生成手牌最上方的 3 个技能的完美复制，附带放逐。",
         "User": "Morichika",
-        "Effect_Self": "SE_S_S_Morichika_6",
         "SkillExtended": [
             "Morichika.S_Morichika_6"
         ]

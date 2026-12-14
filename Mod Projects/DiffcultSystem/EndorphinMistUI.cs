@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.RegularExpressions;
+using ChronoArkMod;
 using GameDataEditor;
 using HarmonyLib;
 using I2.Loc;
@@ -21,14 +23,15 @@ namespace DiffcultSystem
         public const int GridColumns = 5;
         public const int GridRows = 2;
         public const int PageSize = GridColumns * GridRows;
-        public const string TitleText = "脑啡肽";
-        public const string DescText = "启用对应脑啡肽后，本次调查期间获得如下效果。";
+        public static string TitleText => ModLocalization.EndorphinTitle;
+        public static string DescText => ModLocalization.EndorphinDesc;
 
         public static bool IsSessionActive { get; private set; }
         public static UI_BloodyMistUp CurrentUI { get; private set; }
 
         static int page;
         static int selectedIndex;
+        static CampUI sourceCampUI;
         static Button applyButton;
         static Button leaveButton;
         static TextMeshProUGUI headerTitleTmp;
@@ -37,6 +40,8 @@ namespace DiffcultSystem
         static Sprite checkMarkSprite;
         static Sprite cachedSelectionGlowSprite;
         static Sprite cachedFallbackCheckSprite;
+        static readonly Dictionary<string, Sprite> smoothGridIconCache = new Dictionary<string, Sprite>();
+        static readonly Dictionary<string, Sprite> smoothLargeIconCache = new Dictionary<string, Sprite>();
         static EndorphinMistInput inputDriver;
         static PlayerStop fieldStop;
         static readonly List<EndorphinGridItemView> gridViews = new List<EndorphinGridItemView>();
@@ -47,11 +52,12 @@ namespace DiffcultSystem
         static readonly Color SelectedGlowColor = new Color(1f, 0.92f, 0.72f, 0.42f);
         static readonly Color ActiveCheckTint = new Color(0.55f, 1f, 0.68f, 1f);
 
-        public static void BeginSession()
+        public static void BeginSession(CampUI campUI = null)
         {
             IsSessionActive = true;
             page = 0;
             selectedIndex = 0;
+            sourceCampUI = campUI;
             CurrentUI = null;
             applyButton = null;
             leaveButton = null;
@@ -79,12 +85,15 @@ namespace DiffcultSystem
                 fieldStop = null;
             }
 
-            // 恢复场地移动
-            if (FieldSystem.instance?.Playercontrol != null)
+            bool hasCamp = sourceCampUI != null && !sourceCampUI.Equals(null);
+
+            // 仅非篝火打开时恢复场地移动；篝火打开时交由 CampUIOn 接管输入
+            if (!hasCamp && FieldSystem.instance?.Playercontrol != null)
             {
                 FieldSystem.instance.Playercontrol.enabled = true;
             }
 
+            sourceCampUI = null;
             CurrentUI = null;
             applyButton = null;
             leaveButton = null;
@@ -95,15 +104,20 @@ namespace DiffcultSystem
             gridViews.Clear();
         }
 
-        public static void Open()
+        public static void Open(CampUI campUI = null)
         {
             if (IsSessionActive && CurrentUI != null && !CurrentUI.Equals(null))
             {
+                if (campUI != null)
+                {
+                    sourceCampUI = campUI;
+                }
+
                 ForceShow(CurrentUI);
                 return;
             }
 
-            BeginSession();
+            BeginSession(campUI);
             try
             {
                 ClearWaitQueueOfMist();
@@ -131,7 +145,12 @@ namespace DiffcultSystem
             catch (Exception e)
             {
                 Debug.LogError("[DiffcultSystem] EndorphinMistUI.Open exception: " + e);
+                CampUI campToRestore = sourceCampUI;
                 EndSession();
+                if (campToRestore != null && !campToRestore.Equals(null))
+                {
+                    campToRestore.CampUIOn();
+                }
             }
         }
 
@@ -560,17 +579,13 @@ namespace DiffcultSystem
                     continue;
                 }
 
-                // 文本过滤：隐藏原版阶段数字 (1~5) 或解禁提示
+                // 白名单清理：凡不在受保护集合中的原版 TMP（阶段数字、解禁提示、白色墓地提示等）一律隐藏，不依赖语言文本匹配
                 TextMeshProUGUI tmp = g as TextMeshProUGUI;
                 if (tmp != null)
                 {
-                    string stripped = StripRich(tmp.text);
-                    if (IsTrackNumberOrUnlockText(stripped))
-                    {
-                        HideGo(tmp.gameObject);
-                        hiddenNames.Add("TMP:" + tmp.name + "(" + stripped + ")");
-                        continue;
-                    }
+                    HideGo(tmp.gameObject);
+                    hiddenNames.Add("TMP:" + tmp.name);
+                    continue;
                 }
 
                 if (!TryGetLocalBounds(panelRoot, g.rectTransform, out Bounds b))
@@ -735,22 +750,6 @@ namespace DiffcultSystem
             return false;
         }
 
-        static bool IsTrackNumberOrUnlockText(string stripped)
-        {
-            if (string.IsNullOrEmpty(stripped))
-            {
-                return false;
-            }
-
-            if (stripped == "1" || stripped == "2" || stripped == "3" || stripped == "4" || stripped == "5")
-            {
-                return true;
-            }
-
-            return stripped.Contains("阶段性") || stripped.Contains("解禁") || stripped.Contains("通关") ||
-                   stripped.Contains("Unlock") || stripped.Contains("Clear") || stripped.Contains("白色墓地");
-        }
-
         static void HideGo(GameObject go)
         {
             if (go != null && go.activeSelf)
@@ -811,23 +810,14 @@ namespace DiffcultSystem
 
         static void ApplyHeaderTexts(UI_BloodyMistUp ui)
         {
-            foreach (Localize loc in ui.GetComponentsInChildren<Localize>(true))
-            {
-                if (loc == null)
-                {
-                    continue;
-                }
+            Canvas.ForceUpdateCanvases();
 
-                string term = loc.Term ?? "";
-                // 标题 / 说明使用 I2 词条，禁用后改为手写
-                if (term.Contains("BloodyMist") || term.Contains("BloodMist") || term.Contains("血雾"))
-                {
-                    loc.enabled = false;
-                }
-            }
+            // 纯空间结构定位：优先筛选位于中央大图标 IconImage 上方的 TMP（仅包含标题与副标题），完全与语言无关
+            List<TextMeshProUGUI> aboveIcon = new List<TextMeshProUGUI>();
+            List<TextMeshProUGUI> fallbackAll = new List<TextMeshProUGUI>();
+            bool hasIcon = ui.IconImage != null;
+            float iconY = hasIcon ? ui.IconImage.transform.position.y : float.MinValue;
 
-            TextMeshProUGUI title = null;
-            TextMeshProUGUI tip = null;
             foreach (TextMeshProUGUI tmp in ui.GetComponentsInChildren<TextMeshProUGUI>(true))
             {
                 if (tmp == null || !tmp.gameObject.activeInHierarchy)
@@ -840,52 +830,26 @@ namespace DiffcultSystem
                     continue;
                 }
 
-                string t = StripRich(tmp.text);
-                if (t == TitleText || (t.Contains("血雾") && t.Length <= 8))
+                if ((applyButton != null && !applyButton.Equals(null) && tmp.transform.IsChildOf(applyButton.transform)) ||
+                    (leaveButton != null && !leaveButton.Equals(null) && tmp.transform.IsChildOf(leaveButton.transform)) ||
+                    (ui.UnlockInven != null && tmp.transform.IsChildOf(ui.UnlockInven.transform)) ||
+                    (ui.UnlockInven2 != null && tmp.transform.IsChildOf(ui.UnlockInven2.transform)))
                 {
-                    title = tmp;
-                }
-                else if (t == DescText || t.Contains("血雾阶段") || t.Contains("调查期间") || t.Contains("BloodMist") || t.Contains("Desc"))
-                {
-                    tip = tmp;
-                }
-            }
-
-            // 回退：按纵向位置取最上方两个 TMP 作为标题/提示
-            if (title == null || tip == null)
-            {
-                List<TextMeshProUGUI> candidates = new List<TextMeshProUGUI>();
-                foreach (TextMeshProUGUI tmp in ui.GetComponentsInChildren<TextMeshProUGUI>(true))
-                {
-                    if (tmp == null || !tmp.gameObject.activeInHierarchy)
-                    {
-                        continue;
-                    }
-
-                    if (tmp == ui.AdvantageText || tmp == ui.PenaltyText || tmp == ui.LevelText || tmp == ui.BtnText)
-                    {
-                        continue;
-                    }
-
-                    if (leaveButton != null && !leaveButton.Equals(null) && tmp.transform.IsChildOf(leaveButton.transform))
-                    {
-                        continue;
-                    }
-
-                    candidates.Add(tmp);
+                    continue;
                 }
 
-                candidates.Sort((a, b) => b.transform.position.y.CompareTo(a.transform.position.y));
-                if (title == null && candidates.Count > 0)
+                fallbackAll.Add(tmp);
+                if (hasIcon && tmp.transform.position.y > iconY)
                 {
-                    title = candidates[0];
-                }
-
-                if (tip == null && candidates.Count > 1)
-                {
-                    tip = candidates[1];
+                    aboveIcon.Add(tmp);
                 }
             }
+
+            List<TextMeshProUGUI> candidates = aboveIcon.Count >= 2 ? aboveIcon : fallbackAll;
+            candidates.Sort((a, b) => b.transform.position.y.CompareTo(a.transform.position.y));
+
+            TextMeshProUGUI title = candidates.Count > 0 ? candidates[0] : null;
+            TextMeshProUGUI tip = candidates.Count > 1 ? candidates[1] : null;
 
             headerTitleTmp = title;
             headerTipTmp = tip;
@@ -901,16 +865,6 @@ namespace DiffcultSystem
                 DisableLocalize(tip.gameObject);
                 tip.text = DescText;
             }
-        }
-
-        static string StripRich(string s)
-        {
-            if (string.IsNullOrEmpty(s))
-            {
-                return "";
-            }
-
-            return Regex.Replace(s, "<.*?>", "").Trim();
         }
 
         static void DisableLocalize(GameObject go)
@@ -931,7 +885,7 @@ namespace DiffcultSystem
             if (ui.BtnText != null)
             {
                 DisableLocalize(ui.BtnText.gameObject);
-                ui.BtnText.text = "应用";
+                ui.BtnText.text = ModLocalization.EndorphinBtnApply;
                 applyButton = ui.BtnText.GetComponentInParent<Button>();
             }
 
@@ -940,15 +894,17 @@ namespace DiffcultSystem
                 applyButton = ui.GetComponentInChildren<Button>(true);
             }
 
-            if (applyButton != null)
+            // 隐藏独立的原版手柄长按进度条对象（避免在禁用/非手柄态留出横线残影）
+            if (ui.Apply_HolKey != null && applyButton != null && ui.Apply_HolKey.gameObject != applyButton.gameObject)
             {
-                applyButton.onClick.RemoveAllListeners();
-                applyButton.onClick.AddListener(ApplySelected);
-                DisableLocalize(applyButton.gameObject);
-                SetButtonLabel(applyButton, "应用");
+                ui.Apply_HolKey.Disable = true;
+                if (!GamepadManager.IsPad)
+                {
+                    ui.Apply_HolKey.gameObject.SetActive(false);
+                }
             }
 
-            // 离开按钮：与应用横向并排
+            // 离开按钮：在重置 applyButton 前先决定克隆或复用
             if ((leaveButton == null || leaveButton.Equals(null)) && applyButton != null)
             {
                 Transform existingLeave = applyButton.transform.parent != null
@@ -964,17 +920,154 @@ namespace DiffcultSystem
                     leaveGo.name = "EndorphinLeaveButton";
                     leaveButton = leaveGo.GetComponent<Button>();
                 }
+            }
 
-                LayoutButtonsHorizontal(applyButton, leaveButton);
+            if (applyButton != null)
+            {
+                NormalizeActionButton(applyButton, isLeaveButton: false);
+                applyButton.onClick.AddListener(ApplySelected);
+                DisableLocalize(applyButton.gameObject);
+                SetButtonLabel(applyButton, ModLocalization.EndorphinBtnApply);
             }
 
             if (leaveButton != null && !leaveButton.Equals(null))
             {
-                leaveButton.onClick.RemoveAllListeners();
+                NormalizeActionButton(leaveButton, isLeaveButton: true);
                 leaveButton.onClick.AddListener(Leave);
                 DisableLocalize(leaveButton.gameObject);
-                SetButtonLabel(leaveButton, "离开");
+                SetButtonLabel(leaveButton, ModLocalization.EndorphinBtnLeave);
                 LayoutButtonsHorizontal(applyButton, leaveButton);
+            }
+
+            HideStrayLinesNearButtons(ui);
+        }
+
+        /// <summary>
+        /// 彻底清除预制体序列化的持久化 onClick 回调（防止克隆出的“离开”按钮误触发原版 Apply），
+        /// 并关闭可能导致禁用态出现异常横线的 Animator / DisabledSprite，改用干净的 ColorTint。
+        /// </summary>
+        static void NormalizeActionButton(Button btn, bool isLeaveButton)
+        {
+            if (btn == null)
+            {
+                return;
+            }
+
+            // 关键修复：new ButtonClickedEvent() 可清空 Inspector 序列化的 m_PersistentCalls（RemoveAllListeners 清不掉）
+            btn.onClick = new Button.ButtonClickedEvent();
+
+            // 清除克隆/预制体残留的 EventTrigger，防止 PointerClick 误触发原版逻辑
+            EventTrigger[] triggers = btn.GetComponents<EventTrigger>();
+            for (int i = 0; i < triggers.Length; i++)
+            {
+                UnityEngine.Object.DestroyImmediate(triggers[i]);
+            }
+
+            // 离开按钮上必须移除克隆过来的 Gamepad_HoldKey 及其进度条子图
+            if (isLeaveButton)
+            {
+                foreach (Gamepad_HoldKey hk in btn.GetComponentsInChildren<Gamepad_HoldKey>(true))
+                {
+                    if (hk != null)
+                    {
+                        if (hk.gameObject != btn.gameObject)
+                        {
+                            hk.gameObject.SetActive(false);
+                        }
+
+                        UnityEngine.Object.DestroyImmediate(hk);
+                    }
+                }
+            }
+
+            // 禁用按钮自带的 Animator，避免 Disabled 触发器把原版装饰/阴影线移到按钮上方
+            foreach (Animator anim in btn.GetComponentsInChildren<Animator>(true))
+            {
+                if (anim != null)
+                {
+                    anim.enabled = false;
+                }
+            }
+
+            // 统一使用干净的 ColorTint（清空可能自带错位横线的 disabledSprite）
+            btn.transition = Selectable.Transition.ColorTint;
+            btn.spriteState = default(SpriteState);
+            ColorBlock cb = ColorBlock.defaultColorBlock;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.08f, 1.08f, 1.08f, 1f);
+            cb.pressedColor = new Color(0.84f, 0.84f, 0.84f, 1f);
+            cb.disabledColor = new Color(0.55f, 0.55f, 0.55f, 0.85f);
+            cb.colorMultiplier = 1f;
+            cb.fadeDuration = 0.08f;
+            btn.colors = cb;
+
+            // 隐藏按钮内部超出主按钮边缘或极细横条状的残留子装饰图（例如长按条/高亮边线）
+            RectTransform btnRt = btn.GetComponent<RectTransform>();
+            Image mainImg = btn.targetGraphic as Image ?? btn.image;
+            foreach (Image childImg in btn.GetComponentsInChildren<Image>(true))
+            {
+                if (childImg == null || childImg == mainImg)
+                {
+                    continue;
+                }
+
+                Rect r = childImg.rectTransform.rect;
+                float h = Mathf.Abs(r.height);
+                float w = Mathf.Abs(r.width);
+                bool isThinLine = w > 40f && h > 0f && h <= 10f;
+                bool isHoldFill = childImg.type == Image.Type.Filled;
+                bool sticksOutsideTop = btnRt != null && childImg.rectTransform.anchoredPosition.y > btnRt.rect.height * 0.45f;
+                if (isThinLine || isHoldFill || sticksOutsideTop)
+                {
+                    childImg.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 清理按钮正上方/名称两侧残留的原版细横线（如单按钮时期的顶部分隔线在双按钮布局下偏移露出的情况）。
+        /// </summary>
+        static void HideStrayLinesNearButtons(UI_BloodyMistUp ui)
+        {
+            if (ui == null || applyButton == null || ui.LevelText == null)
+            {
+                return;
+            }
+
+            Canvas.ForceUpdateCanvases();
+            RectTransform refRoot = ui.transform as RectTransform;
+            if (!TryGetLocalBounds(refRoot, applyButton.GetComponent<RectTransform>(), out Bounds btnB) ||
+                !TryGetLocalBounds(refRoot, ui.LevelText.rectTransform, out Bounds lvlB))
+            {
+                return;
+            }
+
+            float minY = btnB.max.y - 6f;
+            float maxY = lvlB.max.y + 18f;
+
+            foreach (Image img in ui.GetComponentsInChildren<Image>(true))
+            {
+                if (img == null || !img.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                if (img.transform.IsChildOf(applyButton.transform) ||
+                    (leaveButton != null && !leaveButton.Equals(null) && img.transform.IsChildOf(leaveButton.transform)))
+                {
+                    continue;
+                }
+
+                if (!TryGetLocalBounds(refRoot, img.rectTransform, out Bounds b))
+                {
+                    continue;
+                }
+
+                if (b.size.x > 40f && b.size.y > 0f && b.size.y <= 10f &&
+                    b.center.y >= minY && b.center.y <= maxY)
+                {
+                    img.gameObject.SetActive(false);
+                }
             }
         }
 
@@ -1034,7 +1127,7 @@ namespace DiffcultSystem
             leaveRt.anchoredPosition = new Vector2(center.x + halfW * 0.5f + gap * 0.5f, center.y);
         }
 
-        static List<string> Keys => EndorphinRelic.endorphinList;
+        static List<string> Keys => EndorphinEffects.EndorphinList;
 
         static void RefreshPage(UI_BloodyMistUp ui)
         {
@@ -1097,7 +1190,7 @@ namespace DiffcultSystem
             iconRt.offsetMin = new Vector2(2f, 2f);
             iconRt.offsetMax = new Vector2(-2f, -2f);
             Image iconImg = iconGo.GetComponent<Image>();
-            iconImg.sprite = item != null ? item.GetSprite : null;
+            iconImg.sprite = GetSmoothGridSprite(key, item);
             iconImg.preserveAspect = true;
             iconImg.color = InactiveIconColor;
             iconImg.raycastTarget = false;
@@ -1195,10 +1288,10 @@ namespace DiffcultSystem
                 ui.LevelText.text = item?.GetName ?? key;
             }
 
-            // 中央大 ICON：用当前选中脑啡肽图；去掉可能的色调遮罩
+            // 中央大 ICON：用当前选中脑啡肽图（开启 Mipmap 防止细线走样）；去掉可能的色调遮罩
             if (ui.IconImage != null && item != null)
             {
-                ui.IconImage.sprite = item.GetSprite;
+                ui.IconImage.sprite = GetSmoothLargeSprite(key, item);
                 ui.IconImage.color = Color.white;
                 ui.IconImage.enabled = ui.IconImage.sprite != null;
                 ui.IconImage.raycastTarget = false;
@@ -1219,12 +1312,17 @@ namespace DiffcultSystem
             if (applyButton != null && !applyButton.Equals(null))
             {
                 applyButton.interactable = !already;
-                SetButtonLabel(applyButton, already ? "已启用" : "应用");
+                SetButtonLabel(applyButton, already ? ModLocalization.EndorphinBtnActive : ModLocalization.EndorphinBtnApply);
+            }
+
+            if (ui.Apply_HolKey != null)
+            {
+                ui.Apply_HolKey.Disable = already;
             }
 
             if (leaveButton != null && !leaveButton.Equals(null))
             {
-                SetButtonLabel(leaveButton, "离开");
+                SetButtonLabel(leaveButton, ModLocalization.EndorphinBtnLeave);
             }
 
             RefreshGridVisuals();
@@ -1244,17 +1342,24 @@ namespace DiffcultSystem
                 return;
             }
 
-            EndorphinRelic.EnableEndorphin(key);
+            EndorphinEffects.EnableEndorphin(key);
             RefreshSelection(CurrentUI);
         }
 
         public static void Leave()
         {
             UI_BloodyMistUp ui = CurrentUI;
+            CampUI campToRestore = sourceCampUI;
             EndSession();
             if (ui != null)
             {
                 ui.SelfDestroy();
+            }
+
+            if (campToRestore != null && !campToRestore.Equals(null))
+            {
+                campToRestore.CampUIOn();
+                EndorphinCampUI.RefreshCampButtonTooltip(campToRestore);
             }
         }
 
@@ -1272,6 +1377,244 @@ namespace DiffcultSystem
         static bool IsActive(string key)
         {
             return EndorphinSave.Instance.endorphinActiveList.Exists(a => a == key);
+        }
+
+        /// <summary>
+        /// 为 2x5 小图标网格生成抗锯齿降采样 + 完整 Mipmap 链的平滑 Sprite，
+        /// 解决 1024x1024 细白线原图直接缩小至 ~68px 无 Mipmap 导致的锯齿与断线。
+        /// </summary>
+        static Sprite GetSmoothGridSprite(string key, ItemBase item)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return item != null ? item.GetSprite : null;
+            }
+
+            if (smoothGridIconCache.TryGetValue(key, out Sprite cached) && cached != null)
+            {
+                return cached;
+            }
+
+            Sprite fallback = item != null ? item.GetSprite : null;
+            Texture2D src = LoadReadableIconTexture(key, fallback);
+            if (src == null)
+            {
+                return fallback;
+            }
+
+            try
+            {
+                Texture2D smoothTex = BuildAntialiasedThumbnail(src, targetMaxEdge: 128);
+                Sprite sp = Sprite.Create(
+                    smoothTex,
+                    new Rect(0f, 0f, smoothTex.width, smoothTex.height),
+                    new Vector2(0.5f, 0.5f),
+                    100f);
+                smoothGridIconCache[key] = sp;
+                return sp;
+            }
+            catch
+            {
+                return fallback;
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(src);
+            }
+        }
+
+        static Sprite GetSmoothLargeSprite(string key, ItemBase item)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return item != null ? item.GetSprite : null;
+            }
+
+            if (smoothLargeIconCache.TryGetValue(key, out Sprite cached) && cached != null)
+            {
+                return cached;
+            }
+
+            Sprite fallback = item != null ? item.GetSprite : null;
+            Texture2D src = LoadReadableIconTexture(key, fallback);
+            if (src == null)
+            {
+                return fallback;
+            }
+
+            try
+            {
+                Texture2D smoothTex = BuildAntialiasedThumbnail(src, targetMaxEdge: 256);
+                Sprite sp = Sprite.Create(
+                    smoothTex,
+                    new Rect(0f, 0f, smoothTex.width, smoothTex.height),
+                    new Vector2(0.5f, 0.5f),
+                    100f);
+                smoothLargeIconCache[key] = sp;
+                return sp;
+            }
+            catch
+            {
+                return fallback;
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(src);
+            }
+        }
+
+        static Texture2D LoadReadableIconTexture(string key, Sprite fallbackSprite)
+        {
+            // 1. 优先直接从 Mod 的 Assets/Item/{key}_image.png 加载原始无损纹理
+            string modRoot = ResolveModRootDirectory();
+            if (!string.IsNullOrEmpty(modRoot))
+            {
+                string pngPath = Path.Combine(modRoot, "Assets", "Item", key + "_image.png");
+                if (File.Exists(pngPath))
+                {
+                    try
+                    {
+                        byte[] bytes = File.ReadAllBytes(pngPath);
+                        Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                        if (tex.LoadImage(bytes))
+                        {
+                            return tex;
+                        }
+
+                        UnityEngine.Object.Destroy(tex);
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+
+            // 2. 回退：通过 RenderTexture 从已有 Sprite 拷贝为可读纹理
+            if (fallbackSprite == null || fallbackSprite.texture == null)
+            {
+                return null;
+            }
+
+            try
+            {
+                Texture srcTex = fallbackSprite.texture;
+                Rect r = fallbackSprite.textureRect;
+                int w = Mathf.Max(1, Mathf.RoundToInt(r.width));
+                int h = Mathf.Max(1, Mathf.RoundToInt(r.height));
+
+                RenderTexture rt = RenderTexture.GetTemporary(srcTex.width, srcTex.height, 0, RenderTextureFormat.ARGB32);
+                RenderTexture prev = RenderTexture.active;
+                Graphics.Blit(srcTex, rt);
+                RenderTexture.active = rt;
+
+                Texture2D copy = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(r.x, srcTex.height - r.y - r.height, w, h), 0, 0);
+                copy.Apply(false, false);
+
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+                return copy;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 逐级 2x2 预乘 Alpha 区域平均降采样并生成完整 Trilinear Mipmap 链，
+        /// 同时对细线条的覆盖率做轻度 Gamma-aware 保持，避免缩小后锯齿或细线发虚。
+        /// </summary>
+        static Texture2D BuildAntialiasedThumbnail(Texture2D src, int targetMaxEdge)
+        {
+            int curW = src.width;
+            int curH = src.height;
+            Color[] cur = src.GetPixels();
+
+            while (Mathf.Max(curW, curH) > targetMaxEdge && curW >= 2 && curH >= 2)
+            {
+                int nextW = Mathf.Max(1, curW / 2);
+                int nextH = Mathf.Max(1, curH / 2);
+                Color[] next = new Color[nextW * nextH];
+
+                for (int y = 0; y < nextH; y++)
+                {
+                    int sy0 = y * 2;
+                    int sy1 = Mathf.Min(curH - 1, sy0 + 1);
+                    for (int x = 0; x < nextW; x++)
+                    {
+                        int sx0 = x * 2;
+                        int sx1 = Mathf.Min(curW - 1, sx0 + 1);
+
+                        Color c00 = cur[sy0 * curW + sx0];
+                        Color c10 = cur[sy0 * curW + sx1];
+                        Color c01 = cur[sy1 * curW + sx0];
+                        Color c11 = cur[sy1 * curW + sx1];
+
+                        float aSum = c00.a + c10.a + c01.a + c11.a;
+                        if (aSum <= 1e-5f)
+                        {
+                            next[y * nextW + x] = Color.clear;
+                            continue;
+                        }
+
+                        // 预乘 Alpha 平均：防止透明黑底污染白线边缘
+                        float r = (c00.r * c00.a + c10.r * c10.a + c01.r * c01.a + c11.r * c11.a) / aSum;
+                        float g = (c00.g * c00.a + c10.g * c10.a + c01.g * c01.a + c11.g * c11.a) / aSum;
+                        float b = (c00.b * c00.a + c10.b * c10.a + c01.b * c01.a + c11.b * c11.a) / aSum;
+
+                        // 轻度保持极细白线覆盖度，避免多级降采样后细框变淡消失
+                        float a = Mathf.Clamp01(Mathf.Pow(aSum * 0.25f, 0.90f));
+                        next[y * nextW + x] = new Color(r, g, b, a);
+                    }
+                }
+
+                cur = next;
+                curW = nextW;
+                curH = nextH;
+            }
+
+            Texture2D dst = new Texture2D(curW, curH, TextureFormat.RGBA32, true);
+            dst.SetPixels(cur);
+            dst.wrapMode = TextureWrapMode.Clamp;
+            dst.filterMode = FilterMode.Trilinear;
+            dst.anisoLevel = 4;
+            dst.mipMapBias = -0.25f;
+            dst.Apply(updateMipmaps: true, makeNoLongerReadable: true);
+            return dst;
+        }
+
+        static string ResolveModRootDirectory()
+        {
+            try
+            {
+                var modInfo = ModManager.getModInfo("DiffcultSystem");
+                if (modInfo != null && !string.IsNullOrEmpty(modInfo.DirectoryName) && Directory.Exists(modInfo.DirectoryName))
+                {
+                    return modInfo.DirectoryName;
+                }
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                string asmDir = Path.GetDirectoryName(typeof(EndorphinMistUI).Assembly.Location);
+                if (!string.IsNullOrEmpty(asmDir))
+                {
+                    DirectoryInfo parent = Directory.GetParent(asmDir);
+                    if (parent != null && parent.Exists)
+                    {
+                        return parent.FullName;
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            return null;
         }
 
         static Sprite GetOrCreateSelectionGlowSprite()
@@ -1392,12 +1735,22 @@ namespace DiffcultSystem
             string desc = null;
             try
             {
-                desc = new GDEItem_PassiveData(key).Description;
+                ItemBase item = ItemBase.GetItem(key, 1);
+                desc = item?.GetDescription;
             }
             catch
             {
-                ItemBase item = ItemBase.GetItem(key, 1);
-                desc = item?.GetDescription;
+            }
+
+            if (string.IsNullOrEmpty(desc))
+            {
+                try
+                {
+                    desc = new GDEItem_PassiveData(key).Description;
+                }
+                catch
+                {
+                }
             }
 
             if (string.IsNullOrEmpty(desc))
@@ -1405,26 +1758,40 @@ namespace DiffcultSystem
                 return;
             }
 
-            string[] parts = Regex.Split(desc, @"<color=#FFDEAD>.*?</color>", RegexOptions.Singleline);
+            // 优先按颜色标签拆分（所有语言通用）
+            string[] parts = Regex.Split(desc, @"<color=#FFDEAD>.*?</color>", RegexOptions.Singleline | RegexOptions.IgnoreCase);
             if (parts.Length >= 2)
             {
                 advantage = CleanupEffectBlock(parts[0]);
-                Match m = Regex.Match(desc, @"<color=#FFDEAD>.*?</color>(.*)$", RegexOptions.Singleline);
+                Match m = Regex.Match(desc, @"<color=#FFDEAD>.*?</color>(.*)$", RegexOptions.Singleline | RegexOptions.IgnoreCase);
                 penalty = m.Success ? CleanupEffectBlock(m.Groups[1].Value) : CleanupEffectBlock(parts[1]);
+                return;
             }
-            else
+
+            // 语言无关回退：按行首 +/- 标记分组，无前缀的行归入增益栏
+            List<string> advLines = new List<string>();
+            List<string> penLines = new List<string>();
+            string normalized = CleanupEffectBlock(desc);
+            foreach (string rawLine in normalized.Split('\n'))
             {
-                int idx = desc.IndexOf("拮抗", StringComparison.Ordinal);
-                if (idx >= 0)
+                string line = rawLine.Trim();
+                if (string.IsNullOrEmpty(line))
                 {
-                    advantage = CleanupEffectBlock(desc.Substring(0, idx));
-                    penalty = CleanupEffectBlock(desc.Substring(idx));
+                    continue;
+                }
+
+                if (line.StartsWith("-", StringComparison.Ordinal))
+                {
+                    penLines.Add(line);
                 }
                 else
                 {
-                    advantage = CleanupEffectBlock(desc);
+                    advLines.Add(line);
                 }
             }
+
+            advantage = string.Join("\n", advLines);
+            penalty = string.Join("\n", penLines);
         }
 
         static string CleanupEffectBlock(string text)
@@ -1434,8 +1801,8 @@ namespace DiffcultSystem
                 return "";
             }
 
-            text = Regex.Replace(text, @"<color=#98F5FF>.*?</color>", "", RegexOptions.Singleline);
-            text = Regex.Replace(text, @"[-+]\s*拮抗.*", "", RegexOptions.Singleline);
+            text = Regex.Replace(text, @"<color=#98F5FF>.*?</color>", "", RegexOptions.Singleline | RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"<color=#FFDEAD>.*?</color>", "", RegexOptions.Singleline | RegexOptions.IgnoreCase);
             text = text.Replace("\r\n", "\n").Trim();
             while (text.StartsWith("\n"))
             {
@@ -1573,7 +1940,7 @@ namespace DiffcultSystem
                 return;
             }
 
-            if (GlobalIndex >= 0 && GlobalIndex < EndorphinRelic.endorphinList.Count)
+            if (GlobalIndex >= 0 && GlobalIndex < EndorphinEffects.EndorphinList.Count)
             {
                 EndorphinMistUI.SelectIndex(GlobalIndex);
             }

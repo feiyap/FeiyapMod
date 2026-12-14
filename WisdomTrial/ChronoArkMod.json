@@ -1,17 +1,19 @@
 {
     "id": "WisdomTrial",
     "Visibility": "Public",
-    "Title": "智慧试炼",
+    "Title": "Piggy Lucy Skin",
     "Author": "绯夜氏",
-    "Version": "v1.0",
+    "Version": "v1.1",
     "TagList": [
         "Enemy"
     ],
     "Dependencies": [
         
     ],
-    "Description": "在勇气试炼与力量试炼出现的区域加入稀有事件“智慧试炼”。",
+    "Description": "为露西添加一个新皮肤：猪露西。替换露西在领地的小人。\n\n为露西添加一个新的初始技能：哼唧！。\n\n在勇气试炼与力量试炼出现的区域加入稀有事件“智慧试炼”。请帮助猪猪战胜其他的猪猪。否则的话……？\n\n---\n[English]\nAdds a new skin for Lucy: Pig Lucy, replacing Lucy's sprite in the field.\n\nAdds a new starter skill for Lucy: Oink!.\n\nAdds the rare event \"Trial of Wisdom\" to areas where Trial of Bravery and Trial of Strength appear. Help the piggy defeat the other piggies—or else...?\n\n---\n[日本語]\nルーシーに新スキン「豚ルーシー」を追加します。フィールド上のルーシーのキャラクターを置き換えます。\n\nルーシーに新しい初期スキル「ブヒッ！」を追加します。\n\n勇気の試練や力の試練が出現するエリアにレアイベント「知恵の試練」を追加します。ブタさんを助けて他のブタさんたちに勝利しましょう。さもないと……？\n\n---\n[한국어]\n루시의 신규 스킨 '돼지 루시'를 추가합니다. 필드에서 루시의 캐릭터 외형을 변경합니다.\n\n루시의 신규 시작 스킬 '꿀꿀!'을 추가합니다.\n\n용기의 시련과 힘의 시련이 등장하는 구역에 희귀 이벤트 '지혜의 시련'을 추가합니다. 돼지가 다른 돼지들을 이길 수 있도록 도와주세요. 그렇지 않으면……?",
     "OnlyUploadFiles": true,
-    "ChangeNote": "v1.0\n新增智慧试炼事件。",
-    "Uploader": "Feiyap"
+    "ChangeNote": "v1.1\n修复 - 修复了一个BUG，曾导致：在“猪代打”期间，手牌最上方的持有者被厨房女仆“抽打”击中时，游戏会异常卡死。",
+    "Uploader": "Feiyap",
+    "Cover": "WisdomTrialCover.png",
+    "WorkShopId": "3854462231"
 }

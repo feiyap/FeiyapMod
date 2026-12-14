@@ -1,1 +1,19 @@
 Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Morichika/DoNothing,Text,,아무것도 하지 않음,Do Nothing,何もしない,什么都不做,什麼都不做
+Morichika/Recycle/Scroll_Enchant,Text,,이번 전투 동안 손의 모든 스킬에 무작위 강화를 부여한다.,Grant a random upgrade to all skills in hand for this battle.,この戦闘中、手札のすべてのスキルにランダムな強化を付与する。,在本场战斗中，使所有手中的技能获得随机强化。,在本場戰鬥中，使所有手中的技能獲得隨機強化。
+Morichika/Recycle/Scroll_Identify,Text,,모든 적에게 '감식안' 1중첩을 부여한다.,Inflict 1 stack of 'Appraising Eye' on all enemies.,すべての敵に「鑑識眼」を1スタック付与する。,对所有敌人施加 1 层“鉴识眼”。,對所有敵人施加 1 層「鑑識眼」。
+Morichika/Recycle/Scroll_Item,Text,,"즉시 약초 1개와 알약 1개를 획득하고, 전투 보상에 300 골드를 추가한다.","Immediately obtain 1 Herb and 1 Tablet, and add 300 Gold to battle rewards.",薬草と飲み薬を1個ずつ即座に獲得し、戦闘報酬に300ゴールドを追加する。,立即获得 1 个药草和药丸，并在战斗奖励中添加 300 金币。,立即獲得 1 個藥草和藥丸，並在戰鬥獎勵中添加 300 金幣。
+Morichika/Recycle/Scroll_Mapping,Text,,덱의 모든 스킬을 확인하고 2장을 선택해 손으로 가져온다.,View all skills in the deck and choose 2 to draw into hand.,デッキのすべてのスキルを確認し、2枚選んで手札に加える。,展示牌库中的所有技能。选择其中 2 个拿到手中。,展示牌庫中的所有技能。選擇其中 2 個拿到手中。
+Morichika/Recycle/Scroll_Midas,Text,,덱의 모든 스킬을 확인하고 1장을 선택해 제외한다. 그 후 스킬을 2장 뽑는다.,"View all skills in the deck and choose 1 to Exclude, then draw 2 skills.",デッキのすべてのスキルを確認し、1枚選んで除外する。その後スキルを2枚引く。,展示牌库中的所有技能。选择其中 1 个放逐。然后抽取 2 个技能。,展示牌庫中的所有技能。選擇其中 1 個放逐。然後抽取 2 個技能。
+Morichika/Recycle/Scroll_Purification,Text,,모든 아군의 디버프를 해제하고 1턴 동안 '디버프 저항력 +300%'를 부여한다.,Remove debuffs from all allies and grant 'Debuff Resist +300%' for 1 turn.,すべての味方のデバフを解除し、1ターンの間「デバフ抵抗力+300%」を付与する。,解除所有队友的减益效果，并施加持续 1 回合的“减益抵抗率+300%”。,解除所有隊友的減益效果，並施加持續 1 回合的「減益抵抗率+300%」。
+Morichika/Recycle/Scroll_Quick,Text,,손의 모든 스킬 비용을 1 감소시킨다.,Reduce the cost of all skills in hand by 1.,すべての手札のコストを1減少させる。,使所有手牌费用降低 1 点。,使所有手牌費用降低 1 點。
+Morichika/Recycle/Scroll_Teleport,Text,,모든 조사관의 고정 능력을 사용 가능 상태로 만들고 비용을 1 감소시킨다.,Refresh all investigators' Fixed Abilities and reduce their cost by 1.,すべての調査員の固定能力を使用可能にし、コストを1減少させる。,使所有调查员的固定能力变为可用状态，并降低 1 点费用。,使所有調查員的固定能力變為可用狀態，並降低 1 點費用。
+Morichika/Recycle/Scroll_Transfer,Text,,스킬을 2장 뽑고 그 비용을 0으로 만든다.,Draw 2 skills and reduce their cost to 0.,スキルを2枚引き、それらのコストを0にする。,抽取 2 个技能，并使它们的费用变为 0 。,抽取 2 個技能，並使它們的費用變為 0 。
+Morichika/Recycle/Scroll_Uncurse,Text,,모든 아군에게 무작위 저주 버프를 부여한다.,Grant a random Curse buff to all allies.,すべての味方にランダムな呪いバフを付与する。,使所有队友获得随机诅咒增益。,使所有隊友獲得隨機詛咒增益。
+Morichika/Recycle/Scroll_Vitality,Text,,무작위 루시 희귀 스킬 2장을 생성하고 비용을 0으로 만든다.,Create 2 random Rare Lucy Skills with cost reduced to 0.,ランダムなルシーレアスキルを2枚生成し、それらのコストを0にする。,随机生成 2 个露西稀有技能，并使它们的费用变为 0 。,隨機生成 2 個露西稀有技能，並使它們的費用變為 0 。
+Morichika/RecycleTooltipHeader,Text,,【재활용 효과】,[Recycle Effect],【再利用効果】,【再利用效果】,【再利用效果】
+Morichika/SelectDiscardHand,Text,,버릴 손패 선택 ({0}/3),Choose a skill to discard ({0}/3),捨てる手札を選択 ({0}/3),选择要丢弃的手牌 ({0}/3),選擇要丟棄的手牌 ({0}/3)
+Morichika/SelectMappingDeck,Text,,손으로 가져올 스킬 선택 ({0}/2),Choose a skill to add to hand ({0}/2),手札に加えるスキルを選択 ({0}/2),选择要拿到手中的技能 ({0}/2),選擇要拿到手中的技能 ({0}/2)
+Morichika/SelectMidasDeck,Text,,덱에서 제외할 스킬 선택,Choose a deck skill to Exclude,デッキから除外するスキルを選択,选择要放逐的牌库技能,選擇要放逐的牌庫技能
+Morichika/SelectMortgage,Text,,제외하고 저당 잡을 스킬 선택,Choose a skill to Exclude and mortgage,除外して抵当に入れるスキルを選択,选择要放逐并抵押的技能,選擇要放逐並抵押的技能
+Morichika/SelectReturnSkill,Text,,복제할 스킬 선택 ({0}/{1}),Choose a skill to copy ({0}/{1}),コピーするスキルを選択 ({0}/{1}),选择要复制的技能 ({0}/{1}),選擇要複製的技能 ({0}/{1})

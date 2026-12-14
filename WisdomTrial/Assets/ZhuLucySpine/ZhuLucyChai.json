@@ -1,35 +1,37 @@
 {
 "skeleton": {
-	"hash": "WasiUzmRSBwt/awYC7MWe6hhzEg",
+	"hash": "LcV+Q3npxJH5e9yGuwjwdyiBxlc",
 	"spine": "3.8",
 	"x": -284.5,
 	"y": -2.5,
-	"width": 575,
-	"height": 405,
+	"width": 741.76,
+	"height": 516.68,
 	"images": "./ZhuLucy/images/",
 	"audio": "E:/Painting/【MOD】/猪/ZhuLucy"
 },
 "bones": [
 	{ "name": "root" },
 	{ "name": "ZhuBody", "parent": "root", "length": 273.8, "rotation": 72.58, "x": 9.65, "y": 125.33 },
-	{ "name": "ZhuFoot", "parent": "ZhuBody", "length": 59.77, "rotation": -168.92, "x": 33.95, "y": -18.17 },
+	{ "name": "ZhuBody2", "parent": "ZhuBody", "length": 198.34, "rotation": -179.26, "x": 231.81, "y": -19.16 },
+	{ "name": "zhupigu", "parent": "ZhuBody2", "x": 115.92, "y": -197.3 },
+	{ "name": "ZhuFoot", "parent": "zhupigu", "length": 59.77, "rotation": 10.34, "x": 81.92, "y": 193.76 },
 	{ "name": "RightFrontFoot", "parent": "ZhuFoot", "length": 139.16, "rotation": 7.02, "x": -3.4, "y": 40.57 },
 	{ "name": "LeftFrontFoot", "parent": "ZhuFoot", "length": 116.89, "rotation": 10.39, "x": -29.82, "y": 158.83 },
 	{ "name": "RightBehindFoot", "parent": "ZhuFoot", "length": 164.52, "rotation": 4.62, "x": -36.08, "y": -153.42 },
 	{ "name": "LeftBehindFoot", "parent": "ZhuFoot", "length": 132.61, "rotation": 8, "x": -60.68, "y": -46.59 },
-	{ "name": "ZhuBody2", "parent": "ZhuBody", "length": 198.34, "rotation": -179.26, "x": 231.81, "y": -19.16 },
-	{ "name": "ZhuHead", "parent": "ZhuBody2", "length": 211.68, "rotation": 23.69, "x": -7.22, "y": 73.4 },
+	{ "name": "ZhuHead", "parent": "zhupigu", "length": 211.68, "rotation": 23.69, "x": -123.13, "y": 270.7 },
 	{ "name": "RightEar", "parent": "ZhuHead", "length": 86.56, "rotation": -56.14, "x": -3.87, "y": -117 },
 	{ "name": "LeftEar", "parent": "ZhuHead", "length": 70.42, "rotation": 59.02, "x": -21.76, "y": 34.82 },
 	{ "name": "Fajia", "parent": "ZhuHead", "length": 50.96, "rotation": -41.9, "x": 19.58, "y": -178.63 },
 	{ "name": "ZhuFace", "parent": "ZhuHead", "length": 104.32, "rotation": -2.18, "x": 76.34, "y": -1.08 },
 	{ "name": "ZhuXianglian", "parent": "ZhuHead", "length": 75.41, "rotation": 3.07, "x": 194.72, "y": -11.77 },
-	{ "name": "ZhuWeiba", "parent": "ZhuBody2", "length": 141.54, "rotation": -58.69, "x": 133.43, "y": -219.77 },
-	{ "name": "ZhuWeijin", "parent": "ZhuBody2", "length": 86.87, "rotation": -24.99, "x": 167.93, "y": 149.98 },
+	{ "name": "ZhuWeiba", "parent": "zhupigu", "length": 141.54, "rotation": -58.69, "x": 17.51, "y": -22.47 },
+	{ "name": "ZhuWeijin", "parent": "zhupigu", "length": 86.87, "rotation": -24.99, "x": 52.01, "y": 347.28 },
 	{ "name": "ZhuWeijinPiaopiao", "parent": "ZhuWeijin", "length": 126.57, "rotation": -6.33, "x": 65.35, "y": -155.35 },
 	{ "name": "ZhuJiemao", "parent": "ZhuFace", "length": 48.45, "rotation": -0.16, "x": -4.8, "y": -2.73 },
 	{ "name": "ZhuEye", "parent": "ZhuFace", "length": 46.2, "rotation": -1.02, "x": -5.68, "y": -2.65 },
-	{ "name": "Nose", "parent": "ZhuFace", "length": 48.86, "rotation": -0.72, "x": 56.35, "y": 6.64 }
+	{ "name": "Nose", "parent": "ZhuFace", "length": 48.86, "rotation": -0.72, "x": 56.35, "y": 6.64 },
+	{ "name": "zhushuijkiao", "parent": "root", "rotation": 72.58, "x": 288.59, "y": 406.65 }
 ],
 "slots": [
 	{ "name": "WeiJinhou", "bone": "ZhuWeijin", "attachment": "WeiJinhou" },
@@ -37,7 +39,7 @@
 	{ "name": "LeftEar", "bone": "LeftEar", "attachment": "LeftEar" },
 	{ "name": "LeftBehindFoot", "bone": "LeftBehindFoot", "attachment": "LeftBehindFoot" },
 	{ "name": "LeftFrontFoot", "bone": "LeftFrontFoot", "attachment": "LeftFrontFoot" },
-	{ "name": "Body", "bone": "ZhuBody2", "attachment": "Body" },
+	{ "name": "Body", "bone": "zhupigu", "attachment": "Body" },
 	{ "name": "RightBehindFoot", "bone": "RightBehindFoot", "attachment": "RightBehindFoot" },
 	{ "name": "RightFrontFoot", "bone": "RightFrontFoot", "attachment": "RightFrontFoot" },
 	{ "name": "ZhuEye", "bone": "ZhuEye", "attachment": "ZhuEye" },
@@ -47,14 +49,20 @@
 	{ "name": "Weijin", "bone": "ZhuWeijin", "attachment": "Weijin" },
 	{ "name": "WeijinPiaoPiao", "bone": "ZhuWeijinPiaopiao", "attachment": "WeijinPiaoPiao" },
 	{ "name": "HairJiazi", "bone": "Fajia", "attachment": "HairJiazi" },
-	{ "name": "RightEar", "bone": "RightEar", "attachment": "RightEar" }
+	{ "name": "RightEar", "bone": "RightEar", "attachment": "RightEar" },
+	{ "name": "zhuzzz1", "bone": "zhushuijkiao", "color": "ffffff00", "attachment": "zhuzzz1" },
+	{ "name": "zhuzzz2", "bone": "zhushuijkiao", "color": "ffffff00", "attachment": "zhuzzz2" },
+	{ "name": "zhuzzz3", "bone": "zhushuijkiao", "color": "ffffff00", "attachment": "zhuzzz3" }
 ],
 "skins": [
 	{
 		"name": "default",
 		"attachments": {
+			"zhuzzz3": {
+				"zhuzzz3": { "x": 98.85, "y": -92.84, "rotation": -72.58, "width": 101, "height": 82 }
+			},
 			"Body": {
-				"Body": { "x": 105.52, "y": -16.73, "rotation": 106.68, "width": 449, "height": 316 }
+				"Body": { "x": -10.4, "y": 180.57, "rotation": 106.68, "width": 449, "height": 316 }
 			},
 			"ZhuEyeUp": {
 				"ZhuEyeUp": { "x": -15.79, "y": -12.58, "rotation": 85.32, "width": 192, "height": 91 }
@@ -100,11 +108,251 @@
 			},
 			"ZhuBizi": {
 				"ZhuBizi": { "x": 23.91, "y": -4.04, "rotation": 85.88, "width": 91, "height": 63 }
+			},
+			"zhuzzz1": {
+				"zhuzzz1": { "x": -51.81, "y": 16.09, "rotation": -72.58, "width": 45, "height": 50 }
+			},
+			"zhuzzz2": {
+				"zhuzzz2": { "x": 18.34, "y": -32.85, "rotation": -72.58, "width": 58, "height": 61 }
 			}
 		}
 	}
 ],
 "animations": {
+	"ZhuLucy_Sleep": {
+		"slots": {
+			"zhuzzz1": {
+				"color": [
+					{ "time": 0.4667, "color": "ffffff00" },
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffffff" },
+					{ "time": 1.7, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffff00" },
+					{ "time": 2.2333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.4667, "color": "ffffffff" },
+					{ "time": 3.5, "color": "ffffff00" }
+				]
+			},
+			"zhuzzz3": {
+				"color": [
+					{ "time": 1.1333, "color": "ffffff00" },
+					{ "time": 1.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffffff" },
+					{ "time": 1.7, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.8667, "color": "ffffff00" },
+					{ "time": 2.9, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.4667, "color": "ffffffff" },
+					{ "time": 3.5, "color": "ffffff00" }
+				]
+			},
+			"zhuzzz2": {
+				"color": [
+					{ "time": 0.8, "color": "ffffff00" },
+					{ "time": 0.8333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6667, "color": "ffffffff" },
+					{ "time": 1.7, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.5333, "color": "ffffff00" },
+					{ "time": 2.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.4667, "color": "ffffffff" },
+					{ "time": 3.5, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"ZhuBody2": {
+				"translate": [
+					{ "curve": 0.362, "c2": 0.09, "c3": 0.667, "c4": 0.55 },
+					{ "time": 0.3333, "x": -38.91, "y": -12.21, "curve": 0.092, "c2": 0.14, "c4": 0.39 },
+					{ "time": 1.9, "x": -35.14, "y": -10.71, "curve": 0.108, "c2": 0.56, "c3": 0.288 },
+					{ "time": 4, "x": -38.91, "y": -12.21 }
+				]
+			},
+			"ZhuXianglian": {
+				"rotate": [
+					{ "time": 0.3333 }
+				],
+				"translate": [
+					{ "time": 0.3333, "x": 1.01, "y": 5.87 }
+				]
+			},
+			"RightEar": {
+				"rotate": [
+					{ "time": 0.3333 }
+				]
+			},
+			"LeftEar": {
+				"rotate": [
+					{},
+					{ "time": 0.3333 }
+				]
+			},
+			"ZhuJiemao": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 26.05 }
+				]
+			},
+			"ZhuEye": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": -10.69 }
+				]
+			},
+			"Nose": {
+				"translate": [
+					{ "time": 0.3333, "x": 1.92 }
+				]
+			},
+			"ZhuBody": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "y": -19.93 }
+				]
+			},
+			"ZhuWeijin": {
+				"translate": [
+					{ "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.3333, "x": -11.57, "y": -0.64 }
+				]
+			},
+			"RightFrontFoot": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.75 }
+				]
+			},
+			"RightBehindFoot": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.75 }
+				]
+			},
+			"LeftFrontFoot": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.75 }
+				]
+			},
+			"LeftBehindFoot": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.75 }
+				]
+			}
+		}
+	},
+	"ZhuLucy_SleepLoop": {
+		"slots": {
+			"zhuzzz1": {
+				"color": [
+					{ "time": 0.1333, "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.3333, "color": "ffffffff" },
+					{ "time": 1.3667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.8667, "color": "ffffff00" },
+					{ "time": 1.9, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.1333, "color": "ffffffff" },
+					{ "time": 3.1667, "color": "ffffff00" }
+				]
+			},
+			"zhuzzz3": {
+				"color": [
+					{ "time": 0.8, "color": "ffffff00" },
+					{ "time": 0.8333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.3333, "color": "ffffffff" },
+					{ "time": 1.3667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.5333, "color": "ffffff00" },
+					{ "time": 2.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.1333, "color": "ffffffff" },
+					{ "time": 3.1667, "color": "ffffff00" }
+				]
+			},
+			"zhuzzz2": {
+				"color": [
+					{ "time": 0.4667, "color": "ffffff00" },
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.3333, "color": "ffffffff" },
+					{ "time": 1.3667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffff00" },
+					{ "time": 2.2333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.1333, "color": "ffffffff" },
+					{ "time": 3.1667, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"ZhuBody2": {
+				"translate": [
+					{ "x": -38.91, "y": -12.21, "curve": 0.092, "c2": 0.14, "c4": 0.39 },
+					{ "time": 1.5667, "x": -35.14, "y": -10.71, "curve": 0.108, "c2": 0.56, "c3": 0.288 },
+					{ "time": 3.6667, "x": -38.91, "y": -12.21 }
+				]
+			},
+			"ZhuXianglian": {
+				"rotate": [
+					{}
+				],
+				"translate": [
+					{ "x": 1.01, "y": 5.87 }
+				]
+			},
+			"RightEar": {
+				"rotate": [
+					{}
+				]
+			},
+			"LeftEar": {
+				"rotate": [
+					{}
+				]
+			},
+			"ZhuJiemao": {
+				"translate": [
+					{ "x": 26.05 }
+				]
+			},
+			"ZhuEye": {
+				"translate": [
+					{ "x": -10.69 }
+				]
+			},
+			"Nose": {
+				"translate": [
+					{ "x": 1.92 }
+				]
+			},
+			"ZhuBody": {
+				"translate": [
+					{ "y": -19.93 }
+				]
+			},
+			"ZhuWeijin": {
+				"translate": [
+					{ "x": -11.57, "y": -0.64 }
+				]
+			},
+			"RightFrontFoot": {
+				"scale": [
+					{ "x": 0.75 }
+				]
+			},
+			"RightBehindFoot": {
+				"scale": [
+					{ "x": 0.75 }
+				]
+			},
+			"LeftFrontFoot": {
+				"scale": [
+					{ "x": 0.75 }
+				]
+			},
+			"LeftBehindFoot": {
+				"scale": [
+					{ "x": 0.75 }
+				]
+			}
+		}
+	},
 	"ZhuLucy_Wait": {
 		"bones": {
 			"ZhuBody2": {
@@ -291,6 +539,129 @@
 					{ "time": 0.9, "angle": -10.23 },
 					{ "time": 0.9667, "angle": -4.03 },
 					{ "time": 1.5, "angle": -0.15 }
+				]
+			}
+		}
+	},
+	"ZhuLucy_WakeUp_a_110": {
+		"bones": {
+			"ZhuBody": {
+				"translate": [
+					{ "x": 65.38, "y": 136.32 }
+				],
+				"scale": [
+					{ "x": -1 }
+				],
+				"shear": [
+					{ "x": 6.6, "y": 5.4 }
+				]
+			},
+			"ZhuJiemao": {
+				"translate": [
+					{ "x": 24.9, "curve": "stepped" },
+					{ "time": 2.6, "x": 24.9 },
+					{ "time": 2.8, "x": 6.88 },
+					{ "time": 2.9667, "x": 9.84 }
+				]
+			},
+			"ZhuEye": {
+				"translate": [
+					{ "x": -19.49, "curve": "stepped" },
+					{ "time": 2.6, "x": -19.49 },
+					{ "time": 2.8, "x": 4.08 }
+				]
+			},
+			"LeftEar": {
+				"rotate": [
+					{ "time": 0.7333 },
+					{ "time": 0.8667, "angle": 15.28 },
+					{ "time": 0.9333, "angle": -0.36 },
+					{ "time": 1.4333, "angle": -5.58 }
+				]
+			},
+			"RightEar": {
+				"rotate": [
+					{ "time": 0.8 },
+					{ "time": 0.9, "angle": -10.23 },
+					{ "time": 0.9667, "angle": -4.03 },
+					{ "time": 1.5, "angle": -0.15 }
+				]
+			},
+			"zhupigu": {
+				"rotate": [
+					{ "angle": -34.76, "curve": "stepped" },
+					{ "time": 2.0333, "angle": -34.76, "curve": 0.144, "c2": 0.56, "c3": 0.75 },
+					{ "time": 2.4667, "angle": -117.09 },
+					{ "time": 2.6, "angle": -112.44 },
+					{ "time": 3.6667, "angle": -117.09 }
+				]
+			},
+			"ZhuWeiba": {
+				"rotate": [
+					{ "time": 2.0333, "curve": 0.065, "c2": 0.38, "c3": 0.75 },
+					{ "time": 2.5333, "angle": 44.32 }
+				]
+			}
+		}
+	},
+	"ZhuLucy_WakeUp_a_140": {
+		"bones": {
+			"ZhuBody": {
+				"translate": [
+					{ "x": 65.38, "y": 136.32 }
+				],
+				"scale": [
+					{ "x": -1 }
+				],
+				"shear": [
+					{ "x": 6.6, "y": 5.4 }
+				]
+			},
+			"ZhuJiemao": {
+				"translate": [
+					{ "x": 24.9, "curve": "stepped" },
+					{ "time": 2.6, "x": 24.9 },
+					{ "time": 2.8, "x": 6.88 },
+					{ "time": 2.9667, "x": 9.84 }
+				]
+			},
+			"ZhuEye": {
+				"translate": [
+					{ "x": -19.49, "curve": "stepped" },
+					{ "time": 2.6, "x": -19.49 },
+					{ "time": 2.8, "x": 4.08 }
+				]
+			},
+			"LeftEar": {
+				"rotate": [
+					{ "time": 0.7333 },
+					{ "time": 0.8667, "angle": 15.28 },
+					{ "time": 0.9333, "angle": -0.36 },
+					{ "time": 1.4333, "angle": -5.58 }
+				]
+			},
+			"RightEar": {
+				"rotate": [
+					{ "time": 0.8 },
+					{ "time": 0.9, "angle": -10.23 },
+					{ "time": 0.9667, "angle": -4.03 },
+					{ "time": 1.5, "angle": -0.15 }
+				]
+			},
+			"zhupigu": {
+				"rotate": [
+					{ "angle": -34.76, "curve": "stepped" },
+					{ "time": 2.0333, "angle": -34.76, "curve": 0.144, "c2": 0.56, "c3": 0.75 },
+					{ "time": 2.4667, "angle": -117.09 },
+					{ "time": 2.6, "angle": -112.44 },
+					{ "time": 3.6667, "angle": -117.09 },
+					{ "time": 4.6667, "angle": -116.19 }
+				]
+			},
+			"ZhuWeiba": {
+				"rotate": [
+					{ "time": 2.0333, "curve": 0.065, "c2": 0.38, "c3": 0.75 },
+					{ "time": 2.5333, "angle": 44.32 }
 				]
 			}
 		}

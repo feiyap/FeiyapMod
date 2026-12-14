@@ -40,22 +40,23 @@ namespace Morichika
     [HarmonyPatch(typeof(Scroll_UseDefult), "ScrollUseEffect")]
     class ScrollUseEffect_Patch
     {
-        static void Postfix(Scroll_UseDefult __instance)
+        static void Postfix()
         {
+            if (PlayData.TSavedata == null || PlayData.TSavedata.Party == null)
+            {
+                return;
+            }
             List<IP_ScrollUse> list = new List<IP_ScrollUse>();
             foreach (Character chara in PlayData.TSavedata.Party)
             {
-                if (chara.Passive != null)
+                if (chara != null && chara.Passive is IP_ScrollUse scrollUse)
                 {
-                    list.Add(chara.Passive as IP_ScrollUse);
+                    list.Add(scrollUse);
                 }
             }
             foreach (IP_ScrollUse ip_ScrollUse in list)
             {
-                if (ip_ScrollUse != null)
-                {
-                    ip_ScrollUse.ScrollUse();
-                }
+                ip_ScrollUse.ScrollUse();
             }
         }
     }
@@ -63,22 +64,59 @@ namespace Morichika
     [HarmonyPatch(typeof(FieldSystem), "StageStart")]
     class StageStart_Patch
     {
-        static void Postfix(Scroll_UseDefult __instance)
+        static void Prefix(out bool __state)
         {
+            __state = PlayData.TSavedata != null && PlayData.TSavedata.IsLoaded;
+        }
+
+        static void Postfix(bool __state)
+        {
+            if (PlayData.TSavedata == null || PlayData.TSavedata.Party == null)
+            {
+                return;
+            }
             List<IP_StageStart> list = new List<IP_StageStart>();
             foreach (Character chara in PlayData.TSavedata.Party)
             {
-                if (chara.Passive != null)
+                if (chara != null && chara.Passive is IP_StageStart stageStart)
                 {
-                    list.Add(chara.Passive as IP_StageStart);
+                    list.Add(stageStart);
                 }
             }
             foreach (IP_StageStart ip_StageStart in list)
             {
-                if (ip_StageStart != null)
+                if (ip_StageStart is P_Morichika morichikaPassive)
+                {
+                    morichikaPassive.OnStageStart(__state);
+                }
+                else
                 {
                     ip_StageStart.StageStart();
                 }
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Item_Scroll), "ToolTip")]
+    class ScrollRecycleTooltip_Patch
+    {
+        static void Postfix(Item_Scroll __instance, ref string __result)
+        {
+            if (__instance == null)
+            {
+                return;
+            }
+            if (S_Morichika_Rare_1.ActiveRecycleUI == null
+                || S_Morichika_Rare_1.ActiveRecycleUI.gameObject == null
+                || !S_Morichika_Rare_1.ActiveRecycleUI.gameObject.activeInHierarchy)
+            {
+                return;
+            }
+            if (S_Morichika_Rare_1.TryGetRecycleTooltip(__instance.itemkey, out string recycleDesc))
+            {
+                __result = Misc.InputColor("<size=28><b>" + __instance.GetName + "</b></size>", __instance.ColorKey)
+                    + "\n<color=#FFD700>" + ModLocalization.RecycleTooltipHeader + "</color>\n"
+                    + recycleDesc;
             }
         }
     }

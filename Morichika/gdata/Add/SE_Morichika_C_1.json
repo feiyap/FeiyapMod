@@ -1,0 +1,12 @@
+{
+    "SE_Morichika_C_1": {
+        "_gdeSchema": "SkillExtended",
+        "AlwaysParticle": false,
+        "IsOnesInit": false,
+        "Name": "自身每持有 1 个增益，额外造成10%伤害（最多40%）。",
+        "Drop": true,
+        "EnforceString": "攻击技能",
+        "NeedCharacter": "Morichika",
+        "ClassName": "Morichika.SE_Morichika_C_1"
+    }
+}

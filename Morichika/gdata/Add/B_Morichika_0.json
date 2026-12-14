@@ -9,7 +9,7 @@
         "UseSkillDebuff": false,
         "Caution": false,
         "Description": "",
-        "Name": "发现弱点",
+        "Name": "鉴识眼",
         "LifeTime": 6,
         "Debuff": true,
         "TagPer": 115,

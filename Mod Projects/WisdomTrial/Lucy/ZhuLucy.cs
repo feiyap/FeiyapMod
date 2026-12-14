@@ -22,9 +22,17 @@ namespace WisdomTrial
 
         public const string Walk = "ZhuLucy_Walk";
 
-        public const string WakeUp = "ZhuLucy_WakeUp";
+        public const string IdleSleep = "ZhuLucy_Sleep";
 
-        private const string FallbackDir = @"H:\CAMod\智慧试炼\ZhuLucySpineV1.1";
+        public const string IdleSleepLoop = "ZhuLucy_SleepLoop";
+
+        public const string WakeUp = "ZhuLucy_WakeUp_a_140";
+
+        public const string WakeUpAlt = "ZhuLucy_WakeUp_a_110";
+
+        public const string WakeUpLegacy = "ZhuLucy_WakeUp";
+
+        private const string FallbackDir = @"H:\CAMod\智慧试炼\ZhuLucySpineV2.1";
 
         private const string PortraitFallback = @"H:\CAMod\智慧试炼\ZhuLucy.png";
 
@@ -82,6 +90,9 @@ namespace WisdomTrial
         // 其他过场起身（"get up"）起播偏移。
         private const float GetUpStartTime = 1.55f;
 
+        // 地图上原地待机超过该秒数后，自动趴下打瞌睡（播 ZhuLucy_Sleep → ZhuLucy_SleepLoop）。
+        private const float IdleSleepDelay = 10f;
+
         private static readonly FieldInfo SpineAnimNameField = AccessTools.Field(typeof(SkeletonAnimation), "_animationName");
 
         public static string ModDirectory { get; set; }
@@ -96,32 +107,15 @@ namespace WisdomTrial
 
         public static bool IsUnlocked()
         {
-            return SaveManager.IsUnlock(UnlockId);
+            return true;
         }
 
         /// <summary>
-        /// 胜利后解锁皮肤，不改变当前外形。
+        /// 兼容旧调用：猪露西默认已解锁，只需确保皮肤键已注册。
         /// </summary>
         public static void Unlock()
         {
             RegisterSkinKey();
-            if (SaveManager.NowData == null)
-            {
-                return;
-            }
-
-            List<string> items = SaveManager.NowData.unlockList.UnlockItems;
-            if (items == null)
-            {
-                items = new List<string>();
-                SaveManager.NowData.unlockList.UnlockItems = items;
-            }
-
-            if (!items.Contains(UnlockId))
-            {
-                items.Add(UnlockId);
-                SaveManager.savemanager.Save();
-            }
         }
 
         /// <summary>
@@ -380,10 +374,14 @@ namespace WisdomTrial
 
                 if (keepBedSleep)
                 {
+                    inIdleSleep = false;
+                    idleSeconds = 0f;
                     PlayWakeSegment(spine, true, 0f, SleepLoopEnd, 1f, false);
                 }
                 else
                 {
+                    inIdleSleep = false;
+                    idleSeconds = 0f;
                     spine.loop = true;
                     spine.AnimationName = Wait;
                 }
@@ -455,6 +453,8 @@ namespace WisdomTrial
         public static void RestoreBeforeVanilla(string skinKey)
         {
             inBedSleep = false;
+            inIdleSleep = false;
+            idleSeconds = 0f;
             PlayerController player = FieldSystem.instance != null ? FieldSystem.instance.Playercontrol : null;
             if (player == null)
             {
@@ -482,6 +482,10 @@ namespace WisdomTrial
 
         private static bool inCutsceneAniChange;
 
+        private static bool inIdleSleep;
+
+        private static float idleSeconds;
+
         private static bool IsPigSkin()
         {
             return SaveManager.NowData != null && SaveManager.NowData.LucySkin == SkinKey;
@@ -490,6 +494,29 @@ namespace WisdomTrial
         private static bool IsSpecialWakeAnim(string name)
         {
             return name == "sleeping" || name == "wake up" || name == "wake up2" || name == "get up";
+        }
+
+        private static bool IsWakeUpAnimName(string name)
+        {
+            return name == WakeUp || name == WakeUpAlt || name == WakeUpLegacy;
+        }
+
+        private static string ResolveWakeUpName(Spine.SkeletonData data)
+        {
+            if (data != null)
+            {
+                if (data.FindAnimation(WakeUp) != null)
+                {
+                    return WakeUp;
+                }
+
+                if (data.FindAnimation(WakeUpAlt) != null)
+                {
+                    return WakeUpAlt;
+                }
+            }
+
+            return WakeUpLegacy;
         }
 
         /// <summary>
@@ -510,7 +537,7 @@ namespace WisdomTrial
             if (spine.state != null)
             {
                 Spine.TrackEntry current = spine.state.GetCurrent(0);
-                if (current != null && current.Animation != null && current.Animation.Name == WakeUp)
+                if (current != null && current.Animation != null && IsWakeUpAnimName(current.Animation.Name))
                 {
                     return true;
                 }
@@ -549,21 +576,169 @@ namespace WisdomTrial
         /// </summary>
         private static bool ShouldMapState(Spine.AnimationState state)
         {
-            return IsPigSkin()
-                && state != null
-                && state.Data != null
-                && state.Data.SkeletonData != null
-                && state.Data.SkeletonData.FindAnimation(WakeUp) != null;
+            if (!IsPigSkin() || state == null || state.Data == null || state.Data.SkeletonData == null)
+            {
+                return false;
+            }
+
+            Spine.SkeletonData data = state.Data.SkeletonData;
+            return data.FindAnimation(WakeUp) != null
+                || data.FindAnimation(WakeUpAlt) != null
+                || data.FindAnimation(WakeUpLegacy) != null;
         }
 
         /// <summary>
         /// 过场里的起床骨骼不是地图上的玩家骨骼，启用时先换成猪骨架。
         /// </summary>
+        /// <summary>
+        /// 地图上每帧驱动：猪露西原地静止待机超过 IdleSleepDelay 秒后趴下打瞌睡；一旦移动、跳跃或交互立刻起身。
+        /// </summary>
+        public static void TickIdleSleep(PlayerController player)
+        {
+            if (player == null || player.Spinedata == null || !IsPigSkin())
+            {
+                inIdleSleep = false;
+                idleSeconds = 0f;
+                return;
+            }
+
+            SkeletonAnimation spine = player.Spinedata;
+            if (pigAsset == null || spine.skeletonDataAsset != pigAsset || spine.state == null)
+            {
+                inIdleSleep = false;
+                idleSeconds = 0f;
+                return;
+            }
+
+            if (BattleSystem.instance != null || PlayerStop.IsUsing || !player.enabled || IsPlayingWakeUp(spine))
+            {
+                if (inIdleSleep && (BattleSystem.instance != null || IsPlayingWakeUp(spine)))
+                {
+                    ExitIdleSleep(spine, false);
+                }
+
+                idleSeconds = 0f;
+                return;
+            }
+
+            bool moving = player.Movevec.sqrMagnitude > 0.0001f;
+            bool jumping = player.Jumpval != null
+                && (player.Jumpval.JumpSpeed != 0f || (player.LucyCharMiantr != null && player.LucyCharMiantr.localPosition.y > 0.01f));
+            bool currentWalking = spine.state.GetCurrent(0) != null
+                && spine.state.GetCurrent(0).Animation != null
+                && spine.state.GetCurrent(0).Animation.Name == Walk;
+
+            if (moving || jumping || currentWalking)
+            {
+                if (inIdleSleep)
+                {
+                    ExitIdleSleep(spine, !moving && !currentWalking);
+                }
+
+                idleSeconds = 0f;
+                return;
+            }
+
+            if (inIdleSleep)
+            {
+                return;
+            }
+
+            idleSeconds += Time.deltaTime;
+            if (idleSeconds >= IdleSleepDelay)
+            {
+                EnterIdleSleep(spine);
+            }
+        }
+
+        private static void EnterIdleSleep(SkeletonAnimation spine)
+        {
+            if (spine == null || spine.state == null || spine.state.Data == null || spine.state.Data.SkeletonData == null)
+            {
+                return;
+            }
+
+            Spine.SkeletonData data = spine.state.Data.SkeletonData;
+            bool hasIntro = data.FindAnimation(IdleSleep) != null;
+            bool hasLoop = data.FindAnimation(IdleSleepLoop) != null;
+            if (!hasIntro && !hasLoop)
+            {
+                return;
+            }
+
+            inIdleSleep = true;
+            applyingWake = true;
+            try
+            {
+                if (hasIntro && hasLoop)
+                {
+                    spine.state.SetAnimation(0, IdleSleep, false);
+                    spine.state.AddAnimation(0, IdleSleepLoop, true, 0f);
+                }
+                else
+                {
+                    string anim = hasLoop ? IdleSleepLoop : IdleSleep;
+                    spine.state.SetAnimation(0, anim, true);
+                }
+
+                spine.loop = true;
+                if (SpineAnimNameField != null)
+                {
+                    SpineAnimNameField.SetValue(spine, hasLoop ? IdleSleepLoop : IdleSleep);
+                }
+            }
+            finally
+            {
+                applyingWake = false;
+            }
+        }
+
+        /// <summary>
+        /// 结束原地打瞌睡，重置骨骼与 Zzz 气泡槽位，防止残影带到走路/待机动画中。
+        /// </summary>
+        private static void ExitIdleSleep(SkeletonAnimation spine, bool restoreWait)
+        {
+            inIdleSleep = false;
+            idleSeconds = 0f;
+            if (spine == null)
+            {
+                return;
+            }
+
+            if (spine.Skeleton != null)
+            {
+                spine.Skeleton.SetToSetupPose();
+            }
+
+            if (restoreWait && spine.state != null)
+            {
+                applyingWake = true;
+                try
+                {
+                    spine.state.SetAnimation(0, Wait, true);
+                    spine.loop = true;
+                    if (SpineAnimNameField != null)
+                    {
+                        SpineAnimNameField.SetValue(spine, Wait);
+                    }
+                }
+                finally
+                {
+                    applyingWake = false;
+                }
+            }
+        }
+
         public static void SwapCutsceneSpines(CutSceneMain cutscene)
         {
             if (!IsPigSkin() || cutscene == null)
             {
                 return;
+            }
+
+            if (inIdleSleep && cutscene.Player != null)
+            {
+                ExitIdleSleep(cutscene.Player, false);
             }
 
             SwapSpine(cutscene.Player);
@@ -741,7 +916,8 @@ namespace WisdomTrial
                     spine.transform.localScale = new Vector3(Mathf.Abs(scale.x), scale.y, scale.z);
                 }
 
-                Spine.TrackEntry entry = spine.state.SetAnimation(0, WakeUp, loop);
+                string wakeAnim = ResolveWakeUpName(spine.state.Data != null ? spine.state.Data.SkeletonData : null);
+                Spine.TrackEntry entry = spine.state.SetAnimation(0, wakeAnim, loop);
                 if (entry != null)
                 {
                     entry.AnimationStart = 0f;
@@ -759,7 +935,7 @@ namespace WisdomTrial
                 spine.loop = loop;
                 if (SpineAnimNameField != null)
                 {
-                    SpineAnimNameField.SetValue(spine, WakeUp);
+                    SpineAnimNameField.SetValue(spine, wakeAnim);
                 }
             }
             finally
@@ -785,7 +961,8 @@ namespace WisdomTrial
 
             if (IsSpecialWakeAnim(name))
             {
-                return WakeUp;
+                Spine.SkeletonData data = pigAsset != null ? pigAsset.GetSkeletonData(true) : null;
+                return ResolveWakeUpName(data);
             }
 
             return name;
@@ -893,11 +1070,25 @@ namespace WisdomTrial
             }
         }
 
+        [HarmonyPatch(typeof(PlayerController), "LateUpdate")]
+        public static class ZhuLucyIdleSleepPatch
+        {
+            public static void Postfix(PlayerController __instance)
+            {
+                ZhuLucy.TickIdleSleep(__instance);
+            }
+        }
+
         [HarmonyPatch(typeof(PlayerController), "AzarPartSpine")]
         public static class ZhuLucyAzarShadowPatch
         {
             public static void Prefix(PlayerController __instance)
             {
+                if (__instance != null && ZhuLucy.inIdleSleep)
+                {
+                    ZhuLucy.ExitIdleSleep(__instance.Spinedata, false);
+                }
+
                 ZhuLucy.RestoreShadow(__instance);
             }
         }
@@ -960,6 +1151,17 @@ namespace WisdomTrial
                 if (ZhuLucy.TryHandleSpecialAnimation(__instance, value, false))
                 {
                     return false;
+                }
+
+                // 原地打瞌睡期间拦截 PlayerController.Update 每帧写入的 standing；收到走路等其他动作时立刻醒来并清掉 Zzz 与趴姿。
+                if (ZhuLucy.inIdleSleep && ZhuLucy.UsesLucyFieldSkeleton(__instance))
+                {
+                    if (value == "standing" || value == ZhuLucy.Wait)
+                    {
+                        return false;
+                    }
+
+                    ZhuLucy.ExitIdleSleep(__instance, false);
                 }
 
                 // 床上躺睡期间拦截外部（如 LoopScript / 初始化逻辑）把动画误重置回 standing。

@@ -3,7 +3,7 @@
         "_gdeSchema": "Buff",
         "ClassName": "WisdomTrial.B_WisdomTrial",
         "Name": "智慧试炼",
-        "Description": "本场战斗结束后，我方生命恢复至战斗开始时的状态。",
+        "Description": "战斗仅持续5个回合，5个回合结束后强制停止战斗。\n本场战斗结束后，我方生命恢复至战斗开始时的状态。",
         "Icon": "Image/Buff/Skill_Icon_Pack/1_7icon/1_7 (71)",
         "BuffTag": "null",
         "Cantdisable": true,
