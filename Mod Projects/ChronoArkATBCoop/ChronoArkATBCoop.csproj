@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>ChronoArkATBCoop</AssemblyName>
+    <RootNamespace>ChronoArkATBCoop</RootNamespace>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <ReferencePath>F:/Steam/steamapps/common/Chrono Ark/ChronoArk_Data/Managed</ReferencePath>
+    <ProjectGuid>{7E29B4D1-9C4F-4E3A-B182-51F8A6C093D4}</ProjectGuid>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>F:\Steam\steamapps\workshop\content\1188930\3345774100\Assemblies\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DOTween">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Compile ItemGroup Start-->
+  <ItemGroup>
+    <Compile Include="ChronoArkATBCoop_ModDefinition.cs" />
+    <Compile Include="ChronoArkATBCoop_ModItemKeys.cs" />
+    <Compile Include="ChronoArkATBCoop_Plugin.cs" />
+    <Compile Include="Core\AtbConfig.cs" />
+    <Compile Include="Core\AtbModels.cs" />
+    <Compile Include="Core\AtbTimelineSimulator.cs" />
+    <Compile Include="Core\AtbBattleController.cs" />
+    <Compile Include="Core\PartyOwnershipManager.cs" />
+    <Compile Include="Core\CoopRuntimeHost.cs" />
+    <Compile Include="Net\NetProtocol.cs" />
+    <Compile Include="Net\SteamP2PTransport.cs" />
+    <Compile Include="Net\SteamLobbyService.cs" />
+    <Compile Include="Net\HostAuthorityRouter.cs" />
+    <Compile Include="Net\BattleSyncCoordinator.cs" />
+    <Compile Include="Net\OutOfCombatSyncCoordinator.cs" />
+    <Compile Include="Net\CoopSaveSyncService.cs" />
+    <Compile Include="Patches\BattleLoopPatches.cs" />
+    <Compile Include="Patches\SkillExecutionPatches.cs" />
+    <Compile Include="Patches\HandPermissionPatches.cs" />
+    <Compile Include="Patches\PartyStartPatches.cs" />
+    <Compile Include="Patches\OutOfCombatSyncPatches.cs" />
+    <Compile Include="UI\AtbBattleHudUI.cs" />
+    <Compile Include="UI\CoopLobbyUI.cs" />
+  </ItemGroup>
+  <!-- Compile ItemGroup End-->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="CopyToModAssemblies" AfterTargets="Build">
+    <!-- 与模组编辑器契约一致：覆盖写入唯一正式 DLL，清理同目录残留带时间戳副本 -->
+    <MakeDir Directories="$(MSBuildProjectDirectory)\..\..\ChronoArkATBCoop\Assemblies" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\..\..\ChronoArkATBCoop\Assemblies\ChronoArkATBCoop.dll" />
+    <ItemGroup>
+      <_StaleModDll Include="$(MSBuildProjectDirectory)\..\..\ChronoArkATBCoop\Assemblies\ChronoArkATBCoop*.dll" Exclude="$(MSBuildProjectDirectory)\..\..\ChronoArkATBCoop\Assemblies\ChronoArkATBCoop.dll" />
+    </ItemGroup>
+    <Delete Files="@(_StaleModDll)" />
+  </Target>
+</Project>

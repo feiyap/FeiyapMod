@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超时空方舟 · 联机行动条 (ATB) 定版概念原型 v1.0</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .ca-stage {
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 30%, rgba(36, 56, 86, 0.56) 0%, rgba(11, 15, 27, 0.95) 68%, #070a12 100%);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(196, 165, 108, 0.3);
+    }
+    .ca-panel {
+      background: linear-gradient(180deg, rgba(20, 26, 40, 0.92) 0%, rgba(10, 13, 22, 0.96) 100%);
+      border: 1px solid rgba(196, 165, 108, 0.35);
+    }
+    .ca-card {
+      background: linear-gradient(165deg, #1b2236 0%, #101422 58%, #0b0e18 100%);
+      border: 1px solid rgba(196, 165, 108, 0.45);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .ca-card.lucy-card {
+      background: linear-gradient(165deg, #2a1d3d 0%, #161126 60%, #0d0a17 100%);
+      border-color: rgba(192, 132, 252, 0.6);
+    }
+    .ca-card:hover:not(:disabled) {
+      transform: translateY(-16px) scale(1.05);
+      border-color: #38e8ff;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 232, 255, 0.38);
+      z-index: 30;
+    }
+    .ca-card.overload:hover:not(:disabled) {
+      border-color: #fb923c;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(251, 146, 60, 0.42);
+    }
+    .ca-card.lucy-card:hover:not(:disabled) {
+      border-color: #e879f9;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(232, 121, 249, 0.45);
+    }
+    .ca-card:disabled {
+      opacity: 0.44;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(56, 232, 255, 0.7), 0 0 18px rgba(56, 232, 255, 0.5); }
+      50% { box-shadow: 0 0 0 3px rgba(56, 232, 255, 1), 0 0 28px rgba(56, 232, 255, 0.85); }
+    }
+    .active-glow {
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      18% { opacity: 1; transform: translate(-50%, -8px) scale(1.06); }
+      80% { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -40px) scale(0.95); }
+    }
+    .dmg-pop {
+      animation: floatUp 1.2s ease-out forwards;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .intent-dash {
+      animation: dashFlow 1.2s linear infinite;
+    }
+    @keyframes ghostPulse {
+      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.96); }
+      50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+    }
+    .ghost-pulse {
+      animation: ghostPulse 1.1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 md:p-6">
+  <div class="max-w-[1260px] mx-auto space-y-4">
+    <!-- Top Studio Header -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)] m-0">
+            《超时空方舟》联机行动条 (ATB) 定版概念原型 v1.0
+          </h1>
+          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">
+            原版统一手牌与牌库 · 4人满编开局 · Boss多动分别排红点 · 眩晕可打露西牌
+          </span>
+        </div>
+        <p id="status-banner" class="text-xs text-[var(--muted-foreground)] mt-1 mb-0">
+          底部为原版统一公共手牌（当前满条角色牌 + 露西牌高亮可打，队友牌灰显可见）。顶部「血雾魔女」展示 Boss 同回合双动分别排红点（魔女① 850 / 魔女② 400）。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-toggle-stun" type="button"
+          class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-[var(--foreground)] font-medium transition-colors cursor-pointer">
+          ⚡ 切换 P1 眩晕演示
+        </button>
+        <button id="btn-reset" type="button"
+          class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-[var(--foreground)] font-medium transition-colors cursor-pointer">
+          ↺ 重置第 1 回合
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Battle Screen Canvas -->
+    <div class="w-full overflow-x-auto pb-1">
+      <div id="battle-stage" class="ca-stage relative rounded-xl overflow-hidden text-[#eef2ff] select-none min-w-[1060px] p-4 flex flex-col justify-between gap-3" style="min-height: 660px;">
+        <!-- Decorative Gothic Clockwork Background SVG -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="mistGlow" cx="50%" cy="38%" r="55%">
+              <stop offset="0%" stop-color="#38e8ff" stop-opacity="0.22" />
+              <stop offset="60%" stop-color="#1e293b" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#05070e" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="680" fill="url(#mistGlow)" />
+          <g transform="translate(600, 265)" stroke="#c9a66b" fill="none">
+            <circle r="210" stroke-width="1.5" stroke-opacity="0.45" />
+            <circle r="192" stroke-width="1" stroke-dasharray="6 10" stroke-opacity="0.35" />
+            <circle r="126" stroke-width="1" stroke-opacity="0.25" />
+            <line x1="0" y1="-210" x2="0" y2="-185" stroke-width="2" />
+            <line x1="210" y1="0" x2="185" y2="0" stroke-width="2" />
+            <line x1="0" y1="210" x2="0" y2="185" stroke-width="2" />
+            <line x1="-210" y1="0" x2="-185" y2="0" stroke-width="2" />
+            <line x1="0" y1="0" x2="96" y2="-112" stroke-width="2.5" stroke-opacity="0.4" />
+            <line x1="0" y1="0" x2="-74" y2="48" stroke-width="3" stroke-opacity="0.35" />
+          </g>
+          <path d="M40 680 L40 200 Q110 80 180 200 L180 680 M1020 680 L1020 200 Q1090 80 1160 200 L1160 680"
+                stroke="#64748b" stroke-width="1.5" fill="none" stroke-opacity="0.28" />
+        </svg>
+
+        <!-- ==================== LAYER 1: TOP TURN COUNTER + SHARED TIMELINE + WAIT PILL ==================== -->
+        <div class="relative z-20 flex items-start justify-between gap-3">
+          <div class="ca-panel rounded-lg px-3 py-2 flex flex-col justify-center shrink-0 w-[164px]">
+            <div class="flex items-center justify-between text-xs font-bold text-[#fde68a]">
+              <span id="turn-badge">第 1 大回合</span>
+              <span class="text-[#38e8ff] font-mono">Steam 4P</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[#94a3b8] mt-1">
+              <span>黑雾迫近</span>
+              <span id="fog-turns" class="font-mono text-[#e2e8f0]">剩余 5 回合</span>
+            </div>
+          </div>
+
+          <div class="ca-panel rounded-xl px-5 pt-2.5 pb-3 flex-1 relative">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <div class="flex items-center gap-3">
+                <span class="font-semibold text-[#e2e8f0]">回合内公用行动条</span>
+                <span class="text-[#f87171]">▲ 敌方技能红点 (多动分别排点)</span>
+                <span class="text-[#38e8ff]">▼ 友方 (1~4号位优先)</span>
+                <span class="text-[#fb923c]">◆ 倒计时 (固定速100)</span>
+              </div>
+              <span class="text-[#94a3b8] font-mono">0 ────────► 1000 ACT</span>
+            </div>
+
+            <div id="timeline-track-box" class="relative h-[86px] mt-1">
+              <svg id="timeline-overlay-svg" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 1000 86" preserveAspectRatio="none">
+                <rect x="20" y="38" width="940" height="10" rx="5" fill="#0c1220" stroke="#475569" stroke-width="1" />
+                <rect x="866" y="39" width="93" height="8" rx="4" fill="rgba(56, 232, 255, 0.18)" />
+                <g stroke="#64748b" stroke-width="1" stroke-opacity="0.7">
+                  <line x1="20" y1="33" x2="20" y2="53" />
+                  <line x1="255" y1="35" x2="255" y2="51" />
+                  <line x1="490" y1="35" x2="490" y2="51" />
+                  <line x1="725" y1="35" x2="725" y2="51" />
+                  <line x1="960" y1="26" x2="960" y2="60" stroke="#38e8ff" stroke-width="2.5" />
+                </g>
+                <g id="timeline-tethers"></g>
+              </svg>
+
+              <div class="absolute left-[2%] top-[50px] text-xs font-mono text-[#64748b] -translate-x-1/2 pointer-events-none">0</div>
+              <div class="absolute left-[25.5%] top-[50px] text-xs font-mono text-[#64748b] -translate-x-1/2 pointer-events-none">250</div>
+              <div class="absolute left-[49%] top-[50px] text-xs font-mono text-[#64748b] -translate-x-1/2 pointer-events-none">500</div>
+              <div class="absolute left-[72.5%] top-[50px] text-xs font-mono text-[#64748b] -translate-x-1/2 pointer-events-none">750</div>
+              <div class="absolute left-[96%] top-[62px] text-xs font-mono font-bold text-[#38e8ff] -translate-x-1/2 pointer-events-none">ACT</div>
+
+              <div id="timeline-tokens" class="absolute inset-0"></div>
+            </div>
+          </div>
+
+          <div id="pause-pill" class="ca-panel rounded-lg px-3 py-2 flex items-center gap-2.5 shrink-0 w-[202px]">
+            <div id="pause-icon" class="w-8 h-8 rounded-full bg-[#38e8ff]/15 border border-[#38e8ff] flex items-center justify-center text-[#38e8ff] font-bold text-sm shrink-0">
+              ⏸
+            </div>
+            <div class="min-w-0">
+              <div id="pause-title" class="text-xs font-semibold text-[#38e8ff] truncate">时间暂停 · P1行动</div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-xs text-[#cbd5e1]">
+                <span id="pause-sub-label">超时自动-120</span>
+                <span id="turn-timer" class="font-mono font-bold text-[#fbbf24]">14s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== LAYER 2: CENTER BATTLEFIELD ==================== -->
+        <div class="relative z-10 flex-1 flex items-center justify-center py-1.5 min-h-[185px]">
+          <svg id="battlefield-lines" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 1000 220" preserveAspectRatio="none"></svg>
+          <div id="popup-layer" class="absolute inset-0 pointer-events-none z-30"></div>
+          <div id="enemies-row" class="relative z-20 flex items-end justify-center gap-14 w-full px-10"></div>
+        </div>
+
+        <!-- ==================== LAYER 3: 4 PARTY CHARACTER PANELS ==================== -->
+        <div id="party-row" class="relative z-20 grid grid-cols-4 gap-3 px-3"></div>
+
+        <!-- ==================== LAYER 4: CLASSIC CHRONO ARK MANA + UNIFIED SHARED HAND + END TURN ==================== -->
+        <div class="relative z-20 flex items-end justify-between gap-3 pt-1">
+          <!-- Bottom-Left: Classic Mana Orb + Shared Deck + Exchange -->
+          <div class="w-[152px] shrink-0 ca-panel rounded-xl p-2.5 flex flex-col items-center justify-between gap-1.5 border-[#60a5fa]/65" style="min-height: 156px;">
+            <div class="flex items-center justify-between w-full text-xs">
+              <span class="font-semibold text-[#93c5fd]">全队法力</span>
+              <span class="text-[#94a3b8] font-mono">牌库 <span id="deck-count" class="text-[#e2e8f0]">14</span></span>
+            </div>
+            <div class="relative w-14 h-14 rounded-full flex items-center justify-center border-2 border-[#60a5fa]"
+              style="background: radial-gradient(circle at 35% 30%, #38bdf8, #1d4ed8 65%, #0f172a 100%); box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);">
+              <span id="mana-val" class="text-base font-mono font-bold text-white leading-none">5/5</span>
+            </div>
+            <button id="btn-exchange" type="button"
+              class="w-full py-1 px-2 rounded-lg bg-[#1e293b] hover:bg-[#334155] border border-[#475569] text-xs font-medium text-[#e2e8f0] transition-colors cursor-pointer">
+              交换手牌 (<span id="exchange-left" class="font-mono text-[#38e8ff]">1</span>)
+            </button>
+          </div>
+
+          <!-- Bottom-Center: Authentic Single Unified Shared Hand (Active Char + Lucy Lit; Teammates Dimmed & Visible) -->
+          <div class="flex-1 flex flex-col items-center min-w-0">
+            <div id="hand-owner-label" class="text-xs text-[#38e8ff] font-medium mb-1.5 text-center">
+              原版统一公共手牌（当前满条角色 P1 的牌 + 露西牌可打；队友牌灰显可见，方便全队沟通留蓝）
+            </div>
+            <div id="hand-row" class="flex items-end justify-center gap-2 w-full"></div>
+          </div>
+
+          <!-- Bottom-Right: End Turn (Ready 0/4) + Fixed -120 Delay + Discard -->
+          <div class="w-[172px] shrink-0 ca-panel rounded-xl p-2.5 flex flex-col justify-between gap-2" style="min-height: 156px;">
+            <div class="space-y-1.5">
+              <button id="btn-end-turn" type="button"
+                class="w-full py-2 px-2 rounded-lg bg-gradient-to-b from-[#92400e] to-[#78350f] hover:from-[#b45309] hover:to-[#92400e] border border-[#fbbf24]/80 text-xs font-bold text-[#fef3c7] transition-all cursor-pointer shadow-md">
+                结束本回合 (就绪 <span id="ready-count" class="font-mono">0/4</span>)
+              </button>
+              <button id="btn-pass" type="button"
+                class="w-full py-1 px-2 rounded-lg bg-[#1e293b] hover:bg-[#334155] border border-[#475569] text-xs font-medium text-[#cbd5e1] transition-colors cursor-pointer">
+                延后待机 (-120 条)
+              </button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs text-[#94a3b8]">
+                <span>公共弃牌堆</span>
+                <span id="discard-count" class="font-mono text-[#e2e8f0] font-semibold">4</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <button data-ping="留2蓝给乔伊!" type="button" class="ping-btn flex-1 text-xs py-0.5 rounded bg-[#0f172a] hover:bg-[#1e293b] border border-[#334155] text-[#cbd5e1] cursor-pointer">留蓝</button>
+                <button data-ping="帮我解控!" type="button" class="ping-btn flex-1 text-xs py-0.5 rounded bg-[#0f172a] hover:bg-[#1e293b] border border-[#334155] text-[#cbd5e1] cursor-pointer">解控</button>
+                <button data-ping="可以结束回合!" type="button" class="ping-btn flex-1 text-xs py-0.5 rounded bg-[#0f172a] hover:bg-[#1e293b] border border-[#334155] text-[#cbd5e1] cursor-pointer">就绪</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Finalized Rule Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <div class="font-semibold text-[var(--foreground)]">① 原版统一手牌 + 权限过滤</div>
+        <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">
+          手牌与牌库 100% 沿用原版。轮到谁满条，只有该角色牌与露西牌亮起可打，队友牌灰显可见，零心智负担兼容所有原版抽牌与机制卡。
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <div class="font-semibold text-[var(--foreground)]">② 眩晕照常满条 · 露西牌仍可打</div>
+        <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">
+          点击右上角「切换 P1 眩晕演示」：P1 自身普通技能锁定，但仍可点「露西·加速」或「交换手牌」，也可点「延后待机 (-120)」等乔伊解控。
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <div class="font-semibold text-[var(--foreground)]">③ Boss 多动分别排红点</div>
+        <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">
+          血雾魔女本回合 2 个技能按原版 <span class="font-mono text-[var(--foreground)]">CastSpeed</span> 分别排在 <span class="font-mono text-[var(--foreground)]">850</span> 与 <span class="font-mono text-[var(--foreground)]">400</span>，Boss 大招清晰标注，可直接配合推条/破盾打断。
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+        <div class="font-semibold text-[var(--foreground)]">④ 过载只+1蓝 · 跨回合留条</div>
+        <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">
+          行动条消耗仅按基础费用 <span class="font-mono text-[var(--foreground)]">10 + 费用×200</span>，不叠加过载惩罚；点「结束本回合」快进结算后，下回合全队满蓝且保留余条。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_ATB = 1000;
+    const CAST_SPEED = 100; // Unified fixed speed for player countdown nodes
+
+    let isRunning = false;
+    let isEndTurnResolving = false;
+    let selectedEnemyId = 'boss';
+    let hoveredCardId = null;
+    let turnSeconds = 14;
+
+    function createInitialState() {
+      return {
+        turnNumber: 1,
+        fogRemaining: 5,
+        mana: 5,
+        maxMana: 5,
+        exchangeLeft: 1,
+        deckCount: 14,
+        discardCount: 4,
+        activeId: 'p1',
+        allies: [
+          {
+            id: 'p1', slot: 1, tag: '1号位 P1', name: '阿扎尔', role: '剑士', color: '#38e8ff',
+            hp: 34, healCap: 42, maxHp: 44, spd: 1, speed: 115, atb: 1000, overload: 0, stunned: false, ready: false,
+            fixedName: '幻影拔刀', fixedCost: 210, icon: '⚔'
+          },
+          {
+            id: 'p2', slot: 2, tag: '2号位 P2', name: '西尔弗斯坦', role: '狙击手', color: '#f5b942',
+            hp: 38, healCap: 38, maxHp: 40, spd: 0, speed: 100, atb: 390, overload: 1, stunned: false, ready: false,
+            fixedName: '熊夹标记', fixedCost: 210, icon: '🎯'
+          },
+          {
+            id: 'p3', slot: 3, tag: '3号位 P3', name: '乔伊', role: '炼金术师', color: '#34d399',
+            hp: 36, healCap: 36, maxHp: 38, spd: 0, speed: 100, atb: 760, overload: 0, stunned: false, ready: false,
+            fixedName: '治疗药水', fixedCost: 210, icon: '🧪'
+          },
+          {
+            id: 'p4', slot: 4, tag: '4号位 P4', name: '莉安', role: '守护者', color: '#a78bfa',
+            hp: 21, healCap: 39, maxHp: 48, spd: -1, speed: 85, atb: 510, overload: 0, stunned: false, ready: false,
+            fixedName: '招架姿态', fixedCost: 210, icon: '🛡'
+          }
+        ],
+        enemies: [
+          { id: 'boss', spawnOrder: 1, name: '血雾魔女', subtitle: 'BOSS · 双动', hp: 320, maxHp: 480, shield: 20, speed: 100, bleed: 2 },
+          { id: 'guard', spawnOrder: 2, name: '钟楼守卫', subtitle: '精英', hp: 145, maxHp: 200, shield: 0, speed: 85, bleed: 0 }
+        ],
+        // Rule A: Each enemy skill cast in the current Macro Turn gets its own red dot on the track!
+        enemyActions: [
+          { id: 'ea-1', enemyId: 'boss', label: '魔女①', skillName: '暗影爪击 12', dmg: 12, atb: 850, isUlt: false },
+          { id: 'ea-2', enemyId: 'guard', label: '守卫①', skillName: '重击莉安 14', dmg: 14, atb: 650, isUlt: false },
+          { id: 'ea-3', enemyId: 'boss', label: '💀魔女②', skillName: '血雾灭世 24', dmg: 24, atb: 400, isUlt: true }
+        ],
+        countdowns: [
+          {
+            id: 'cd-init-snipe', name: '狙击', casterId: 'p2', casterSlot: 2, casterColor: '#f5b942',
+            targetId: 'boss', atb: 900, totalCast: 100, damage: 78
+          }
+        ],
+        // Unified Vanilla Shared Hand (Allies' cards + Lucy cards mixed in one authentic row!)
+        hand: [
+          { id: 'c1', ownerId: 'p1', name: '幻影剑', baseMana: 0, atbCost: 10, swift: true, countdown: 0, damage: 14, desc: '0费迅速，瞬间连砍', art: '🗡' },
+          { id: 'c2', ownerId: 'p1', name: '幻影剑', baseMana: 0, atbCost: 10, swift: true, countdown: 0, damage: 14, desc: '0费迅速，瞬间连砍', art: '🗡' },
+          { id: 'c3', ownerId: 'p1', name: '飞剑连斩', baseMana: 1, atbCost: 210, swift: false, countdown: 0, damage: 32, desc: '非迅速：叠+1蓝过载', art: '⚡' },
+          { id: 'c4', ownerId: 'lucy', name: '露西·加速', baseMana: 0, atbCost: 10, swift: true, countdown: 0, lucyEffect: 'accel', desc: '全队+1蓝 (眩晕也可打)', art: '✦' },
+          { id: 'c5', ownerId: 'p2', name: '狙击', baseMana: 3, atbCost: 610, swift: false, countdown: 100, damage: 78, desc: 'P2专属 · 读条100触发', art: '🎯' },
+          { id: 'c6', ownerId: 'p3', name: '治愈药水', baseMana: 1, atbCost: 210, swift: true, countdown: 0, heal: 16, desc: 'P3专属 · 抬血并解控', art: '🧪' }
+        ]
+      };
+    }
+
+    let state = createInitialState();
+
+    // ==================== HELPERS ====================
+    const pctX = (atb) => 2 + (Math.max(0, Math.min(MAX_ATB, atb)) / MAX_ATB) * 94;
+    const svgX = (atb) => 20 + (Math.max(0, Math.min(MAX_ATB, atb)) / MAX_ATB) * 940;
+
+    function getEffectiveMana(card, actor) {
+      if (card.swift || card.ownerId === 'lucy') return card.baseMana;
+      return card.baseMana + (actor ? actor.overload : 0);
+    }
+
+    function setBanner(msg) {
+      document.getElementById('status-banner').textContent = msg;
+    }
+
+    function spawnPopup(text, xPct, yPct, color) {
+      const layer = document.getElementById('popup-layer');
+      const el = document.createElement('div');
+      el.className = 'dmg-pop absolute font-bold text-sm px-2.5 py-0.5 rounded-full whitespace-nowrap pointer-events-none';
+      el.style.left = xPct + '%';
+      el.style.top = yPct + '%';
+      el.style.color = color;
+      el.style.background = 'rgba(8, 12, 22, 0.9)';
+      el.style.border = `1px solid ${color}`;
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1220);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderTimeline() {
+      const tokensEl = document.getElementById('timeline-tokens');
+      const tethersEl = document.getElementById('timeline-tethers');
+      tokensEl.innerHTML = '';
+      tethersEl.innerHTML = '';
+
+      // 1. Enemy Skill Red Dots (Boss multi-action shows separate dots!)
+      state.enemyActions.forEach((ea) => {
+        const en = state.enemies.find(e => e.id === ea.enemyId);
+        if (!en || en.hp <= 0) return;
+        const left = pctX(ea.atb);
+        const div = document.createElement('div');
+        div.className = 'absolute -translate-x-1/2 flex flex-col items-center transition-all duration-150';
+        div.style.left = left + '%';
+        div.style.top = '2px';
+        div.innerHTML = `
+          <div class="px-1.5 h-6 rounded-full text-xs font-semibold flex items-center gap-1 shadow-md whitespace-nowrap ${ea.isUlt ? 'bg-[#580a16] border-2 border-[#fbbf24] text-[#fef08a]' : 'bg-[#3b0a14] border-2 border-[#f87171] text-[#fecaca]'}">
+            <span>${ea.label}</span>
+            <span class="font-mono ${ea.isUlt ? 'text-[#fde047]' : 'text-[#fda4af]'}">${Math.round(ea.atb)}</span>
+          </div>
+          <div class="w-0.5 h-2.5 ${ea.isUlt ? 'bg-[#fbbf24]' : 'bg-[#f87171]'}"></div>
+        `;
+        tokensEl.appendChild(div);
+      });
+
+      // 2. Player Countdown Skill Nodes + Tether
+      state.countdowns.forEach((cd) => {
+        const left = pctX(cd.atb);
+        const caster = state.allies.find(a => a.id === cd.casterId);
+        if (caster) {
+          const x1 = svgX(caster.atb);
+          const x2 = svgX(cd.atb);
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x1} 62 Q ${(x1 + x2) / 2} 84 ${x2} 46`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', '#fb923c');
+          path.setAttribute('stroke-width', '2');
+          path.setAttribute('stroke-dasharray', '5 4');
+          path.setAttribute('class', 'intent-dash');
+          tethersEl.appendChild(path);
+        }
+
+        const rem = Math.max(0, Math.round(MAX_ATB - cd.atb));
+        const div = document.createElement('div');
+        div.className = 'absolute -translate-x-1/2 -translate-y-1/2 z-20 transition-all duration-150';
+        div.style.left = left + '%';
+        div.style.top = '43px';
+        div.innerHTML = `
+          <div class="px-2 py-0.5 rounded-md bg-[#431407] border-2 border-[#fb923c] text-[#ffedd5] text-xs font-bold flex items-center gap-1 whitespace-nowrap shadow-lg" style="box-shadow: 0 0 14px rgba(251,146,60,0.6);">
+            <span>🎯 ${cd.name}</span>
+            <span class="font-mono text-[#fdba74]">-${rem}</span>
+          </div>
+        `;
+        tokensEl.appendChild(div);
+      });
+
+      // 3. Allies (lower lane)
+      state.allies.forEach((al) => {
+        const left = pctX(al.atb);
+        const isActive = al.id === state.activeId && !isRunning;
+        const div = document.createElement('div');
+        div.className = 'absolute -translate-x-1/2 flex flex-col items-center transition-all duration-150 z-10';
+        div.style.left = left + '%';
+        div.style.top = '50px';
+        div.innerHTML = `
+          <div class="w-0.5 h-2" style="background:${al.color}"></div>
+          <div class="px-1.5 h-6 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap ${isActive ? 'active-glow' : ''}"
+            style="background:#0f172a; border: 2px solid ${al.color}; color:#f8fafc; opacity:${al.ready ? '0.58' : '1'};">
+            <span style="color:${al.color}">P${al.slot}</span>
+            <span class="font-mono text-[#cbd5e1]">${Math.round(al.atb)}</span>
+            ${al.stunned ? '<span class="text-[#fde047]">💫</span>' : ''}
+            ${al.ready ? '<span class="text-[#34d399]">✓</span>' : ''}
+          </div>
+        `;
+        tokensEl.appendChild(div);
+      });
+
+      // 4. Hover Preview Ghost
+      if (hoveredCardId && !isRunning && state.activeId === 'p1') {
+        const card = state.hand.find(c => c.id === hoveredCardId);
+        const p1 = state.allies[0];
+        if (card && p1) {
+          const destAtb = Math.max(0, p1.atb - card.atbCost);
+          const xStart = svgX(p1.atb);
+          const xEnd = svgX(destAtb);
+          const strokeColor = card.ownerId === 'lucy' ? '#e879f9' : (card.swift ? '#38e8ff' : '#fb923c');
+
+          const arc = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          arc.setAttribute('d', `M ${xStart} 56 Q ${(xStart + xEnd) / 2} 84 ${xEnd} 58`);
+          arc.setAttribute('fill', 'none');
+          arc.setAttribute('stroke', strokeColor);
+          arc.setAttribute('stroke-width', '2.5');
+          arc.setAttribute('stroke-dasharray', '6 4');
+          tethersEl.appendChild(arc);
+
+          const ghost = document.createElement('div');
+          ghost.className = 'ghost-pulse absolute z-30 pointer-events-none';
+          ghost.style.left = pctX(destAtb) + '%';
+          ghost.style.top = '69px';
+          ghost.innerHTML = `
+            <div class="px-2 py-0.5 rounded-full text-xs font-mono font-bold whitespace-nowrap"
+              style="background:rgba(15,23,42,0.95); border: 1.5px dashed ${strokeColor}; color:${strokeColor};">
+              P1 落点 ${destAtb} (-${card.atbCost})
+            </div>
+          `;
+          tokensEl.appendChild(ghost);
+        }
+      }
+    }
+
+    function renderEnemies() {
+      const row = document.getElementById('enemies-row');
+      row.innerHTML = '';
+      state.enemies.forEach((en) => {
+        const isSelected = en.id === selectedEnemyId;
+        const dead = en.hp <= 0;
+        const hpPct = Math.max(0, (en.hp / en.maxHp) * 100);
+        const myActions = state.enemyActions.filter(ea => ea.enemyId === en.id).sort((a, b) => b.atb - a.atb);
+
+        const card = document.createElement('div');
+        card.className = `relative flex flex-col items-center cursor-pointer transition-transform ${dead ? 'opacity-35 grayscale' : 'hover:scale-[1.02]'}`;
+        card.onclick = () => {
+          if (dead) return;
+          selectedEnemyId = en.id;
+          renderEnemies();
+        };
+
+        card.innerHTML = `
+          <!-- Queued Turn Intents (Multi-action badges!) -->
+          <div class="mb-2 flex flex-wrap justify-center gap-1.5 min-h-[24px]">
+            ${myActions.length === 0
+              ? '<span class="px-2 py-0.5 rounded-full text-xs bg-[#0f172a]/80 border border-[#475569] text-[#94a3b8]">✓ 本回合行动完毕</span>'
+              : myActions.map(ea => `
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold border ${ea.isUlt ? 'bg-[#580a16]/95 border-[#fbbf24] text-[#fef08a]' : 'bg-[#3b0a14]/90 border-[#f87171] text-[#fecaca]'}">
+                  ${ea.label}: ${ea.skillName} (${Math.round(ea.atb)})
+                </span>
+              `).join('')
+            }
+          </div>
+
+          <div class="relative w-[184px] h-[104px] rounded-xl flex flex-col items-center justify-center border-2 transition-all ${isSelected ? 'border-[#38e8ff] shadow-[0_0_24px_rgba(56,232,255,0.35)]' : 'border-[#7f1d1d]/70'}"
+            style="background: radial-gradient(circle at 50% 35%, ${en.id === 'boss' ? 'rgba(127,29,29,0.45)' : 'rgba(51,65,85,0.45)'}, rgba(9,12,22,0.92));">
+            ${isSelected ? '<div class="absolute -top-2.5 -right-2.5 px-1.5 py-0.5 rounded bg-[#082f49] border border-[#38e8ff] text-xs font-bold text-[#38e8ff]">目标</div>' : ''}
+            <svg class="w-14 h-14 opacity-90" viewBox="0 0 64 64" fill="none">
+              ${en.id === 'boss'
+                ? `<path d="M32 6 L48 22 L42 56 L22 56 L16 22 Z" fill="#2e1024" stroke="#f43f5e" stroke-width="1.8"/>
+                   <circle cx="32" cy="24" r="7" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+                   <path d="M12 30 Q32 10 52 30" stroke="#f43f5e" stroke-width="2" fill="none"/>
+                   <circle cx="29" cy="24" r="1.5" fill="#fb7185"/><circle cx="35" cy="24" r="1.5" fill="#fb7185"/>`
+                : `<rect x="20" y="14" width="24" height="40" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+                   <path d="M24 26 L40 26" stroke="#38e8ff" stroke-width="2.5"/>
+                   <path d="M14 20 L14 52 M50 20 L50 52" stroke="#64748b" stroke-width="2"/>`
+              }
+            </svg>
+            <div class="text-xs font-bold text-[#f8fafc] mt-0.5">${en.name} <span class="text-[#fca5a5] font-normal">(${en.subtitle})</span></div>
+          </div>
+
+          <div class="w-[194px] mt-1.5 space-y-1">
+            <div class="relative h-4 rounded bg-[#0f172a] border border-[#475569] overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#991b1b] to-[#ef4444] transition-all duration-300" style="width:${hpPct}%"></div>
+              <div class="absolute inset-0 flex items-center justify-between px-2 text-xs font-mono font-bold text-white">
+                <span>${en.hp}/${en.maxHp}</span>
+                ${en.shield > 0 ? `<span class="text-[#93c5fd]">🛡${en.shield}</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 min-h-[20px]">
+              ${en.bleed > 0 ? `<span class="text-xs px-1.5 rounded bg-[#450a0a]/80 border border-[#f87171]/40 text-[#fecaca]">流血 ${en.bleed} (回合末)</span>` : ''}
+            </div>
+          </div>
+        `;
+        row.appendChild(card);
+      });
+    }
+
+    function renderIntentLines() {
+      const svg = document.getElementById('battlefield-lines');
+      svg.innerHTML = '';
+
+      if (state.countdowns.some(c => c.casterId === 'p2')) {
+        svg.innerHTML += `
+          <path d="M 375 215 Q 380 120 405 108" fill="none" stroke="#f5b942" stroke-width="2" stroke-dasharray="6 5" class="intent-dash" stroke-opacity="0.85" />
+          <g transform="translate(310, 150)">
+            <rect x="-56" y="-12" width="112" height="22" rx="11" fill="rgba(20,16,8,0.9)" stroke="#f5b942" stroke-width="1"/>
+            <text x="0" y="3" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="600">P2 狙击读条中</text>
+          </g>
+        `;
+      }
+
+      svg.innerHTML += `
+        <path d="M 620 215 Q 725 170 845 215" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 5" class="intent-dash" stroke-opacity="0.7" />
+        <g transform="translate(732, 178)">
+          <rect x="-52" y="-11" width="104" height="22" rx="11" fill="rgba(6,35,28,0.88)" stroke="#34d399" stroke-width="1"/>
+          <text x="0" y="3" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="600">P3 预备治疗</text>
+        </g>
+      `;
+    }
+
+    function renderParty() {
+      const row = document.getElementById('party-row');
+      row.innerHTML = '';
+
+      state.allies.forEach((al) => {
+        const isActive = al.id === state.activeId && !isRunning;
+        const hpPct = (al.hp / al.maxHp) * 100;
+        const healCapPct = (al.healCap / al.maxHp) * 100;
+        const atbPct = (al.atb / MAX_ATB) * 100;
+
+        const panel = document.createElement('div');
+        panel.className = `ca-panel rounded-xl p-2.5 transition-all duration-200 relative ${isActive ? '-translate-y-1.5 active-glow' : ''}`;
+        panel.style.borderColor = isActive ? al.color : `${al.color}77`;
+
+        panel.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded-md" style="background:${al.color}22; color:${al.color}; border:1px solid ${al.color}88;">
+                ${al.tag}
+              </span>
+              ${al.stunned ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#713f12] border border-[#fde047] text-[#fef08a]">💫眩晕</span>` : ''}
+              ${al.overload > 0 ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#7c2d12]/90 border border-[#fb923c] text-[#fed7aa]">过载+${al.overload}</span>` : ''}
+              ${al.ready ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#064e3b] border border-[#34d399] text-[#a7f3d0]">✓就绪</span>` : ''}
+            </div>
+            <span class="text-xs font-mono text-[#94a3b8]">spd${al.spd >= 0 ? '+' + al.spd : al.spd}</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl shrink-0 border"
+              style="background: radial-gradient(circle at 30% 25%, ${al.color}33, #0b1020 80%); border-color:${al.color}88;">
+              ${al.icon}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-baseline justify-between gap-1">
+                <span class="text-sm font-bold text-[#f8fafc] truncate">${al.name}</span>
+                <span class="text-xs text-[#94a3b8]">${al.role}</span>
+              </div>
+              <div class="relative h-4 mt-1 rounded bg-[#0a0f1d] border border-[#334155] overflow-hidden">
+                <div class="absolute inset-y-0 left-0 bg-[#dc2626]/70 transition-all duration-300" style="width:${healCapPct}%"></div>
+                <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-[#059669] to-[#2dd4bf] transition-all duration-300" style="width:${hpPct}%"></div>
+                <div class="absolute inset-0 flex items-center justify-between px-1.5 text-xs font-mono font-bold text-white">
+                  <span>${al.hp}/${al.maxHp}</span>
+                  ${al.healCap > al.hp ? `<span class="text-[#fecaca]">+${al.healCap - al.hp}保</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="w-11 h-11 rounded-lg bg-[#111827] border border-[#c9a66b]/45 flex flex-col items-center justify-center shrink-0 text-center px-0.5">
+              <span class="text-xs text-[#fde68a] font-semibold leading-tight">固定</span>
+              <span class="text-xs font-mono text-[#94a3b8]">-${al.fixedCost}</span>
+            </div>
+          </div>
+
+          <div class="mt-2 flex items-center gap-2">
+            <div class="flex-1 h-2.5 rounded-full bg-[#090d18] border border-[#334155] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-150" style="width:${atbPct}%; background:${al.color};"></div>
+            </div>
+            <span class="text-xs font-mono font-bold tabular-nums" style="color:${al.atb >= MAX_ATB ? al.color : '#cbd5e1'};">
+              ${Math.round(al.atb)}/1000
+            </span>
+          </div>
+        `;
+        row.appendChild(panel);
+      });
+    }
+
+    function renderHand() {
+      const p1 = state.allies[0];
+      const p1Turn = state.activeId === 'p1' && !isRunning && !isEndTurnResolving;
+      const handRow = document.getElementById('hand-row');
+      handRow.innerHTML = '';
+
+      state.hand.forEach((card) => {
+        const isLucy = card.ownerId === 'lucy';
+        const owner = isLucy ? null : state.allies.find(a => a.id === card.ownerId);
+        const effMana = getEffectiveMana(card, owner);
+        const overloaded = !card.swift && !isLucy && owner && owner.overload > 0;
+
+        // Permission Filter on the Unified Shared Hand:
+        // Playable if: P1's turn, enough mana, AND (Lucy card [even if stunned!] OR P1's card when P1 not stunned)
+        const ownerAllowed = isLucy || (card.ownerId === 'p1' && !p1.stunned);
+        const canPlay = p1Turn && ownerAllowed && state.mana >= effMana;
+
+        const badgeColor = isLucy ? '#e879f9' : (owner ? owner.color : '#94a3b8');
+        const badgeText = isLucy ? '露西·共享' : `P${owner.slot} ${owner.name.slice(0, 2)}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !canPlay;
+        btn.className = `ca-card ${isLucy ? 'lucy-card' : (card.swift ? '' : 'overload')} relative rounded-xl p-2 w-[124px] text-left flex flex-col justify-between cursor-pointer`;
+        btn.style.minHeight = '148px';
+
+        btn.innerHTML = `
+          <div class="flex items-start justify-between gap-1">
+            <span class="w-5 h-5 rounded-full font-mono font-bold text-xs text-white flex items-center justify-center shrink-0 border ${overloaded ? 'bg-[#dc2626] border-[#fca5a5]' : 'bg-[#1d4ed8] border-[#93c5fd]'}">
+              ${effMana}
+            </span>
+            <span class="px-1.5 py-0.5 rounded-md font-mono font-bold text-xs"
+              style="background:${isLucy ? 'rgba(192,132,252,0.2)' : (card.swift ? 'rgba(56,232,255,0.18)' : 'rgba(251,146,60,0.2)')}; color:${isLucy ? '#f0abfc' : (card.swift ? '#38e8ff' : '#fdba74')}; border:1px solid ${isLucy ? '#c084fc88' : (card.swift ? '#38e8ff88' : '#fb923c88')};">
+              -${card.atbCost}
+            </span>
+          </div>
+
+          <div class="my-1 flex flex-col items-center text-center">
+            <div class="text-lg leading-none mb-0.5">${card.art}</div>
+            <div class="text-xs font-bold text-[#f8fafc] leading-tight">${card.name}</div>
+            <span class="mt-0.5 text-xs px-1.5 rounded font-medium" style="color:${badgeColor}; background:${badgeColor}1a; border:1px solid ${badgeColor}55;">
+              ${badgeText}
+            </span>
+            ${card.countdown > 0 ? `<span class="mt-0.5 text-xs px-1 rounded bg-[#431407] border border-[#fb923c] text-[#fdba74] font-mono">读条${card.countdown}</span>` : ''}
+          </div>
+
+          <div class="text-xs text-[#cbd5e1] leading-snug text-center line-clamp-2">${card.desc}</div>
+        `;
+
+        btn.addEventListener('mouseenter', () => {
+          if (!canPlay) return;
+          hoveredCardId = card.id;
+          renderTimeline();
+        });
+        btn.addEventListener('mouseleave', () => {
+          hoveredCardId = null;
+          renderTimeline();
+        });
+        btn.addEventListener('click', () => playCard(card));
+        handRow.appendChild(btn);
+      });
+
+      const ownerLabel = document.getElementById('hand-owner-label');
+      if (isEndTurnResolving) {
+        ownerLabel.textContent = '▶▶ 全队已就绪：按跑道顺序快进结算本回合剩余倒计时与敌方技能红点...';
+      } else if (isRunning) {
+        ownerLabel.textContent = '▶ 回合内行动条推进中...';
+      } else if (p1Turn) {
+        ownerLabel.textContent = p1.stunned
+          ? '💫 P1 处于眩晕中：普通牌锁定，但仍可打「露西牌」、使用「交换手牌」或点「延后待机 (-120)」等队友解控！'
+          : `原版统一公共手牌（当前满条：P1 阿扎尔 · 过载 +${p1.overload}蓝 · 队友牌灰显可见）`;
+      } else {
+        const actor = state.allies.find(a => a.id === state.activeId);
+        ownerLabel.textContent = `⏸ 停表等待 ${actor ? actor.tag + ' ' + actor.name : ''} 操作（演示自动决策中...）`;
+      }
+    }
+
+    function renderChrome() {
+      document.getElementById('turn-badge').textContent = `第 ${state.turnNumber} 大回合`;
+      document.getElementById('fog-turns').textContent = `剩余 ${state.fogRemaining} 回合`;
+      document.getElementById('mana-val').textContent = `${state.mana}/${state.maxMana}`;
+      document.getElementById('deck-count').textContent = state.deckCount;
+      document.getElementById('discard-count').textContent = state.discardCount;
+      document.getElementById('exchange-left').textContent = state.exchangeLeft;
+      document.getElementById('ready-count').textContent = `${state.allies.filter(a => a.ready).length}/4`;
+
+      const canAct = !isRunning && !isEndTurnResolving && state.activeId === 'p1';
+      ['btn-end-turn', 'btn-pass'].forEach(id => {
+        const el = document.getElementById(id);
+        el.disabled = !canAct;
+        el.style.opacity = canAct ? '1' : '0.45';
+      });
+      const exBtn = document.getElementById('btn-exchange');
+      exBtn.disabled = !canAct || state.exchangeLeft <= 0;
+      exBtn.style.opacity = (!canAct || state.exchangeLeft <= 0) ? '0.45' : '1';
+
+      const icon = document.getElementById('pause-icon');
+      const title = document.getElementById('pause-title');
+      const subLabel = document.getElementById('pause-sub-label');
+      const timer = document.getElementById('turn-timer');
+
+      if (isEndTurnResolving) {
+        icon.textContent = '⏭'; icon.style.borderColor = '#fb923c'; icon.style.color = '#fb923c';
+        title.textContent = '回合末快进结算'; title.style.color = '#fb923c';
+        subLabel.textContent = '结算剩余红点'; timer.textContent = 'RUN';
+      } else if (isRunning) {
+        icon.textContent = '▶'; icon.style.borderColor = '#fbbf24'; icon.style.color = '#fbbf24';
+        title.textContent = '时间流逝 · 跑条中'; title.style.color = '#fbbf24';
+        subLabel.textContent = '实时演算'; timer.textContent = '--';
+      } else {
+        const actor = state.allies.find(a => a.id === state.activeId);
+        icon.textContent = '⏸'; icon.style.borderColor = actor ? actor.color : '#38e8ff'; icon.style.color = actor ? actor.color : '#38e8ff';
+        title.textContent = `时间暂停 · P${actor ? actor.slot : 1}行动`; title.style.color = actor ? actor.color : '#38e8ff';
+        subLabel.textContent = '超时自动-120'; timer.textContent = `${turnSeconds}s`;
+      }
+    }
+
+    function renderAll() {
+      renderChrome();
+      renderTimeline();
+      renderEnemies();
+      renderIntentLines();
+      renderParty();
+      renderHand();
+    }
+
+    // ==================== SIMULATION ====================
+    function getTargetEnemy() {
+      return state.enemies.find(e => e.id === selectedEnemyId && e.hp > 0) || state.enemies.find(e => e.hp > 0);
+    }
+
+    function applyDamageToEnemy(en, dmg, label) {
+      if (!en) return;
+      let rem = dmg;
+      if (en.shield > 0) {
+        const ab = Math.min(en.shield, rem);
+        en.shield -= ab;
+        rem -= ab;
+      }
+      en.hp = Math.max(0, en.hp - rem);
+      spawnPopup(`${label} -${dmg}`, en.id === 'boss' ? 40 : 62, 36, '#fca5a5');
+    }
+
+    function playCard(card) {
+      if (isRunning || isEndTurnResolving || state.activeId !== 'p1') return;
+      const p1 = state.allies[0];
+      const isLucy = card.ownerId === 'lucy';
+      if (!isLucy && (card.ownerId !== 'p1' || p1.stunned)) return;
+
+      const effMana = getEffectiveMana(card, p1);
+      if (state.mana < effMana) return;
+
+      hoveredCardId = null;
+      state.mana -= effMana;
+      p1.atb = Math.max(0, p1.atb - card.atbCost);
+      state.discardCount += 1;
+
+      if (!card.swift && !isLucy) p1.overload += 1;
+
+      if (isLucy) {
+        state.mana = Math.min(state.maxMana, state.mana + 1);
+        spawnPopup('露西·加速 (+1蓝)', 35, 72, '#e879f9');
+        setBanner(`P1 ${p1.stunned ? '(眩晕状态下依然)' : ''}打出公共手牌「露西·加速」：消耗 P1 行动条 ${card.atbCost}，全队回 +1 蓝！`);
+      } else {
+        const target = getTargetEnemy();
+        applyDamageToEnemy(target, card.damage, card.name);
+        setBanner(card.swift
+          ? `P1 打出迅速牌「${card.name}」（-10 条，无软上限连砍），时间恢复推进！`
+          : `P1 打出「${card.name}」（-${effMana} 蓝 / -${card.atbCost} 条），P1 过载 +${p1.overload}（后续非迅速牌仅+1蓝，不加额外扣条）！`
+        );
+      }
+
+      advanceTimelineUntilNextEvent();
+    }
+
+    function advanceTimelineUntilNextEvent() {
+      isRunning = true;
+      state.activeId = null;
+      renderAll();
+
+      const dt = 0.08;
+      const tick = setInterval(() => {
+        state.allies.forEach(a => { if (!a.ready) a.atb = Math.min(MAX_ATB, a.atb + a.speed * dt); });
+        state.countdowns.forEach(c => c.atb = Math.min(MAX_ATB, c.atb + CAST_SPEED * dt));
+        state.enemyActions.forEach(ea => {
+          const en = state.enemies.find(e => e.id === ea.enemyId);
+          if (en && en.hp > 0) ea.atb = Math.min(MAX_ATB, ea.atb + en.speed * dt);
+        });
+
+        // Deterministic Tie-break Rule:
+        // Slot 1 -> Slot 4 (ally & their countdown skills) > Enemies by spawnOrder
+        for (let slot = 1; slot <= 4; slot++) {
+          const cdIdx = state.countdowns.findIndex(c => c.casterSlot === slot && c.atb >= MAX_ATB);
+          if (cdIdx !== -1) {
+            const cd = state.countdowns.splice(cdIdx, 1)[0];
+            const target = state.enemies.find(e => e.id === cd.targetId && e.hp > 0) || getTargetEnemy();
+            applyDamageToEnemy(target, cd.damage, `🎯 ${cd.name}触发`);
+            setBanner(`倒计时节点「${cd.name}」（固定速度100）读条完成，造成 ${cd.damage} 伤害！`);
+            renderAll();
+            return;
+          }
+          const ally = state.allies.find(a => a.slot === slot && !a.ready && a.atb >= MAX_ATB);
+          if (ally) {
+            clearInterval(tick);
+            isRunning = false;
+            state.activeId = ally.id;
+            turnSeconds = 15;
+            renderAll();
+            if (ally.id !== 'p1') {
+              setBanner(`⏸ 停表：轮到 ${ally.tag} ${ally.name} 行动，自动演示操作...`);
+              setTimeout(() => simulateTeammateTurn(ally), 800);
+            }
+            return;
+          }
+        }
+
+        // Enemies by spawnOrder
+        const sortedEnemies = [...state.enemies].sort((a, b) => a.spawnOrder - b.spawnOrder);
+        for (const en of sortedEnemies) {
+          if (en.hp <= 0) continue;
+          const eaIdx = state.enemyActions.findIndex(ea => ea.enemyId === en.id && ea.atb >= MAX_ATB);
+          if (eaIdx !== -1) {
+            const ea = state.enemyActions.splice(eaIdx, 1)[0];
+            const victim = state.allies[3];
+            victim.hp = Math.max(5, victim.hp - ea.dmg);
+            spawnPopup(`${ea.label} ${ea.skillName}`, 76, 68, '#f87171');
+            setBanner(`${en.name} 结算红点「${ea.skillName}」，该红点移出本回合跑道！`);
+            renderAll();
+            return;
+          }
+        }
+
+        renderTimeline();
+        renderEnemies();
+        renderParty();
+      }, 30);
+    }
+
+    function simulateTeammateTurn(ally) {
+      if (state.activeId !== ally.id || isRunning || isEndTurnResolving) return;
+      if (ally.id === 'p3' && state.mana >= 1) {
+        state.mana -= 1;
+        ally.atb = Math.max(0, ally.atb - 210);
+        if (state.allies[0].stunned) {
+          state.allies[0].stunned = false;
+          spawnPopup('乔伊净化 P1 解控!', 20, 72, '#34d399');
+          setBanner('P3 乔伊花费 1 蓝（-210 条）为 P1 解除眩晕，现在 P1 的普通牌已解锁！');
+        } else {
+          const lian = state.allies[3];
+          const healed = Math.max(6, Math.min(16, lian.healCap - lian.hp));
+          lian.hp = Math.min(lian.maxHp, lian.hp + healed);
+          spawnPopup(`乔伊治疗 莉安 +${healed}`, 76, 70, '#34d399');
+          setBanner('P3 乔伊从公共手牌打出「治愈药水」（-1 蓝 / -210 条）抬起莉安的体力保护条！');
+        }
+      } else if (ally.id === 'p2' && state.mana >= 3 + ally.overload) {
+        state.mana -= (3 + ally.overload);
+        ally.overload += 1;
+        ally.atb = Math.max(0, ally.atb - 610);
+        const target = getTargetEnemy();
+        state.countdowns.push({
+          id: 'cd-p2-' + Date.now(), name: '狙击', casterId: 'p2', casterSlot: 2, casterColor: ally.color,
+          targetId: target ? target.id : 'boss', atb: 900, totalCast: 100, damage: 78
+        });
+        spawnPopup('P2 再次架起狙击!', 38, 72, '#f5b942');
+        setBanner('P2 西尔弗斯坦打出公共手牌「狙击」（-610 条，900 处挂倒计时 100）！');
+      } else {
+        ally.atb = Math.max(0, ally.atb - 120);
+        spawnPopup(`${ally.name} 延后 -120`, 55, 72, ally.color);
+        setBanner(`${ally.tag} ${ally.name} 选择延后待机（-120 条）。`);
+      }
+      advanceTimelineUntilNextEvent();
+    }
+
+    function triggerEndMacroTurn() {
+      if (isRunning || isEndTurnResolving || state.activeId !== 'p1') return;
+      isEndTurnResolving = true;
+      hoveredCardId = null;
+      state.activeId = null;
+      state.allies.forEach(a => a.ready = true);
+      setBanner('全队 4/4 就绪！快进结算本回合剩余倒计时节点与所有敌方红点...');
+      renderAll();
+
+      const dt = 0.22;
+      const ff = setInterval(() => {
+        const activeEnemyActions = state.enemyActions.filter(ea => {
+          const en = state.enemies.find(e => e.id === ea.enemyId);
+          return en && en.hp > 0;
+        });
+
+        if (state.countdowns.length === 0 && activeEnemyActions.length === 0) {
+          clearInterval(ff);
+          finalizeMacroTurnTransition();
+          return;
+        }
+
+        state.countdowns.forEach(c => c.atb = Math.min(MAX_ATB, c.atb + CAST_SPEED * dt));
+        activeEnemyActions.forEach(ea => {
+          const en = state.enemies.find(e => e.id === ea.enemyId);
+          ea.atb = Math.min(MAX_ATB, ea.atb + en.speed * dt);
+        });
+
+        const readyCdIdx = state.countdowns.findIndex(c => c.atb >= MAX_ATB);
+        if (readyCdIdx !== -1) {
+          const cd = state.countdowns.splice(readyCdIdx, 1)[0];
+          const target = state.enemies.find(e => e.id === cd.targetId && e.hp > 0) || getTargetEnemy();
+          applyDamageToEnemy(target, cd.damage, `🎯 ${cd.name}触发`);
+          renderAll();
+          return;
+        }
+
+        const readyEaIdx = state.enemyActions.findIndex(ea => ea.atb >= MAX_ATB);
+        if (readyEaIdx !== -1) {
+          const ea = state.enemyActions.splice(readyEaIdx, 1)[0];
+          const victim = state.allies[3];
+          victim.hp = Math.max(5, victim.hp - ea.dmg);
+          spawnPopup(`${ea.label} -${ea.dmg}`, 76, 68, '#f87171');
+          renderAll();
+          return;
+        }
+
+        renderTimeline();
+        renderEnemies();
+      }, 30);
+    }
+
+    function finalizeMacroTurnTransition() {
+      state.enemies.forEach(e => {
+        if (e.hp > 0 && e.bleed > 0) {
+          applyDamageToEnemy(e, e.bleed * 6, '流血结算');
+          e.bleed = Math.max(0, e.bleed - 1);
+        }
+      });
+
+      state.turnNumber += 1;
+      state.fogRemaining = Math.max(0, state.fogRemaining - 1);
+      state.mana = state.maxMana;
+      state.exchangeLeft = 1;
+      state.allies.forEach(a => { a.overload = 0; a.ready = false; a.stunned = false; });
+
+      // Respawn next turn enemy multi-action red dots!
+      state.enemyActions = [];
+      if (state.enemies[0].hp > 0) {
+        state.enemyActions.push(
+          { id: 'ea-n1', enemyId: 'boss', label: '魔女①', skillName: '暗影冲击 15', dmg: 15, atb: 820, isUlt: false },
+          { id: 'ea-n2', enemyId: 'boss', label: '💀魔女②', skillName: '血月咏叹 26', dmg: 26, atb: 380, isUlt: true }
+        );
+      }
+      if (state.enemies[1].hp > 0) {
+        state.enemyActions.push({ id: 'ea-n3', enemyId: 'guard', label: '守卫①', skillName: '盾击 14', dmg: 14, atb: 610, isUlt: false });
+      }
+
+      spawnPopup(`第 ${state.turnNumber} 大回合 · 法力回满 ${state.mana}/${state.maxMana}`, 50, 22, '#fde68a');
+      setBanner(`进入【第 ${state.turnNumber} 大回合】：法力回满、过载清零、Boss 已按新回合排好双动红点；友方完整保留了上回合余条（如 P2 为 ${Math.round(state.allies[1].atb)}）！`);
+      isEndTurnResolving = false;
+      renderAll();
+
+      setTimeout(() => {
+        const alreadyFull = state.allies.find(a => a.atb >= MAX_ATB);
+        if (alreadyFull) {
+          state.activeId = alreadyFull.id;
+          turnSeconds = 15;
+          renderAll();
+          if (alreadyFull.id !== 'p1') setTimeout(() => simulateTeammateTurn(alreadyFull), 800);
+        } else {
+          advanceTimelineUntilNextEvent();
+        }
+      }, 650);
+    }
+
+    // ==================== WIRING ====================
+    document.getElementById('btn-end-turn').addEventListener('click', triggerEndMacroTurn);
+    document.getElementById('btn-pass').addEventListener('click', () => {
+      if (isRunning || isEndTurnResolving || state.activeId !== 'p1') return;
+      state.allies[0].atb = Math.max(0, state.allies[0].atb - 120);
+      setBanner('P1 执行延后待机（统一扣 120 条），等待队友或敌人推进。');
+      advanceTimelineUntilNextEvent();
+    });
+    document.getElementById('btn-exchange').addEventListener('click', () => {
+      if (isRunning || isEndTurnResolving || state.activeId !== 'p1' || state.exchangeLeft <= 0) return;
+      state.exchangeLeft -= 1;
+      if (state.allies[0].stunned) {
+        state.allies[0].stunned = false;
+        spawnPopup('交换弃牌解除眩晕!', 22, 72, '#38e8ff');
+        setBanner('P1 使用「交换手牌」（0 扣条）触发弃牌解控效果，解除眩晕并继续行动！');
+      } else {
+        spawnPopup('原版交换手牌 (0扣条)', 22, 72, '#38e8ff');
+        setBanner('P1 使用了本回合原版交换手牌（0 扣条）。');
+      }
+      renderAll();
+    });
+    document.getElementById('btn-toggle-stun').addEventListener('click', () => {
+      if (isRunning || isEndTurnResolving) return;
+      state.allies[0].stunned = !state.allies[0].stunned;
+      setBanner(state.allies[0].stunned
+        ? '演示：P1 陷入眩晕！可见普通角色牌已锁定，但「露西·加速」仍高亮可打，也可点「交换手牌」或「延后待机 (-120)」等 P3 乔伊净化。'
+        : '已取消 P1 眩晕演示状态。'
+      );
+      renderAll();
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (isRunning || isEndTurnResolving) return;
+      state = createInitialState();
+      selectedEnemyId = 'boss';
+      hoveredCardId = null;
+      turnSeconds = 14;
+      setBanner('已重置定版原型 v1.0 第 1 回合展示局面。');
+      renderAll();
+    });
+    document.querySelectorAll('.ping-btn').forEach(btn => {
+      btn.addEventListener('click', () => spawnPopup(`P1 标记：${btn.dataset.ping}`, 50, 24, '#38e8ff'));
+    });
+
+    setInterval(() => {
+      if (!isRunning && !isEndTurnResolving && turnSeconds > 1) {
+        turnSeconds -= 1;
+        document.getElementById('turn-timer').textContent = `${turnSeconds}s`;
+      }
+    }, 1000);
+
+    renderAll();
+  </script>
+</body>
+</html>
