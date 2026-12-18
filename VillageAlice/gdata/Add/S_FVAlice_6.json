@@ -5,7 +5,7 @@
         "Particle": "Particle/Enemy/Fanatic/FanaticFire",
         "Target": "enemy",
         "Name": "德洛丽丝摇篮曲",
-        "Description": "进入或离开[梦境]时，法力值消耗减少1。\r\n【童话】：触发一次目标拥有的“噩梦”或“美梦”效果，不减少层数。",
+        "Description": "进入或离开[梦境]时，法力值消耗减少1。\r\n【童话】：触发一次目标拥有的“噩梦”和“美梦”效果，不减少层数。",
         "User": "VillageAlice",
         "UseAp": 3,
         "Effect_Target": "SE_T_S_FVAlice_6",
@@ -14,6 +14,9 @@
         "Image_2": "Assets/VillageAlice/S_FVAlice_6/S_FVAlice_6_Image_2.png",
         "SkillExtended": [
             "VillageAlice.S_FVAlice_6"
+        ],
+        "PlusKeyWords": [
+            "Keyword_Dreamland"
         ],
         "Rare": false,
         "NODOD": false,

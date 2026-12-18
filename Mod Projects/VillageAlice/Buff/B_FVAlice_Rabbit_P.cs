@@ -11,12 +11,13 @@ using ChronoArkMod;
 using ChronoArkMod.Plugin;
 using ChronoArkMod.Template;
 using Debug = UnityEngine.Debug;
+
 namespace VillageAlice
 {
-	/// <summary>
-	/// 管家兔
-	/// </summary>
-    public class B_FVAlice_Rabbit_P:Buff, IP_Dead
+    /// <summary>
+    /// 管家兔
+    /// </summary>
+    public class B_FVAlice_Rabbit_P : Buff, IP_Dead
     {
         public override void Init()
         {
@@ -26,22 +27,31 @@ namespace VillageAlice
 
         public void Dead()
         {
+            if (BattleSystem.instance == null)
+            {
+                return;
+            }
+            BattleChar caster = this.Usestate_F ?? this.BChar;
             foreach (BattleChar bc in BattleSystem.instance.EnemyList)
             {
-                bc.BuffAdd("B_ProgramMaster_1_Select_T", this.BChar, false, 0, false, 1);
+                if (bc != null && bc != this.BChar && !bc.IsDead)
+                {
+                    bc.BuffAdd("B_ProgramMaster_1_Select_T", caster, false, 0, false, 1);
+                }
             }
             foreach (BattleChar bc in BattleSystem.instance.AllyList)
             {
-                if (bc != this.Usestate_F)
+                if (bc != null && !bc.IsDead && bc != this.Usestate_F)
                 {
-                    bc.BuffAdd("B_ProgramMaster_1_Select_T", this.BChar, false, 0, false, 1);
+                    bc.BuffAdd("B_ProgramMaster_1_Select_T", caster, false, 0, false, 1);
                 }
             }
         }
 
         public override string DescExtended()
         {
-            return base.DescExtended().Replace("&user", this.Usestate_F.Info.Name);
+            string userName = this.Usestate_F != null && this.Usestate_F.Info != null ? this.Usestate_F.Info.Name : "";
+            return base.DescExtended().Replace("&user", userName);
         }
     }
 }

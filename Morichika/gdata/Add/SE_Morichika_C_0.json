@@ -1,0 +1,12 @@
+{
+    "SE_Morichika_C_0": {
+        "_gdeSchema": "SkillExtended",
+        "AlwaysParticle": false,
+        "IsOnesInit": false,
+        "Name": "从牌库中抽取 1 个和该技能不同名的、自己的技能。",
+        "Drop": true,
+        "EnforceString": "费用大于等于2的技能",
+        "NeedCharacter": "Morichika",
+        "ClassName": "Morichika.SE_Morichika_C_0"
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "B_Morichika_Curse_3": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": true,
+        "ClassName": "Morichika.B_Morichika_Curse_3",
+        "BuffTag": "null",
+        "Name": "<color=red>诅咒：恐怖的</color>",
+        "Description": "每回合开始时恢复 1 点法力值。",
+        "LifeTime": 0,
+        "Icon": "Image/Buff/Skill_Icon_Pack/Buff"
+    }
+}

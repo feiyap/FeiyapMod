@@ -16,21 +16,22 @@ namespace VillageAlice
 {
     public class B_FVAlice_2_BuffEx : Buff_Ex
     {
-        public override void BuffStat()
+        public void TriggerChaosTick()
         {
-            base.BuffStat();
-
-            if (base.MainBuff.Usestate_L == null)
+            if (base.MainBuff == null || base.MainBuff.BChar == null || base.MainBuff.BChar.IsDead)
             {
                 return;
             }
-            
-            //base.PlusDamageTick = (int)((base.MainBuff.Usestate_L.GetStat.atk * 30 / 100) + 1);
-        }
 
-        public override void TurnUpdate()
-        {
-            this.BChar.ChaosDamage(this.BChar, (int)((base.MainBuff.Usestate_L.GetStat.atk * 30 / 100) + 1), false);
+            BattleChar caster = base.MainBuff.Usestate_L ?? base.MainBuff.Usestate_F;
+            if (caster == null)
+            {
+                return;
+            }
+
+            int stack = Math.Max(1, base.MainBuff.StackNum);
+            int perStackDmg = (int)(caster.GetStat.atk * 0.3f) + 1;
+            base.MainBuff.BChar.ChaosDamage(caster, perStackDmg * stack, false);
         }
     }
 }

@@ -1,0 +1,14 @@
+{
+    "B_Morichika_Curse_5": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": true,
+        "ClassName": "Morichika.B_Morichika_Curse_5",
+        "BuffTag": "null",
+        "Name": "<color=red>诅咒：无法停止的</color>",
+        "Description": "每回合开始时获得 1 层免疫减益。",
+        "LifeTime": 0,
+        "Icon": "Image/Buff/Skill_Icon_Pack/Buff"
+    }
+}

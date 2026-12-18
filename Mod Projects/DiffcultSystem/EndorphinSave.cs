@@ -23,52 +23,39 @@ namespace DiffcultSystem
             }
         }
         
-        //获取内啡肽
-        public static ItemBase GetEndorphinPassive()
+        // 清理旧存档可能残留的 Endorphin 遗物与额外槽位
+        public static void CleanupLegacyEndorphinRelic()
         {
-            ItemBase result;
-            result = ItemBase.GetItem("Endorphin".ToString());
-            return result;
-        }
-
-        //设置内啡肽
-        public static void SetEndorphinPassive()
-        {
-            if (UIManager.NowActiveUI is ArkPartsUI)
+            if (PlayData.TSavedata?.Passive_Itembase == null)
             {
-                UIManager.NowActiveUI.Delete();
+                return;
             }
-            Item_Passive item_Passive = EndorphinSave.GetEndorphinPassive() as Item_Passive;
-                
-            if (item_Passive != null)
+
+            bool removed = false;
+            for (int i = PlayData.TSavedata.Passive_Itembase.Count - 1; i >= 0; i--)
             {
-                int num = PlayData.TSavedata.Passive_Itembase.FindIndex(delegate (ItemBase i)
+                ItemBase item = PlayData.TSavedata.Passive_Itembase[i];
+                if (item != null && item.itemkey == "Endorphin")
                 {
-                    Item_Passive item_Passive2 = i as Item_Passive;
-                    return ((item_Passive2 != null) ? item_Passive2.ItemScript : null) is Endorphin;
-                });
-                    
-                if (num < 0)
-                {
-                    PlayData.TSavedata.Passive_Itembase.Insert(0, item_Passive);
-                    if (!EndorphinSave.Instance._PassiveSlotAdd)
-                    {
-                        PlayData.TSavedata.ArkPassivePlus++;
-                        EndorphinSave.Instance._PassiveSlotAdd = true;
-                    }
-                    else
-                    {
-                        if (!PlayData.TSavedata.Passive_Itembase.Remove(null))
-                        {
-                            PlayData.TSavedata.ArkPassivePlus++;
-                            EndorphinSave.Instance._PassiveSlotAdd = true;
-                        }
-                    }
+                    PlayData.TSavedata.Passive_Itembase.RemoveAt(i);
+                    removed = true;
                 }
-                else
+            }
+
+            if (EndorphinSave.Instance._PassiveSlotAdd)
+            {
+                if (PlayData.TSavedata.ArkPassivePlus > 0)
                 {
-                    PlayData.TSavedata.Passive_Itembase[num] = item_Passive;
+                    PlayData.TSavedata.ArkPassivePlus--;
                 }
+
+                EndorphinSave.Instance._PassiveSlotAdd = false;
+                removed = true;
+            }
+
+            if (removed && PartyInventory.Ins != null)
+            {
+                PartyInventory.Ins.UpdateInvenUI();
             }
         }
 

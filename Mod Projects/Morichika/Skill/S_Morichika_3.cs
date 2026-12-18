@@ -25,23 +25,29 @@ namespace Morichika
         {
             base.SkillUseSingle(SkillD, Targets);
 
-            BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(BattleSystem.instance.AllyTeam.Skills_Deck, new SkillButton.SkillClickDel(this.Del), ScriptLocalization.System_SkillSelect.DrawSkill, false, true, true, false, true));
+            if (BattleSystem.instance.AllyTeam.Skills_Deck.Count == 0)
+            {
+                return;
+            }
+            BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(BattleSystem.instance.AllyTeam.Skills_Deck, new SkillButton.SkillClickDel(this.Del), ModLocalization.MorichikaSelectMortgage, false, true, true, false, true));
         }
 
         public void Del(SkillButton Mybutton)
         {
             BattleSystem.instance.AllyTeam.Skills_Deck.Remove(Mybutton.Myskill);
-            Mybutton.Myskill.Master.MyTeam.AP += 2;
+            BattleSystem.instance.AllyTeam.AP += 2;
             Mybutton.Myskill.Master.BuffAdd("B_Morichika_P", this.BChar);
 
             this.BChar.BuffAdd("B_Morichika_3", this.BChar);
 
-            if (BattleSystem.instance.GetBattleValue<BV_Morichika>() == null)
+            BV_Morichika bv = BattleSystem.instance.GetBattleValue<BV_Morichika>();
+            if (bv == null)
             {
-                BattleSystem.instance.BattleValues.Add(new BV_Morichika());
+                bv = new BV_Morichika();
+                BattleSystem.instance.BattleValues.Add(bv);
             }
 
-            BattleSystem.instance.GetBattleValue<BV_Morichika>().morichika_3_skill = Mybutton.Myskill;
+            bv.morichika_3_skills.Add(Mybutton.Myskill);
         }
     }
 }

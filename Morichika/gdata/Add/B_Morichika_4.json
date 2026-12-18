@@ -9,6 +9,7 @@
         "Debuff": true,
         "TagPer": 110,
         "LifeTime": 0,
-        "Icon": "Image/Buff/Skill_Icon_Pack/yellow/yellow_01"
+        "Icon": "Image/Buff/Skill_Icon_Pack/yellow/yellow_01",
+        "Cantdisable": false
     }
 }

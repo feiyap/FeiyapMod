@@ -81,6 +81,10 @@ namespace VillageAlice
 		/// 现实中时，技能内容不可视。释放【童话】技能后，将进入[梦境]。
 		/// </summary>
         public static string SkillKeyword_Keyword_Dreamland = "Keyword_Dreamland";
+		/// <summary>
+		/// 无法使用
+		/// </summary>
+        public static string SkillExtended_SE_FVAlice_Rare_2_1 = "SE_FVAlice_Rare_2_1";
         public static string SkillEffect_SE_S_S_FVAlice_Rare_2 = "SE_S_S_FVAlice_Rare_2";
         public static string SkillEffect_SE_T_S_FVAlice_0 = "SE_T_S_FVAlice_0";
         public static string SkillEffect_SE_T_S_FVAlice_1 = "SE_T_S_FVAlice_1";
@@ -144,7 +148,7 @@ namespace VillageAlice
 		/// <summary>
 		/// 德洛丽丝摇篮曲
 		/// 进入或离开[梦境]时，法力值消耗减少1。
-		/// 【童话】：触发一次目标拥有的“噩梦”或“美梦”效果，不减少层数。
+		/// 【童话】：触发一次目标拥有的“噩梦”和“美梦”效果，不减少层数。
 		/// </summary>
         public static string Skill_S_FVAlice_6 = "S_FVAlice_6";
 		/// <summary>
@@ -185,10 +189,6 @@ namespace VillageAlice
 		/// 【混乱伤害】：无视防御，不会减少体力极限。处于干扰状态时造成1.2倍伤害。
 		/// </summary>
         public static string Character_VillageAlice = "VillageAlice";
-		/// <summary>
-		/// 无法使用
-		/// </summary>
-        public static string SkillExtended_SE_FVAlice_Rare_2_1 = "SE_FVAlice_Rare_2_1";
 
     }
 

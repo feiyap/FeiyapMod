@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <AssemblyName>Morichika2025102410237</AssemblyName>
+    <AssemblyName>Morichika2026121801740</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
@@ -13,7 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>I:\11\Assemblies\0Harmony.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\0Harmony.dll</HintPath>
     </Reference>
     <Reference Include="Accessibility">
       <Private>False</Private>
@@ -31,25 +31,25 @@
       <Private>False</Private>
     </Reference>
     <Reference Include="Mono.Cecil">
-      <HintPath>I:\11\Assemblies\Mono.Cecil.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.dll</HintPath>
     </Reference>
     <Reference Include="Mono.Cecil.Mdb">
-      <HintPath>I:\11\Assemblies\Mono.Cecil.Mdb.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.Mdb.dll</HintPath>
     </Reference>
     <Reference Include="Mono.Cecil.Pdb">
-      <HintPath>I:\11\Assemblies\Mono.Cecil.Pdb.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.Pdb.dll</HintPath>
     </Reference>
     <Reference Include="Mono.Cecil.Rocks">
-      <HintPath>I:\11\Assemblies\Mono.Cecil.Rocks.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.Rocks.dll</HintPath>
     </Reference>
     <Reference Include="Mono.Security">
       <Private>False</Private>
     </Reference>
     <Reference Include="MonoMod.RuntimeDetour">
-      <HintPath>I:\11\Assemblies\MonoMod.RuntimeDetour.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\MonoMod.RuntimeDetour.dll</HintPath>
     </Reference>
     <Reference Include="MonoMod.Utils">
-      <HintPath>I:\11\Assemblies\MonoMod.Utils.dll</HintPath>
+      <HintPath>..\..\Morichika\Assemblies\MonoMod.Utils.dll</HintPath>
     </Reference>
     <Reference Include="mscorlib">
       <Private>False</Private>
@@ -403,9 +403,30 @@
       <Private>False</Private>
     </Reference>
     <!-- Extra Reference Start-->
+    <Reference Include="0Harmony">
+      <HintPath>..\..\Morichika\Assemblies\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Cecil.Mdb">
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.Mdb.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Cecil.Pdb">
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.Pdb.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Cecil.Rocks">
+      <HintPath>..\..\Morichika\Assemblies\Mono.Cecil.Rocks.dll</HintPath>
+    </Reference>
+    <Reference Include="MonoMod.RuntimeDetour">
+      <HintPath>..\..\Morichika\Assemblies\MonoMod.RuntimeDetour.dll</HintPath>
+    </Reference>
+    <Reference Include="MonoMod.Utils">
+      <HintPath>..\..\Morichika\Assemblies\MonoMod.Utils.dll</HintPath>
+    </Reference>
 <!-- Extra Reference End-->
   </ItemGroup>
-                    <!-- Compile ItemGroup Start-->
+                        <!-- Compile ItemGroup Start-->
   <ItemGroup>
     <Compile Include="BV_Morichika.cs" />
     <Compile Include="Morichika_ModDefinition.cs" />
@@ -414,11 +435,12 @@
     <Compile Include="Buff\B_Morichika_0.cs" />
     <Compile Include="Buff\B_Morichika_3.cs" />
     <Compile Include="Buff\B_Morichika_4.cs" />
-    <Compile Include="Buff\B_Morichika_6.cs" />
+    <Compile Include="Buff\B_Morichika_Curse.cs" />
     <Compile Include="Buff\B_Morichika_P.cs" />
     <Compile Include="Buff\B_Morichika_P_Ex.cs" />
-    <Compile Include="Buff\B_Morichika_Rare_2.cs" />
+    <Compile Include="Buff\B_Morichika_Rare_1_Purify.cs" />
     <Compile Include="Character\P_Morichika.cs" />
+    <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
@@ -434,9 +456,10 @@
     <Compile Include="Skill\S_Morichika_9.cs" />
     <Compile Include="Skill\S_Morichika_LucyD.cs" />
     <Compile Include="Skill\S_Morichika_Rare_1.cs" />
-    <Compile Include="Skill\S_Morichika_Rare_2.cs" />
     <Compile Include="Skill\S_Morichika_Rare_3.cs" />
     <Compile Include="SkillExtended\SE_Morichika_2.cs" />
+    <Compile Include="SkillExtended\SE_Morichika_C_0.cs" />
+    <Compile Include="SkillExtended\SE_Morichika_C_1.cs" />
   </ItemGroup>
   <!-- Compile ItemGroup End-->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

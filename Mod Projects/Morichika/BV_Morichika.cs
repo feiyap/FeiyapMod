@@ -16,6 +16,6 @@ namespace Morichika
 {
     class BV_Morichika
     {
-        public Skill morichika_3_skill = new Skill();
+        public List<Skill> morichika_3_skills = new List<Skill>();
     }
 }

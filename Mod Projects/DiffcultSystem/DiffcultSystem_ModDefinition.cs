@@ -17,6 +17,21 @@ namespace DiffcultSystem
     public class DiffcultSystem_ModDefinition:ModDefinition
     {
         public override Type ModItemKeysType => typeof(ModItemKeys);
+
+        public override List<object> BattleSystem_ModIReturn()
+        {
+            return new List<object> { EndorphinEffects.BattleSystemHandler };
+        }
+
+        public override List<object> BattleChar_ModIReturn(Type type, BattleChar battleChar)
+        {
+            if (battleChar is BattleAlly)
+            {
+                return new List<object> { EndorphinEffects.BattleCharHandler };
+            }
+
+            return new List<object>();
+        }
         /* //Example
         [CustomGDE(nameof(GDEItemKeys.Character_Sizz),nameof(GDECharacterData.name))]
         public string SizzName

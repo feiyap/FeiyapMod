@@ -21,12 +21,32 @@ namespace Morichika
     {
         public override bool TargetSelectExcept(BattleChar ExceptTarget)
         {
-            return (!(ExceptTarget is BattleEnemy) || !(((ExceptTarget as BattleEnemy).HP * 100 / (ExceptTarget as BattleEnemy).GetStat.maxhp) <= (this.BChar.HP * 100 / this.BChar.GetStat.maxhp))) && ExceptTarget is BattleEnemy;
+            if (!(ExceptTarget is BattleEnemy enemy))
+            {
+                return false;
+            }
+            if (this.BChar == null)
+            {
+                return true;
+            }
+            int enemyMax = enemy.GetStat.maxhp;
+            int selfMax = this.BChar.GetStat.maxhp;
+            if (enemyMax <= 0 || selfMax <= 0)
+            {
+                return true;
+            }
+            // 仅允许指向体力值百分比严格低于自身的敌人；返回 true 表示排除不可选
+            return (long)enemy.HP * selfMax >= (long)this.BChar.HP * enemyMax;
         }
 
         public override string DescExtended(string desc)
         {
-            return base.DescExtended(desc).Replace("&a", ((int)(this.BChar.HP * 100 / this.BChar.GetStat.maxhp)).ToString());
+            int selfPercent = 0;
+            if (this.BChar != null && this.BChar.GetStat.maxhp > 0)
+            {
+                selfPercent = (int)((long)this.BChar.HP * 100 / this.BChar.GetStat.maxhp);
+            }
+            return base.DescExtended(desc).Replace("&a", selfPercent.ToString());
         }
     }
 }

@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <AssemblyName>WisdomTrial202612513421</AssemblyName>
+    <AssemblyName>WisdomTrial2026121215044</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
@@ -408,12 +408,14 @@
     <!-- Extra Reference Start-->
 <!-- Extra Reference End-->
   </ItemGroup>
-                                                                                <!-- Compile ItemGroup Start-->
+                                                                                  <!-- Compile ItemGroup Start-->
   <ItemGroup>
+    <Compile Include="WisdomTrialLoc.cs" />
     <Compile Include="WisdomTrial_ModDefinition.cs" />
     <Compile Include="WisdomTrial_ModItemKeys.cs" />
     <Compile Include="WisdomTrial_Plugin.cs" />
     <Compile Include="Battle\EventBattle_WisdomTrial.cs" />
+    <Compile Include="Battle\WisdomTrialPigActor.cs" />
     <Compile Include="Battle\WisdomTrialRuntime.cs" />
     <Compile Include="Buff\B_WisdomTrial.cs" />
     <Compile Include="Buff\B_WisdomTrial_Round.cs" />

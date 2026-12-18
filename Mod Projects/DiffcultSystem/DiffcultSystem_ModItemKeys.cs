@@ -16,12 +16,6 @@ namespace DiffcultSystem
 		/// </summary>
         public static string Buff_B_UnifiedDebuff = "B_UnifiedDebuff";
 		/// <summary>
-		/// 内啡肽
-		/// 已激活的内啡肽：
-		/// &a
-		/// </summary>
-        public static string Item_Passive_Endorphin = "Endorphin";
-		/// <summary>
 		/// 食髓知味
 		/// <color=#98F5FF><b>+ 协调</b></color>
 		/// + 速度+2。
@@ -90,11 +84,10 @@ namespace DiffcultSystem
 		/// <summary>
 		/// 鬼祟玲珑
 		/// <color=#98F5FF><b>+ 协调</b></color>
-		/// + 露西技能法力值固定为0，且不受鬼祟玲珑-的影响。
+		/// + 露西技能法力值固定为0。
 		/// <color=#FFDEAD><b>- 拮抗</b></color>
 		/// - 法力值上限为3。
 		/// - 攻击时，随机获得法力值。
-		/// - 技能法力值随机重置。
 		/// </summary>
         public static string Item_Passive_Endorphin_Sly = "Endorphin_Sly";
 		/// <summary>
@@ -111,6 +104,61 @@ namespace DiffcultSystem
 
     public static class ModLocalization
     {
-
+		/// <summary>
+		/// Korean: 엔도르핀
+		/// English: Endorphin
+		/// Japanese: エンドルフィン
+		/// Chinese: 脑啡肽
+		/// Chinese-TW: 腦啡肽
+		/// </summary>
+        public static string EndorphinTitle => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/Title");
+		/// <summary>
+		/// Korean: 해당 엔도르핀을 활성화하면 이번 조사 동안 다음과 같은 효과를 얻습니다.
+		/// English: Enabling an Endorphin grants the following effects for the rest of this run.
+		/// Japanese: 対応するエンドルフィンを有効にすると、今回の調査中、以下の効果を得ます。
+		/// Chinese: 启用对应脑啡肽后，本次调查期间获得如下效果。
+		/// Chinese-TW: 啟用對應腦啡肽後，本次調查期間獲得如下效果。
+		/// </summary>
+        public static string EndorphinDesc => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/Desc");
+		/// <summary>
+		/// Korean: 적용
+		/// English: Apply
+		/// Japanese: 適用
+		/// Chinese: 应用
+		/// Chinese-TW: 應用
+		/// </summary>
+        public static string EndorphinBtnApply => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/BtnApply");
+		/// <summary>
+		/// Korean: 활성화됨
+		/// English: Enabled
+		/// Japanese: 有効済み
+		/// Chinese: 已启用
+		/// Chinese-TW: 已啟用
+		/// </summary>
+        public static string EndorphinBtnActive => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/BtnActive");
+		/// <summary>
+		/// Korean: 나가기
+		/// English: Leave
+		/// Japanese: 離れる
+		/// Chinese: 离开
+		/// Chinese-TW: 離開
+		/// </summary>
+        public static string EndorphinBtnLeave => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/BtnLeave");
+		/// <summary>
+		/// Korean: 클릭하여 엔도르핀 효과를 활성화하거나 확인합니다.\n현재 활성화된 엔도르핀이 없습니다.
+		/// English: Click to enable or view Endorphin effects.\nNo Endorphin is currently enabled.
+		/// Japanese: クリックしてエンドルフィン効果の有効化・確認ができます。\n現在有効なエンドルフィンはありません。
+		/// Chinese: 点击开启或查看脑啡肽效果。\n当前未启用任何脑啡肽。
+		/// Chinese-TW: 點擊開啟或查看腦啡肽效果。\n目前未啟用任何腦啡肽。
+		/// </summary>
+        public static string EndorphinCampTooltipEmpty => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/CampTooltipEmpty");
+		/// <summary>
+		/// Korean: 활성화된 엔도르핀:
+		/// English: Active Endorphins:
+		/// Japanese: 有効中のエンドルフィン：
+		/// Chinese: 已启用的脑啡肽：
+		/// Chinese-TW: 已啟用的腦啡肽：
+		/// </summary>
+        public static string EndorphinCampTooltipActiveHeader => ModManager.getModInfo("DiffcultSystem").localizationInfo.SystemLocalizationUpdate("Endorphin/CampTooltipActiveHeader");
     }
 }

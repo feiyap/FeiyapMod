@@ -1,0 +1,18 @@
+{
+    "S_Morichika_Rare_1_View": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/impact",
+        "Rare": true,
+        "Target": "Misc",
+        "NotCount": true,
+        "NoDrop": true,
+        "NoBasicSkill": true,
+        "Name": "再利用：卷轴效果",
+        "Image_0": "S_Morichika_Rare_1\\S_Morichika_Rare_1_Image_0.png",
+        "Image_1": "S_Morichika_Rare_1\\S_Morichika_Rare_1_Image_1.png",
+        "Image_2": "S_Morichika_Rare_1\\S_Morichika_Rare_1_Image_2.png",
+        "Description": "<color=#FFD700>附魔卷轴</color> - 本场战斗中，使所有手中的技能获得随机强化。\r\n<color=#FFD700>鉴定卷轴</color> - 对所有敌人施加 1 层“鉴识眼”。\r\n<color=#FFD700>道具卷轴</color> - 立即获得 1 个药草和药丸，并在战斗奖励中添加 300 金币。\r\n<color=#FFD700>地图制作卷轴</color> - 展示牌库中的所有技能。选择其中 2 个拿到手中。\r\n<color=#FFD700>点金术卷轴</color> - 展示牌库中的所有技能。选择其中 1 个放逐。然后抽取 2 个技能。\r\n<color=#FFD700>净化卷轴</color> - 解除所有队友的减益效果，并施加持续 1 回合的“减益抵抗率+300%”。\r\n<color=#FFD700>加速卷轴</color> - 使所有手牌费用降低 1 点。\r\n<color=#FFD700>瞬移卷轴</color> - 使所有调查员的固定能力变为可用状态，并降低 1 点费用。\r\n<color=#FFD700>传送卷轴</color> - 抽取 2 个技能，并使它们的费用变为 0 。\r\n<color=#FFD700>诅咒解除卷轴</color> - 使所有队友获得随机诅咒增益。\r\n<color=#FFD700>活力卷轴</color> - 随机生成 2 个露西稀有技能，并使它们的费用变为 0 。",
+        "User": ""
+    }
+}

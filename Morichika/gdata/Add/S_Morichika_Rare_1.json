@@ -6,9 +6,16 @@
         "Target": "Misc",
         "NotCount": true,
         "Name": "再利用",
-        "Description": "展示背包中的所有卷轴。选择并消耗其中 1 个卷轴（能够触发被动效果），并生成对应效果。\n（按Shift查看）",
+        "Image_0": "S_Morichika_Rare_1\\S_Morichika_Rare_1_Image_0.png",
+        "Image_1": "S_Morichika_Rare_1\\S_Morichika_Rare_1_Image_1.png",
+        "Image_2": "S_Morichika_Rare_1\\S_Morichika_Rare_1_Image_2.png",
+        "Description": "展示背包中的所有卷轴。选择并消耗其中 1 个卷轴（能够触发被动“知足不辱的旧货店”的效果），并生成对应效果。\r\n（按Shift查看）",
+        "User": "Morichika",
+        "UseAp": 1,
         "Rare": true,
-        "Basic": true,
+        "Basic": false,
+        "Disposable": true,
+        "PlusSkillView": "S_Morichika_Rare_1_View",
         "SkillExtended": [
             "Morichika.S_Morichika_Rare_1"
         ]

@@ -27,6 +27,9 @@
         "EnemyPreview": false,
         "UnknownTarget": false,
         "Effect_Target": "SE_T_S_FVAlice_Rare_2",
-        "Effect_Self": "SE_S_S_FVAlice_Rare_2"
+        "Effect_Self": "SE_S_S_FVAlice_Rare_2",
+        "SkillExtended": [
+            "VillageAlice.S_FVAlice_Rare_2"
+        ]
     }
 }

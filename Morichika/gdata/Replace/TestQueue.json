@@ -1,9 +1,5 @@
 {
     "TestQueue": {
-        "_gdeSchema": "EnemyQueue",
-        "Enemys": [
-            "TrialofStrength_Enemy",
-            "Sandbag"
-        ]
+        "_gdeSchema": "EnemyQueue"
     }
 }

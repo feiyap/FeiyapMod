@@ -27,7 +27,7 @@ namespace Morichika
             List<GDESkillData> list2 = new List<GDESkillData>();
             foreach (GDESkillData gdeskillData in PlayData.ALLSKILLLIST)
             {
-                if (gdeskillData.User == Targets[0].Info.KeyData)
+                if (gdeskillData.User == Targets[0].Info.KeyData && !gdeskillData.NoDrop)
                 {
                     list2.Add(gdeskillData);
                 }
@@ -36,9 +36,19 @@ namespace Morichika
             {
                 if (gdeskillData2 != null && !gdeskillData2.KeyID.IsNullOrEmpty())
                 {
-                    Skill skill = Skill.TempSkill(gdeskillData2.KeyID, Targets[0], BattleSystem.instance.AllyTeam).CloneSkill(false, null, null, false);
-                    skill.isExcept = true;
-                    list.Add(skill);
+                    try
+                    {
+                        Skill skill = Skill.TempSkill(gdeskillData2.KeyID, Targets[0], BattleSystem.instance.AllyTeam).CloneSkill(false, null, null, false);
+                        if (skill != null)
+                        {
+                            skill.isExcept = true;
+                            list.Add(skill);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogWarning("[Morichika] S_Morichika_9 skip broken skill " + gdeskillData2.KeyID + ": " + ex);
+                    }
                 }
             }
             BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(list, new SkillButton.SkillClickDel(this.Del), ScriptLocalization.System_SkillSelect.CreateSkill, false, true, true, false, true));
@@ -46,8 +56,17 @@ namespace Morichika
 
         public void Del(SkillButton Mybutton)
         {
+            if (Mybutton == null || Mybutton.Myskill == null)
+            {
+                return;
+            }
             BattleSystem.instance.AllyTeam.Add(Mybutton.Myskill, true);
-            BattleSystem.instance.AllyTeam.Skills_Deck.Add(Mybutton.Myskill.CloneSkill());
+            Skill deckCopy = MorichikaSkillClone.SafePerfectClone(Mybutton.Myskill, Mybutton.Myskill.Master);
+            if (deckCopy != null)
+            {
+                deckCopy.isExcept = true;
+                BattleSystem.instance.AllyTeam.Skills_Deck.Add(deckCopy);
+            }
             this.BChar.MyTeam.ShuffleDeck();
         }
     }

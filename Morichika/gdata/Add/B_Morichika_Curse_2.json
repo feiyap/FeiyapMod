@@ -1,0 +1,14 @@
+{
+    "B_Morichika_Curse_2": {
+        "_gdeSchema": "Buff",
+        "Hide": false,
+        "IsFieldBuff": false,
+        "Cantdisable": true,
+        "ClassName": "Morichika.B_Morichika_Curse_2",
+        "BuffTag": "null",
+        "Name": "<color=red>诅咒：坚固的</color>",
+        "Description": "每回合开始时获得保护罩。",
+        "LifeTime": 0,
+        "Icon": "Image/Buff/Skill_Icon_Pack/Buff"
+    }
+}

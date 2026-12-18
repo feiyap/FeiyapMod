@@ -13,7 +13,7 @@ namespace WisdomTrial
 {
     /// <summary>
     /// 猪露西专属初始技能：哼唧！
-    /// 抽到时立即释放；抽取 3 个技能；浑圆将在本回合接管你的出牌阶段。
+    /// 抽到时立即释放；抽取 3 个技能；猪！将在本回合接管你的出牌阶段。
     /// </summary>
     public class S_Lucy_Zhu : Skill_Extended
     {
@@ -66,13 +66,13 @@ namespace WisdomTrial
                 battle.AllyTeam.AP += this.RestoreMana;
             }
 
-            WisdomTrialRuntime.TriggerPigTakeover();
+            WisdomTrialRuntime.QueuePigTakeover();
         }
     }
 
     /// <summary>
     /// 泉水事件升级版：哼唧！+
-    /// 抽到时立即释放；抽取 3 个技能，恢复 3 点法力值；浑圆将在本回合接管你的出牌阶段。
+    /// 抽到时立即释放；抽取 3 个技能，恢复 3 点法力值；猪！将在本回合接管你的出牌阶段。
     /// </summary>
     public class S_Lucy_Zhu_Plus : S_Lucy_Zhu
     {

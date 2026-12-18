@@ -1,8 +1,6 @@
 {
     "BattleTestPreset2": {
         "_gdeSchema": "Preset",
-        "Passive": [
-            "Endorphin"
-        ]
+        "Passive": []
     }
 }

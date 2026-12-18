@@ -21,12 +21,15 @@ namespace Morichika
     {
         public void SkillUse(Skill SkillD, List<BattleChar> Targets)
         {
-            Targets.Clear();
             List<BattleChar> list = new List<BattleChar>();
             list.AddRange(BattleSystem.instance.EnemyTeam.AliveChars);
             list.Remove(this.BChar);
 
-            Targets.Add(list.Random(this.BChar.GetRandomClass().Main));
+            if (list.Count > 0)
+            {
+                Targets.Clear();
+                Targets.Add(list.Random(this.BChar.GetRandomClass().Main));
+            }
             this.SelfDestroy();
         }
 

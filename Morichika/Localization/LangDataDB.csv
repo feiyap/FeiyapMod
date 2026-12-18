@@ -1,0 +1,194 @@
+Key,Type,Desc,Korean,English,Japanese,Chinese,Chinese-TW [zh-tw]
+Character/Morichika_name,Text,,모리치카 린노스케,Rinnosuke Morichika,森近霖之助,森近霖之助,森近霖之助
+Character/Morichika_PassiveName,Text,,움직이지 않는 고물상,Immovable Secondhand Shop,動かざる古道具屋,不动的旧货店,不動的舊貨店
+Character/Morichika_PassiveDes,Text,,"<b>지족불욕의 고물상</b> - 스크롤을 사용할 때마다 자신의 최대 체력이 영구적으로 1 증가한다.
+
+<b>도구의 이름과 용도를 아는 정도의 능력</b> - 모든 스크롤은 더 이상 식별이 필요하지 않다. 각 스테이지 시작 시 '지도 제작 스크롤', '마이더스의 스크롤', '저주해제 스크롤' 중 무작위로 1개를 획득한다.","<b>Contented Curio Shop</b> - Whenever a scroll is used, permanently increase own Max HP by 1.
+
+<b>Ability to Know the Name and Purpose of Tools</b> - All scrolls no longer require identification. At the start of each stage, obtain 1 random scroll from Mapping Scroll, Scroll of Midas, and Lifting Scroll.","<b>足るを知る古道具屋</b> - スクロールを使用するたび、自身の最大体力が永続的に1増加する。
+
+<b>道具の名前と用途が分かる程度の能力</b> - すべてのスクロールは識別が不要になる。各ステージ開始時、「地図製作のスクロール」「ミダスのスクロール」「解呪スクロール」の中からランダムに1個獲得する。","<b>知足不辱的旧货店</b> - 每当使用卷轴时，自身最大体力值永久提升 1 点。
+
+<b>判别物品名字和用途程度的能力</b> - 所有卷轴不再需要鉴定。每个区域开始时，随机从“地图制作卷轴”、“点金术卷轴”和“诅咒解除卷轴”中获得 1 个。","<b>知足不辱的舊貨店</b> - 每當使用卷軸時，自身最大體力值永久提升 1 點。
+
+<b>判別物品名字和用途程度的能力</b> - 所有卷軸不再需要鑑定。每個區域開始時，隨機從「地圖製作卷軸」、「點金術卷軸」和「詛咒解除卷軸」中獲得 1 個。"
+Buff/B_Morichika_0_Name,Text,,감식안,Appraising Eye,鑑識眼,鉴识眼,鑑識眼
+Buff/B_Morichika_0_Description,Text,,,,,,
+Buff/B_Morichika_3_Name,Text,,저당,Collateral,抵当,抵押,抵押
+Buff/B_Morichika_3_Description,Text,,현재 저당 잡힌 스킬: &skill,Currently mortgaged skill(s): &skill,現在抵当に入れているスキル：&skill,当前抵押的技能是：&skill,當前抵押的技能是：&skill
+Buff/B_Morichika_4_Name,Text,,속아 넘어감,Swindled,騙された,受骗,受騙
+Buff/B_Morichika_4_Description,Text,,"공격 대상이 무작위 다른 적으로 변경된다.
+발동 후 해제된다.","Attacks are redirected to a random other enemy.
+Removed after triggering.","攻撃対象がランダムな他の敵に変更される。
+発動後、解除される。","攻击改为指向随机其他怪物。
+触发后解除。","攻擊改為指向隨機其他怪物。
+觸發後解除。"
+Buff/B_Morichika_P_Name,Text,,보증 서비스,Warranty Service,保証サービス,保修服务,保修服務
+Buff/B_Morichika_P_Description,Text,,"공격력, 방어력, 치유력이 &a% 증가한다<color=#00BFFF>(&user 최대 체력의 25%)</color>.","Attack Power, Defense, and Healing Power +&a%<color=#00BFFF>(25% of &user's Max HP)</color>.",攻撃力、防御力、治癒力が&a%上昇する<color=#00BFFF>(&userの最大体力の25%)</color>。,攻击力、防御力、治疗力提升 &a%<color=#00BFFF>(&user最大体力值的25%)</color>。,攻擊力、防禦力、治療力提升 &a%<color=#00BFFF>(&user最大體力值的25%)</color>。
+Buff/B_Morichika_Rare_1_Purify_Name,Text,,스크롤 정화,Scroll Purification,スクロール浄化,卷轴净化,卷軸淨化
+Buff/B_Morichika_Rare_1_Purify_Description,Text,,,,,,
+Buff/B_Morichika_Curse_0_Name,Text,,<color=red>저주 : 흉폭한</color>,<color=red>Curse: Marauding</color>,<color=red>呪い：狂暴</color>,<color=red>诅咒：凶残的</color>,<color=red>詛咒：兇殘的</color>
+Buff/B_Morichika_Curse_0_Description,Text,,,,,,
+Buff/B_Morichika_Curse_1_Name,Text,,<color=red>저주 : 거대한</color>,<color=red>Curse: Colossal</color>,<color=red>呪い : 巨大</color>,<color=red>诅咒：巨大的</color>,<color=red>詛咒：巨大的</color>
+Buff/B_Morichika_Curse_1_Description,Text,,,,,,
+Buff/B_Morichika_Curse_2_Name,Text,,<color=red>저주 : 단단한</color>,<color=red>Curse: Robust</color>,<color=red>呪い : 屈強</color>,<color=red>诅咒：坚固的</color>,<color=red>詛咒：堅固的</color>
+Buff/B_Morichika_Curse_2_Description,Text,,턴 시작 시 보호막을 얻는다.,Gain a barrier at the start of each turn.,ターン開始時、バリアを得る。,每回合开始时获得保护罩。,每回合開始時獲得保護罩。
+Buff/B_Morichika_Curse_3_Name,Text,,<color=red>저주 : 공포스러운</color>,<color=red>Curse: Horrifying</color>,<color=red>呪い : 恐怖</color>,<color=red>诅咒：恐怖的</color>,<color=red>詛咒：恐怖的</color>
+Buff/B_Morichika_Curse_3_Description,Text,,턴 시작 시 마나를 1 회복한다.,Restore 1 Mana at the start of each turn.,ターン開始時、マナを1回復する。,每回合开始时恢复 1 点法力值。,每回合開始時恢復 1 點法力值。
+Buff/B_Morichika_Curse_4_Name,Text,,<color=red>저주 : 처형자</color>,<color=red>Curse: Executioner</color>,<color=red>呪い : 処刑人</color>,<color=red>诅咒：刽子手</color>,<color=red>詛咒：劊子手</color>
+Buff/B_Morichika_Curse_4_Description,Text,,체력이 25% 미만인 대상에게 30% 추가 피해를 준다.,Deal 30% additional damage to targets below 25% HP.,体力が25%未満の対象に30%追加ダメージを与える。,对体力值低于 25% 的目标额外造成 30% 伤害。,對體力值低於 25% 的目標額外造成 30% 傷害。
+Buff/B_Morichika_Curse_5_Name,Text,,<color=red>저주 : 멈출수 없는</color>,<color=red>Curse: Unstoppable</color>,<color=red>呪い : 猛突</color>,<color=red>诅咒：无法停止的</color>,<color=red>詛咒：無法停止的</color>
+Buff/B_Morichika_Curse_5_Description,Text,,턴 시작 시 디버프 면역을 1중첩 얻는다.,Gain 1 stack of Debuff Immunity at the start of each turn.,ターン開始時、デバフ免疫を1スタック得る。,每回合开始时获得 1 层免疫减益。,每回合開始時獲得 1 層免疫減益。
+SkillExtended/SE_Morichika_2_Name,Text,,"비용 1 증가, 피해량/치유량 &a% 증가.","Cost +1, Damage/Healing dealt +&a%.",コスト+1、与えるダメージ/回復量+&a%。,费用提升 1 点、造成的伤害量/治疗量提升 &a%。,費用提升 1 點、造成的傷害量/治療量提升 &a%。
+SkillExtended/SE_Morichika_C_0_EnforceString,Text,,비용이 2 이상인 스킬,Skills costing 2 or more,コスト2以上のスキル,费用大于等于2的技能,費用大於等於2的技能
+SkillExtended/SE_Morichika_C_0_Name,Text,,덱에서 이 스킬과 이름이 다른 자신의 스킬 1장을 뽑는다.,Draw 1 of your own skills with a different name from the deck.,デッキからこのスキルと異なる名前の自身のスキルを1枚引く。,从牌库中抽取 1 个和该技能不同名的、自己的技能。,從牌庫中抽取 1 個和該技能不同名的、自己的技能。
+SkillExtended/SE_Morichika_C_1_EnforceString,Text,,공격 스킬,Attack Skills,攻撃スキル,攻击技能,攻擊技能
+SkillExtended/SE_Morichika_C_1_Name,Text,,자신이 보유한 버프 1개마다 10% 추가 피해를 준다(최대 40%).,Deal 10% additional damage for each buff on self (up to 40%).,自身が持つバフ1つごとに10%追加ダメージを与える（最大40%）。,自身每持有 1 个增益，额外造成10%伤害（最多40%）。,自身每持有 1 個增益，額外造成10%傷害（最多40%）。
+Skill/S_Morichika_0_Name,Text,,감식안,Appraising Eye,鑑識眼,鉴识眼,鑑識眼
+Skill/S_Morichika_0_Description,Text,,,,,,
+Skill/S_Morichika_1_Name,Text,,기화거거,Rare Commodity,奇貨居くべし,奇货可居,奇貨可居
+Skill/S_Morichika_1_Description,Text,,"전투 시작 시 덱 맨 위에 놓인다.
+덱의 모든 스킬을 확인하고 1장을 선택해 뽑는다.
+선택한 스킬의 소유자에게 '보증 서비스'를 부여한다.","Starts at the top of the deck at battle start.
+View all skills in the deck and choose 1 to draw.
+Grant 'Warranty Service' to the chosen skill's owner.","戦闘開始時、デッキの一番上に置かれる。
+デッキのすべてのスキルを確認し、1枚選んで引く。
+選んだスキルの所持者に「保証サービス」を付与する。","战斗开始时，放在牌库最上方。
+展示牌库中的所有技能。选择并抽取其中 1 个。
+使目标技能的持有者获得“保修服务”。","戰鬥開始時，放在牌庫最上方。
+展示牌庫中的所有技能。選擇並抽取其中 1 個。
+使目標技能的持有者獲得「保修服務」。"
+Skill/S_Morichika_2_Name,Text,,프리미엄,Price Markup,プレミア価格,溢价,溢價
+Skill/S_Morichika_2_Description,Text,,"이번 전투 동안 대상 스킬의 비용을 1 증가시키고 피해량/치유량을 &a% 증가시킨다<color=#00BFFF>(&user 최대 체력의 100%)</color>.
+대상 스킬의 소유자에게 '보증 서비스'를 부여한다.","For this battle, increase the target skill's cost by 1 and its Damage/Healing dealt by &a%<color=#00BFFF>(100% of &user's Max HP)</color>.
+Grant 'Warranty Service' to the target skill's owner.","この戦闘中、対象スキルのコストを1増加させ、与えるダメージ/回復量を&a%上昇させる<color=#00BFFF>(&userの最大体力の100%)</color>。
+対象スキルの所持者に「保証サービス」を付与する。","使目标技能在本场战斗中费用提升 1 点、造成的伤害量/治疗量提升 &a%<color=#00BFFF>(&user最大体力值的100%)</color>。
+使目标技能的持有者获得“保修服务”。","使目標技能在本場戰鬥中費用提升 1 點、造成的傷害量/治療量提升 &a%<color=#00BFFF>(&user最大體力值的100%)</color>。
+使目標技能的持有者獲得「保修服務」。"
+Skill/S_Morichika_3_Name,Text,,저당,Collateral,抵当,抵押,抵押
+Skill/S_Morichika_3_Description,Text,,"덱의 모든 스킬을 확인한다. 1장을 선택해 제외하고 마나를 2 회복한다.
+다음 턴 시작 시 그 스킬을 손으로 가져오지만 마나를 1 잃는다.
+대상 스킬의 소유자에게 '보증 서비스'를 부여한다.","View all skills in the deck. Choose 1 to Exclude and restore 2 Mana.
+At the start of next turn, return that skill to hand, but lose 1 Mana.
+Grant 'Warranty Service' to the target skill's owner.","デッキのすべてのスキルを確認する。1枚選んで除外し、マナを2回復する。
+次のターン開始時、そのスキルを手札に戻すが、マナを1失う。
+対象スキルの所持者に「保証サービス」を付与する。","展示牌库中的所有技能。选择并放逐其中 1 个，并恢复 2 点法力值。
+下个回合开始时，将那个技能拿回手中，但失去 1 点法力值。
+使目标技能的持有者获得“保修服务”。","展示牌庫中的所有技能。選擇並放逐其中 1 個，並恢復 2 點法力值。
+下個回合開始時，將那個技能拿回手中，但失去 1 點法力值。
+使目標技能的持有者獲得「保修服務」。"
+Skill/S_Morichika_4_Name,Text,,신속 협상,Fast Negotiation,スピード交渉,快速谈判,快速談判
+Skill/S_Morichika_4_Description,Text,,자신보다 체력 비율이 낮은 적(현재: &a%)만 지정할 수 있다.,Can only target enemies with a lower HP percentage than self (Current: &a%).,自身より体力割合が低い敵（現在：&a%）のみ対象にできる。,只能指向体力值百分比低于自身（当前为：&a%）的敌人。,只能指向體力值百分比低於自身（當前為：&a%）的敵人。
+Skill/S_Morichika_5_Name,Text,,애프터 서비스,After-Sales Service,アフターサービス,售后服务,售後服務
+Skill/S_Morichika_5_Description,Text,,"모든 아군의 '보증 서비스' 버프 지속 시간을 2턴 연장하고 '체력 게이지 보호'를 부여한다.
+'보증 서비스'를 보유하지 않은 아군 1명마다 마나를 1 회복한다.","Extend the duration of 'Warranty Service' on all allies by 2 turns and grant 'Protect Health Gauge'.
+Restore 1 Mana for each ally without 'Warranty Service'.","すべての味方の「保証サービス」バフの持続時間を2ターン延長し、「体力ゲージ保護」を付与する。
+「保証サービス」を持たない味方1人につき、マナを1回復する。","使所有友军的“保修服务”增益的持续时间延长 2 回合，并获得“保护体力极限”。
+每有 1 个未持有“保修服务”增益的友军，恢复 1 点法力值。","使所有友軍的「保修服務」增益的持續時間延長 2 回合，並獲得「保護體力極限」。
+每有 1 個未持有「保修服務」增益的友軍，恢復 1 點法力值。"
+Skill/S_Morichika_6_Name,Text,,모조 신기,Counterfeit Artifact,偽作神器,伪作神器,偽作神器
+Skill/S_Morichika_6_Description,Text,,"손에서 스킬 3장을 선택해 버린다.
+그 후 손패 맨 위의 스킬 3장의 완벽한 복제본을 생성한다(제외 부여).","Choose and discard 3 skills from hand.
+Then, create exact copies of the top 3 skills in hand with Exclude.","手札からスキルを3枚選んで捨てる。
+その後、手札の一番上のスキル3枚の完全なコピーを除外付きで生成する。","选择并丢弃手中的 3 个技能。
+那之后，生成手牌最上方的 3 个技能的完美复制，附带放逐。","選擇並丟棄手中的 3 個技能。
+那之後，生成手牌最上方的 3 個技能的完美複製，附帶放逐。"
+Skill/S_Morichika_7_Name,Text,,개원절류,Revenue & Thrift,開源節流,开源节流,開源節流
+Skill/S_Morichika_7_Description,Text,,"모든 아군의 '보증 서비스' 버프를 제거한다.
+제거된 '보증 서비스' 1개마다 자신을 &a 초과 치유하고<color=#00BFFF>(최대 체력의 33%)</color>, 모든 적에게 '감식안' 1중첩을 부여하며, 자신의 스킬 1장을 우선 뽑고 마나를 1 회복한다.","Remove 'Warranty Service' from all allies.
+For each removed, overheal self for &a<color=#00BFFF>(33% of Max HP)</color>, inflict 1 stack of 'Appraising Eye' on all enemies, prioritize drawing 1 own skill, and restore 1 Mana.","すべての味方の「保証サービス」バフを解除する。
+解除した1つにつき、自身を&a超過回復し<color=#00BFFF>(最大体力の33%)</color>、すべての敵に「鑑識眼」を1スタック付与し、自身のスキルを優先的に1枚引いてマナを1回復する。","移除所有友军的“保修服务”增益。
+每有 1 个“保修服务”被移除，超额治疗自身 &a<color=#00BFFF>(最大体力值的33%)</color>，对所有敌人施加 1 层“鉴识眼”，优先抽取 1 个自己的技能，恢复 1 点法力值。","移除所有友軍的「保修服務」增益。
+每有 1 個「保修服務」被移除，超額治療自身 &a<color=#00BFFF>(最大體力值的33%)</color>，對所有敵人施加 1 層「鑑識眼」，優先抽取 1 個自己的技能，恢復 1 點法力值。"
+Skill/S_Morichika_8_Name,Text,,자산 재편,Asset Restructuring,資産再編,资产重组,資產重組
+Skill/S_Morichika_8_Description,Text,,"버린 스킬 중 소유자가 대상인 모든 스킬을 확인한다.
+그 수만큼 덱 맨 위에서 스킬을 버린 스킬로 보낸다.
+확인한 스킬들을 덱의 무작위 위치로 되돌린다.","View all skills owned by the target in the discard pile.
+Send that many skills from the top of the deck to the discard pile.
+Shuffle the viewed skills back into the deck.","捨て札にある対象のスキルをすべて確認する。
+その枚数分、デッキの上からスキルを捨て札へ送る。
+確認したスキルをデッキのランダムな位置に戻す。","展示所有弃牌库中持有者为目标的技能。
+从牌库最上方将那个数量的技能送入弃牌库。
+将展示的技能放回牌库随机位置。","展示所有棄牌庫中持有者為目標的技能。
+從牌庫最上方將那個數量的技能送入棄牌庫。
+將展示的技能放回牌庫隨機位置。"
+Skill/S_Morichika_9_Name,Text,,무중생유,Out of Thin Air,無中生有,无中生有,無中生有
+Skill/S_Morichika_9_Description,Text,,선택한 아군의 모든 스킬 중 1장을 골라 덱과 손에 각각 1장씩 생성한다.,Choose 1 from all of the target ally's skills and create 1 copy in the deck and 1 in hand.,選択した味方のすべてのスキルから1枚選び、デッキと手札にそれぞれ1枚生成する。,在所选友军的所有技能中选择 1 个，在牌库中和手中各生成 1 个。,在所選友軍的所有技能中選擇 1 個，在牌庫中和手中各生成 1 個。
+Skill/S_Morichika_LucyD_Name,Text,,운이 정말 좋네,What Good Luck!,運がいいね,运气真好,運氣真好
+Skill/S_Morichika_LucyD_Description,Text,,"스킬을 2장 뽑는다.
+이번 전투에서 처음 사용했다면 무작위 스크롤 1개를 획득하고, 아니라면 마나를 1 회복한다.","Draw 2 skills.
+If this is the first time played this battle, obtain 1 random scroll; otherwise, restore 1 Mana.","スキルを2枚引く。
+この戦闘で初めて使用した場合、ランダムなスクロールを1個獲得する。そうでなければマナを1回復する。","抽取 2 个技能。
+若这是本场战斗第 1 次打出，获得 1 个随机卷轴；否则恢复 1 点法力值。","抽取 2 個技能。
+若這是本場戰鬥第 1 次打出，獲得 1 個隨機卷軸；否則恢復 1 點法力值。"
+Skill/S_Morichika_Rare_1_Name,Text,,재활용,Recycle,再利用,再利用,再利用
+Skill/S_Morichika_Rare_1_Description,Text,,"인벤토리의 모든 스크롤을 확인한다. 1개를 선택해 소모하고(패시브 '지족불욕의 고물상' 발동), 해당하는 효과를 발휘한다.
+(Shift로 상세 보기)","View all scrolls in your inventory. Choose and consume 1 (triggers 'Contented Curio Shop') to activate its corresponding effect.
+(Press Shift to view)","インベントリ内のすべてのスクロールを確認する。1個選んで消費し（パッシブ「足るを知る古道具屋」発動）、対応する効果を発動する。
+（Shiftで詳細表示）","展示背包中的所有卷轴。选择并消耗其中 1 个卷轴（能够触发被动“知足不辱的旧货店”的效果），并生成对应效果。
+（按Shift查看）","展示背包中的所有卷軸。選擇並消耗其中 1 個卷軸（能夠觸發被動「知足不辱的舊貨店」的效果），並生成對應效果。
+（按Shift查看）"
+Skill/S_Morichika_Rare_1_View_Name,Text,,재활용: 스크롤 효과,Recycle: Scroll Effects,再利用：スクロール効果,再利用：卷轴效果,再利用：卷軸效果
+Skill/S_Morichika_Rare_1_View_Description,Text,,"<color=#FFD700>인챈트 스크롤</color> - 이번 전투 동안 손의 모든 스킬에 무작위 강화를 부여한다.
+<color=#FFD700>식별 스크롤</color> - 모든 적에게 '감식안' 1중첩을 부여한다.
+<color=#FFD700>아이템 스크롤</color> - 즉시 약초 1개와 알약 1개를 획득하고, 전투 보상에 300 골드를 추가한다.
+<color=#FFD700>지도 제작 스크롤</color> - 덱의 모든 스킬을 확인하고 2장을 선택해 손으로 가져온다.
+<color=#FFD700>마이더스의 스크롤</color> - 덱의 모든 스킬을 확인하고 1장을 선택해 제외한다. 그 후 스킬을 2장 뽑는다.
+<color=#FFD700>정화 스크롤</color> - 모든 아군의 디버프를 해제하고 1턴 동안 '디버프 저항력 +300%'를 부여한다.
+<color=#FFD700>신속 스크롤</color> - 손의 모든 스킬 비용을 1 감소시킨다.
+<color=#FFD700>순간이동 스크롤</color> - 모든 조사관의 고정 능력을 사용 가능 상태로 만들고 비용을 1 감소시킨다.
+<color=#FFD700>전송 스크롤</color> - 스킬을 2장 뽑고 그 비용을 0으로 만든다.
+<color=#FFD700>저주해제 스크롤</color> - 모든 아군에게 무작위 저주 버프를 부여한다.
+<color=#FFD700>활력 스크롤</color> - 무작위 루시 희귀 스킬 2장을 생성하고 비용을 0으로 만든다.","<color=#FFD700>Enchanting Scroll</color> - Grant a random upgrade to all skills in hand for this battle.
+<color=#FFD700>Identification Scroll</color> - Inflict 1 stack of 'Appraising Eye' on all enemies.
+<color=#FFD700>Item Scroll</color> - Immediately obtain 1 Herb and 1 Tablet, and add 300 Gold to battle rewards.
+<color=#FFD700>Mapping Scroll</color> - View all skills in the deck and choose 2 to draw into hand.
+<color=#FFD700>Scroll of Midas</color> - View all skills in the deck and choose 1 to Exclude, then draw 2 skills.
+<color=#FFD700>Purification Scroll</color> - Remove debuffs from all allies and grant 'Debuff Resist +300%' for 1 turn.
+<color=#FFD700>Swiftness Scroll</color> - Reduce the cost of all skills in hand by 1.
+<color=#FFD700>Teleport Scroll</color> - Refresh all investigators' Fixed Abilities and reduce their cost by 1.
+<color=#FFD700>Transfer Scroll</color> - Draw 2 skills and reduce their cost to 0.
+<color=#FFD700>Lifting Scroll</color> - Grant a random Curse buff to all allies.
+<color=#FFD700>Vitality Scroll</color> - Create 2 random Rare Lucy Skills with cost reduced to 0.","<color=#FFD700>エンチャントスクロール</color> - この戦闘中、手札のすべてのスキルにランダムな強化を付与する。
+<color=#FFD700>識別スクロール</color> - すべての敵に「鑑識眼」を1スタック付与する。
+<color=#FFD700>アイテムスクロール</color> - 薬草と飲み薬を1個ずつ即座に獲得し、戦闘報酬に300ゴールドを追加する。
+<color=#FFD700>地図製作のスクロール</color> - デッキのすべてのスキルを確認し、2枚選んで手札に加える。
+<color=#FFD700>ミダスのスクロール</color> - デッキのすべてのスキルを確認し、1枚選んで除外する。その後スキルを2枚引く。
+<color=#FFD700>浄化のスクロール</color> - すべての味方のデバフを解除し、1ターンの間「デバフ抵抗力+300%」を付与する。
+<color=#FFD700>迅速スクロール</color> - すべての手札のコストを1減少させる。
+<color=#FFD700>瞬間移動スクロール</color> - すべての調査員の固定能力を使用可能にし、コストを1減少させる。
+<color=#FFD700>転送スクロール</color> - スキルを2枚引き、それらのコストを0にする。
+<color=#FFD700>解呪スクロール</color> - すべての味方にランダムな呪いバフを付与する。
+<color=#FFD700>活力スクロール</color> - ランダムなルシーレアスキルを2枚生成し、それらのコストを0にする。","<color=#FFD700>附魔卷轴</color> - 本场战斗中，使所有手中的技能获得随机强化。
+<color=#FFD700>鉴定卷轴</color> - 对所有敌人施加 1 层“鉴识眼”。
+<color=#FFD700>道具卷轴</color> - 立即获得 1 个药草和药丸，并在战斗奖励中添加 300 金币。
+<color=#FFD700>地图制作卷轴</color> - 展示牌库中的所有技能。选择其中 2 个拿到手中。
+<color=#FFD700>点金术卷轴</color> - 展示牌库中的所有技能。选择其中 1 个放逐。然后抽取 2 个技能。
+<color=#FFD700>净化卷轴</color> - 解除所有队友的减益效果，并施加持续 1 回合的“减益抵抗率+300%”。
+<color=#FFD700>加速卷轴</color> - 使所有手牌费用降低 1 点。
+<color=#FFD700>瞬移卷轴</color> - 使所有调查员的固定能力变为可用状态，并降低 1 点费用。
+<color=#FFD700>传送卷轴</color> - 抽取 2 个技能，并使它们的费用变为 0 。
+<color=#FFD700>诅咒解除卷轴</color> - 使所有队友获得随机诅咒增益。
+<color=#FFD700>活力卷轴</color> - 随机生成 2 个露西稀有技能，并使它们的费用变为 0 。","<color=#FFD700>附魔卷軸</color> - 本場戰鬥中，使所有手中的技能獲得隨機強化。
+<color=#FFD700>鑑定卷軸</color> - 對所有敵人施加 1 層「鑑識眼」。
+<color=#FFD700>道具卷軸</color> - 立即獲得 1 個藥草和藥丸，並在戰鬥獎勵中添加 300 金幣。
+<color=#FFD700>地圖製作卷軸</color> - 展示牌庫中的所有技能。選擇其中 2 個拿到手中。
+<color=#FFD700>點金術卷軸</color> - 展示牌庫中的所有技能。選擇其中 1 個放逐。然後抽取 2 個技能。
+<color=#FFD700>淨化卷軸</color> - 解除所有隊友的減益效果，並施加持續 1 回合的「減益抵抗率+300%」。
+<color=#FFD700>加速卷軸</color> - 使所有手牌費用降低 1 點。
+<color=#FFD700>瞬移卷軸</color> - 使所有調查員的固定能力變為可用狀態，並降低 1 點費用。
+<color=#FFD700>傳送卷軸</color> - 抽取 2 個技能，並使它們的費用變為 0 。
+<color=#FFD700>詛咒解除卷軸</color> - 使所有隊友獲得隨機詛咒增益。
+<color=#FFD700>活力卷軸</color> - 隨機生成 2 個露西稀有技能，並使它們的費用變為 0 。"
+Skill/S_Morichika_Rare_3_Name,Text,,무조건 반품 및 교환,Unconditional Return,無条件返品・交換,无理由退换,無理由退換
+Skill/S_Morichika_Rare_3_Description,Text,,"이 스킬을 손에 들고 있는 동안 다른 스킬을 사용할 때마다 이 스킬의 비용이 1 감소하며, X턴 후 버려지는 턴 카운트가 1 감소한다.
+사용 시 대상이 이번 전투에서 사용한 모든 비제외 스킬을 확인한다. 4장을 선택해 제외가 부여된 복제본을 손에 생성한다.
+이 스킬을 비용 0으로 사용했다면 그 스킬들의 비용도 0이 된다.","While in hand, each time another skill is used, reduce this skill's cost by 1 and its Discard-after-X-turns counter by 1.
+On use, view all non-Excluded skills the target has used this battle. Choose 4 and create copies of them in hand with Exclude.
+If played at 0 cost, those copies also cost 0.","このスキルを手札に持っている間、他のスキルを使用するたびこのスキルのコストが1減少し、Xターン後に捨てられるカウントも1減少する。
+使用時、対象がこの戦闘で使用した除外以外のスキルをすべて確認する。4枚選んで除外付きのコピーを手札に生成する。
+このスキルをコスト0で使用した場合、それらのスキルのコストも0になる。","这个技能握在手中时，每次使用其他技能会使这个技能费用降低 1 点，同时此技能的 X 回合后弃牌的回合计数将减少 1 。
+使用时，展示目标在本场战斗中使用过的所有非放逐技能。选择其中 4 个，在手中生成其复制，附带放逐。
+若这个技能在费用为 0 时使用，还会使那些技能费用变为 0 。","這個技能握在手中時，每次使用其他技能會使這個技能費用降低 1 點，同時此技能的 X 回合後棄牌的回合計算將減少 1 。
+使用時，展示目標在本場戰鬥中使用過的所有非放逐技能。選擇其中 4 個，在手中生成其複製，附帶放逐。
+若這個技能在費用為 0 時使用，還會使那些技能費用變為 0 。"

@@ -2,7 +2,7 @@
     "WisdomTrial_Pig": {
         "_gdeSchema": "Enemy",
         "name": "猪",
-        "SubName": "浑圆",
+        "SubName": "猪！",
         "maxhp": 75,
         "atk": 13,
         "def": 15,
@@ -28,6 +28,6 @@
         "PlusActCount": [
             
         ],
-        "EnemyStory": "浑圆的猪挡住了去路。它要接管你的出牌，看看你还能不能证明自己的智慧。"
+        "EnemyStory": "猪！挡住了去路。它要接管你的出牌，看看你还能不能证明自己的智慧。"
     }
 }

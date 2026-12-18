@@ -4,6 +4,8 @@ using System;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
 using GameDataEditor;
 using I2.Loc;
 using DarkTonic.MasterAudio;
@@ -13,22 +15,31 @@ using ChronoArkMod.Template;
 using Debug = UnityEngine.Debug;
 using ChronoArkMod.ModData;
 using HarmonyLib;
-using System.Reflection;
+
 namespace VillageAlice
 {
     public static class BattleCharExtensions
     {
-        public static int ChaosDamage(this BattleChar instance, BattleChar User, int Dmg, bool Cri, bool Pain = false, bool NOEFFECT = false, int PlusPenetration = 0, bool IgnoreHealingPro = false, bool HealingPro = false, bool OnlyUnscaleTime = false)
+        // 用于标记红王后追击造成的混乱伤害，避免无限递归触发红王后追击
+        public static bool SuppressQueenFollowup = false;
+
+        public static int ChaosDamage(
+            this BattleChar instance,
+            BattleChar User,
+            int Dmg,
+            bool Cri,
+            bool Pain = false,
+            bool NOEFFECT = false,
+            int PlusPenetration = 0,
+            bool IgnoreHealingPro = false,
+            bool HealingPro = false,
+            bool OnlyUnscaleTime = false)
         {
-            if (instance.Dummy || instance.IsDead || instance.IsLucyNoC)
+            if (instance == null || instance.Dummy || instance.IsDead || instance.IsLucyNoC)
             {
                 return 0;
             }
             if (instance.GetStat.invincibility)
-            {
-                return 0;
-            }
-            if (instance.Dummy)
             {
                 return 0;
             }
@@ -45,23 +56,30 @@ namespace VillageAlice
                 gameObject.transform.position = instance.GetTopPos();
             }
 
-            foreach (IP_DamageCriCheck ip_DamageCriCheck in BattleSystem.instance.IReturn<IP_DamageCriCheck>())
+            if (BattleSystem.instance != null)
             {
-                if (ip_DamageCriCheck != null)
+                foreach (IP_DamageCriCheck ip_DamageCriCheck in BattleSystem.instance.IReturn<IP_DamageCriCheck>())
                 {
-                    ip_DamageCriCheck.DamageCriCheck(instance, User, Dmg, ref Cri, Pain, NOEFFECT);
+                    if (ip_DamageCriCheck != null)
+                    {
+                        ip_DamageCriCheck.DamageCriCheck(instance, User, Dmg, ref Cri, Pain, NOEFFECT);
+                    }
                 }
             }
+
             if (Cri)
             {
-                Dmg = (int)((float)Dmg * (1.5f + (User.GetStat.PlusCriDmg + (float)instance.GetStat.CRIGetDMG) * 0.01f));
+                float userPlusCriDmg = User != null ? User.GetStat.PlusCriDmg : 0f;
+                Dmg = (int)((float)Dmg * (1.5f + (userPlusCriDmg + (float)instance.GetStat.CRIGetDMG) * 0.01f));
             }
-            bool flag = false;
+
+            bool resist = false;
             if (Dmg <= 0)
             {
                 Dmg = 1;
             }
 
+            // 处于干扰状态时造成 1.2 倍伤害
             if (instance.GetBuffs(BattleChar.GETBUFFTYPE.CC, false, false).Count != 0)
             {
                 Dmg = (int)Misc.PerToNum((float)Dmg, 120f);
@@ -71,72 +89,268 @@ namespace VillageAlice
             {
                 Dmg = 1;
             }
-            if (flag || instance.GetStat.invincibility)
+
+            if (resist || instance.GetStat.invincibility)
             {
-                gameObject.GetComponent<EffectView>().InputDamage(0, Cri, instance.Info.Ally, Pain);
+                ApplyChaosEffectView(gameObject, 0, Cri, instance.Info.Ally);
                 return 0;
             }
-            int num2 = 0;
-            foreach (IP_DamageTakeChange_sumoperation ip_DamageTakeChange_sumoperation in instance.IReturn<IP_DamageTakeChange_sumoperation>(null))
+
+            int sumChange = 0;
+            foreach (IP_DamageTakeChange_sumoperation ip_sum in instance.IReturn<IP_DamageTakeChange_sumoperation>(null))
             {
-                if (ip_DamageTakeChange_sumoperation != null)
+                if (ip_sum != null)
                 {
-                    int num3 = 0;
-                    ip_DamageTakeChange_sumoperation.DamageTakeChange_sumoperation(instance, User, Dmg, Cri, ref num3, Pain, NOEFFECT, false);
-                    num2 += num3;
+                    int delta = 0;
+                    ip_sum.DamageTakeChange_sumoperation(instance, User, Dmg, Cri, ref delta, Pain, NOEFFECT, false);
+                    sumChange += delta;
                 }
             }
-            Dmg += num2;
-            foreach (IP_DamageTakeChange ip_DamageTakeChange in instance.IReturn<IP_DamageTakeChange>(null))
+            Dmg += sumChange;
+
+            foreach (IP_DamageTakeChange ip_change in instance.IReturn<IP_DamageTakeChange>(null))
             {
-                if (ip_DamageTakeChange != null)
+                if (ip_change != null)
                 {
-                    Dmg = ip_DamageTakeChange.DamageTakeChange(instance, User, Dmg, Cri, Pain, NOEFFECT, false);
+                    Dmg = ip_change.DamageTakeChange(instance, User, Dmg, Cri, Pain, NOEFFECT, false);
                 }
             }
-            foreach (IP_DealDamage ip_DealDamage in User.IReturn<IP_DealDamage>(null))
+
+            if (User != null)
             {
-                if (ip_DealDamage != null)
+                foreach (IP_DealDamage ip_DealDamage in User.IReturn<IP_DealDamage>(null))
                 {
-                    ip_DealDamage.DealDamage(instance, Dmg, Cri, Pain);
+                    if (ip_DealDamage != null)
+                    {
+                        ip_DealDamage.DealDamage(instance, Dmg, Cri, Pain);
+                    }
+                }
+                foreach (IP_DealChaosDamage ip_DealChaosDamage in User.IReturn<IP_DealChaosDamage>(null))
+                {
+                    if (ip_DealChaosDamage != null)
+                    {
+                        ip_DealChaosDamage.DealChaosDamage(instance, Dmg, Cri, Pain);
+                    }
                 }
             }
-            foreach (IP_DealChaosDamage ip_DealChaosDamage in User.IReturn<IP_DealChaosDamage>(null))
-            {
-                if (ip_DealChaosDamage != null)
-                {
-                    ip_DealChaosDamage.DealChaosDamage(instance, Dmg, Cri, Pain);
-                }
-            }
+
             foreach (IP_DamageTake ip_DamageTake in instance.IReturn<IP_DamageTake>(null))
             {
                 if (ip_DamageTake != null)
                 {
-                    ip_DamageTake.DamageTake(User, Dmg, Cri, ref flag, false, false, instance);
+                    ip_DamageTake.DamageTake(User, Dmg, Cri, ref resist, false, NOEFFECT, instance);
                 }
             }
+
             foreach (IP_ChaosDamageTake ip_ChaosDamageTake in instance.IReturn<IP_ChaosDamageTake>(null))
             {
                 if (ip_ChaosDamageTake != null)
                 {
-                    ip_ChaosDamageTake.ChaosDamageTake(User, Dmg, Cri, ref flag, false, false, instance);
+                    ip_ChaosDamageTake.ChaosDamageTake(User, Dmg, Cri, ref resist, false, NOEFFECT, instance);
                 }
             }
-            if (flag || instance.GetStat.invincibility)
+
+            if (resist || instance.GetStat.invincibility || Dmg <= 0)
             {
-                gameObject.GetComponent<EffectView>().InputDamage(0, Cri, instance.Info.Ally, Pain);
+                ApplyChaosEffectView(gameObject, 0, Cri, instance.Info.Ally);
                 return 0;
             }
 
-            instance.HP -= Dmg;
+            // 遵守护盾吸收
+            int hpDmg = instance.BarriarDamage(Dmg, User);
+            if (hpDmg > 0)
+            {
+                // 遵守 Boss 锁血/阶段保护
+                foreach (IP_LastbossDeathDamage ip_lastBoss in instance.IReturn<IP_LastbossDeathDamage>(null))
+                {
+                    if (ip_lastBoss != null)
+                    {
+                        hpDmg = ip_lastBoss.LastbossDeathDamage(hpDmg, false);
+                    }
+                }
 
-            if (!instance.Info.Ally && instance.IsDead)
+                // 遵守最终血量免伤/免死保护
+                bool finalResist = false;
+                foreach (IP_DamageTakeFinalOnlyHP ip_final in instance.IReturn<IP_DamageTakeFinalOnlyHP>(null))
+                {
+                    if (ip_final != null)
+                    {
+                        ip_final.DamakeTakeFinal(User, hpDmg, Cri, Pain, ref finalResist);
+                    }
+                }
+
+                if (finalResist || hpDmg <= 0)
+                {
+                    hpDmg = 0;
+                    Dmg = 0;
+                }
+                else
+                {
+                    // 友军濒死保护判定（不减少体力极限，遵循原版不降体力极限伤害的濒死死亡/逃逸流程）
+                    if (instance.Info.Ally && instance.BuffFind(GDEItemKeys.Buff_B_Neardeath, false))
+                    {
+                        bool willDie = true;
+                        foreach (IP_PainDeathEscape ip_escape in instance.IReturn<IP_PainDeathEscape>(null))
+                        {
+                            if (ip_escape != null && ip_escape.PainDeathEscape(User, hpDmg, Cri, instance))
+                            {
+                                willDie = false;
+                                break;
+                            }
+                        }
+                        if (willDie)
+                        {
+                            instance.Dead();
+                        }
+                    }
+
+                    // 不修改 instance.Recovery，因此不会减少体力极限
+                    instance.HP -= hpDmg;
+                }
+            }
+
+            if (!instance.Info.Ally && instance.IsDead && BattleSystem.instance != null)
             {
                 BattleSystem.instance.ScriptOut.Text_Kill(User);
             }
-            gameObject.GetComponent<EffectView>().InputDamage(Dmg, Cri, instance.Info.Ally, true);
 
+            ApplyChaosEffectView(gameObject, Dmg, Cri, instance.Info.Ally);
             return Dmg;
+        }
+
+        private static Font _cachedChaosFont;
+
+        private static Font GetChaosDamageFont()
+        {
+            if (_cachedChaosFont != null)
+            {
+                return _cachedChaosFont;
+            }
+            // 优先复用战斗顶部 TurnText 的原生纯白动态 TTF 字体（字距标准、支持任意字号与粗斜体）
+            if (BattleSystem.instance != null && BattleSystem.instance.TurnText != null && BattleSystem.instance.TurnText.font != null)
+            {
+                _cachedChaosFont = BattleSystem.instance.TurnText.font;
+                return _cachedChaosFont;
+            }
+            _cachedChaosFont = Font.CreateDynamicFontFromOSFont("Arial", 64);
+            return _cachedChaosFont;
+        }
+
+        // 直接在原版 EffectView.MyText 上使用动态 TTF 字体 + 三段渐变 + 深紫黑描边，
+        // 避免 TextFont 自定义字体字距重叠，也避免 TextMeshPro 多图集材质错乱与暴击丢失
+        private static void ApplyChaosEffectView(GameObject effectObj, int dmg, bool cri, bool isAlly)
+        {
+            if (effectObj == null)
+            {
+                return;
+            }
+            EffectView view = effectObj.GetComponent<EffectView>();
+            if (view == null)
+            {
+                return;
+            }
+
+            view.InputDamage(dmg, cri, isAlly, false);
+
+            if (view.MyText != null)
+            {
+                // 关键修复：原版 EffectView/Text 预制体挂有负字距 IMeshModifier（用于压缩 DamageFont 宽位图字距），
+                // 换用标准 TTF 字体时它会把“4”往左硬挤到“2”的左边导致数字重叠，必须先全部禁用
+                Component[] existingComps = view.MyText.GetComponents<Component>();
+                for (int i = 0; i < existingComps.Length; i++)
+                {
+                    Component comp = existingComps[i];
+                    if (comp is IMeshModifier && comp is Behaviour beh)
+                    {
+                        beh.enabled = false;
+                    }
+                }
+
+                Font chaosFont = GetChaosDamageFont();
+                if (chaosFont != null)
+                {
+                    view.MyText.font = chaosFont;
+                }
+                view.MyText.text = dmg.ToString();
+                view.MyText.fontSize = cri ? 66 : 52;
+                view.MyText.fontStyle = FontStyle.BoldAndItalic;
+                view.MyText.alignment = TextAnchor.MiddleCenter;
+                view.MyText.horizontalOverflow = HorizontalWrapMode.Overflow;
+                view.MyText.verticalOverflow = VerticalWrapMode.Overflow;
+                view.MyText.color = Color.white;
+
+                ChaosTextGradient grad = view.MyText.gameObject.AddComponent<ChaosTextGradient>();
+                if (cri)
+                {
+                    // 暴击：亮粉白高光 -> 亮洋红 -> 梦幻粉紫
+                    grad.TopColor = new Color32(255, 224, 243, 255);
+                    grad.MidColor = new Color32(255, 104, 194, 255);
+                    grad.BottomColor = new Color32(172, 86, 255, 255);
+                }
+                else
+                {
+                    // 常规：柔粉白高光 -> 蔷薇洋红 -> 深粉紫
+                    grad.TopColor = new Color32(255, 198, 232, 255);
+                    grad.MidColor = new Color32(236, 92, 182, 255);
+                    grad.BottomColor = new Color32(142, 84, 222, 255);
+                }
+
+                Outline outline = view.MyText.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(0.11f, 0.02f, 0.14f, 0.96f);
+                outline.effectDistance = new Vector2(1.6f, -1.6f);
+
+                Shadow shadow = view.MyText.gameObject.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0.08f, 0.01f, 0.12f, 0.72f);
+                shadow.effectDistance = new Vector2(2f, -3f);
+
+                view.MyText.SetVerticesDirty();
+            }
+
+            if (cri)
+            {
+                if (view.CriImage != null)
+                {
+                    view.CriImage.color = new Color(1f, 0.62f, 0.90f, 1f);
+                }
+                if (view.CriText != null)
+                {
+                    view.CriText.color = new Color(1f, 0.72f, 0.92f, 1f);
+                }
+            }
+        }
+
+        // 由 BattleChar.Effect 的 Transpiler 调用：若技能要求转为混乱伤害则走 ChaosDamage，否则走原版 Damage
+        public static int EffectDamageOrChaos(
+            BattleChar instance,
+            BattleChar User,
+            int Dmg,
+            bool Cri,
+            bool Pain,
+            bool NOEFFECT,
+            int PlusPenetration,
+            bool IgnoreHealingPro,
+            bool HealingPro,
+            bool OnlyUnscaleTime,
+            SkillParticle SP)
+        {
+            bool toChaos = false;
+            if (SP != null && SP.UseStatus != null && SP.SkillData != null)
+            {
+                foreach (IP_ChangeDamageChaos ip_ChangeDamageChaos in SP.UseStatus.IReturn<IP_ChangeDamageChaos>(SP.SkillData))
+                {
+                    if (ip_ChangeDamageChaos != null)
+                    {
+                        ip_ChangeDamageChaos.ChangeDamageChaos(SP, instance, Dmg, Cri, ref toChaos);
+                    }
+                }
+            }
+
+            if (toChaos)
+            {
+                return instance.ChaosDamage(User, Dmg, Cri, Pain, NOEFFECT, PlusPenetration, IgnoreHealingPro, HealingPro, OnlyUnscaleTime);
+            }
+
+            return instance.Damage(User, Dmg, Cri, Pain, NOEFFECT, PlusPenetration, IgnoreHealingPro, HealingPro, OnlyUnscaleTime);
         }
     }
 
@@ -155,316 +369,212 @@ namespace VillageAlice
         void ChangeDamageChaos(SkillParticle SP, BattleChar Target, int DMG, bool Cri, ref bool ToChaos);
     }
 
-    [HarmonyPatch(typeof(BattleChar))]
+    [HarmonyPatch(typeof(BattleChar), nameof(BattleChar.Effect))]
     class Effect_Patch
     {
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(BattleChar.Effect))]
-        static bool EffectPrefix(BattleChar __instance, SkillParticle SP, bool Dodge)
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            bool flag = false;
-            GDESkillEffectData effect_Target = SP.SkillData.MySkill.Effect_Target;
-            if (Dodge)
+            MethodInfo targetDamage = AccessTools.Method(
+                typeof(BattleChar),
+                nameof(BattleChar.Damage),
+                new Type[]
+                {
+                    typeof(BattleChar),
+                    typeof(int),
+                    typeof(bool),
+                    typeof(bool),
+                    typeof(bool),
+                    typeof(int),
+                    typeof(bool),
+                    typeof(bool),
+                    typeof(bool)
+                });
+
+            MethodInfo replacement = AccessTools.Method(
+                typeof(BattleCharExtensions),
+                nameof(BattleCharExtensions.EffectDamageOrChaos));
+
+            bool patched = false;
+            foreach (CodeInstruction inst in instructions)
             {
-                if (SaveManager.Difficalty == 2 && SP.SkillData.Track)
+                if (!patched && (inst.opcode == OpCodes.Callvirt || inst.opcode == OpCodes.Call) && inst.Calls(targetDamage))
                 {
-                    flag = true;
-                    if (SP.LastHit)
-                    {
-                        EffectView.TextOutSimple(__instance, ScriptLocalization.Battle_Keyword.TrackEffect);
-                    }
-                    Dodge = false;
-                }
-                else if (SaveManager.Difficalty != 2 && SP.UseStatus.Info.Ally && !SP.UseStatus.Dummy)
-                {
-                    flag = true;
-                    if (SP.LastHit)
-                    {
-                        EffectView.TextOutSimple(__instance, ScriptLocalization.Battle_Keyword.TrackEffect);
-                    }
-                    Dodge = false;
-                }
-            }
-            if (Dodge && SP.LastHit)
-            {
-                foreach (IP_SkillMiss_User ip_SkillMiss_User in SP.UseStatus.IReturn<IP_SkillMiss_User>(null))
-                {
-                    if (ip_SkillMiss_User != null)
-                    {
-                        ip_SkillMiss_User.MissEffect(__instance, SP);
-                    }
-                }
-                foreach (IP_Dodge ip_Dodge in BattleSystem.instance.IReturn<IP_Dodge>())
-                {
-                    if (ip_Dodge != null)
-                    {
-                        ip_Dodge.Dodge(__instance, SP);
-                    }
-                }
-                GameObject gameObject = Misc.UIInst(__instance.BattleInfo.EffectViewOb);
-                if (__instance.Info.Ally)
-                {
-                    gameObject.transform.position = __instance.GetPos();
+                    // 在调用前将方法参数 arg1 (SkillParticle SP) 压栈，并替换为静态分发方法
+                    CodeInstruction ldSp = new CodeInstruction(OpCodes.Ldarg_1);
+                    ldSp.MoveLabelsFrom(inst);
+                    ldSp.MoveBlocksFrom(inst);
+                    yield return ldSp;
+
+                    yield return new CodeInstruction(OpCodes.Call, replacement);
+                    patched = true;
                 }
                 else
                 {
-                    gameObject.transform.position = __instance.GetTopPos();
-                }
-                gameObject.GetComponent<EffectView>().Dodge(__instance.Info.Ally);
-                if (!__instance.Info.Ally)
-                {
-                    List<BuffTag> list = new List<BuffTag>();
-                    foreach (Skill_Extended skill_Extended in SP.SkillData.AllExtendeds)
-                    {
-                        list.AddRange(skill_Extended.TargetBuff);
-                    }
-                    __instance.SkillEffectBuffAdd(effect_Target, list, SP.UseStatus, SP.SkillData);
-                }
-                return false;
-            }
-            if (SP.UseStatus.Info.Ally != __instance.Info.Ally && !Dodge)
-            {
-                if (!SP.LastHit)
-                {
-                    MasterAudio.PlaySound("SE_Hit", 1f, null, 0f, null, null, false, false);
-                }
-                __instance.CharShake();
-                if (SP.NoSlowTimeScale)
-                {
-                    SP.SkillData.NoAttackTimeWait = true;
-                }
-            }
-            if (!SP.LastHit)
-            {
-                return false;
-            }
-            int num = SP.HitTime.Length;
-            float num2 = (float)SP.SkillData.TargetDamage;
-            if (flag)
-            {
-                num2 /= 2f;
-            }
-            if (__instance is BattleAlly)
-            {
-                __instance.MyTeam.AP += effect_Target.AP;
-            }
-            bool flag2 = RandomManager.RandomPer(__instance.GetRandomClass().DamageCri, 100, SP.SkillData.GetCriPer(__instance, 0));
-            if (!SP.SkillData.IsDamage && !SP.SkillData.IsHeal)
-            {
-                flag2 = false;
-            }
-            if (flag)
-            {
-                flag2 = false;
-            }
-            int num3 = 0;
-            foreach (IP_DamageChange_Hit_sumoperation ip_DamageChange_Hit_sumoperation in __instance.IReturn<IP_DamageChange_Hit_sumoperation>(SP.SkillData))
-            {
-                try
-                {
-                    int num4 = 0;
-                    if (ip_DamageChange_Hit_sumoperation != null)
-                    {
-                        ip_DamageChange_Hit_sumoperation.DamageChange_Hit_sumoperation(SP.SkillData, (int)num2, ref flag2, false, ref num4);
-                        num3 += num4;
-                    }
-                }
-                catch
-                {
-                }
-            }
-            foreach (IP_DamageChange_sumoperation ip_DamageChange_sumoperation in SP.UseStatus.IReturn<IP_DamageChange_sumoperation>(SP.SkillData))
-            {
-                try
-                {
-                    int num5 = 0;
-                    if (ip_DamageChange_sumoperation != null)
-                    {
-                        ip_DamageChange_sumoperation.DamageChange_sumoperation(SP.SkillData, __instance, (int)num2, ref flag2, false, ref num5);
-                        num3 += num5;
-                    }
-                }
-                catch
-                {
-                }
-            }
-            foreach (IP_DamageChange ip_DamageChange in SP.UseStatus.IReturn<IP_DamageChange>(SP.SkillData))
-            {
-                try
-                {
-                    if (ip_DamageChange != null)
-                    {
-                        num2 = (float)ip_DamageChange.DamageChange(SP.SkillData, __instance, (int)num2, ref flag2, false);
-                    }
-                }
-                catch
-                {
-                }
-            }
-            num2 += (float)num3;
-            if (SP.SkillData.ExtendedFind("Extended_Hein_P", true) != null)
-            {
-                for (int i = 0; i < (SP.SkillData.ExtendedFind("Extended_Hein_P", true) as Extended_Hein_P).PassiveUseNum; i++)
-                {
-                    num2 /= 2f;
-                }
-            }
-            float num6 = (float)SP.SkillData.TargetHeal;
-            if (SP.SkillData.NeverCri)
-            {
-                flag2 = false;
-            }
-            bool flag3 = false;
-            bool pain = false;
-            foreach (IP_ChangeDamageState ip_ChangeDamageState in SP.UseStatus.IReturn<IP_ChangeDamageState>(SP.SkillData))
-            {
-                if (ip_ChangeDamageState != null)
-                {
-                    ip_ChangeDamageState.ChangeDamageState(SP, __instance, (int)num2, flag2, ref flag3, ref pain);
-                }
-            }
-            if (flag3)
-            {
-                num6 += num2;
-                num2 = 0f;
-            }
-            foreach (IP_BeforeHit ip_BeforeHit in __instance.IReturn<IP_BeforeHit>(null))
-            {
-                try
-                {
-                    if (ip_BeforeHit != null)
-                    {
-                        ip_BeforeHit.BeforeHit(SP, (int)num2, flag2);
-                    }
-                }
-                catch
-                {
-
+                    yield return inst;
                 }
             }
 
-            bool flag4 = false;
-            foreach (IP_ChangeDamageChaos ip_ChangeDamageChaos in SP.UseStatus.IReturn<IP_ChangeDamageChaos>(SP.SkillData))
+            if (!patched)
             {
-                if (ip_ChangeDamageChaos != null)
-                {
-                    ip_ChangeDamageChaos.ChangeDamageChaos(SP, __instance, (int)num2, flag2, ref flag4);
-                }
+                Debug.LogError("[VillageAlice] Failed to patch BattleChar.Effect: BattleChar.Damage call not found.");
             }
-            if (flag4)
-            {
-                num2 = (float)__instance.ChaosDamage(SP.UseStatus, (int)num2, flag2, pain, false, (int)SP.SkillData.PlusSkillStat.Penetration, false, SP.SkillData.PlusSkillStat.Weak, SP.SkillData.NoAttackTimeWait);
-                num2 = 0f;
-                if (flag2)
-                {
-                    MasterAudio.PlaySound("SE_CriSound", 1f, null, 0f, null, null, false, false);
-                    if (SP.UseStatus is BattleAlly && !__instance.Dummy)
-                    {
-                        __instance.BattleInfo.ScriptOut.Text_Cri(SP.UseStatus);
-                    }
-                }
-                else
-                {
-                    MasterAudio.PlaySound("SE_Hit", 1f, null, 0f, null, null, false, false);
-                }
-            }
-            if (num2 >= 1f)
-            {
-                num2 = (float)__instance.Damage(SP.UseStatus, (int)num2, flag2, pain, false, (int)SP.SkillData.PlusSkillStat.Penetration, false, SP.SkillData.PlusSkillStat.Weak, SP.SkillData.NoAttackTimeWait);
-                if (flag2)
-                {
-                    MasterAudio.PlaySound("SE_CriSound", 1f, null, 0f, null, null, false, false);
-                    if (SP.UseStatus is BattleAlly && !__instance.Dummy)
-                    {
-                        __instance.BattleInfo.ScriptOut.Text_Cri(SP.UseStatus);
-                    }
-                }
-                else
-                {
-                    MasterAudio.PlaySound("SE_Hit", 1f, null, 0f, null, null, false, false);
-                }
-            }
-            foreach (Skill_Extended skill_Extended2 in SP.SkillData.AllExtendeds)
-            {
-                try
-                {
-                    skill_Extended2.BeforeHeal(__instance, SP, num6, flag2);
-                }
-                catch
-                {
-                }
-            }
-            if (num6 >= 1f)
-            {
-                if (SP.SkillData.TargetChainHeal)
-                {
-                    num6 = (float)__instance.Heal(SP.UseStatus, (float)((int)num6), flag2, false, new BattleChar.ChineHeal());
-                }
-                else
-                {
-                    num6 = (float)__instance.Heal(SP.UseStatus, (float)((int)num6), flag2, SP.SkillData.TargetForceHeal, null);
-                }
-            }
-            foreach (IP_SkillUse_Target ip_SkillUse_Target in SP.UseStatus.IReturn<IP_SkillUse_Target>(SP.SkillData))
-            {
-                try
-                {
-                    if (ip_SkillUse_Target != null)
-                    {
-                        ip_SkillUse_Target.AttackEffect(__instance, SP, (int)num2, flag2);
-                    }
-                }
-                catch
-                {
-                }
-            }
-            foreach (Skill_Extended skill_Extended3 in SP.SkillData.AllExtendeds)
-            {
-                try
-                {
-                    skill_Extended3.AttackEffectSingle(__instance, SP, (int)num2, (int)num6);
-                }
-                catch
-                {
-                }
-            }
-            foreach (IP_Hit ip_Hit in __instance.IReturn<IP_Hit>(null))
-            {
-                try
-                {
-                    if (ip_Hit != null)
-                    {
-                        ip_Hit.Hit(SP, (int)num2, flag2);
-                    }
-                }
-                catch
-                {
-                }
-            }
-            if (flag2)
-            {
-                foreach (IP_SomeDealCritical ip_SomeDealCritical in BattleSystem.instance.IReturn<IP_SomeDealCritical>())
-                {
-                    try
-                    {
-                        if (ip_SomeDealCritical != null)
-                        {
-                            ip_SomeDealCritical.SomeDealCritical(__instance, SP, (int)num2, (int)num6);
-                        }
-                    }
-                    catch
-                    {
-                    }
-                }
-            }
-            List<BuffTag> list2 = new List<BuffTag>();
-            foreach (Skill_Extended skill_Extended4 in SP.SkillData.AllExtendeds)
-            {
-                list2.AddRange(skill_Extended4.TargetBuff);
-            }
-            __instance.SkillEffectBuffAdd(effect_Target, list2, SP.UseStatus, SP.SkillData);
+        }
+    }
 
-            return false;
+    // 针对 UnityEngine.UI.Text 的纵向三段渐变组件：只着色主体白色字形顶点，不污染描边/阴影，并保留 Animator 淡出 Alpha
+    public class ChaosTextGradient : BaseMeshEffect
+    {
+        public Color32 TopColor = new Color32(255, 198, 232, 255);
+        public Color32 MidColor = new Color32(236, 92, 182, 255);
+        public Color32 BottomColor = new Color32(142, 84, 222, 255);
+
+        private static bool IsMainGlyphVertex(Color32 c)
+        {
+            return c.r > 235 && c.g > 235 && c.b > 235;
+        }
+
+        public override void ModifyMesh(VertexHelper vh)
+        {
+            if (!IsActive() || vh.currentVertCount == 0)
+            {
+                return;
+            }
+
+            List<UIVertex> verts = new List<UIVertex>(vh.currentVertCount);
+            vh.GetUIVertexStream(verts);
+            if (verts.Count == 0)
+            {
+                return;
+            }
+
+            float minY = float.MaxValue;
+            float maxY = float.MinValue;
+            for (int i = 0; i < verts.Count; i++)
+            {
+                if (!IsMainGlyphVertex(verts[i].color))
+                {
+                    continue;
+                }
+                float y = verts[i].position.y;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            }
+
+            if (minY > maxY)
+            {
+                return;
+            }
+
+            float height = maxY - minY;
+            if (height <= 0.001f)
+            {
+                height = 1f;
+            }
+
+            for (int i = 0; i < verts.Count; i++)
+            {
+                UIVertex v = verts[i];
+                if (!IsMainGlyphVertex(v.color))
+                {
+                    continue;
+                }
+                float t = Mathf.Clamp01((v.position.y - minY) / height);
+                Color32 grad = t < 0.5f
+                    ? Color32.Lerp(BottomColor, MidColor, t * 2f)
+                    : Color32.Lerp(MidColor, TopColor, (t - 0.5f) * 2f);
+                // 保留 Animator 控制的透明度通道
+                grad.a = (byte)((grad.a * v.color.a) / 255);
+                v.color = grad;
+                verts[i] = v;
+            }
+
+            vh.Clear();
+            vh.AddUIVertexTriangleStream(verts);
+        }
+    }
+
+    // 防止同帧/短时间内在同一目标身上弹出的普通伤害与混乱伤害飘字重叠在一起
+    [HarmonyPatch(typeof(EffectView), nameof(EffectView.InputDamage))]
+    class EffectView_AntiOverlap_Patch
+    {
+        private struct ActivePopup
+        {
+            public EffectView View;
+            public float SpawnTime;
+        }
+
+        private static readonly List<ActivePopup> _recentPopups = new List<ActivePopup>();
+
+        [HarmonyPostfix]
+        static void Postfix(EffectView __instance)
+        {
+            if (__instance == null || __instance.transform.parent == null || BattleSystem.instance == null)
+            {
+                return;
+            }
+
+            // 仅在队伍包含爱丽丝时生效，避免影响其他无关战斗
+            bool hasAlice = false;
+            if (BattleSystem.instance.AllyList != null)
+            {
+                for (int i = 0; i < BattleSystem.instance.AllyList.Count; i++)
+                {
+                    BattleAlly ally = BattleSystem.instance.AllyList[i];
+                    if (ally != null && ally.Info != null && ally.Info.KeyData == "VillageAlice")
+                    {
+                        hasAlice = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasAlice)
+            {
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            for (int i = _recentPopups.Count - 1; i >= 0; i--)
+            {
+                if (_recentPopups[i].View == null || now - _recentPopups[i].SpawnTime > 0.6f)
+                {
+                    _recentPopups.RemoveAt(i);
+                }
+            }
+
+            Transform parent = __instance.transform.parent;
+            Vector3 basePos = __instance.transform.localPosition;
+            Vector3 pos = basePos;
+
+            for (int step = 0; step < 6; step++)
+            {
+                bool overlaps = false;
+                for (int i = 0; i < _recentPopups.Count; i++)
+                {
+                    EffectView other = _recentPopups[i].View;
+                    if (other == null || other == __instance || other.transform.parent != parent)
+                    {
+                        continue;
+                    }
+                    Vector3 otherPos = other.transform.localPosition;
+                    if (Mathf.Abs(pos.x - otherPos.x) < 54f && Mathf.Abs(pos.y - otherPos.y) < 52f)
+                    {
+                        overlaps = true;
+                        break;
+                    }
+                }
+
+                if (!overlaps)
+                {
+                    break;
+                }
+
+                // 向上错开一行，并左右微错位避免多段飘字互相遮挡
+                float offsetX = ((step + 1) % 2 == 1) ? 28f : -28f;
+                pos = new Vector3(basePos.x + offsetX, basePos.y + (step + 1) * 58f, basePos.z);
+            }
+
+            __instance.transform.localPosition = pos;
+            _recentPopups.Add(new ActivePopup { View = __instance, SpawnTime = now });
         }
     }
 }
