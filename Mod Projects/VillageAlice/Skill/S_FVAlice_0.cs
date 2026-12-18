@@ -11,54 +11,66 @@ using ChronoArkMod;
 using ChronoArkMod.Plugin;
 using ChronoArkMod.Template;
 using Debug = UnityEngine.Debug;
+
 namespace VillageAlice
 {
-	/// <summary>
-	/// 梦境信件
-	/// 处于[梦境]时，再次释放一次此技能。
-	/// 【童话】：手牌中随机一个调查队员的技能被【童话】化。
-	/// </summary>
-    public class S_FVAlice_0:Skill_Extended
+    /// <summary>
+    /// 梦境信件
+    /// 处于[梦境]时，再次释放一次此技能。
+    /// 【童话】：手牌中随机一个调查队员的技能被【童话】化。
+    /// </summary>
+    public class S_FVAlice_0 : Skill_Extended
     {
         public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
         {
-            if (this.BChar.BuffFind("B_FVAlice_P_1"))
+            if (this.BChar != null && this.BChar.BuffFind("B_FVAlice_P_1", false) && Targets != null && Targets.Count > 0)
             {
                 BattleSystem.DelayInput(this.PlusAttack(Targets[0], SkillD));
             }
 
-            if (this.MySkill.ExtendedFind_DataName("SkillExtended_Fairytale") != null)
+            if (this.MySkill != null && this.MySkill.ExtendedFind_DataName("SkillExtended_Fairytale") != null && BattleSystem.instance != null)
             {
-                new List<Skill>();
                 List<Skill> list = new List<Skill>();
-                list.AddRange(BattleSystem.instance.AllyTeam.Skills);
-                for (int i = 0; i < list.Count; i++)
+                foreach (Skill sk in BattleSystem.instance.AllyTeam.Skills)
                 {
-                    if (list[i] == this.MySkill || list[i].ExtendedFind_DataName("SkillExtended_Fairytale") != null)
+                    if (sk == null || sk == this.MySkill)
                     {
-                        list.RemoveAt(i);
-                        i--;
+                        continue;
                     }
+                    if (sk.Master == null || sk.Master.IsLucyNoC)
+                    {
+                        continue;
+                    }
+                    if (sk.MySkill != null && sk.MySkill.KeyID == "S_FVAlice_5_0")
+                    {
+                        continue;
+                    }
+                    if (sk.ExtendedFind_DataName("SkillExtended_Fairytale") != null)
+                    {
+                        continue;
+                    }
+                    list.Add(sk);
                 }
 
-                System.Random random = new System.Random();
-                int index = random.Next(list.Count);
-
-                list[index].ExtendedAdd(Skill_Extended.DataToExtended("SkillExtended_Fairytale"));
+                if (list.Count > 0)
+                {
+                    Skill chosen = list.Random(this.BChar.GetRandomClass().Main);
+                    chosen.ExtendedAdd(Skill_Extended.DataToExtended("SkillExtended_Fairytale"));
+                }
             }
         }
-        
+
         public IEnumerator PlusAttack(BattleChar hit, Skill SkillD)
         {
             yield return new WaitForSecondsRealtime(0.3f);
             Skill skill = SkillD.CloneSkill(true, this.BChar, null, false);
             if (this.BChar != null && !this.BChar.Dummy && !this.BChar.IsDead)
             {
-                if (!hit.IsDead)
+                if (hit != null && !hit.IsDead)
                 {
                     this.BChar.ParticleOut(this.MySkill, skill, hit);
                 }
-                else if (BattleSystem.instance.EnemyList.Count > 0)
+                else if (BattleSystem.instance != null && BattleSystem.instance.EnemyList.Count > 0)
                 {
                     this.BChar.ParticleOut(this.MySkill, skill, this.BChar.BattleInfo.EnemyList.Random(this.BChar.GetRandomClass().Main));
                 }

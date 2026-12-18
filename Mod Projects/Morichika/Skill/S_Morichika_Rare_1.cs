@@ -84,11 +84,29 @@ namespace Morichika
             { GDEItemKeys.Item_Scroll_Scroll_Vitality, "随机生成 2 个露西稀有技能，并使它们的费用变为 0 。" }
         };
 
+        private static string GetLocalizedRecycleScrollDesc(string scrollKey, string fallback)
+        {
+            string localized = null;
+            if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Enchant) localized = ModLocalization.MorichikaRecycleScroll_Enchant;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Identify) localized = ModLocalization.MorichikaRecycleScroll_Identify;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Item) localized = ModLocalization.MorichikaRecycleScroll_Item;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Mapping) localized = ModLocalization.MorichikaRecycleScroll_Mapping;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Midas) localized = ModLocalization.MorichikaRecycleScroll_Midas;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Purification) localized = ModLocalization.MorichikaRecycleScroll_Purification;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Quick) localized = ModLocalization.MorichikaRecycleScroll_Quick;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Teleport) localized = ModLocalization.MorichikaRecycleScroll_Teleport;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Transfer) localized = ModLocalization.MorichikaRecycleScroll_Transfer;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Uncurse) localized = ModLocalization.MorichikaRecycleScroll_Uncurse;
+            else if (scrollKey == GDEItemKeys.Item_Scroll_Scroll_Vitality) localized = ModLocalization.MorichikaRecycleScroll_Vitality;
+
+            return string.IsNullOrEmpty(localized) ? fallback : localized;
+        }
+
         public static bool TryGetRecycleTooltip(string scrollKey, out string desc)
         {
             if (!string.IsNullOrEmpty(scrollKey) && RecycleTooltipMap.TryGetValue(scrollKey, out string fallback))
             {
-                desc = ModLocalization.RecycleScroll(scrollKey, fallback);
+                desc = GetLocalizedRecycleScrollDesc(scrollKey, fallback);
                 return true;
             }
             desc = null;
@@ -151,11 +169,11 @@ namespace Morichika
                 }
                 foreach (TextMeshProUGUI tmp in selectUI.BackButton.GetComponentsInChildren<TextMeshProUGUI>(true))
                 {
-                    tmp.text = ModLocalization.DoNothing;
+                    tmp.text = ModLocalization.MorichikaDoNothing;
                 }
                 foreach (Text txt in selectUI.BackButton.GetComponentsInChildren<Text>(true))
                 {
-                    txt.text = ModLocalization.DoNothing;
+                    txt.text = ModLocalization.MorichikaDoNothing;
                 }
                 Button backBtn = selectUI.BackButton.GetComponentInChildren<Button>(true);
                 if (backBtn != null)
@@ -268,7 +286,7 @@ namespace Morichika
                     ItemBase.GetItem(GDEItemKeys.Item_Consume_Herb, 1),
                     ItemBase.GetItem(GDEItemKeys.Item_Consume_SodaWater, 1)
                 };
-                InventoryManager.Reward(immediate);
+                BattleSystem.DelayInput(this.GrantItemScrollReward(immediate));
 
                 BattleSystem.instance.Reward.Add(ItemBase.GetItem(GDEItemKeys.Item_Misc_Gold, 300));
             }
@@ -377,6 +395,15 @@ namespace Morichika
             }
         }
 
+        private IEnumerator GrantItemScrollReward(List<ItemBase> items)
+        {
+            yield return null;
+            if (items != null && items.Count > 0)
+            {
+                InventoryManager.Reward(items);
+            }
+        }
+
         private IEnumerator MappingScrollRoutine()
         {
             HashSet<Skill> picked = new HashSet<Skill>();
@@ -400,7 +427,7 @@ namespace Morichika
                                 chosen = btn.Myskill;
                             }
                         },
-                        string.Format(ModLocalization.SelectMappingDeck, i + 1),
+                        string.Format(ModLocalization.MorichikaSelectMappingDeck, i + 1),
                         false,
                         true,
                         true,
@@ -431,7 +458,7 @@ namespace Morichika
                                 chosen = btn.Myskill;
                             }
                         },
-                        ModLocalization.SelectMidasDeck,
+                        ModLocalization.MorichikaSelectMidasDeck,
                         false,
                         true,
                         true,

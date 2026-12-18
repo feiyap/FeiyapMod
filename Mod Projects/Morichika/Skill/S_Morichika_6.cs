@@ -29,11 +29,10 @@ namespace Morichika
 
         private IEnumerator DiscardAndCopyRoutine()
         {
-            HashSet<Skill> discarded = new HashSet<Skill>();
             for (int i = 0; i < 3; i++)
             {
                 List<Skill> hand = BattleSystem.instance.AllyTeam.Skills
-                    .Where(s => s != null && s != this.MySkill && !discarded.Contains(s) && (s.MyButton == null || !s.MyButton.IsNowCasting))
+                    .Where(s => s != null && s != this.MySkill && (s.MyButton == null || !s.MyButton.IsNowCasting))
                     .ToList();
 
                 if (hand.Count == 0)
@@ -41,18 +40,36 @@ namespace Morichika
                     break;
                 }
 
+                // 弹窗会覆写传入 Skill 的 MyButton，使用克隆体展示并映射回原手牌，避免破坏原手牌按钮引用导致 Delete(false) 失效
+                Dictionary<Skill, Skill> previewToReal = new Dictionary<Skill, Skill>();
+                List<Skill> previewList = new List<Skill>();
+                foreach (Skill realSkill in hand)
+                {
+                    Skill preview = MorichikaSkillClone.SafePerfectClone(realSkill, realSkill.Master);
+                    if (preview != null)
+                    {
+                        previewToReal[preview] = realSkill;
+                        previewList.Add(preview);
+                    }
+                }
+
+                if (previewList.Count == 0)
+                {
+                    break;
+                }
+
                 Skill chosen = null;
                 yield return BattleSystem.instance.StartCoroutine(
                     BattleSystem.I_OtherSkillSelect(
-                        hand,
+                        previewList,
                         delegate (SkillButton btn)
                         {
-                            if (btn != null)
+                            if (btn != null && btn.Myskill != null && previewToReal.TryGetValue(btn.Myskill, out Skill real))
                             {
-                                chosen = btn.Myskill;
+                                chosen = real;
                             }
                         },
-                        string.Format(ModLocalization.SelectDiscardHand, i + 1),
+                        string.Format(ModLocalization.MorichikaSelectDiscardHand, i + 1),
                         false,
                         true,
                         true,
@@ -61,22 +78,62 @@ namespace Morichika
 
                 if (chosen != null)
                 {
-                    discarded.Add(chosen);
-                    chosen.Delete(false);
+                    if (chosen.MyButton != null)
+                    {
+                        try
+                        {
+                            chosen.Delete(false);
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.LogWarning("[Morichika] S_Morichika_6 Delete(false) failed: " + ex);
+                        }
+                    }
+
+                    // 兜底：若目标无按钮或 Delete(false) 异常未移除，避免调用会空引用 MyButton 的 DeleteData(false)
+                    if (BattleSystem.instance.AllyTeam.Skills.Contains(chosen))
+                    {
+                        BattleSystem.instance.AllyTeam.Skills.Remove(chosen);
+                        if (!chosen.isExcept)
+                        {
+                            try
+                            {
+                                Skill reset = chosen.ExtendedDelete();
+                                if (reset != null)
+                                {
+                                    BattleSystem.instance.AllyTeam.Skills_UsedDeck.Insert(0, reset);
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                Debug.LogWarning("[Morichika] S_Morichika_6 fallback discard reset failed: " + ex);
+                            }
+                        }
+                    }
                     yield return null;
                 }
             }
 
             List<Skill> remainingHand = BattleSystem.instance.AllyTeam.Skills
-                .Where(s => s != null && s != this.MySkill && !discarded.Contains(s) && (s.MyButton == null || !s.MyButton.IsNowCasting))
+                .Where(s => s != null && s != this.MySkill && (s.MyButton == null || !s.MyButton.IsNowCasting))
                 .Take(3)
                 .ToList();
 
             foreach (Skill src in remainingHand)
             {
-                Skill copy = src.CloneSkill(true, src.Master, null, true);
-                copy.isExcept = true;
-                BattleSystem.instance.AllyTeam.Add(copy, true);
+                try
+                {
+                    Skill copy = MorichikaSkillClone.SafePerfectClone(src, src.Master);
+                    if (copy != null)
+                    {
+                        copy.isExcept = true;
+                        BattleSystem.instance.AllyTeam.Add(copy, true);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning("[Morichika] S_Morichika_6 failed to copy skill: " + ex);
+                }
             }
         }
     }

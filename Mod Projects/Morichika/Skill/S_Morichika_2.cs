@@ -20,15 +20,32 @@ namespace Morichika
 	/// </summary>
     public class S_Morichika_2:Skill_Extended
     {
+        public override bool SkillTargetSelectExcept(Skill ExceptSkill)
+        {
+            return ExceptSkill == this.MySkill;
+        }
+
         public override void SkillTargetSingle(List<Skill> Targets)
         {
             base.SkillTargetSingle(Targets);
 
-            SE_Morichika_2 extended = new SE_Morichika_2();
+            if (Targets == null || Targets.Count == 0 || Targets[0] == null)
+            {
+                return;
+            }
+
+            SE_Morichika_2 extended = Skill_Extended.DataToExtended("SE_Morichika_2") as SE_Morichika_2;
+            if (extended == null)
+            {
+                extended = new SE_Morichika_2();
+            }
             extended.SourceChar = this.BChar;
             Targets[0].ExtendedAdd_Battle(extended);
 
-            Targets[0].Master.BuffAdd("B_Morichika_P", this.BChar);
+            if (Targets[0].Master != null)
+            {
+                Targets[0].Master.BuffAdd("B_Morichika_P", this.BChar);
+            }
         }
 
         public override string DescExtended(string desc)

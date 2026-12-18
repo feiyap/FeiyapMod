@@ -29,7 +29,7 @@ namespace Morichika
             {
                 return;
             }
-            BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(BattleSystem.instance.AllyTeam.Skills_Deck, new SkillButton.SkillClickDel(this.Del), ModLocalization.SelectMortgage, false, true, true, false, true));
+            BattleSystem.instance.EffectDelays.Enqueue(BattleSystem.I_OtherSkillSelect(BattleSystem.instance.AllyTeam.Skills_Deck, new SkillButton.SkillClickDel(this.Del), ModLocalization.MorichikaSelectMortgage, false, true, true, false, true));
         }
 
         public void Del(SkillButton Mybutton)

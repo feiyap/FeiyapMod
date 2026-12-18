@@ -28,6 +28,9 @@
         "Image_2": "Assets/VillageAlice/S_FVAlice_Rare_1/S_FVAlice_Rare_1_Image_2.png",
         "SkillExtended": [
             "VillageAlice.S_FVAlice_Rare_1"
+        ],
+        "PlusKeyWords": [
+            "Keyword_Dreamland"
         ]
     }
 }

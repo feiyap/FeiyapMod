@@ -4,11 +4,13 @@
     "Visibility": "Public",
     "Title": "【CN/EN/JP/KR】森近霖之助 ~ 东方香霖堂",
     "Author": "绯夜氏",
-    "Version": "v1.0",
+    "Version": "v1.1",
     "Description": "森近霖之助是专精于提供支援、无法战斗的坦克型角色。\r\n\r\n身为香霖堂的店主，作为商人的森近霖之助并不想、也没有能力亲自参与战斗。但凭借他的能力，可以辨别出各种道具的使用方法，也能察觉到敌人的弱点。稍加利用的话，也能增强伙伴们的能力。当然，霖之助最重要的能力是使用商人的手段、任意调度手中的技能资源。\r\n\r\n目前，这位商人似乎被委托前往扭曲之地寻找某个宝物。那会是什么呢？\r\n\r\n包含1个角色。拥有10个基础技能，2个稀有技能和1个露西抽牌技能。",
     "Cover": "MorichikaCover.png",
     "TagList": [
         "Characters"
     ],
-    "WorkShopId": "3855476547"
+    "WorkShopId": "3855476547",
+    "ChangeNote": "2026/12/18\n修复 - 修复了部分BUG。",
+    "OnlyUploadFiles": true
 }

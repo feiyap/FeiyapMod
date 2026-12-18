@@ -24,7 +24,11 @@ namespace Morichika
         {
             BattleSystem.instance.AllyTeam.Draw(2);
 
-            if (BattleSystem.instance.BattleLogs.getSkills((BattleLog log) => log.WhoUse.Info.Ally, (Skill skill) => skill.CharinfoSkilldata == this.MySkill.CharinfoSkilldata, -1).Count > 0)
+            string myKey = this.MySkill != null && this.MySkill.MySkill != null ? this.MySkill.MySkill.KeyID : "S_Morichika_LucyD";
+            if (BattleSystem.instance.BattleLogs.getSkills(
+                (BattleLog log) => log != null && log.WhoUse != null && log.WhoUse.Info != null && log.WhoUse.Info.Ally,
+                (Skill skill) => skill != null && skill.MySkill != null && skill.MySkill.KeyID == myKey,
+                -1).Count > 0)
             {
                 BattleSystem.instance.AllyTeam.AP++;
             }

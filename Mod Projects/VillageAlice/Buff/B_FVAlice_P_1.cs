@@ -11,26 +11,40 @@ using ChronoArkMod;
 using ChronoArkMod.Plugin;
 using ChronoArkMod.Template;
 using Debug = UnityEngine.Debug;
+
 namespace VillageAlice
 {
-	/// <summary>
-	/// 梦境
-	/// 在[梦境]中释放未被【童话】的技能将返回[现实]。
-	/// </summary>
-    public class B_FVAlice_P_1:Buff, IP_SkillUseHand_Team
+    /// <summary>
+    /// 梦境
+    /// 在[梦境]中释放未被【童话】的技能将返回[现实]。
+    /// </summary>
+    public class B_FVAlice_P_1 : Buff, IP_SkillUse_User_After
     {
-        public void SKillUseHand_Team(Skill skill)
+        public void SkillUseAfter(Skill SkillD)
         {
-            if (skill.Master == this.BChar && skill.ExtendedFind_DataName("SkillExtended_Fairytale") == null)
+            if (SkillD == null || SkillD.PlusHit || SkillD.FreeUse)
+            {
+                return;
+            }
+
+            if (SkillD.Master == this.BChar && SkillD.ExtendedFind_DataName("SkillExtended_Fairytale") == null)
             {
                 this.SelfDestroy();
-                this.BChar.BuffAdd("B_FVAlice_P", this.BChar);
 
-                foreach (IP_ChangeReality ip in BattleSystem.instance.IReturn<IP_ChangeReality>())
+                // 方案 1A：队友离开梦境时不挂 [现实](B_FVAlice_P)，仅爱丽丝自己返回 [现实]
+                if (this.BChar != null && this.BChar.Info != null && this.BChar.Info.KeyData == "VillageAlice")
                 {
-                    if (ip != null)
+                    this.BChar.BuffAdd("B_FVAlice_P", this.BChar);
+                }
+
+                if (BattleSystem.instance != null)
+                {
+                    foreach (IP_ChangeReality ip in BattleSystem.instance.IReturn<IP_ChangeReality>())
                     {
-                        ip.ChangeReality(false);
+                        if (ip != null)
+                        {
+                            ip.ChangeReality(false);
+                        }
                     }
                 }
             }

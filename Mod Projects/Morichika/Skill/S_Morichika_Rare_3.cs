@@ -66,7 +66,11 @@ namespace Morichika
             {
                 if (sk != null)
                 {
-                    candidates.Add(sk.CloneSkill(true, target, null, true));
+                    Skill candidate = MorichikaSkillClone.SafePerfectClone(sk, target);
+                    if (candidate != null)
+                    {
+                        candidates.Add(candidate);
+                    }
                 }
             }
 
@@ -94,7 +98,7 @@ namespace Morichika
                                 chosen = btn.Myskill;
                             }
                         },
-                        string.Format(ModLocalization.SelectReturnSkill, i + 1, pickTotal),
+                        string.Format(ModLocalization.MorichikaSelectReturnSkill, i + 1, pickTotal),
                         false,
                         true,
                         true,
@@ -104,13 +108,16 @@ namespace Morichika
                 if (chosen != null)
                 {
                     candidates.Remove(chosen);
-                    Skill copy = chosen.CloneSkill(true, target, null, true);
-                    copy.isExcept = true;
-                    if (isZeroCost)
+                    Skill copy = MorichikaSkillClone.SafePerfectClone(chosen, target);
+                    if (copy != null)
                     {
-                        copy.ExtendedAdd(new SE_Morichika_SetZeroCost());
+                        copy.isExcept = true;
+                        if (isZeroCost)
+                        {
+                            copy.ExtendedAdd(new SE_Morichika_SetZeroCost());
+                        }
+                        BattleSystem.instance.AllyTeam.Add(copy, true);
                     }
-                    BattleSystem.instance.AllyTeam.Add(copy, true);
                     yield return null;
                 }
             }

@@ -11,38 +11,46 @@ using ChronoArkMod;
 using ChronoArkMod.Plugin;
 using ChronoArkMod.Template;
 using Debug = UnityEngine.Debug;
+
 namespace VillageAlice
 {
-	/// <summary>
-	/// 爱丽丝漫游梦境
-	/// 将目标变成“逆时行走的管家兔”
-	/// 指向BOSS释放时无效。
-	/// 【童话】：改为变成“半边假面的红王后”。
-	/// </summary>
-    public class S_FVAlice_Rare_1:Skill_Extended
+    /// <summary>
+    /// 爱丽丝漫游梦境
+    /// 将目标变成“逆时行走的管家兔”
+    /// 指向BOSS释放时无效。
+    /// 【童话】：改为变成“半边假面的红王后”。
+    /// </summary>
+    public class S_FVAlice_Rare_1 : Skill_Extended
     {
         public override void SkillUseSingle(Skill SkillD, List<BattleChar> Targets)
         {
-            if (!Targets[0].Info.Ally && !(Targets[0] as BattleEnemy).Boss)
+            if (Targets == null || Targets.Count == 0 || BattleSystem.instance == null)
             {
-                foreach (Buff buff in Targets[0].Buffs)
+                return;
+            }
+
+            BattleEnemy battleEnemy = Targets[0] as BattleEnemy;
+            if (battleEnemy != null && !battleEnemy.Info.Ally && !battleEnemy.Boss)
+            {
+                List<Buff> buffsSnapshot = new List<Buff>(battleEnemy.Buffs);
+                foreach (Buff buff in buffsSnapshot)
                 {
-                    buff.SelfDestroy();
+                    buff?.SelfDestroy();
                 }
-                
-                foreach (CastingSkill castingSkill in BattleSystem.instance.EnemyCastSkills)
+
+                List<CastingSkill> enemyCasts = new List<CastingSkill>(BattleSystem.instance.EnemyCastSkills);
+                foreach (CastingSkill castingSkill in enemyCasts)
                 {
-                    if (castingSkill.skill.Master == Targets[0])
+                    if (castingSkill != null && castingSkill.skill != null && castingSkill.skill.Master == battleEnemy)
                     {
                         BattleSystem.instance.ActWindow.CastingWaste(castingSkill);
                     }
                 }
 
-                BattleSystem.instance.EnemyCastSkills.RemoveAll((CastingSkill a) => a.skill.Master == Targets[0]);
+                BattleSystem.instance.EnemyCastSkills.RemoveAll((CastingSkill a) => a == null || a.skill == null || a.skill.Master == battleEnemy);
 
-                if (this.MySkill.ExtendedFind_DataName("SkillExtended_Fairytale") == null)
+                if (this.MySkill != null && this.MySkill.ExtendedFind_DataName("SkillExtended_Fairytale") == null)
                 {
-                    BattleEnemy battleEnemy = Targets[0] as BattleEnemy;
                     GDEEnemyData gdeenemyData = new GDEEnemyData("Enemy_VillageAlice_Rabbit");
                     GameObject gameObject = battleEnemy.gameObject;
                     gameObject.SetActive(true);
@@ -53,14 +61,13 @@ namespace VillageAlice
                 }
                 else
                 {
-                    BattleEnemy battleEnemy = Targets[0] as BattleEnemy;
                     GDEEnemyData gdeenemyData = new GDEEnemyData("Enemy_VillageAlice_Queen");
                     GameObject gameObject = battleEnemy.gameObject;
                     gameObject.SetActive(true);
                     BattleEnemy component = gameObject.GetComponent<BattleEnemy>();
                     component.init(gdeenemyData, BattleSystem.instance);
                 }
-                
+
                 BattleSystem.instance.EnemyTeam.UpdateEnemyList();
             }
         }

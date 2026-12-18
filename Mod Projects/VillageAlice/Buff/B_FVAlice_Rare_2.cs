@@ -11,28 +11,26 @@ using ChronoArkMod;
 using ChronoArkMod.Plugin;
 using ChronoArkMod.Template;
 using Debug = UnityEngine.Debug;
+
 namespace VillageAlice
 {
-	/// <summary>
-	/// 梦境弄臣
-	/// 回合结束后，额外进行一次梦境回合。
-	/// </summary>
-    public class B_FVAlice_Rare_2:Buff, IP_PlayerTurn
+    /// <summary>
+    /// 梦境弄臣
+    /// 回合结束后，额外进行一次梦境回合。
+    /// </summary>
+    public class B_FVAlice_Rare_2 : Buff, IP_PlayerTurn
     {
-        public override void SelfdestroyPlus()
-        {
-            base.SelfdestroyPlus();
-            //var filter = UIManager.inst.UIcamera.gameObject.GetComponent<RuntimePinkFilter>();
-            //UnityEngine.Object.Destroy(filter as UnityEngine.Object);
-        }
-
         public void Turn()
         {
-            foreach (BattleChar ba in BattleSystem.instance.AllyList)
+            if (BattleSystem.instance != null)
             {
-                if (ba != this.Usestate_F)
+                foreach (BattleChar ba in BattleSystem.instance.AllyList)
                 {
-                    ba.BuffAdd("B_FVAlice_Rare_2_1", this.Usestate_F);
+                    // 允许露西技能使用，仅限制除爱丽丝外的其他友军角色
+                    if (ba != null && ba != this.Usestate_F && !ba.IsLucyNoC)
+                    {
+                        ba.BuffAdd("B_FVAlice_Rare_2_1", this.Usestate_F);
+                    }
                 }
             }
             this.SelfStackDestroy();
