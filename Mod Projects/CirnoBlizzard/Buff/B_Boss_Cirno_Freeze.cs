@@ -24,7 +24,7 @@ namespace CirnoBlizzard
         {
             base.Init();
             this.PlusStat.Stun = true;
-            this.PlusStat.def = 100f;
+            this.PlusStat.PerfectShield = true;
         }
 
         public void Hit(SkillParticle SP, int Dmg, bool Cri)

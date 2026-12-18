@@ -18,7 +18,7 @@ namespace CirnoBlizzard
     /// 狂冬暴风雪
     /// 选择最左侧或最右侧的调查员承受这个技能。
     /// 释放之后，向右侧或左侧依次释放三次，但造成的伤害逐次降低25%。
-    /// 只对前两个目标施加“疯狂之冬”。
+    /// 只对第一个目标施加“疯狂之冬”。
     /// </summary>
     public class S_Boss_Cirno_P3_3 : Skill_Extended, IP_TargetAI
     {
@@ -95,8 +95,8 @@ namespace CirnoBlizzard
         public override void AttackEffectSingle(BattleChar hit, SkillParticle SP, int DMG, int Heal)
         {
             base.AttackEffectSingle(hit, SP, DMG, Heal);
-            // 仅对前两个目标（StepIndex 0 与 1）施加“疯狂之冬”，且在伤害结算后再挂避免当次自爆
-            if (this.StepIndex <= 1 && hit != null && !hit.IsDead)
+            // 只对第一个目标（StepIndex 0）施加“疯狂之冬”，且在伤害结算后再挂避免当次自爆
+            if (this.StepIndex == 0 && hit != null && !hit.IsDead)
             {
                 hit.BuffAdd("B_Boss_Cirno_P3_3", this.BChar, false, 0, false, -1, false);
             }
