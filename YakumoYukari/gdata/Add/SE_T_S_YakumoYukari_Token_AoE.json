@@ -1,0 +1,7 @@
+{
+    "SE_T_S_YakumoYukari_Token_AoE":  {
+                                          "_gdeSchema":  "SkillEffect",
+                                          "HIT":  100,
+                                          "DMG_Per":  50
+                                      }
+}

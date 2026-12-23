@@ -1,0 +1,27 @@
+{
+    "S_YakumoYukari_P":  {
+                             "Image_2":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_2.png",
+                             "Disposable":  false,
+                             "Image_0":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_0.png",
+                             "NoDrop":  true,
+                             "UseAp":  0,
+                             "_gdeSchema":  "Skill",
+                             "SkillExtended":  [
+                                                   "YakumoYukari.S_YakumoYukari_P"
+                                               ],
+                             "Image_1":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_1.png",
+                             "Rare":  false,
+                             "Track":  false,
+                             "Except":  false,
+                             "IgnoreTaunt":  false,
+                             "Target":  "Misc",
+                             "Basic":  true,
+                             "Particle":  "Particle/Buff",
+                             "User":  "YakumoYukari",
+                             "Category":  "null",
+                             "NoBasicSkill":  false,
+                             "Name":  "境符「二次元与三次元的境界」",
+                             "NotCount":  true,
+                             "Description":  "选择倒计时栏中 1 个我方技能，反转其表/里界状态（放入或拿出【里界】）并触发 1 次【越界】。\n每回合限用 \u0026a 次（剩余 \u0026b 次）。"
+                         }
+}

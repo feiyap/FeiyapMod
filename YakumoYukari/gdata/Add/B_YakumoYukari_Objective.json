@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_Objective":  {
+                                     "Caution":  false,
+                                     "Description":  "倒计时技能造成的伤害 +20%。",
+                                     "ClassName":  "YakumoYukari.B_YakumoYukari_Objective",
+                                     "Hide":  false,
+                                     "Name":  "客观结界",
+                                     "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                     "UseSkillDebuff":  false,
+                                     "MaxStack":  1,
+                                     "BuffTag":  "null",
+                                     "_gdeSchema":  "Buff",
+                                     "LifeTime":  0,
+                                     "Debuff":  false,
+                                     "TagPer":  100,
+                                     "Cantdisable":  true,
+                                     "IsFieldBuff":  false
+                                 }
+}

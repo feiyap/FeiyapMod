@@ -1,15 +1,19 @@
 {
-    "B_YakumoYukari_P": {
-        "_gdeSchema": "Buff",
-        "Hide": false,
-        "IsFieldBuff": false,
-        "Cantdisable": true,
-        "ClassName": "YakumoYukari.B_YakumoYukari_P",
-        "BuffTag": "null",
-        "UseSkillDebuff": false,
-        "Caution": false,
-        "Name": "幻想的境界",
-        "Icon": "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
-        "Description": "迅捷动作：&a\n移动动作：&b\n标准动作：&c\n境界力：&d/&e"
-    }
+    "B_YakumoYukari_P":  {
+                             "Caution":  false,
+                             "Description":  "当前境界：\u0026a/\u0026b 层\n里界技能数：\u0026c\n境界进化：\u0026d",
+                             "ClassName":  "YakumoYukari.B_YakumoYukari_P",
+                             "Hide":  false,
+                             "Name":  "幻想的境界",
+                             "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                             "UseSkillDebuff":  false,
+                             "MaxStack":  1,
+                             "BuffTag":  "null",
+                             "_gdeSchema":  "Buff",
+                             "LifeTime":  0,
+                             "Debuff":  false,
+                             "TagPer":  100,
+                             "Cantdisable":  true,
+                             "IsFieldBuff":  false
+                         }
 }

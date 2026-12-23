@@ -1,0 +1,29 @@
+{
+    "S_YakumoYukari_6":  {
+                             "IgnoreTaunt":  false,
+                             "NotCount":  false,
+                             "Description":  "对全体敌人造成 \u0026b 段 \u0026a 伤害。\n【越界】时，段数 +1（最多 +3 段）。\n结算时场上每有 2 个其他我方倒计时技能额外 +1 段。",
+                             "Name":  "境符「波与粒的境界」",
+                             "SkillExtended":  [
+                                                   "YakumoYukari.S_YakumoYukari_6"
+                                               ],
+                             "Particle":  "Particle/ProgramMaster/Master_0",
+                             "_gdeSchema":  "Skill",
+                             "UseAp":  2,
+                             "User":  "YakumoYukari",
+                             "Basic":  false,
+                             "NoBasicSkill":  false,
+                             "NoDrop":  false,
+                             "Track":  true,
+                             "Target":  "all_enemy",
+                             "Category":  "null",
+                             "Effect_Target":  "SE_T_S_YakumoYukari_6",
+                             "Disposable":  false,
+                             "Rare":  false,
+                             "Counting":  3,
+                             "Except":  false,
+                             "Image_2":  "S_YakumoYukari_1\\S_YakumoYukari_1_Image_2.png",
+                             "Image_1":  "S_YakumoYukari_1\\S_YakumoYukari_1_Image_1.png",
+                             "Image_0":  "S_YakumoYukari_1\\S_YakumoYukari_1_Image_0.png"
+                         }
+}

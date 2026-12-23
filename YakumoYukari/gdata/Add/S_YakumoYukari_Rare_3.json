@@ -1,0 +1,27 @@
+{
+    "S_YakumoYukari_Rare_3":  {
+                                  "Image_2":  "S_YakumoYukari_3\\S_YakumoYukari_3_Image_2.png",
+                                  "Disposable":  true,
+                                  "Image_0":  "S_YakumoYukari_3\\S_YakumoYukari_3_Image_0.png",
+                                  "NoDrop":  false,
+                                  "UseAp":  1,
+                                  "_gdeSchema":  "Skill",
+                                  "SkillExtended":  [
+                                                        "YakumoYukari.S_YakumoYukari_Rare_3"
+                                                    ],
+                                  "Image_1":  "S_YakumoYukari_3\\S_YakumoYukari_3_Image_1.png",
+                                  "Rare":  true,
+                                  "Track":  false,
+                                  "Except":  false,
+                                  "IgnoreTaunt":  false,
+                                  "Target":  "self",
+                                  "Basic":  false,
+                                  "Particle":  "Particle/Buff",
+                                  "User":  "YakumoYukari",
+                                  "Category":  "null",
+                                  "NoBasicSkill":  true,
+                                  "Name":  "幻想「第一类永动机」",
+                                  "NotCount":  true,
+                                  "Description":  "获得永久增益「第一类永动机」：每累计发生 2 次【越界】或 2 次我方倒计时结算，对随机敌人造成 80% 攻击力轰击并获得 1 层「境界」（每回合首次额外回 1 费）。"
+                              }
+}

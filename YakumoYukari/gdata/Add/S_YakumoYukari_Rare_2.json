@@ -1,0 +1,29 @@
+{
+    "S_YakumoYukari_Rare_2":  {
+                                  "IgnoreTaunt":  false,
+                                  "NotCount":  true,
+                                  "Description":  "倒计时期间（含里界），每次发生【越界】或表界推进，自身倒计时 -1 并对全体敌人造成 \u0026a 伤害（攻击力70%）。\n结算时造成无视防御的高额全体列车伤害。",
+                                  "Name":  "废线「废弃车站下车之旅」",
+                                  "SkillExtended":  [
+                                                        "YakumoYukari.S_YakumoYukari_Rare_2"
+                                                    ],
+                                  "Particle":  "Particle/ProgramMaster/Master_0",
+                                  "_gdeSchema":  "Skill",
+                                  "UseAp":  3,
+                                  "User":  "YakumoYukari",
+                                  "Basic":  false,
+                                  "NoBasicSkill":  false,
+                                  "NoDrop":  false,
+                                  "Track":  true,
+                                  "Target":  "all_enemy",
+                                  "Category":  "null",
+                                  "Effect_Target":  "SE_T_S_YakumoYukari_Rare_2",
+                                  "Disposable":  false,
+                                  "Rare":  true,
+                                  "Counting":  8,
+                                  "Except":  false,
+                                  "Image_2":  "S_YakumoYukari_1\\S_YakumoYukari_1_Image_2.png",
+                                  "Image_1":  "S_YakumoYukari_1\\S_YakumoYukari_1_Image_1.png",
+                                  "Image_0":  "S_YakumoYukari_1\\S_YakumoYukari_1_Image_0.png"
+                              }
+}

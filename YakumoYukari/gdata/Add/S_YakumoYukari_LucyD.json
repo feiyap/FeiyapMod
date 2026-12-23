@@ -1,0 +1,28 @@
+{
+    "S_YakumoYukari_LucyD":  {
+                                 "IgnoreTaunt":  false,
+                                 "NotCount":  true,
+                                 "Description":  "选择手中 1 个非稀有技能，生成 1 张附带放逐的完美复制，并抽取 1 个技能。\n若当前存在【里界】技能，该复制费用 -1。",
+                                 "Name":  "捌器「将一切分成两个的东西」",
+                                 "SkillExtended":  [
+                                                       "YakumoYukari.S_YakumoYukari_LucyD"
+                                                   ],
+                                 "Particle":  "Particle/Buff",
+                                 "_gdeSchema":  "Skill",
+                                 "UseAp":  0,
+                                 "User":  "LucyDraw",
+                                 "Basic":  false,
+                                 "LucyPartyDraw":  "YakumoYukari",
+                                 "NoBasicSkill":  false,
+                                 "NoDrop":  false,
+                                 "Track":  false,
+                                 "Target":  "skill",
+                                 "Category":  "LucySkill",
+                                 "Disposable":  false,
+                                 "Rare":  false,
+                                 "Except":  false,
+                                 "Image_2":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_2.png",
+                                 "Image_1":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_1.png",
+                                 "Image_0":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_0.png"
+                             }
+}

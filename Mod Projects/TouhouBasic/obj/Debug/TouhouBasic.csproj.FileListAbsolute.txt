@@ -15,3 +15,12 @@ H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\TouhouBasic\bin\Deb
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\TouhouBasic\obj\Debug\TouhouBa.E7746CDE.Up2Date
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\TouhouBasic\obj\Debug\TouhouBasic20260826214700.dll
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\TouhouBasic\obj\Debug\TouhouBasic20260826214700.pdb
+f:\FeiyapMod\Mod Projects\TouhouBasic\obj\Debug\TouhouBasic.csproj.AssemblyReference.cache
+f:\FeiyapMod\Mod Projects\TouhouBasic\obj\Debug\TouhouBasic.csproj.CoreCompileInputs.cache
+f:\FeiyapMod\Mod Projects\TouhouBasic\obj\Debug\TouhouBasic20260826214700.dll
+f:\FeiyapMod\Mod Projects\TouhouBasic\obj\Debug\TouhouBasic20260826214700.pdb
+F:\FeiyapMod\Mod Projects\TouhouBasic\bin\Debug\TouhouBasic20260826214700.dll
+F:\FeiyapMod\Mod Projects\TouhouBasic\bin\Debug\TouhouBasic20260826214700.pdb
+F:\FeiyapMod\Mod Projects\TouhouBasic\bin\Debug\Mono.Cecil.dll
+F:\FeiyapMod\Mod Projects\TouhouBasic\bin\Debug\System.Core.dll
+f:\FeiyapMod\Mod Projects\TouhouBasic\obj\Debug\TouhouBa.E7746CDE.Up2Date

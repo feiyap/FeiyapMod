@@ -1,0 +1,28 @@
+{
+    "S_YakumoYukari_Rare_1":  {
+                                  "IgnoreTaunt":  false,
+                                  "NotCount":  true,
+                                  "Description":  "倒计时期间，所有友军体力无法降低至 1 以下；每次【越界】赋予全体友军「生死界」与护盾。\n离开倒计时栏时，对全体敌人造成 \u0026a 伤害（累计越界 \u0026b 次）并恢复全体友军体力极限。",
+                                  "Name":  "结界「生与死的境界」",
+                                  "SkillExtended":  [
+                                                        "YakumoYukari.S_YakumoYukari_Rare_1"
+                                                    ],
+                                  "Particle":  "Particle/Buff",
+                                  "_gdeSchema":  "Skill",
+                                  "UseAp":  2,
+                                  "User":  "YakumoYukari",
+                                  "Basic":  false,
+                                  "NoBasicSkill":  false,
+                                  "NoDrop":  false,
+                                  "Track":  false,
+                                  "Target":  "all",
+                                  "Category":  "null",
+                                  "Disposable":  false,
+                                  "Rare":  true,
+                                  "Counting":  6,
+                                  "Except":  false,
+                                  "Image_2":  "S_YakumoYukari_2\\S_YakumoYukari_2_Image_2.png",
+                                  "Image_1":  "S_YakumoYukari_2\\S_YakumoYukari_2_Image_1.png",
+                                  "Image_0":  "S_YakumoYukari_2\\S_YakumoYukari_2_Image_0.png"
+                              }
+}

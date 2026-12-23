@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_Lock1":  {
+                                 "Caution":  false,
+                                 "Description":  "最靠前的行动倒计时锁定为 1，本回合内不会提前归 0 出手。",
+                                 "ClassName":  "YakumoYukari.B_YakumoYukari_Lock1",
+                                 "Hide":  false,
+                                 "Name":  "刹那定格",
+                                 "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                 "UseSkillDebuff":  false,
+                                 "MaxStack":  1,
+                                 "BuffTag":  "CrowdControl",
+                                 "_gdeSchema":  "Buff",
+                                 "LifeTime":  1,
+                                 "Debuff":  true,
+                                 "TagPer":  100,
+                                 "Cantdisable":  false,
+                                 "IsFieldBuff":  false
+                             }
+}

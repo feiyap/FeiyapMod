@@ -35,7 +35,10 @@ namespace HiHouClab
             if (Target is BattleEnemy)
             {
                 BattleEnemy battleEnemy = Target as BattleEnemy;
-                if (battleEnemy.SkillQueue.Count != 0 && battleEnemy.SkillQueue[0].CastSpeed == 1)
+                // 兼容多动敌人与八云紫“倒计时1锁定”状态：任意行动倒计时为1或被锁定时均触发必暴
+                bool hasCountOne = battleEnemy.SkillQueue != null && battleEnemy.SkillQueue.Any((CastingSkill cs) => cs != null && cs.CastSpeed == 1);
+                bool lockedAtOne = battleEnemy.BuffFind("B_YakumoYukari_Lock1", false);
+                if (hasCountOne || lockedAtOne)
                 {
                     Cri = true;
                 }

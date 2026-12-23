@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_Ward_Gap":  {
+                                    "Caution":  false,
+                                    "Description":  "",
+                                    "ClassName":  "YakumoYukari.B_YakumoYukari_Ward_Gap",
+                                    "Hide":  false,
+                                    "Name":  "隙之护",
+                                    "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                    "UseSkillDebuff":  false,
+                                    "MaxStack":  1,
+                                    "BuffTag":  "null",
+                                    "_gdeSchema":  "Buff",
+                                    "LifeTime":  3,
+                                    "Debuff":  false,
+                                    "TagPer":  100,
+                                    "Cantdisable":  false,
+                                    "IsFieldBuff":  false
+                                }
+}

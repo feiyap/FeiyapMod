@@ -1,0 +1,28 @@
+{
+    "S_YakumoYukari_7":  {
+                             "IgnoreTaunt":  false,
+                             "NotCount":  true,
+                             "Description":  "指友军：倒计时期间受伤 -50% 且保护体力极限，离开时回复体力并赋予 1 个独立结界增益。\n指敌人：倒计时期间攻 -30%、受倒计时伤 +25%；【越界】时使目标行动倒计时 +1。",
+                             "Name":  "罔两「八云紫的神隐」",
+                             "SkillExtended":  [
+                                                   "YakumoYukari.S_YakumoYukari_7"
+                                               ],
+                             "Particle":  "Particle/Buff",
+                             "_gdeSchema":  "Skill",
+                             "UseAp":  1,
+                             "User":  "YakumoYukari",
+                             "Basic":  false,
+                             "NoBasicSkill":  false,
+                             "NoDrop":  false,
+                             "Track":  false,
+                             "Target":  "all_onetarget",
+                             "Category":  "null",
+                             "Disposable":  false,
+                             "Rare":  false,
+                             "Counting":  3,
+                             "Except":  false,
+                             "Image_2":  "S_YakumoYukari_3\\S_YakumoYukari_3_Image_2.png",
+                             "Image_1":  "S_YakumoYukari_3\\S_YakumoYukari_3_Image_1.png",
+                             "Image_0":  "S_YakumoYukari_3\\S_YakumoYukari_3_Image_0.png"
+                         }
+}

@@ -27,15 +27,16 @@ namespace HiHouClab
 
             foreach (CastingSkill cs in BattleSystem.instance.CastSkills)
             {
-                if (!cs.skill.MySkill.Rare)
+                if (cs != null && cs.skill != null && cs.skill.Master != null && cs.skill.Master.Info.Ally)
                 {
+                    // 放开对稀有倒计时技能的倒计时调整支持
                     Skill skill = cs.skill.CloneSkill(true, null, null, false);
                     list.Add(skill);
                 }
             }
             foreach (CastingSkill cs in BattleSystem.instance.SaveSkill)
             {
-                if (!cs.skill.MySkill.Rare)
+                if (cs != null && cs.skill != null && cs.skill.Master != null && cs.skill.Master.Info.Ally)
                 {
                     Skill skill = cs.skill.CloneSkill(true, null, null, false);
                     list.Add(skill);
@@ -110,6 +111,16 @@ namespace HiHouClab
             {
                 BattleSystem.instance.CastSkills.Remove(castingSkill3);
                 BattleSystem.instance.SaveSkill.Remove(castingSkill3);
+                if (castingSkill3.skill != null && castingSkill3.skill.AllExtendeds != null)
+                {
+                    foreach (Skill_Extended ex in castingSkill3.skill.AllExtendeds)
+                    {
+                        if (ex is IP_SkillCastingQuit quit)
+                        {
+                            quit.SkillCastingQuit(castingSkill3);
+                        }
+                    }
+                }
             }
         }
     }

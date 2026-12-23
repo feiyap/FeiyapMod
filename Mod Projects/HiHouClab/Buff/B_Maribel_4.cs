@@ -43,7 +43,9 @@ namespace HiHouClab
         {
             if (skill.Counting > 0)
             {
-                count += Math.Max(skill.Counting, 3);
+                // 修复原代码 Max/Min 写反的问题：按角色当前等级截断单次计入的倒计时点数
+                int cap = Math.Max(1, this.BChar.Info.LV);
+                count += Math.Min(skill.Counting, cap);
             }
         }
     }

@@ -1,0 +1,27 @@
+{
+    "S_YakumoYukari_8":  {
+                             "Image_2":  "S_YakumoYukari_Act_Swift\\S_YakumoYukari_Act_Swift_Image_2.png",
+                             "Disposable":  false,
+                             "Image_0":  "S_YakumoYukari_Act_Swift\\S_YakumoYukari_Act_Swift_Image_0.png",
+                             "NoDrop":  false,
+                             "UseAp":  1,
+                             "_gdeSchema":  "Skill",
+                             "SkillExtended":  [
+                                                   "YakumoYukari.S_YakumoYukari_8"
+                                               ],
+                             "Image_1":  "S_YakumoYukari_Act_Swift\\S_YakumoYukari_Act_Swift_Image_1.png",
+                             "Rare":  false,
+                             "Track":  false,
+                             "Except":  false,
+                             "IgnoreTaunt":  false,
+                             "Target":  "choiceskill",
+                             "Basic":  false,
+                             "Particle":  "Particle/Buff",
+                             "User":  "YakumoYukari",
+                             "Category":  "null",
+                             "NoBasicSkill":  false,
+                             "Name":  "结界「动与静的均衡」",
+                             "NotCount":  true,
+                             "Description":  "抉择：\n- 动之境界（指敌）：将目标最靠前行动倒计时锁定为 1 至回合结束，并施加「动之境界」。\n- 静之境界（指友）：赋予「静之境界」与护盾，并将倒计时栏 1 个我方技能放入【里界】。"
+                         }
+}

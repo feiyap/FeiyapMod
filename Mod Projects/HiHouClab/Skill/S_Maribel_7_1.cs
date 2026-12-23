@@ -48,46 +48,54 @@ namespace HiHouClab
 
         public void Del(SkillButton Mybutton)
         {
-            List<CastingSkill> removeList = new List<CastingSkill>();
-            foreach (CastingSkill cs in BattleSystem.instance.CastSkills)
+            if (Mybutton == null || Mybutton.Myskill == null || BattleSystem.instance == null)
             {
-                if (cs.skill.CharinfoSkilldata.Seed == Mybutton.Myskill.CharinfoSkilldata.Seed)
+                return;
+            }
+            int targetSeed = Mybutton.Myskill.CharinfoSkilldata.Seed;
+            List<CastingSkill> matchedCast = BattleSystem.instance.CastSkills
+                .Where((CastingSkill cs) => cs != null && cs.skill != null && cs.skill.CharinfoSkilldata.Seed == targetSeed)
+                .ToList();
+            List<CastingSkill> matchedSave = BattleSystem.instance.SaveSkill
+                .Where((CastingSkill cs) => cs != null && cs.skill != null && cs.skill.CharinfoSkilldata.Seed == targetSeed)
+                .ToList();
+
+            foreach (CastingSkill cs in matchedCast)
+            {
+                TriggerImmediateRelease(cs, Mybutton.Myskill, BattleSystem.instance.CastSkills);
+            }
+            foreach (CastingSkill cs in matchedSave)
+            {
+                TriggerImmediateRelease(cs, Mybutton.Myskill, BattleSystem.instance.SaveSkill);
+            }
+        }
+
+        private static void TriggerImmediateRelease(CastingSkill cs, Skill selectedSkill, List<CastingSkill> sourceList)
+        {
+            BattleSystem.instance.ActWindow.CastingWaste(cs);
+            sourceList.Remove(cs);
+            // 通知倒计时技能离场，便于八云紫等依赖离场/倒计时监听的模组正确清理状态
+            if (cs.skill != null && cs.skill.AllExtendeds != null)
+            {
+                foreach (Skill_Extended ex in cs.skill.AllExtendeds)
                 {
-                    BattleSystem.instance.ActWindow.CastingWaste(cs);
-                    if (cs.Target != null)
+                    if (ex is IP_SkillCastingQuit quit)
                     {
-                        BattleSystem.DelayInput(BattleSystem.instance.ForceAction(Mybutton.Myskill, cs.Target, false, false, false, null));
+                        quit.SkillCastingQuit(cs);
                     }
-                    else if (cs.SkillTarget != null)
-                    {
-                        BattleSystem.DelayInput(BattleSystem.instance.ForceAction(Mybutton.Myskill, null, false, false, false, cs.SkillTarget));
-                    }
-                    else
-                    {
-                        BattleSystem.DelayInput(BattleSystem.instance.ForceAction(Mybutton.Myskill, null, false, false, false, null));
-                    }
-                    BattleSystem.instance.CastSkills.Remove(cs);
                 }
             }
-            foreach (CastingSkill cs in BattleSystem.instance.SaveSkill)
+            if (cs.Target != null)
             {
-                if (cs.skill.CharinfoSkilldata.Seed == Mybutton.Myskill.CharinfoSkilldata.Seed)
-                {
-                    BattleSystem.instance.ActWindow.CastingWaste(cs);
-                    if (cs.Target != null)
-                    {
-                        BattleSystem.DelayInput(BattleSystem.instance.ForceAction(Mybutton.Myskill, cs.Target, false, false, false, null));
-                    }
-                    else if (cs.SkillTarget != null)
-                    {
-                        BattleSystem.DelayInput(BattleSystem.instance.ForceAction(Mybutton.Myskill, null, false, false, false, cs.SkillTarget));
-                    }
-                    else
-                    {
-                        BattleSystem.DelayInput(BattleSystem.instance.ForceAction(Mybutton.Myskill, null, false, false, false, null));
-                    }
-                    BattleSystem.instance.SaveSkill.Remove(cs);
-                }
+                BattleSystem.DelayInput(BattleSystem.instance.ForceAction(selectedSkill, cs.Target, false, false, false, null));
+            }
+            else if (cs.SkillTarget != null)
+            {
+                BattleSystem.DelayInput(BattleSystem.instance.ForceAction(selectedSkill, null, false, false, false, cs.SkillTarget));
+            }
+            else
+            {
+                BattleSystem.DelayInput(BattleSystem.instance.ForceAction(selectedSkill, null, false, false, false, null));
             }
         }
     }

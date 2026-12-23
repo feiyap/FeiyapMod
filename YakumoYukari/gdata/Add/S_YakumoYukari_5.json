@@ -1,0 +1,27 @@
+{
+    "S_YakumoYukari_5":  {
+                             "Image_2":  "S_YakumoYukari_Act_Standard\\S_YakumoYukari_Act_Standard_Image_2.png",
+                             "Disposable":  false,
+                             "Image_0":  "S_YakumoYukari_Act_Standard\\S_YakumoYukari_Act_Standard_Image_0.png",
+                             "NoDrop":  false,
+                             "UseAp":  1,
+                             "_gdeSchema":  "Skill",
+                             "SkillExtended":  [
+                                                   "YakumoYukari.S_YakumoYukari_5"
+                                               ],
+                             "Image_1":  "S_YakumoYukari_Act_Standard\\S_YakumoYukari_Act_Standard_Image_1.png",
+                             "Rare":  false,
+                             "Track":  false,
+                             "Except":  false,
+                             "IgnoreTaunt":  false,
+                             "Target":  "Misc",
+                             "Basic":  false,
+                             "Particle":  "Particle/Buff",
+                             "User":  "YakumoYukari",
+                             "Category":  "null",
+                             "NoBasicSkill":  false,
+                             "Name":  "境符「色与空的境界」",
+                             "NotCount":  true,
+                             "Description":  "选择倒计时栏中至多 \u0026a 个我方技能，反转其表/里界状态（触发【越界】）。\n若所选技能因此离开【里界】，使其倒计时 -\u0026b。"
+                         }
+}

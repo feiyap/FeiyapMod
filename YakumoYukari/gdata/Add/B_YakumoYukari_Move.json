@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_Move":  {
+                                "Caution":  false,
+                                "Description":  "",
+                                "ClassName":  "YakumoYukari.B_YakumoYukari_Move",
+                                "Hide":  false,
+                                "Name":  "动之境界",
+                                "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                "UseSkillDebuff":  false,
+                                "MaxStack":  1,
+                                "BuffTag":  "Debuff",
+                                "_gdeSchema":  "Buff",
+                                "LifeTime":  1,
+                                "Debuff":  true,
+                                "TagPer":  100,
+                                "Cantdisable":  false,
+                                "IsFieldBuff":  false
+                            }
+}

@@ -1,0 +1,28 @@
+{
+    "S_YakumoYukari_Token_AoE":  {
+                                     "IgnoreTaunt":  false,
+                                     "NotCount":  true,
+                                     "Description":  "",
+                                     "Name":  "隙间波动",
+                                     "SkillExtended":  [
+                                                           "YakumoYukari.S_YakumoYukari_Token_AoE"
+                                                       ],
+                                     "Particle":  "Particle/ProgramMaster/Master_0",
+                                     "_gdeSchema":  "Skill",
+                                     "UseAp":  0,
+                                     "User":  "",
+                                     "Basic":  false,
+                                     "NoBasicSkill":  true,
+                                     "NoDrop":  true,
+                                     "Track":  true,
+                                     "Target":  "all_enemy",
+                                     "Category":  "null",
+                                     "Effect_Target":  "SE_T_S_YakumoYukari_Token_AoE",
+                                     "Disposable":  false,
+                                     "Rare":  false,
+                                     "Except":  false,
+                                     "Image_2":  "S_YakumoYukari_2\\S_YakumoYukari_2_Image_2.png",
+                                     "Image_1":  "S_YakumoYukari_2\\S_YakumoYukari_2_Image_1.png",
+                                     "Image_0":  "S_YakumoYukari_2\\S_YakumoYukari_2_Image_0.png"
+                                 }
+}

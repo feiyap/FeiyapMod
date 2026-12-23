@@ -421,7 +421,10 @@
   <!-- Compile ItemGroup End-->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CopyToModAssemblies" AfterTargets="Build">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\TouhouBasic\Assemblies" />
+    <ItemGroup>
+      <OldTouhouBasicDlls Include="$(MSBuildProjectDirectory)\..\..\TouhouBasic\Assemblies\TouhouBasic*.dll" Exclude="$(MSBuildProjectDirectory)\..\..\TouhouBasic\Assemblies\TouhouBasic.dll" />
+    </ItemGroup>
     <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\..\..\TouhouBasic\Assemblies\TouhouBasic.dll" />
+    <Delete Files="@(OldTouhouBasicDlls)" />
   </Target>
 </Project>

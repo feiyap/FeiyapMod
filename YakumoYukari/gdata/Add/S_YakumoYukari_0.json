@@ -1,24 +1,28 @@
 {
-    "S_YakumoYukari_0": {
-        "_gdeSchema": "Skill",
-        "Category": "null",
-        "Particle": "Particle/Buff",
-        "Rare": false,
-        "Target": "Misc",
-        "NotCount": true,
-        "NoDrop": true,
-        "Except": false,
-        "NoBasicSkill": true,
-        "Basic": false,
-        "Name": "执行动作",
-        "Description": "无指向。\n消耗所选动作类型对应的槽：迅捷、移动或标准。",
-        "UseAp": -1,
-        "User": "YakumoYukari",
-        "Image_0": "S_YakumoYukari_0\\S_YakumoYukari_0_Image_0.png",
-        "Image_1": "S_YakumoYukari_0\\S_YakumoYukari_0_Image_1.png",
-        "Image_2": "S_YakumoYukari_0\\S_YakumoYukari_0_Image_2.png",
-        "SkillExtended": [
-            "YakumoYukari.S_YakumoYukari_0"
-        ]
-    }
+    "S_YakumoYukari_0":  {
+                             "IgnoreTaunt":  false,
+                             "NotCount":  false,
+                             "Description":  "倒计时期间，全体友军防御力 +10%。\n【越界】时，本技能护盾量额外 +35%。\n结算时赋予全体友军 \u0026a 保护罩。",
+                             "Name":  "境符「四重结界」",
+                             "SkillExtended":  [
+                                                   "YakumoYukari.S_YakumoYukari_0"
+                                               ],
+                             "Particle":  "Particle/Buff",
+                             "_gdeSchema":  "Skill",
+                             "UseAp":  1,
+                             "User":  "YakumoYukari",
+                             "Basic":  false,
+                             "NoBasicSkill":  false,
+                             "NoDrop":  false,
+                             "Track":  false,
+                             "Target":  "all_ally",
+                             "Category":  "null",
+                             "Disposable":  false,
+                             "Rare":  false,
+                             "Counting":  3,
+                             "Except":  false,
+                             "Image_2":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_2.png",
+                             "Image_1":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_1.png",
+                             "Image_0":  "S_YakumoYukari_0\\S_YakumoYukari_0_Image_0.png"
+                         }
 }

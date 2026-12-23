@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_C8_Down":  {
+                                   "Caution":  false,
+                                   "Description":  "下 1 次攻击造成的伤害降低 25%。",
+                                   "ClassName":  "YakumoYukari.B_YakumoYukari_C8_Down",
+                                   "Hide":  false,
+                                   "Name":  "结界反制",
+                                   "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                   "UseSkillDebuff":  false,
+                                   "MaxStack":  1,
+                                   "BuffTag":  "Debuff",
+                                   "_gdeSchema":  "Buff",
+                                   "LifeTime":  2,
+                                   "Debuff":  true,
+                                   "TagPer":  100,
+                                   "Cantdisable":  false,
+                                   "IsFieldBuff":  false
+                               }
+}

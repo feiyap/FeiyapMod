@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_FourBarrier":  {
+                                       "Caution":  false,
+                                       "Description":  "",
+                                       "ClassName":  "YakumoYukari.B_YakumoYukari_FourBarrier",
+                                       "Hide":  false,
+                                       "Name":  "四重结界",
+                                       "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                       "UseSkillDebuff":  false,
+                                       "MaxStack":  1,
+                                       "BuffTag":  "null",
+                                       "_gdeSchema":  "Buff",
+                                       "LifeTime":  0,
+                                       "Debuff":  false,
+                                       "TagPer":  100,
+                                       "Cantdisable":  true,
+                                       "IsFieldBuff":  false
+                                   }
+}

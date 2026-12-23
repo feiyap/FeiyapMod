@@ -64,20 +64,39 @@ namespace HiHouClab
             Debug.Log("A");
             BattleSystem.instance.AllyTeam.Draw(2);
 
-            foreach (CastingSkill cs in BattleSystem.instance.CastSkills)
+            int targetSeed = Mybutton.Myskill.CharinfoSkilldata.Seed;
+            List<CastingSkill> removeCast = BattleSystem.instance.CastSkills
+                .Where((CastingSkill cs) => cs != null && cs.skill != null && cs.skill.CharinfoSkilldata.Seed == targetSeed)
+                .ToList();
+            List<CastingSkill> removeSave = BattleSystem.instance.SaveSkill
+                .Where((CastingSkill cs) => cs != null && cs.skill != null && cs.skill.CharinfoSkilldata.Seed == targetSeed)
+                .ToList();
+
+            foreach (CastingSkill cs in removeCast)
             {
-                if (cs.skill.CharinfoSkilldata.Seed == Mybutton.Myskill.CharinfoSkilldata.Seed)
-                {
-                    BattleSystem.instance.ActWindow.CastingWaste(cs);
-                    BattleSystem.instance.CastSkills.Remove(cs);
-                }
+                BattleSystem.instance.ActWindow.CastingWaste(cs);
+                BattleSystem.instance.CastSkills.Remove(cs);
+                NotifyCastingQuit(cs);
             }
-            foreach (CastingSkill cs in BattleSystem.instance.SaveSkill)
+            foreach (CastingSkill cs in removeSave)
             {
-                if (cs.skill.CharinfoSkilldata.Seed == Mybutton.Myskill.CharinfoSkilldata.Seed)
+                BattleSystem.instance.ActWindow.CastingWaste(cs);
+                BattleSystem.instance.SaveSkill.Remove(cs);
+                NotifyCastingQuit(cs);
+            }
+        }
+
+        private static void NotifyCastingQuit(CastingSkill cs)
+        {
+            if (cs == null || cs.skill == null || cs.skill.AllExtendeds == null)
+            {
+                return;
+            }
+            foreach (Skill_Extended ex in cs.skill.AllExtendeds)
+            {
+                if (ex is IP_SkillCastingQuit quit)
                 {
-                    BattleSystem.instance.ActWindow.CastingWaste(cs);
-                    BattleSystem.instance.SaveSkill.Remove(cs);
+                    quit.SkillCastingQuit(cs);
                 }
             }
         }

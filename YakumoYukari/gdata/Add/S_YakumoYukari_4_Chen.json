@@ -1,0 +1,29 @@
+{
+    "S_YakumoYukari_4_Chen":  {
+                                  "IgnoreTaunt":  false,
+                                  "NotCount":  false,
+                                  "Description":  "倒计时期间，每当「八云蓝」触发攻击或本技能【越界】，对全体敌人造成 \u0026a 伤害（攻击力的 \u0026b%）。",
+                                  "Name":  "式神「橙」",
+                                  "SkillExtended":  [
+                                                        "YakumoYukari.S_YakumoYukari_4_Chen"
+                                                    ],
+                                  "Particle":  "Particle/ProgramMaster/Master_0",
+                                  "_gdeSchema":  "Skill",
+                                  "UseAp":  0,
+                                  "User":  "",
+                                  "Basic":  false,
+                                  "NoBasicSkill":  true,
+                                  "NoDrop":  true,
+                                  "Track":  true,
+                                  "Target":  "all_enemy",
+                                  "Category":  "null",
+                                  "Effect_Target":  "SE_T_S_YakumoYukari_4_Chen",
+                                  "Disposable":  false,
+                                  "Rare":  false,
+                                  "Counting":  3,
+                                  "Except":  true,
+                                  "Image_2":  "S_YakumoYukari_Act_Move\\S_YakumoYukari_Act_Move_Image_2.png",
+                                  "Image_1":  "S_YakumoYukari_Act_Move\\S_YakumoYukari_Act_Move_Image_1.png",
+                                  "Image_0":  "S_YakumoYukari_Act_Move\\S_YakumoYukari_Act_Move_Image_0.png"
+                              }
+}

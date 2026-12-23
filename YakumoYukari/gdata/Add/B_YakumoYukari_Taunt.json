@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_Taunt":  {
+                                 "Caution":  false,
+                                 "Description":  "吸引敌方攻击。",
+                                 "ClassName":  "YakumoYukari.B_YakumoYukari_Taunt",
+                                 "Hide":  false,
+                                 "Name":  "嘲讽防护",
+                                 "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                 "UseSkillDebuff":  false,
+                                 "MaxStack":  1,
+                                 "BuffTag":  "null",
+                                 "_gdeSchema":  "Buff",
+                                 "LifeTime":  2,
+                                 "Debuff":  false,
+                                 "TagPer":  100,
+                                 "Cantdisable":  false,
+                                 "IsFieldBuff":  false
+                             }
+}

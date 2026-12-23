@@ -1,0 +1,19 @@
+{
+    "B_YakumoYukari_Perpetual":  {
+                                     "Caution":  false,
+                                     "Description":  "每累计发生 2 次【越界】或 2 次我方倒计时结算，对随机敌人造成 \u0026a 伤害并获得 1 层「境界」（每回合首次额外恢复 1 点法力）。\n当前进度：\u0026b / 2",
+                                     "ClassName":  "YakumoYukari.B_YakumoYukari_Perpetual",
+                                     "Hide":  false,
+                                     "Name":  "第一类永动机",
+                                     "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
+                                     "UseSkillDebuff":  false,
+                                     "MaxStack":  1,
+                                     "BuffTag":  "null",
+                                     "_gdeSchema":  "Buff",
+                                     "LifeTime":  0,
+                                     "Debuff":  false,
+                                     "TagPer":  100,
+                                     "Cantdisable":  true,
+                                     "IsFieldBuff":  false
+                                 }
+}
