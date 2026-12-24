@@ -1,7 +1,7 @@
 {
     "B_YakumoYukari_P":  {
                              "Caution":  false,
-                             "Description":  "当前境界：\u0026a/\u0026b 层\n里界技能数：\u0026c\n境界进化：\u0026d",
+                             "Description":  "当前境界：\u0026a/\u0026b 层\n隙间技能数：\u0026c\n梦境与现实之间：\u0026d",
                              "ClassName":  "YakumoYukari.B_YakumoYukari_P",
                              "Hide":  false,
                              "Name":  "幻想的境界",

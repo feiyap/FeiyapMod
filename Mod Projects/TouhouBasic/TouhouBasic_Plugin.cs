@@ -46,10 +46,11 @@ namespace TouhouBasic
     }
 
     /// <summary>
-    /// Role_Sage（贤者）最小必要兼容补丁：
+    /// Role_Sage（贤者）职业兼容与专属能力补丁：
     /// 1. 补齐 Set_AllyData 时贤者职业的初始基础牌与血雾2级追加牌，避免开局缺牌；
     /// 2. 拦截原版 SkillAutoRemove_DefultSkill 避免未识别职业进入死循环；
-    /// 3. 补全模组编辑器职业下拉框。
+    /// 3. 补全模组编辑器职业下拉框；
+    /// 4. 贤者专属职业能力：每次升级时，额外获得 1 次获取技能的机会。
     /// </summary>
     [HarmonyPatch(typeof(Character))]
     public static class RoleSage_Character_Patch
@@ -130,6 +131,116 @@ namespace TouhouBasic
                 merged.Add(sageRole);
                 __result = merged;
             }
+        }
+    }
+
+    /// <summary>
+    /// 贤者职业专属能力：每次升级时，额外获得 1 次获取技能的机会。
+    /// 通过在 FieldSystem.DelayInput 队尾追加协程实现，确保在首次选牌结算完成后再抽取额外候选技能。
+    /// </summary>
+    [HarmonyPatch(typeof(CharFace), "Upgrade", new Type[] { typeof(bool) })]
+    public static class RoleSage_CharFaceUpgrade_Patch
+    {
+        [HarmonyPrefix]
+        public static void Prefix(CharFace __instance, out int __state)
+        {
+            __state = __instance != null && __instance.AllyCharacter != null && __instance.AllyCharacter.Info != null
+                ? __instance.AllyCharacter.Info.LV
+                : -1;
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(CharFace __instance, int __state)
+        {
+            if (__state < 0 || __instance == null || __instance.AllyCharacter == null || __instance.AllyCharacter.Info == null)
+            {
+                return;
+            }
+            Character info = __instance.AllyCharacter.Info;
+            if (info.LV <= __state)
+            {
+                return;
+            }
+            if (info.GetData == null || info.GetData.Role == null || info.GetData.Role.Key != ModItemKeys.CharRole_Role_Sage)
+            {
+                return;
+            }
+            if (FieldSystem.instance == null)
+            {
+                return;
+            }
+            FieldSystem.DelayInput(Co_SageExtraSkillSelect(__instance));
+        }
+
+        private static IEnumerator Co_SageExtraSkillSelect(CharFace face)
+        {
+            if (face == null || face.AllyCharacter == null || face.AllyCharacter.Info == null)
+            {
+                yield break;
+            }
+            List<Skill> choices = face.GetRandomSkill();
+            if (choices == null || choices.Count == 0)
+            {
+                yield break;
+            }
+            yield return BattleSystem.I_OtherSkillSelect(
+                choices,
+                new SkillButton.SkillClickDel(face.SkillAdd),
+                ScriptLocalization.System_Item.SkillAdd,
+                false, true, true, true, false);
+        }
+    }
+
+    [HarmonyPatch(typeof(CharacterWindow), "Upgrade", new Type[] { typeof(bool) })]
+    public static class RoleSage_CharacterWindowUpgrade_Patch
+    {
+        [HarmonyPrefix]
+        public static void Prefix(CharacterWindow __instance, out int __state)
+        {
+            __state = __instance != null && __instance.AllyCharacter != null && __instance.AllyCharacter.Info != null
+                ? __instance.AllyCharacter.Info.LV
+                : -1;
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(CharacterWindow __instance, int __state)
+        {
+            if (__state < 0 || __instance == null || __instance.AllyCharacter == null || __instance.AllyCharacter.Info == null)
+            {
+                return;
+            }
+            Character info = __instance.AllyCharacter.Info;
+            if (info.LV <= __state)
+            {
+                return;
+            }
+            if (info.GetData == null || info.GetData.Role == null || info.GetData.Role.Key != ModItemKeys.CharRole_Role_Sage)
+            {
+                return;
+            }
+            if (FieldSystem.instance == null)
+            {
+                return;
+            }
+            FieldSystem.DelayInput(Co_SageExtraSkillSelect(__instance));
+        }
+
+        private static IEnumerator Co_SageExtraSkillSelect(CharacterWindow win)
+        {
+            if (win == null || win.AllyCharacter == null || win.AllyCharacter.Info == null)
+            {
+                yield break;
+            }
+            List<Skill> choices = win.GetRandomSkill();
+            if (choices == null || choices.Count == 0)
+            {
+                yield break;
+            }
+            yield return BattleSystem.I_OtherSkillSelect(
+                choices,
+                new SkillButton.SkillClickDel(win.SkillAdd),
+                ScriptLocalization.System_Item.SkillAdd,
+                false, true, true, true, false);
         }
     }
 }

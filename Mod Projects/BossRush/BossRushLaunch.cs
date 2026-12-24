@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using ChronoArkMod;
 using GameDataEditor;
+using I2.Loc;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,7 +21,7 @@ namespace BossRush
     }
 
     /// <summary>
-    /// 一条可选队列。Label 是第一波敌人的名字。
+    /// 一条可选队列。Label 按有效波次描述队列中的敌人名字。
     /// </summary>
     public class BossRushQueueChoice
     {
@@ -33,11 +36,14 @@ namespace BossRush
     {
         public static bool Active;
         static List<BossRushQueueChoice> queueCache;
+        static string queueCacheSignature;
         static List<BossRushRegion> regionCache;
+        static string regionCacheSignature;
 
         public static List<BossRushQueueChoice> ListQueues()
         {
-            if (queueCache != null)
+            string signature = BuildCacheSignature();
+            if (queueCache != null && queueCacheSignature == signature)
             {
                 return queueCache;
             }
@@ -56,7 +62,7 @@ namespace BossRush
                         }
                         BossRushQueueChoice choice = new BossRushQueueChoice();
                         choice.Key = key;
-                        choice.Label = FirstWaveLabel(key);
+                        choice.Label = QueueLabel(key);
                         result.Add(choice);
                     }
                 }
@@ -65,6 +71,7 @@ namespace BossRush
             {
                 Debug.LogError("[BossRush] 读取敌人队列失败: " + ex);
             }
+            DisambiguateQueueLabels(result);
             result.Sort(delegate(BossRushQueueChoice a, BossRushQueueChoice b)
             {
                 int order = string.Compare(a.Label, b.Label, StringComparison.Ordinal);
@@ -75,12 +82,14 @@ namespace BossRush
                 return string.Compare(a.Key, b.Key, StringComparison.Ordinal);
             });
             queueCache = result;
+            queueCacheSignature = signature;
             return queueCache;
         }
 
         public static List<BossRushRegion> ListRegions()
         {
-            if (regionCache != null)
+            string signature = BuildCacheSignature();
+            if (regionCache != null && regionCacheSignature == signature)
             {
                 return regionCache;
             }
@@ -129,43 +138,197 @@ namespace BossRush
                 Debug.LogError("[BossRush] 读取区域失败: " + ex);
             }
             regionCache = result;
+            regionCacheSignature = signature;
             return regionCache;
         }
 
-        /// <summary>
-        /// 只读第一波敌人的名字，不构造整份队列数据。
-        /// </summary>
-        static string FirstWaveLabel(string queueKey)
+        static string BuildCacheSignature()
         {
-            List<string> enemies = ReadStringList(queueKey, "Enemys");
-            if (enemies.Count == 0)
+            string language = "";
+            try
+            {
+                language = LocalizationManager.CurrentLanguage ?? "";
+            }
+            catch
+            {
+            }
+            string mods = "";
+            try
+            {
+                if (ModManager.LoadedMods != null && ModManager.LoadedMods.Count > 0)
+                {
+                    mods = string.Join("|", ModManager.LoadedMods.ToArray());
+                }
+            }
+            catch
+            {
+            }
+            int dorchiKill = 0;
+            try
+            {
+                if (SaveManager.NowData != null)
+                {
+                    dorchiKill = SaveManager.NowData.DorchiKill;
+                }
+            }
+            catch
+            {
+            }
+            return language + "\n" + dorchiKill + "\n" + mods;
+        }
+
+        /// <summary>
+        /// 按游戏开战实际生效的波次读取队列敌人名字，不构造完整 GDE 资产对象。
+        /// </summary>
+        static string QueueLabel(string queueKey)
+        {
+            List<string> wave1 = ReadStringList(queueKey, "Enemys");
+            int wave2Turn = ReadInt(queueKey, "Wave2Turn");
+            int wave3Turn = ReadInt(queueKey, "Wave3Turn");
+            List<string> wave2 = wave2Turn > 1 ? ReadStringList(queueKey, "Wave2") : new List<string>();
+            List<string> wave3 = (wave3Turn > 1 && wave3Turn != wave2Turn) ? ReadStringList(queueKey, "Wave3") : new List<string>();
+
+            string wave1Text = JoinWaveNames(wave1);
+            string wave2Text = JoinWaveNames(wave2);
+            string wave3Text = JoinWaveNames(wave3);
+
+            bool hasExtraWave = !string.IsNullOrEmpty(wave2Text) || !string.IsNullOrEmpty(wave3Text);
+            if (!hasExtraWave)
+            {
+                return string.IsNullOrEmpty(wave1Text) ? queueKey : wave1Text;
+            }
+
+            List<string> lines = new List<string>();
+            if (!string.IsNullOrEmpty(wave1Text))
+            {
+                lines.Add("波1: " + wave1Text);
+            }
+            if (!string.IsNullOrEmpty(wave2Text))
+            {
+                lines.Add("波2: " + wave2Text);
+            }
+            if (!string.IsNullOrEmpty(wave3Text))
+            {
+                lines.Add("波3: " + wave3Text);
+            }
+            if (lines.Count == 0)
             {
                 return queueKey;
             }
-            List<string> names = new List<string>();
-            for (int i = 0; i < enemies.Count; i++)
+            return string.Join("\n", lines.ToArray());
+        }
+
+        static string JoinWaveNames(List<string> enemyKeys)
+        {
+            if (enemyKeys == null || enemyKeys.Count == 0)
             {
-                string enemyKey = enemies[i];
+                return "";
+            }
+            List<string> names = new List<string>();
+            for (int i = 0; i < enemyKeys.Count; i++)
+            {
+                string enemyKey = enemyKeys[i];
                 if (string.IsNullOrEmpty(enemyKey) || enemyKey == "null")
                 {
                     continue;
                 }
-                string name = ReadString(enemyKey, "name");
-                if (string.IsNullOrEmpty(name))
-                {
-                    name = enemyKey;
-                }
-                names.Add(name);
+                names.Add(ReadEnemyName(enemyKey));
             }
             if (names.Count == 0)
             {
-                return queueKey;
+                return "";
             }
             return string.Join("、", names.ToArray());
         }
 
+        static string ReadEnemyName(string enemyKey)
+        {
+            string name = ReadString(enemyKey, "name");
+            if (string.IsNullOrEmpty(name))
+            {
+                return enemyKey;
+            }
+            return FormatEnemyName(enemyKey, name);
+        }
+
+        static string FormatEnemyName(string enemyKey, string name)
+        {
+            if (name.IndexOf('&') >= 0)
+            {
+                int generation = 2;
+                try
+                {
+                    if (SaveManager.NowData != null)
+                    {
+                        generation = SaveManager.NowData.DorchiKill + 2;
+                    }
+                }
+                catch
+                {
+                }
+                string numText = generation.ToString(CultureInfo.InvariantCulture);
+                if (name.IndexOf("&sirdochixroman", StringComparison.Ordinal) >= 0)
+                {
+                    string roman = numText;
+                    try
+                    {
+                        roman = Misc.ToRoman(generation);
+                    }
+                    catch
+                    {
+                    }
+                    name = name.Replace("&sirdochixroman", roman);
+                }
+                if (name.IndexOf("&sirdochix", StringComparison.Ordinal) >= 0)
+                {
+                    name = name.Replace("&sirdochix", numText);
+                }
+                if (enemyKey == GDEItemKeys.Enemy_S1_BossDorchiX && name.IndexOf("&a", StringComparison.Ordinal) >= 0)
+                {
+                    name = name.Replace("&a", numText);
+                }
+            }
+            return name.Replace("\r\n", " ").Replace("\n", " ").Replace("\r", " ").Trim();
+        }
+
         /// <summary>
-        /// 从主数据读字段。GetString 只查玩家改档和模组覆盖，原版队列和区域会读成空。
+        /// 多个队列最终显示名相同时，附加队列键以区分变体。
+        /// </summary>
+        static void DisambiguateQueueLabels(List<BossRushQueueChoice> choices)
+        {
+            if (choices == null || choices.Count < 2)
+            {
+                return;
+            }
+            Dictionary<string, int> counts = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 0; i < choices.Count; i++)
+            {
+                BossRushQueueChoice choice = choices[i];
+                if (choice == null || string.IsNullOrEmpty(choice.Label))
+                {
+                    continue;
+                }
+                int count;
+                counts.TryGetValue(choice.Label, out count);
+                counts[choice.Label] = count + 1;
+            }
+            for (int i = 0; i < choices.Count; i++)
+            {
+                BossRushQueueChoice choice = choices[i];
+                if (choice == null || string.IsNullOrEmpty(choice.Label) || string.IsNullOrEmpty(choice.Key))
+                {
+                    continue;
+                }
+                int count;
+                if (counts.TryGetValue(choice.Label, out count) && count > 1 && choice.Label != choice.Key)
+                {
+                    choice.Label = choice.Label + " [" + choice.Key + "]";
+                }
+            }
+        }
+
+        /// <summary>
+        /// 从主数据读原始字典。后续再经 GDEDataManager 叠加模组覆盖与运行时修改。
         /// </summary>
         static Dictionary<string, object> Master(string key)
         {
@@ -187,7 +350,7 @@ namespace BossRush
             return null;
         }
 
-        static string ReadString(string key, string field)
+        static string ReadMasterString(string key, string field)
         {
             Dictionary<string, object> data = Master(key);
             object raw;
@@ -203,21 +366,27 @@ namespace BossRush
                     return text;
                 }
             }
-            try
-            {
-                string fallback = GDEDataManager.GetString(key, field, "");
-                if (!string.IsNullOrEmpty(fallback) && fallback != "null")
-                {
-                    return fallback;
-                }
-            }
-            catch
-            {
-            }
             return "";
         }
 
-        static List<string> ReadStringList(string key, string field)
+        static int ReadMasterInt(string key, string field)
+        {
+            Dictionary<string, object> data = Master(key);
+            object raw;
+            if (data != null && data.TryGetValue(field, out raw) && raw != null)
+            {
+                try
+                {
+                    return Convert.ToInt32(raw, CultureInfo.InvariantCulture);
+                }
+                catch
+                {
+                }
+            }
+            return 0;
+        }
+
+        static List<string> ReadMasterStringList(string key, string field)
         {
             List<string> result = new List<string>();
             Dictionary<string, object> data = Master(key);
@@ -246,22 +415,99 @@ namespace BossRush
                     }
                 }
             }
-            if (result.Count > 0)
+            return result;
+        }
+
+        static string ReadString(string key, string field)
+        {
+            string value = ReadMasterString(key, field);
+            try
+            {
+                value = GDEDataManager.GetString(key, field, value);
+            }
+            catch
+            {
+            }
+            if (string.IsNullOrEmpty(value) || value == "null")
+            {
+                return "";
+            }
+            return value;
+        }
+
+        static int ReadInt(string key, string field)
+        {
+            int value = ReadMasterInt(key, field);
+            try
+            {
+                value = GDEDataManager.GetInt(key, field, value);
+            }
+            catch
+            {
+            }
+            return value;
+        }
+
+        static List<string> ReadStringList(string key, string field)
+        {
+            List<string> baseList = ReadMasterStringList(key, field);
+            List<string> resolved = null;
+            try
+            {
+                // 传入副本作为默认值，与 GDEDataManager.GetCustomList 一致地叠加 Replace/AddItemToList/RemoveItemFromList。
+                resolved = GDEDataManager.GetStringList(key, field, new List<string>(baseList));
+            }
+            catch
+            {
+            }
+            List<string> cleaned = CleanStringList(resolved);
+            if (cleaned.Count > 0)
+            {
+                return cleaned;
+            }
+            if (HasModifiedField(key, field))
+            {
+                return cleaned;
+            }
+            return baseList;
+        }
+
+        static List<string> CleanStringList(List<string> source)
+        {
+            List<string> result = new List<string>();
+            if (source == null)
             {
                 return result;
             }
+            for (int i = 0; i < source.Count; i++)
+            {
+                string item = source[i];
+                if (string.IsNullOrEmpty(item) || item == "null")
+                {
+                    continue;
+                }
+                result.Add(item);
+            }
+            return result;
+        }
+
+        static bool HasModifiedField(string key, string field)
+        {
             try
             {
-                List<string> fallback = GDEDataManager.GetStringList(key, field);
-                if (fallback != null)
+                Dictionary<string, object> modified;
+                if (GDEDataManager.ModifiedData != null
+                    && GDEDataManager.ModifiedData.TryGetValue(key, out modified)
+                    && modified != null
+                    && modified.ContainsKey(field))
                 {
-                    return fallback;
+                    return true;
                 }
             }
             catch
             {
             }
-            return result;
+            return false;
         }
 
         public static void Begin(BossRushClearRecord record, string queueKey, BossRushRegion region)

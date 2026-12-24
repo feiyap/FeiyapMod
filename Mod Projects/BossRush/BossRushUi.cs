@@ -242,6 +242,7 @@ namespace BossRush
                 recordIds.Add(id);
                 Paint(button, id == selectedRecordId);
             }
+            RebuildContent(content);
         }
 
         void FillQueues()
@@ -264,6 +265,7 @@ namespace BossRush
                 queueKeys.Add(key);
                 Paint(button, key == selectedQueue);
             }
+            RebuildContent(content);
         }
 
         void FillRegions()
@@ -281,6 +283,7 @@ namespace BossRush
                 regionKeys.Add(key);
                 Paint(button, key == selectedRegionKey);
             }
+            RebuildContent(content);
         }
 
         void SelectRecord(string id)
@@ -424,12 +427,40 @@ namespace BossRush
             }
         }
 
+        static void RebuildContent(RectTransform content)
+        {
+            if (content == null)
+            {
+                return;
+            }
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        }
+
         Button CreateListButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
         {
-            Button button = CreateButton(label, parent, onClick, 18);
-            LayoutElement layout = button.gameObject.AddComponent<LayoutElement>();
-            layout.preferredHeight = 36f;
+            GameObject go = new GameObject(label, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            Image image = go.AddComponent<Image>();
+            image.color = new Color(0.22f, 0.26f, 0.32f, 1f);
+            Button button = go.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(onClick);
+
+            // 使用 VerticalLayoutGroup 按文本实际折行高度自适应撑开按钮，避免多敌人或多波次截断。
+            VerticalLayoutGroup group = go.AddComponent<VerticalLayoutGroup>();
+            group.padding = new RectOffset(10, 10, 6, 6);
+            group.childAlignment = TextAnchor.MiddleLeft;
+            group.childControlWidth = true;
+            group.childControlHeight = true;
+            group.childForceExpandWidth = true;
+            group.childForceExpandHeight = false;
+
+            LayoutElement layout = go.AddComponent<LayoutElement>();
             layout.minHeight = 36f;
+
+            Text text = CreateText(label, go.transform, 18, TextAnchor.MiddleLeft);
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
             return button;
         }
 

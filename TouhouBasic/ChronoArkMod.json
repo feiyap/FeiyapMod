@@ -12,5 +12,5 @@
     "Dependencies": [
         "BasicMethods"
     ],
-    "Description": "东方Project角色模组的前置。\r\n新增职业「贤者」(Role_Sage)。\r\n\r\n使用说明：\r\n请将本模组放在 BasicMethods 之下、东方角色模组之上并启用。\r\n\r\nFor Modders:\r\nAdd this mod as a dependency, then set the character JSON \"Role\" field to \"Role_Sage\"."
+    "Description": "东方Project角色模组的前置。\r\n新增职业「贤者」(Role_Sage)：每次升级时，额外获得 1 次获取技能的机会。\r\n\r\n使用说明：\r\n请将本模组放在 BasicMethods 之下、东方角色模组之上并启用。\r\n\r\nFor Modders:\r\nAdd this mod as a dependency, then set the character JSON \"Role\" field to \"Role_Sage\"."
 }

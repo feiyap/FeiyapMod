@@ -8,14 +8,13 @@ using UnityEngine;
 namespace YakumoYukari
 {
     /// <summary>
-    /// 八云紫被动：操纵境界程度的能力
-    /// - 维护表界 / 里界（冻结）与越界（获得通用 Buff「境界」）
-    /// - 承载 A/B/C 三大天赋树在开战、回合初、出牌、伤害、承伤与营地篝火时的全部回调。
+    /// 八云紫被动：幻想的境界
+    /// - 维护【隙间（冻结）】与【越界】（获得通用 Buff「境界」）
+    /// - 承载 A/B/C 三大天赋树在开战、回合初、出牌、伤害、承伤时的全部回调。
     /// </summary>
     public class P_YakumoYukari : Passive_Char,
         IP_BattleStart_Ones,
         IP_PlayerTurn,
-        IP_CampFire,
         IP_SkillUseHand_Team,
         IP_DamageChange,
         IP_DamageTakeChange,
@@ -158,11 +157,6 @@ namespace YakumoYukari
                     }
                 }
             }
-        }
-
-        public void Camp()
-        {
-            YukariTalentTree.GrantCampfire();
         }
 
         public void SKillUseHand_Team(Skill skill)

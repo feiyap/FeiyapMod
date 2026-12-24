@@ -1055,7 +1055,7 @@ namespace YakumoYukari
                     tmp.alignment = TextAlignmentOptions.Center;
                     tmp.color = new Color(1f, 0.92f, 0.55f, 1f);
                     tmp.raycastTarget = false;
-                    tmp.text = "里界";
+                    tmp.text = "隙间";
                 }
                 else
                 {
@@ -1065,7 +1065,7 @@ namespace YakumoYukari
                     t.alignment = TextAnchor.MiddleCenter;
                     t.color = new Color(1f, 0.92f, 0.55f, 1f);
                     t.raycastTarget = false;
-                    t.text = "里界";
+                    t.text = "隙间";
                 }
                 tagTr = tagObj.transform;
             }
@@ -1151,41 +1151,87 @@ namespace YakumoYukari
         }
     }
 
-    [HarmonyPatch(typeof(BattleSystem), "StepStartEndBattle")]
-    public static class Yukari_BattleWinReward_Patch
+    /// <summary>
+    /// 记录遗忘技能前的目标角色与技能数量，确保仅在实际遗忘八云紫自己的技能时发放 1 点【境界点】。
+    /// </summary>
+    public struct YukariForgetSkillState
+    {
+        public Character Owner;
+        public int BeforeCount;
+    }
+
+    [HarmonyPatch(typeof(CharStatV4), "ForgetSkill", new Type[] { typeof(SkillButton) })]
+    public static class Yukari_ForgetSkill_CharStatV4_Btn_Patch
     {
         [HarmonyPrefix]
-        public static void Prefix(BattleSystem __instance, BattleSystem.BattleEndType type)
+        public static void Prefix(SkillButton Mybutton, out YukariForgetSkillState __state)
         {
-            if (type != BattleSystem.BattleEndType.ClearBattle || BoundaryManager.BattleWinRewarded)
+            Character owner = Mybutton != null && Mybutton.CharData != null ? Mybutton.CharData.Info : null;
+            __state = new YukariForgetSkillState
             {
-                return;
-            }
-            BoundaryManager.BattleWinRewarded = true;
-            bool isBoss = false;
-            try
+                Owner = owner,
+                BeforeCount = owner != null && owner.SkillDatas != null ? owner.SkillDatas.Count : -1
+            };
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(YukariForgetSkillState __state)
+        {
+            if (__state.Owner != null && __state.Owner.SkillDatas != null && __state.BeforeCount > 0
+                && __state.Owner.SkillDatas.Count < __state.BeforeCount)
             {
-                if (__instance != null && __instance.BossBattle)
-                {
-                    isBoss = true;
-                }
+                YukariTalentTree.GrantForgetSkill(__state.Owner);
             }
-            catch
-            {
-            }
-            YukariTalentTree.GrantBattleWin(isBoss);
         }
     }
 
-    [HarmonyPatch(typeof(FieldSystem), "StageStart", new Type[] { typeof(string) })]
-    public static class Yukari_StageAdvanceReward_Patch
+    [HarmonyPatch(typeof(CharStatV4), "ForgetSkill", new Type[0])]
+    public static class Yukari_ForgetSkill_CharStatV4_Confirm_Patch
     {
-        [HarmonyPostfix]
-        public static void Postfix()
+        [HarmonyPrefix]
+        public static void Prefix(CharStatV4 __instance, out YukariForgetSkillState __state)
         {
-            if (PlayData.TSavedata != null)
+            SkillButton btn = __instance != null ? __instance.NowSelectButton : null;
+            Character owner = btn != null && btn.CharData != null ? btn.CharData.Info : null;
+            __state = new YukariForgetSkillState
             {
-                YukariTalentTree.GrantStageAdvance(PlayData.TSavedata.StageNum);
+                Owner = owner,
+                BeforeCount = owner != null && owner.SkillDatas != null ? owner.SkillDatas.Count : -1
+            };
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(YukariForgetSkillState __state)
+        {
+            if (__state.Owner != null && __state.Owner.SkillDatas != null && __state.BeforeCount > 0
+                && __state.Owner.SkillDatas.Count < __state.BeforeCount)
+            {
+                YukariTalentTree.GrantForgetSkill(__state.Owner);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(CharacterWindow), "ForgetSkillSet", new Type[] { typeof(SkillButton) })]
+    public static class Yukari_ForgetSkill_CharacterWindow_Patch
+    {
+        [HarmonyPrefix]
+        public static void Prefix(SkillButton Mybutton, out YukariForgetSkillState __state)
+        {
+            Character owner = Mybutton != null && Mybutton.CharData != null ? Mybutton.CharData.Info : null;
+            __state = new YukariForgetSkillState
+            {
+                Owner = owner,
+                BeforeCount = owner != null && owner.SkillDatas != null ? owner.SkillDatas.Count : -1
+            };
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(YukariForgetSkillState __state)
+        {
+            if (__state.Owner != null && __state.Owner.SkillDatas != null && __state.BeforeCount > 0
+                && __state.Owner.SkillDatas.Count < __state.BeforeCount)
+            {
+                YukariTalentTree.GrantForgetSkill(__state.Owner);
             }
         }
     }

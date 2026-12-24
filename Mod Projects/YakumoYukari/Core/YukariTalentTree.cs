@@ -13,9 +13,9 @@ namespace YakumoYukari
     public class CV_YakumoYukari : CustomValue
     {
         /// <summary>
-        /// 本局累计获得的总境界点（开局初始 2 点）。
+        /// 本局累计获得的总境界点（仅遗忘八云紫自身技能时每次 +1，初始 0 点）。
         /// </summary>
-        public int TotalPoints = 2;
+        public int TotalPoints = 0;
 
         /// <summary>
         /// 已点亮的天赋节点 ID 列表（默认包含 Root）。
@@ -55,9 +55,9 @@ namespace YakumoYukari
             {
                 this.ClaimedAdvanceStages = new List<int>();
             }
-            if (this.TotalPoints < 2)
+            if (this.TotalPoints < 0)
             {
-                this.TotalPoints = 2;
+                this.TotalPoints = 0;
             }
         }
     }
@@ -96,7 +96,7 @@ namespace YakumoYukari
     }
 
     /// <summary>
-    /// 25 节点境界进化天赋树定义与读写操作。
+    /// 25 节点「梦境与现实之间」天赋树定义与读写操作。
     /// </summary>
     public static class YukariTalentTree
     {
@@ -113,8 +113,8 @@ namespace YakumoYukari
                     ShortName = "境界的贤者", Title = "境界的贤者", IconChar = "隙", Cards = "", AnyPrereq = false, Prereqs = new string[0],
                     DescLines = new[]
                     {
-                        "启用【表界 / 里界（冻结）】与【越界】体系。",
-                        "我方倒计时技能被放入或拿出【里界】时触发【越界】：八云紫获得 1 层「境界」（攻击力 +1、我方倒计时技能伤害 +5%，基础上限 10 层）。",
+                        "启用【隙间（冻结）】与【越界】体系。",
+                        "我方倒计时技能被放入或拿出【隙间】时触发【越界】：八云紫获得 1 层「境界」（攻击力 +1、我方倒计时技能伤害 +5%，基础上限 10 层）。",
                         "固定能力「境符『二次元与三次元的境界』」每回合可使用 2 次。"
                     }
                 },
@@ -135,7 +135,7 @@ namespace YakumoYukari
                     ShortName = "静滞蓄压", Title = "A2 · 静滞蓄压", IconChar = "静", Cards = "", AnyPrereq = false, Prereqs = new[] { "A1" },
                     DescLines = new[]
                     {
-                        "处于【里界】的我方倒计时技能，每经历 1 个回合开始获得 +15% 结算伤害 / 治疗 / 护盾（最多叠加 3 层）。"
+                        "处于【隙间】的我方倒计时技能，每经历 1 个回合开始获得 +15% 结算伤害 / 治疗 / 护盾（最多叠加 3 层）。"
                     }
                 },
                 new TalentNodeDef
@@ -154,7 +154,7 @@ namespace YakumoYukari
                     DescLines = new[]
                     {
                         "「境符『色与空的境界』」可选目标上限由 2 个提升至 3 个。",
-                        "每次通过本技能使我方技能离开【里界】时，额外抽 1 牌（每回合限 1 次）并使其倒计时额外 -1。"
+                        "每次通过本技能使我方技能离开【隙间】时，额外抽 1 牌（每回合限 1 次）并使其倒计时额外 -1。"
                     }
                 },
                 new TalentNodeDef
@@ -173,7 +173,7 @@ namespace YakumoYukari
                     ShortName = "隙间延时", Title = "A6 · 隙间延时", IconChar = "延", Cards = "", AnyPrereq = false, Prereqs = new[] { "A4" },
                     DescLines = new[]
                     {
-                        "我方倒计时技能被放入【里界】时，自身倒计时额外 +1。"
+                        "我方倒计时技能被放入【隙间】时，自身倒计时额外 +1。"
                     }
                 },
                 new TalentNodeDef
@@ -182,7 +182,7 @@ namespace YakumoYukari
                     ShortName = "刹那焦点", Title = "A7 · 刹那焦点", IconChar = "焦", Cards = "", AnyPrereq = false, Prereqs = new[] { "A5" },
                     DescLines = new[]
                     {
-                        "每回合首次将任意我方技能拿出【里界】时，使体力值最高的敌人最靠前行动倒计时变为 1 并锁定至回合结束不提前归 0。"
+                        "每回合首次将任意我方技能拿出【隙间】时，使体力值最高的敌人最靠前行动倒计时变为 1 并锁定至回合结束不提前归 0。"
                     }
                 },
                 new TalentNodeDef
@@ -191,8 +191,8 @@ namespace YakumoYukari
                     ShortName = "时序共鸣", Title = "A8 · 时序共鸣（终极）", IconChar = "时", Cards = "", AnyPrereq = true, Prereqs = new[] { "A6", "A7" },
                     DescLines = new[]
                     {
-                        "每回合开始时，处于【里界】中倒计时最长的 1 个我方非稀有技能自动向外投影释放 1 次（50% 威力，不离开里界）。",
-                        "每当任意我方倒计时技能结算时，使倒计时栏中另 1 个处于【表界】的我方技能倒计时 -1。"
+                        "每回合开始时，处于【隙间】中倒计时最长的 1 个我方非稀有技能自动向外投影释放 1 次（50% 威力，不离开【隙间】）。",
+                        "每当任意我方倒计时技能结算时，使倒计时栏中另 1 个未处于【隙间】的我方技能倒计时 -1。"
                     }
                 },
                 // B 支线：强化自身专精
@@ -271,7 +271,7 @@ namespace YakumoYukari
                     ShortName = "动静倾覆", Title = "B8 · 动静倾覆（终极）", IconChar = "倾", Cards = "", AnyPrereq = true, Prereqs = new[] { "B6", "B7" },
                     DescLines = new[]
                     {
-                        "八云紫自己的攻击技能从【里界 → 表界】拿出时立即倒计时 -1（归 0 直接释放），本次释放伤害额外提升「境界层数 × 8%」。",
+                        "八云紫自己的攻击技能被拿出【隙间】时立即倒计时 -1（归 0 直接释放），本次释放伤害额外提升「境界层数 × 8%」。",
                         "持有 ≥10 层「境界」时，八云紫所有攻击与越界弹幕必定暴击。"
                     }
                 },
@@ -320,7 +320,7 @@ namespace YakumoYukari
                     DescLines = new[]
                     {
                         "「客观结界」在倒计时栏期间额外使全队攻击力 +15%，且每次越界为全队回复体力。",
-                        "「光明与黑暗的网目」在存在【里界】技能时，对全体敌人一次性施加弱化 + 痛苦 + 干扰三类减益。"
+                        "「光明与黑暗的网目」在存在【隙间】技能时，对全体敌人一次性施加弱化 + 痛苦 + 干扰三类减益。"
                     }
                 },
                 new TalentNodeDef
@@ -338,7 +338,7 @@ namespace YakumoYukari
                     ShortName = "结界侵蚀", Title = "C7 · 结界侵蚀", IconChar = "蚀", Cards = "", AnyPrereq = false, Prereqs = new[] { "C5" },
                     DescLines = new[]
                     {
-                        "回合开始时，倒计时栏中每有 1 个处于【里界】的我方技能，对全体敌人施加 1 种缺失的减益（依次覆盖弱化 / 痛苦 / 干扰）。"
+                        "回合开始时，倒计时栏中每有 1 个处于【隙间】的我方技能，对全体敌人施加 1 种缺失的减益（依次覆盖弱化 / 痛苦 / 干扰）。"
                     }
                 },
                 new TalentNodeDef
@@ -347,7 +347,7 @@ namespace YakumoYukari
                     ShortName = "博丽大结界", Title = "C8 · 博丽大结界（终极）", IconChar = "结", Cards = "", AnyPrereq = true, Prereqs = new[] { "C6", "C7" },
                     DescLines = new[]
                     {
-                        "回合开始时，若存在处于【里界】的我方技能，赋予全队「保护体力极限」与高额护盾，且每名友军每持有 1 种增益受伤 -3%（上限 30%）。",
+                        "回合开始时，若存在处于【隙间】的我方技能，赋予全队「保护体力极限」与高额护盾，且每名友军每持有 1 种增益受伤 -3%（上限 30%）。",
                         "八云紫持盾受击时，使攻击者下次伤害 -25% 并使八云紫获得 1 层「境界」。"
                     }
                 }
@@ -537,9 +537,12 @@ namespace YakumoYukari
             return true;
         }
 
-        public static void GrantBattleWin(bool isBoss)
+        /// <summary>
+        /// 仅在遗忘八云紫自己的技能时发放 1 点【境界点】。
+        /// </summary>
+        public static void GrantForgetSkill(Character forgotOwner)
         {
-            if (!HasYukariInParty())
+            if (forgotOwner == null || forgotOwner.KeyData != ModItemKeys.Character_YakumoYukari)
             {
                 return;
             }
@@ -548,49 +551,9 @@ namespace YakumoYukari
             {
                 return;
             }
-            cv.BattleWinCount++;
-            cv.TotalPoints += isBoss ? 2 : 1;
-        }
-
-        public static void GrantCampfire()
-        {
-            if (!HasYukariInParty())
-            {
-                return;
-            }
-            CV_YakumoYukari cv = GetSave(true);
-            if (cv == null || PlayData.TSavedata == null)
-            {
-                return;
-            }
-            int stage = PlayData.TSavedata.StageNum;
-            if (!cv.ClaimedCampStages.Contains(stage))
-            {
-                cv.ClaimedCampStages.Add(stage);
-                cv.TotalPoints += 1;
-            }
-        }
-
-        public static void GrantStageAdvance(int stageNum)
-        {
-            if (!HasYukariInParty() || stageNum <= 0)
-            {
-                return;
-            }
-            CV_YakumoYukari cv = GetSave(true);
-            if (cv == null)
-            {
-                return;
-            }
-            if (!cv.ClaimedAdvanceStages.Contains(stageNum))
-            {
-                cv.ClaimedAdvanceStages.Add(stageNum);
-                // 第 1 关初始已送 2 点，从第 2 关及以后每次推进新关给 +1 点
-                if (stageNum >= 2)
-                {
-                    cv.TotalPoints += 1;
-                }
-            }
+            cv.TotalPoints += 1;
+            TalentTreeUI.RefreshIfOpen();
+            Debug.Log("[YakumoYukari] 遗忘八云紫技能，获得 1 点【境界点】，当前总点数：" + cv.TotalPoints);
         }
     }
 }

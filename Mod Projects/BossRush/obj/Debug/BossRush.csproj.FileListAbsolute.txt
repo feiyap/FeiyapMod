@@ -14,3 +14,19 @@ H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossRush\bin\Debug\
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossRush\bin\Debug\BossRush2026116235524.pdb
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossRush\obj\Debug\BossRush2026116235524.dll
 H:\SteamLibrary\steamapps\common\Chrono Ark\Mod\Mod Projects\BossRush\obj\Debug\BossRush2026116235524.pdb
+f:\FeiyapMod\Mod Projects\BossRush\obj\Debug\BossRush.csproj.AssemblyReference.cache
+f:\FeiyapMod\Mod Projects\BossRush\obj\Debug\BossRush.csproj.CoreCompileInputs.cache
+f:\FeiyapMod\Mod Projects\BossRush\obj\Debug\BossRush2026116235524.dll
+f:\FeiyapMod\Mod Projects\BossRush\obj\Debug\BossRush2026116235524.pdb
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\BossRush2026116235524.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\BossRush2026116235524.pdb
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\0Harmony.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\DynamicEmitAPI.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\Mono.Cecil.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\Mono.Cecil.Mdb.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\Mono.Cecil.Pdb.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\Mono.Cecil.Rocks.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\MonoMod.RuntimeDetour.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\MonoMod.Utils.dll
+f:\FeiyapMod\Mod Projects\BossRush\bin\Debug\System.Core.dll
+f:\FeiyapMod\Mod Projects\BossRush\obj\Debug\BossRush.csproj.Up2Date

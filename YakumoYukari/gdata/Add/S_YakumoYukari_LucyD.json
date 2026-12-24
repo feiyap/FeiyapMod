@@ -2,7 +2,7 @@
     "S_YakumoYukari_LucyD":  {
                                  "IgnoreTaunt":  false,
                                  "NotCount":  true,
-                                 "Description":  "选择手中 1 个非稀有技能，生成 1 张附带放逐的完美复制，并抽取 1 个技能。\n若当前存在【里界】技能，该复制费用 -1。",
+                                 "Description":  "选择手中 1 个非稀有技能，生成 1 张附带放逐的完美复制，并抽取 1 个技能。\n若当前存在【隙间】技能，该复制费用 -1。",
                                  "Name":  "捌器「将一切分成两个的东西」",
                                  "SkillExtended":  [
                                                        "YakumoYukari.S_YakumoYukari_LucyD"

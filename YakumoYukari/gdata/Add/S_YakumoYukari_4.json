@@ -2,7 +2,7 @@
     "S_YakumoYukari_4":  {
                              "IgnoreTaunt":  false,
                              "NotCount":  false,
-                             "Description":  "倒计时期间（含里界），每当其他我方倒计时技能结算或场上发生【越界】，向随机敌人造成 \u0026a 伤害（攻击力75%，每回合最多 \u0026b 次）。\n【越界】时，在手牌生成 1 张「式神『橙』」（每回合限 1 次）。",
+                             "Description":  "倒计时期间（含隙间），每当其他我方倒计时技能结算或场上发生【越界】，向随机敌人造成 \u0026a 伤害（攻击力75%，每回合最多 \u0026b 次）。\n【越界】时，在手牌生成 1 张「式神『橙』」（每回合限 1 次）。",
                              "Name":  "式神「八云蓝」",
                              "SkillExtended":  [
                                                    "YakumoYukari.S_YakumoYukari_4"

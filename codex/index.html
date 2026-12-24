@@ -1,0 +1,3615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超时空方舟 · MOD 图鉴</title>
+<style>
+:root {
+  --bg-deep: #090b12;
+  --bg-base: #0e121e;
+  --bg-panel: rgba(17, 21, 34, 0.92);
+  --bg-panel-solid: #131826;
+  --bg-card: #161b2c;
+  --bg-card-hover: #1d243a;
+  --border-subtle: rgba(182, 196, 232, 0.14);
+  --border-gold: rgba(229, 197, 123, 0.42);
+  --border-gold-strong: #e5c57b;
+  --gold: #e5c57b;
+  --gold-bright: #ffd983;
+  --gold-dim: #9e8755;
+  --text-main: #eef0f8;
+  --text-sub: #a6aec9;
+  --text-muted: #6f7796;
+  --desc-lavender: #cac6f2;
+  --num-orange: #ff8c42;
+  --danger-red: #ff5454;
+  --enemy-bg: #a81424;
+  --ally-bg: #1e3f24;
+  --ally-text: #b8ea56;
+  --basic-purple: #8b83c7;
+  --role-dps: #e05252;
+  --role-tank: #4c9be8;
+  --role-support: #4ec978;
+  --role-mage: #b07bff;
+  --role-sage: #e6b450;
+  --mp-normal-a: #46c8ff;
+  --mp-normal-b: #1b5ec9;
+  --mp-quick-a: #6ee7b7;
+  --mp-quick-b: #0f766e;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-glow-gold: 0 0 22px rgba(229, 197, 123, 0.22);
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 扭曲方舟背景氛围层 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(72, 88, 152, 0.24), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, rgba(164, 122, 62, 0.11), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 90% 80%, rgba(114, 78, 168, 0.13), transparent 70%),
+    linear-gradient(180deg, #0b0e18 0%, #090b12 60%, #07080e 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    radial-gradient(rgba(229, 197, 123, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(160, 185, 255, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px, 84px 84px;
+  background-position: 0 0, 24px 36px;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(10, 12, 20, 0.7); }
+::-webkit-scrollbar-thumb { background: rgba(140, 152, 188, 0.28); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(229, 197, 123, 0.5); }
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ================= 顶部导航栏（仿 Collections.cs） ================= */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: linear-gradient(180deg, rgba(13, 16, 27, 0.97) 0%, rgba(11, 14, 24, 0.92) 100%);
+  border-bottom: 1px solid var(--border-gold);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.brand-crest {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(229, 197, 123, 0.28), rgba(22, 28, 46, 0.95));
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 0 14px rgba(229, 197, 123, 0.2);
+}
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  letter-spacing: 0.04em;
+}
+
+.main-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 8px;
+}
+.main-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-sub);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.main-tab:hover {
+  color: var(--text-main);
+  background: rgba(229, 197, 123, 0.05);
+}
+.main-tab.active {
+  color: var(--gold-bright);
+}
+.main-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  box-shadow: 0 0 12px var(--gold);
+}
+.main-tab .tab-count {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-sub);
+}
+.main-tab.active .tab-count {
+  background: rgba(229, 197, 123, 0.18);
+  color: var(--gold-bright);
+}
+
+/* 全局快速搜索 */
+.global-search-wrap {
+  position: relative;
+  width: 280px;
+  max-width: 32vw;
+}
+.global-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 34px 0 34px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  font-size: 13px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.global-search-input:focus {
+  border-color: var(--border-gold);
+  background: rgba(24, 30, 48, 0.95);
+  box-shadow: 0 0 0 3px rgba(229, 197, 123, 0.12);
+}
+.global-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.global-search-kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 18px;
+  pointer-events: none;
+}
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 420px;
+  max-width: 92vw;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: rgba(15, 19, 31, 0.98);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+  padding: 8px;
+  display: none;
+  z-index: 200;
+}
+.search-dropdown.open { display: block; }
+.sd-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  padding: 6px 10px 4px;
+  text-transform: uppercase;
+}
+.sd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.sd-item:hover { background: rgba(229, 197, 123, 0.12); }
+.sd-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #1c2235;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.sd-meta { min-width: 0; flex: 1; }
+.sd-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sd-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= 主容器与通用控件 ================= */
+.main-shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px 24px 64px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.pill-btn:hover {
+  border-color: rgba(229, 197, 123, 0.4);
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+}
+.pill-btn.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(229, 197, 123, 0.22), rgba(229, 197, 123, 0.08));
+  color: var(--gold-bright);
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(229, 197, 123, 0.14);
+}
+.pill-btn img.role-mini {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.ctl-select, .ctl-input {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(12, 15, 24, 0.9);
+  color: var(--text-main);
+  font-size: 12.5px;
+  outline: none;
+}
+.ctl-select:focus, .ctl-input:focus {
+  border-color: var(--border-gold);
+}
+.ctl-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-sub);
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+.ctl-toggle:hover { color: var(--text-main); }
+.ctl-toggle input { accent-color: var(--gold); cursor: pointer; }
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+.section-bar-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.section-bar-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-gold), rgba(229, 197, 123, 0.05));
+}
+.section-bar-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ================= 角色网格（仿 CharacterCollection） ================= */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 16px;
+}
+.char-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid rgba(190, 200, 232, 0.16);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+.char-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--gold);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), var(--shadow-glow-gold);
+}
+.char-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: radial-gradient(circle at 50% 35%, #232a42, #101420);
+  overflow: hidden;
+}
+.char-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.35s ease;
+  display: block;
+}
+.char-card:hover .char-card-media img {
+  transform: scale(1.05);
+}
+.char-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  background: radial-gradient(circle at 50% 35%, rgba(65, 78, 120, 0.35), rgba(14, 17, 28, 0.96));
+}
+.char-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 18, 0.35) 0%, transparent 32%, rgba(9, 12, 22, 0.45) 68%, rgba(9, 12, 22, 0.96) 100%);
+  pointer-events: none;
+}
+.char-card-top-badges {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(11, 14, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+.role-badge svg, .role-badge img { width: 14px; height: 14px; object-fit: contain; }
+.skin-chip {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(229, 197, 123, 0.2);
+  border: 1px solid rgba(229, 197, 123, 0.55);
+  color: var(--gold-bright);
+  backdrop-filter: blur(6px);
+}
+.wip-ribbon {
+  position: absolute;
+  top: 42px;
+  right: 9px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(180, 62, 62, 0.86);
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.char-card-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 12px 11px;
+}
+.char-card-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.char-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--text-sub);
+}
+.char-card-series {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.char-card-skcnt {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================= 角色详情页（仿 CharacterCollection.InfoWindow） ================= */
+.char-detail-shell {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(135deg, rgba(16, 20, 34, 0.96), rgba(11, 14, 24, 0.98));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  min-height: 76vh;
+}
+.char-detail-bg-ghost {
+  position: absolute;
+  inset: -40px;
+  background-position: 22% 20%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  filter: blur(18px) saturate(1.15);
+  pointer-events: none;
+}
+.char-detail-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(10, 13, 22, 0.65);
+  backdrop-filter: blur(10px);
+}
+.btn-ark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.btn-ark:hover {
+  border-color: var(--gold);
+  background: rgba(229, 197, 123, 0.12);
+  color: var(--gold-bright);
+}
+.btn-ark-gold {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(229, 197, 123, 0.28), rgba(166, 124, 52, 0.2));
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+.btn-ark-gold:hover {
+  background: linear-gradient(135deg, rgba(229, 197, 123, 0.42), rgba(186, 142, 64, 0.32));
+  box-shadow: 0 0 16px rgba(229, 197, 123, 0.28);
+}
+
+.char-detail-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(340px, 44%) 1fr;
+  gap: 24px;
+  padding: 22px 24px 28px;
+}
+.char-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.char-illust-frame {
+  position: relative;
+  height: 560px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 50% 62%, rgba(92, 108, 168, 0.22), rgba(10, 12, 20, 0.72) 72%);
+  border: 1px solid rgba(229, 197, 123, 0.2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.char-illust-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72));
+  transition: transform 0.25s ease;
+}
+.char-illust-frame:hover img {
+  transform: scale(1.025);
+}
+.illust-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  background: rgba(10, 13, 22, 0.78);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-sub);
+}
+.skin-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 15, 25, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+.skin-switcher-label {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.skin-desc-note {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+.camp-sd-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 15, 25, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+.camp-sd-label {
+  font-size: 12px;
+  color: var(--text-sub);
+  writing-mode: horizontal-tb;
+  flex-shrink: 0;
+}
+.camp-sd-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+}
+.camp-sd-list img {
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* 右侧档案区 */
+.char-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.char-header-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.char-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.char-detail-name {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.char-sub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+.meta-chip {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+}
+
+.ark-panel {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 16, 28, 0.78);
+  border: 1px solid var(--border-subtle);
+}
+.ark-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ark-panel-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+/* 等级切换器 */
+.lv-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-gold);
+  border-radius: 99px;
+  padding: 2px 4px;
+}
+.lv-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(229, 197, 123, 0.14);
+  color: var(--gold-bright);
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.lv-btn:hover:not(:disabled) { background: rgba(229, 197, 123, 0.34); }
+.lv-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+.lv-val {
+  min-width: 56px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 7项基础属性网格 */
+.stat-grid-7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.stat-cell {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+.stat-cell-label {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-bottom: 2px;
+}
+.stat-cell-num {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.stat-cell-range {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.stat-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11.5px;
+}
+.stat-mini span:first-child { color: var(--text-muted); font-size: 11px; }
+.stat-mini span:last-child { color: var(--desc-lavender); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 8维能力条（仿 CharacterStatGraph） */
+.stat-graph-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 14px;
+}
+.graph-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.graph-label { font-size: 12px; color: var(--text-sub); }
+.graph-pips { display: flex; gap: 4px; align-items: center; }
+.graph-pip {
+  width: 14px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.graph-pip.on {
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(229, 197, 123, 0.45);
+}
+.diff-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+.diff-1 { background: rgba(78, 201, 120, 0.16); color: #7ae59d; }
+.diff-2 { background: rgba(229, 197, 123, 0.18); color: var(--gold-bright); }
+.diff-3 { background: rgba(224, 82, 82, 0.2); color: #ff8080; }
+
+/* 被动卡片 */
+.passive-box {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.passive-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #1b2236;
+  border: 1px solid var(--border-gold);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+.passive-content { min-width: 0; flex: 1; }
+.passive-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.passive-des {
+  font-size: 13.5px;
+  color: var(--desc-lavender);
+  line-height: 1.65;
+}
+
+.story-text {
+  font-size: 13.5px;
+  color: #d6daea;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.camp-quote {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--gold);
+  background: rgba(229, 197, 123, 0.06);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: #ece6d3;
+  font-size: 13px;
+}
+
+/* 台词折叠区 */
+details.dialogue-box {
+  border-radius: var(--radius-md);
+  background: rgba(12, 16, 28, 0.78);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 16px;
+}
+details.dialogue-box summary {
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.dialogue-box summary::after {
+  content: "展开 ▾";
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-sub);
+}
+details.dialogue-box[open] summary::after { content: "收起 ▴"; }
+.dialogue-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.dlg-group {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.dlg-label { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+.dlg-line { font-size: 12.5px; color: #d3d8ea; margin-bottom: 3px; }
+
+/* ================= 技能图鉴（仿 SKillCollection） ================= */
+.skill-char-strip-wrap {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.skill-char-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 8px;
+  margin-top: 10px;
+}
+.char-thumb-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 4px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  opacity: 0.68;
+  transition: all 0.16s ease;
+}
+.char-thumb-btn:hover {
+  opacity: 0.95;
+  border-color: rgba(229, 197, 123, 0.5);
+  transform: translateY(-2px);
+}
+.char-thumb-btn.active {
+  opacity: 1;
+  border-color: var(--gold-bright);
+  background: linear-gradient(180deg, rgba(229, 197, 123, 0.2), rgba(229, 197, 123, 0.05));
+  box-shadow: 0 0 14px rgba(229, 197, 123, 0.25);
+}
+.char-thumb-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center top;
+  background: #1c2235;
+}
+.char-thumb-role-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #0d101b;
+}
+.char-thumb-name {
+  width: 100%;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-main);
+}
+
+/* 当前选中角色/Boss 头部条 */
+.skill-owner-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(24, 30, 50, 0.92), rgba(14, 18, 30, 0.92));
+  border: 1px solid var(--border-gold);
+}
+.owner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.owner-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1.5px solid var(--gold);
+  background: #1a2033;
+  flex-shrink: 0;
+}
+.owner-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.owner-sub {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+.owner-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 技能卡片网格（仿 SkillPrefab） */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
+  gap: 14px;
+}
+.skill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #191f33 0%, #121625 100%);
+  border: 1.5px solid rgba(182, 198, 236, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+.skill-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 16px rgba(229, 197, 123, 0.22);
+  border-color: var(--gold);
+}
+.skill-card.cls-basic {
+  border-color: var(--basic-purple);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44), inset 0 0 0 1px rgba(139, 131, 199, 0.35);
+}
+.skill-card.cls-rare {
+  border-color: var(--gold-bright);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.52), 0 0 14px rgba(229, 197, 123, 0.2), inset 0 0 0 1px rgba(255, 217, 131, 0.35);
+}
+.skill-card.cls-lucy {
+  border-color: #e879a8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 12px rgba(232, 121, 168, 0.18);
+}
+
+.skill-card-art-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(circle at 50% 45%, #242c47, #0e121f);
+  overflow: hidden;
+}
+.skill-card-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+.skill-card:hover .skill-card-art-wrap img { transform: scale(1.06); }
+.skill-art-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: rgba(229, 197, 123, 0.35);
+}
+
+/* 费用水晶（原版左上方菱形蓝晶/迅捷晶） */
+.mp-crystal {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 32px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
+}
+.mp-crystal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mp-crystal span {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-top-right {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+.sk-badge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+.sk-badge-rare { background: rgba(186, 134, 28, 0.92); color: #fff8dc; border: 1px solid #ffd983; }
+.sk-badge-basic { background: rgba(98, 90, 168, 0.92); color: #f0eeff; border: 1px solid #b8b2ec; }
+.sk-badge-lucy { background: rgba(182, 54, 114, 0.92); color: #ffeaf4; border: 1px solid #f7a7c9; }
+.sk-badge-derived { background: rgba(45, 58, 86, 0.9); color: #cbd8f8; border: 1px solid rgba(170, 192, 240, 0.45); }
+.sk-badge-vfx { background: rgba(20, 128, 128, 0.9); color: #d8fffa; }
+
+.skill-target-pill {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+.target-enemy { background: var(--enemy-bg); color: #fff; border: 1px solid rgba(255, 130, 130, 0.35); }
+.target-ally { background: var(--ally-bg); color: var(--ally-text); border: 1px solid rgba(184, 234, 86, 0.35); }
+.target-neutral { background: rgba(34, 48, 78, 0.92); color: #cfe2ff; border: 1px solid rgba(145, 180, 240, 0.35); }
+
+.skill-card-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.skill-card-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.skill-card-stats-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--num-orange);
+}
+.skill-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.micro-tag {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 140, 66, 0.14);
+  color: #ffb178;
+  border: 1px solid rgba(255, 140, 66, 0.25);
+}
+.micro-tag.red {
+  background: rgba(255, 84, 84, 0.14);
+  color: #ff8e8e;
+  border-color: rgba(255, 84, 84, 0.28);
+}
+.skill-card-desc-preview {
+  font-size: 12px;
+  color: var(--desc-lavender);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.skill-card-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ================= 技能详情弹窗（仿原版 SkillView） ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(5, 7, 13, 0.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+.modal-backdrop.open { display: flex; }
+
+.skill-modal-layout {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1120px;
+  width: 100%;
+  max-height: 90vh;
+}
+.sv-main-card {
+  width: 440px;
+  max-width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #1a2034 0%, #111524 100%);
+  border: 2px solid var(--border-gold);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), 0 0 28px rgba(229, 197, 123, 0.16);
+  flex-shrink: 0;
+}
+.sv-main-card.cls-basic { border-color: var(--basic-purple); }
+.sv-main-card.cls-rare { border-color: var(--gold-bright); box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85), 0 0 32px rgba(229, 197, 123, 0.3); }
+
+.sv-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0d101b;
+  overflow: hidden;
+}
+.sv-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sv-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 12, 20, 0.82);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+}
+.sv-close-btn:hover { background: var(--enemy-bg); border-color: #ff9c9c; }
+
+.sv-banner {
+  padding: 6px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(229, 197, 123, 0.22), rgba(229, 197, 123, 0.04));
+  color: var(--gold-bright);
+  border-top: 1px solid rgba(229, 197, 123, 0.25);
+  border-bottom: 1px solid rgba(229, 197, 123, 0.2);
+}
+.sv-content {
+  padding: 16px 18px 18px;
+}
+.sv-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.sv-keywords-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sv-kw-pill {
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 140, 66, 0.16);
+  color: var(--num-orange);
+  border: 1px solid rgba(255, 140, 66, 0.35);
+}
+.sv-kw-pill.red {
+  background: rgba(255, 84, 84, 0.16);
+  color: #ff7070;
+  border-color: rgba(255, 84, 84, 0.38);
+}
+
+.sv-numbers {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 11, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+}
+.sv-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.sv-num-label { color: var(--text-sub); min-width: 68px; }
+.sv-num-val { color: var(--num-orange); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.sv-desc {
+  font-size: 14px;
+  color: var(--desc-lavender);
+  line-height: 1.72;
+  padding: 10px 2px;
+}
+.sv-applied-buffs {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.sv-applied-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--text-sub);
+}
+.sv-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* 右侧联动 Tooltip 列（仿原版 PlusSkillObj） */
+.sv-side-col {
+  flex: 1;
+  min-width: 300px;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+.side-card {
+  border-radius: var(--radius-md);
+  background: rgba(15, 19, 32, 0.96);
+  border: 1px solid rgba(196, 178, 138, 0.34);
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+.side-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.side-buff-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #202740;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+.side-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff4bf;
+  flex: 1;
+  min-width: 0;
+}
+.side-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.btag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+.btag-buff { background: rgba(78, 201, 120, 0.18); color: #7be8a2; border: 1px solid rgba(78, 201, 120, 0.35); }
+.btag-debuff { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+.btag-dot { background: rgba(192, 72, 232, 0.22); color: #e29bff; border: 1px solid rgba(192, 72, 232, 0.4); }
+.btag-cc { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38); }
+.btag-meta { background: rgba(255, 255, 255, 0.07); color: var(--text-sub); }
+.btag-cant { background: rgba(255, 192, 69, 0.16); color: #ffc045; }
+
+.side-stat-lines {
+  font-size: 12.5px;
+  color: #a9e4ff;
+  margin-bottom: 5px;
+  line-height: 1.55;
+}
+.side-desc {
+  font-size: 12.5px;
+  color: var(--desc-lavender);
+  line-height: 1.6;
+}
+.derived-link-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s;
+}
+.derived-link-card:hover {
+  border-color: var(--gold-bright);
+  background: rgba(28, 34, 56, 0.98);
+}
+.derived-thumb {
+  width: 68px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border-gold);
+  background: #14192b;
+  flex-shrink: 0;
+}
+
+/* 富文本内联元素 */
+.inline-sprite {
+  height: 1.18em;
+  width: auto;
+  vertical-align: -0.2em;
+  margin: 0 2px;
+  display: inline-block;
+}
+.inline-cost-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+  color: #fff;
+  font-size: 0.84em;
+  font-weight: 800;
+  vertical-align: 0.05em;
+  margin: 0 2px;
+}
+.var-chip {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(255, 140, 66, 0.16);
+  color: var(--num-orange);
+  border: 1px dashed rgba(255, 140, 66, 0.42);
+  font-weight: 700;
+  font-size: 0.94em;
+}
+.hard-badge {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* 全屏立绘欣赏弹窗 */
+.illust-modal-box {
+  position: relative;
+  max-width: 94vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.illust-modal-img {
+  max-width: 90vw;
+  max-height: 82vh;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 54px rgba(0, 0, 0, 0.85));
+}
+.illust-modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(15, 19, 32, 0.92);
+  border: 1px solid var(--border-gold);
+}
+
+/* 增益与词条库网格 */
+.buff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+}
+.buff-ref-links {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ref-skill-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(229, 197, 123, 0.1);
+  border: 1px solid rgba(229, 197, 123, 0.28);
+  color: var(--gold-bright);
+  cursor: pointer;
+}
+.ref-skill-chip:hover {
+  background: rgba(229, 197, 123, 0.24);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--text-sub);
+  background: rgba(15, 19, 32, 0.6);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.load-more-wrap {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* 响应式 */
+@media (max-width: 1060px) {
+  .char-detail-body { grid-template-columns: 1fr; }
+  .char-illust-frame { height: 420px; }
+  .skill-modal-layout { flex-direction: column; align-items: center; max-height: none; }
+  .sv-main-card, .sv-side-col { width: 100%; max-width: 560px; max-height: none; }
+}
+@media (max-width: 760px) {
+  .top-header { padding: 0 12px; height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .main-tabs { order: 3; width: 100%; justify-content: center; }
+  .main-tab { padding: 8px 14px; font-size: 14px; }
+  .global-search-wrap { width: 170px; }
+  .stat-grid-7 { grid-template-columns: repeat(4, 1fr); }
+  .stat-grid-6 { grid-template-columns: repeat(3, 1fr); }
+  .stat-graph-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="mp_grad_n" x1="4" y1="2" x2="28" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56d4ff"/><stop offset="1" stop-color="#1c58c4"/>
+    </linearGradient>
+    <linearGradient id="mp_grad_q" x1="4" y1="2" x2="28" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#0d7c66"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="top-header">
+  <div class="brand" id="brandHome" title="返回图鉴首页">
+    <div class="brand-crest">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L14.8 8.6L22 9.5L16.5 14.2L18.2 21.3L12 17.6L5.8 21.3L7.5 14.2L2 9.5L9.2 8.6L12 2Z" stroke="#ffd983" stroke-width="1.5" fill="rgba(229,197,123,0.18)"/>
+        <circle cx="12" cy="12" r="2.6" fill="#ffd983"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">超时空方舟 · MOD图鉴</div>
+      <div class="brand-sub" id="brandMeta">正在加载图鉴数据...</div>
+    </div>
+  </div>
+
+  <nav class="main-tabs" role="tablist">
+    <button class="main-tab active" data-tab="characters" role="tab">
+      调查员 <span class="tab-count" id="tabCountChars">0</span>
+    </button>
+    <button class="main-tab" data-tab="skills" role="tab">
+      技能 <span class="tab-count" id="tabCountSkills">0</span>
+    </button>
+    <button class="main-tab" data-tab="glossary" role="tab">
+      增益与词条 <span class="tab-count" id="tabCountBuffs">0</span>
+    </button>
+  </nav>
+
+  <div class="global-search-wrap">
+    <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20L16.2 16.2"/>
+    </svg>
+    <input type="text" id="globalSearch" class="global-search-input" placeholder="全局搜索角色、技能、增益..." autocomplete="off">
+    <span class="global-search-kbd">/</span>
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+</header>
+
+<main class="main-shell" id="appRoot">
+  <div class="empty-state">正在读取 <code>codex-data.js</code>...</div>
+</main>
+
+<!-- 技能详情弹窗（仿 SkillView） -->
+<div class="modal-backdrop" id="skillModal" aria-hidden="true">
+  <div class="skill-modal-layout" id="skillModalContent"></div>
+</div>
+
+<!-- 全屏立绘欣赏弹窗（仿 IllustView） -->
+<div class="modal-backdrop" id="illustModal" aria-hidden="true">
+  <div class="illust-modal-box" id="illustModalContent"></div>
+</div>
+
+<script src="./codex-data.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const DATA = window.CODEX_DATA;
+  const appRoot = document.getElementById("appRoot");
+  if (!DATA) {
+    appRoot.innerHTML = `<div class="empty-state"><h3>未找到图鉴数据文件 <code>codex-data.js</code></h3><p style="margin-top:8px">请先双击运行同目录下的 <code>更新图鉴.bat</code>（或执行 <code>python build_codex.py</code>）。</p></div>`;
+    return;
+  }
+
+  // ================= 索引构建 =================
+  const charByKey = new Map();
+  DATA.characters.forEach((c, idx) => { c._idx = idx; charByKey.set(c.key, c); });
+
+  const bossByKey = new Map();
+  DATA.other.bosses.forEach((b) => bossByKey.set(b.key, b));
+
+  // 反查每个技能的归属角色 / Boss 信息
+  const skillOwnerMap = new Map(); // skillKey -> { type: 'char'|'lucy'|'common'|'boss', key, name, kind }
+  DATA.characters.forEach((c) => {
+    const reg = (arr, kind) => arr.forEach((sk) => {
+      if (!skillOwnerMap.has(sk)) skillOwnerMap.set(sk, { type: "char", key: c.key, name: c.name, kind });
+    });
+    reg(c.skills.main, "main");
+    reg(c.skills.lucy, "lucy");
+    reg(c.skills.derived, "derived");
+    reg(c.skills.extra, "extra");
+  });
+  DATA.other.lucy.forEach((sk) => {
+    if (!skillOwnerMap.has(sk)) skillOwnerMap.set(sk, { type: "lucy", key: "__lucy__", name: "露西技能", kind: "lucy" });
+  });
+  DATA.other.common.forEach((sk) => {
+    if (!skillOwnerMap.has(sk)) skillOwnerMap.set(sk, { type: "common", key: "__common__", name: "通用 / 职业基础", kind: "common" });
+  });
+  DATA.other.bosses.forEach((b) => {
+    b.skills.forEach((sk) => {
+      if (!skillOwnerMap.has(sk)) skillOwnerMap.set(sk, { type: "boss", key: b.key, name: b.name, kind: "boss" });
+    });
+  });
+
+  // 反查每个 Buff 被哪些技能引用
+  const buffRefSkills = new Map();
+  Object.values(DATA.skills).forEach((s) => {
+    (s.refBuffs || []).forEach((bk) => {
+      if (!buffRefSkills.has(bk)) buffRefSkills.set(bk, []);
+      buffRefSkills.get(bk).push(s.key);
+    });
+  });
+
+  // 系列列表
+  const allSeries = Array.from(new Set(DATA.characters.map((c) => c.series)));
+  const allModsWithBuffs = Array.from(new Set(Object.values(DATA.buffs).map((b) => b.modId))).sort();
+
+  // ================= 全局状态 =================
+  const state = {
+    tab: "characters", // characters | skills | glossary
+    // 角色页状态
+    charRole: "ALL",
+    charSeries: "ALL",
+    charSearch: "",
+    charSort: "default",
+    showWip: true,
+    onlyWithSkins: false,
+    selectedCharKey: null, // null -> 列表; string -> 详情页
+    selectedCharLevel: 1, // 1..6 (6 = MAX)
+    selectedCharSkinKey: null, // null -> 默认立绘
+    // 技能页状态
+    skillMode: "char", // char | allSearch
+    skillRoleFilter: "ALL", // ALL | Role_DPS | Role_Tank | Role_Support | Role_Mage | ETC
+    skillOwnerType: "char", // char | lucy | common | boss
+    skillOwnerKey: DATA.characters.find((c) => !c.wip)?.key || DATA.characters[0]?.key || "",
+    skillSearch: "",
+    skillTag: "ALL",
+    skillLevel: 1,
+    skillSkinKey: null,
+    skillVisibleLimit: 80,
+    // 技能弹窗状态
+    modalSkillKey: null,
+    modalSkillList: [],
+    modalHistory: [],
+    // 增益与词条页状态
+    glossaryType: "ALL", // ALL | BUFF | DEBUFF | DOT | CC | CSSTATS | KEYWORD
+    glossaryMod: "ALL",
+    glossarySearch: "",
+    glossaryLimit: 90,
+  };
+
+  // ================= 工具函数 =================
+  function escHtml(str) {
+    if (str == null) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function imgSrc(relPath) {
+    if (!relPath) return "";
+    return relPath.split("/").map((seg) => (seg === ".." || seg === "." ? seg : encodeURIComponent(seg))).join("/");
+  }
+
+  function stripRichTags(str) {
+    if (!str) return "";
+    return String(str).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  // 原版精确成长公式（对照 _decompiled/Character.cs LevelStat & CharacterCollection.cs）
+  function calcLevelStat(pair, lv) {
+    const x = Math.trunc((pair && pair[0]) || 0);
+    const y = Math.trunc((pair && pair[1]) || 0);
+    if (lv <= 1) return x;
+    const step = Math.min(8, lv - 1);
+    const diff = y - x;
+    const plus = Math.trunc(diff * (step / 8));
+    return x + plus;
+  }
+
+  function getCharStatsAtLevel(charObj, lv) {
+    const st = charObj.stats;
+    return {
+      maxhp: calcLevelStat(st.maxhp, lv),
+      atk: calcLevelStat(st.atk, lv),
+      reg: calcLevelStat(st.reg, lv),
+      def: calcLevelStat(st.def, lv),
+      hit: calcLevelStat(st.hit, lv),
+      dodge: calcLevelStat(st.dodge, lv),
+      cri: calcLevelStat(st.cri, lv),
+      resDebuff: calcLevelStat(st.resDebuff, lv),
+      resDot: calcLevelStat(st.resDot, lv),
+      resCc: calcLevelStat(st.resCc, lv),
+      hitDebuff: calcLevelStat(st.hitDebuff, lv),
+      hitDot: calcLevelStat(st.hitDot, lv),
+      hitCc: calcLevelStat(st.hitCc, lv),
+    };
+  }
+
+  // 目标标签映射（对照 _decompiled/SKillCollection.cs SkillTarget）
+  const TARGET_MAP = {
+    enemy: { label: "单个敌人", cls: "target-enemy", isEnemy: true },
+    all_enemy: { label: "全体敌人", cls: "target-enemy", isEnemy: true },
+    random_enemy: { label: "随机敌人", cls: "target-enemy", isEnemy: true },
+    enemy_PlusRandom: { label: "敌人与随机敌人", cls: "target-enemy", isEnemy: true },
+    ally: { label: "单个友军", cls: "target-ally", isEnemy: false },
+    all_ally: { label: "全体友军", cls: "target-ally", isEnemy: false },
+    otherally: { label: "其他友军", cls: "target-ally", isEnemy: false },
+    self: { label: "自身", cls: "target-ally", isEnemy: false },
+    all: { label: "全体", cls: "target-neutral", isEnemy: false },
+    all_onetarget: { label: "单个目标", cls: "target-neutral", isEnemy: false },
+    skill: { label: "手中技能", cls: "target-neutral", isEnemy: false },
+    Misc: null,
+    choiceskill: null,
+    None: null,
+  };
+
+  function roleInfo(roleKey) {
+    return DATA.roles[roleKey] || { key: roleKey, name: roleKey, icon: "", color: "#a6aec9" };
+  }
+
+  function roleIconSvg(roleKey) {
+    const info = roleInfo(roleKey);
+    if (info.icon) {
+      return `<img class="role-mini" src="${imgSrc(info.icon)}" alt="${escHtml(info.name)}">`;
+    }
+    if (roleKey === "Role_DPS") {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 5L10 14M19 5H13.5M19 5V10.5M6 14L10 18M5 19L8 16" stroke="${info.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    if (roleKey === "Role_Tank") {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6V12C19 16.5 15.8 19.8 12 21C8.2 19.8 5 16.5 5 12V6L12 3Z" stroke="${info.color}" stroke-width="2" fill="rgba(76,155,232,0.18)"/></svg>`;
+    }
+    if (roleKey === "Role_Support") {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="${info.color}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    }
+    return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="${info.color}" stroke-width="2"/></svg>`;
+  }
+
+  function mpCrystalHtml(useAp, isQuick) {
+    if (useAp == null || useAp < 0) return "";
+    const gA = isQuick ? "#6ee7b7" : "#56d4ff";
+    const gB = isQuick ? "#0d7c66" : "#1c58c4";
+    const stroke = isQuick ? "#d1fae5" : "#bae6fd";
+    const wings = isQuick
+      ? `<path d="M2 14L7 11V18L2 14ZM30 14L25 11V18L30 14Z" fill="#ffd983" opacity="0.92"/>`
+      : "";
+    return `
+      <div class="mp-crystal" title="${isQuick ? "迅速技能 · 费用 " + useAp : "费用 " + useAp}">
+        <svg viewBox="0 0 32 36" fill="none">
+          ${wings}
+          <polygon points="16,2 28,12 24,30 16,34 8,30 4,12" fill="url(#mp_grad_${isQuick ? "q" : "n"})" stroke="${stroke}" stroke-width="1.6"/>
+          <polygon points="16,4 25,12 16,18 7,12" fill="rgba(255,255,255,0.28)"/>
+        </svg>
+        <span>${useAp}</span>
+      </div>`;
+  }
+
+  // 命名颜色到可读高对比色映射（避免暗底上的纯紫/纯蓝看不清）
+  const NAMED_COLORS = {
+    purple: "#d48cff",
+    red: "#ff6b6b",
+    orange: "#ff9b4a",
+    yellow: "#ffd966",
+    green: "#6ee799",
+    lime: "#b8ea56",
+    cyan: "#5ce1e6",
+    blue: "#7ab8ff",
+    pink: "#ff94c8",
+    magenta: "#f472b6",
+    white: "#ffffff",
+    gray: "#a6aec9",
+    grey: "#a6aec9",
+  };
+
+  function resolveColorToken(raw) {
+    const c = (raw || "").trim().replace(/^["']|["']$/g, "");
+    if (!c) return "#eef0f8";
+    const low = c.toLowerCase();
+    if (NAMED_COLORS[low]) return NAMED_COLORS[low];
+    if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if (/^#[0-9a-f]{8}$/i.test(c)) return c.slice(0, 7);
+    if (/^[0-9a-f]{6}$/i.test(c)) return "#" + c;
+    return "#ffd983";
+  }
+
+  function renderSpriteToken(nameRaw) {
+    const name = (nameRaw || "").trim().replace(/^["']|["']$/g, "");
+    if (!name) return "";
+    // 原版内置韩文/状态精灵兜底
+    if (name === "비용1") return `<span class="inline-cost-badge" title="费用1">1</span>`;
+    if (name === "비용2") return `<span class="inline-cost-badge" title="费用2">2</span>`;
+    if (name === "비용3") return `<span class="inline-cost-badge" title="费用3">3</span>`;
+    if (name === "이상") return `<span style="color:#ffd983;font-weight:700" title="以上">↑</span>`;
+    if (name === "이하") return `<span style="color:#7ab8ff;font-weight:700" title="以下">↓</span>`;
+    if (name === "CC") return `<span class="btag btag-cc" style="vertical-align:0.06em">干扰</span>`;
+    if (name === "DOT") return `<span class="btag btag-dot" style="vertical-align:0.06em">痛苦</span>`;
+    if (name === "Debuff") return `<span class="btag btag-debuff" style="vertical-align:0.06em">弱化</span>`;
+
+    const url = DATA.sprites[name];
+    if (url) {
+      return `<img class="inline-sprite" src="${imgSrc(url)}" alt="${escHtml(name)}" title="${escHtml(name)}">`;
+    }
+    return "";
+  }
+
+  // 解析 TMP 富文本 + C# DescExtended 变量替换
+  function renderRichText(raw, opts = {}) {
+    if (!raw) return "";
+    let text = String(raw);
+    const { descVars, charStats, charName } = opts;
+
+    // 1. 先替换 &user / &a / &b / &c 占位符为临时标记，避免 HTML 转义干扰
+    const varChips = [];
+    const pushChip = (html) => {
+      const id = `\u0001VAR${varChips.length}\u0002`;
+      varChips.push(html);
+      return id;
+    };
+
+    const STAT_CN = { atk: "攻击力", reg: "治疗力", maxhp: "最大体力", def: "防御力" };
+    text = text.replace(/&user\b/g, () => pushChip(`<span style="color:#ffd983;font-weight:600">${escHtml(charName || "施放者")}</span>`));
+    text = text.replace(/&target\b/g, () => pushChip(`<span class="var-chip" title="战斗中动态锁定目标">目标</span>`));
+    text = text.replace(/&effect\b/g, () => pushChip(`<span class="var-chip" title="战斗中动态触发效果">动态效果</span>`));
+    text = text.replace(/&skill\b/g, () => pushChip(`<span class="var-chip" title="战斗中动态关联技能">目标技能</span>`));
+    text = text.replace(/&([a-zA-Z][0-9]?)\b/g, (m, ch, offset, fullStr) => {
+      const key = "&" + ch;
+      const info = descVars && descVars[key];
+      if (info) {
+        if (info.type === "literal") {
+          return pushChip(`<span style="color:#ff8c42;font-weight:700">${escHtml(info.text)}</span>`);
+        }
+        if (info.type === "user") {
+          return pushChip(`<span style="color:#ffd983;font-weight:600">${escHtml(charName || "施放者")}</span>`);
+        }
+        if (info.type === "stat") {
+          const statCn = STAT_CN[info.stat] || info.stat;
+          const tail = fullStr.slice(offset + m.length, offset + m.length + 28);
+          const alreadyMentionsRatio = tail.includes("%") || tail.includes(statCn);
+          if (charStats && typeof charStats[info.stat] === "number") {
+            const val = Math.trunc((charStats[info.stat] * info.pct) / 100);
+            const display = alreadyMentionsRatio ? `${val}` : `${val} (${statCn}${info.label})`;
+            return pushChip(`<span class="var-chip" title="${statCn} × ${info.label}（按当前等级实时推算）">${display}</span>`);
+          }
+          return pushChip(`<span class="var-chip" title="按角色属性实时计算">${statCn}×${info.label}</span>`);
+        }
+        if (info.type === "dynamic") {
+          return pushChip(`<span class="var-chip" title="战斗中动态数值：${escHtml(info.expr || key)}">动态数值</span>`);
+        }
+      }
+      return pushChip(`<span class="var-chip" title="由 C# DescExtended 动态填入 (${key})">动态值(${ch})</span>`);
+    });
+
+    // 2. HTML 转义
+    let out = escHtml(text);
+
+    // 3. 解析 <Hard>...</Hard>
+    out = out.replace(/&lt;Hard&gt;([\s\S]*?)&lt;\/Hard&gt;/gi, `<span class="hard-badge">[困难] $1</span>`);
+
+    // 4. 解析 <sprite ...>（兼容引号被转义为 &quot; 或单引号或无引号）
+    out = out.replace(/&lt;sprite\s+name=(?:&quot;([^&]*?)&quot;|&#39;([^&]*?)&#39;|'([^']*?)'|([^\s&>]+?))\s*\/?&gt;/gi, (_, a, b, c, d) => {
+      return renderSpriteToken(a || b || c || d || "");
+    });
+    out = out.replace(/&lt;sprite=\d+\s*\/?&gt;/gi, "");
+
+    // 5. 解析 <b> <i> <u> <s> <size=...>
+    out = out.replace(/&lt;b&gt;/gi, "<strong>").replace(/&lt;\/b&gt;/gi, "</strong>");
+    out = out.replace(/&lt;i&gt;/gi, "<em>").replace(/&lt;\/i&gt;/gi, "</em>");
+    out = out.replace(/&lt;u&gt;/gi, "<u>").replace(/&lt;\/u&gt;/gi, "</u>");
+    out = out.replace(/&lt;s&gt;/gi, "<s>").replace(/&lt;\/s&gt;/gi, "</s>");
+    out = out.replace(/&lt;size=(?:&quot;[^&]*?&quot;|[^&]*?)&gt;/gi, "").replace(/&lt;\/size&gt;/gi, "");
+
+    // 6. 平衡栈解析 <color=...>...</color>
+    let openColors = 0;
+    out = out.replace(/&lt;(\/?)color(?:=(?:&quot;([^&]*?)&quot;|([^&]*?)))?&gt;/gi, (_, slash, qval, uval) => {
+      if (slash) {
+        if (openColors > 0) { openColors--; return "</span>"; }
+        return "";
+      }
+      openColors++;
+      return `<span style="color:${resolveColorToken(qval || uval || "")}">`;
+    });
+    while (openColors > 0) { out += "</span>"; openColors--; }
+
+    // 7. 换行与还原变量芯片
+    out = out.replace(/\r?\n/g, "<br>");
+    out = out.replace(/\u0001VAR(\d+)\u0002/g, (_, idx) => varChips[Number(idx)] || "");
+    return out;
+  }
+
+  // 提取技能关键词标记列表（对照 _decompiled/SkillView.cs）
+  function getSkillOptionTags(skill, charObj) {
+    const tags = [];
+    const isBasicOption = skill.basic || (charObj && (charObj.firstSkill === skill.key || charObj.fixedBasicSkill === skill.key));
+    if (isBasicOption) tags.push({ code: "BASIC", label: "基本", red: false });
+    if (skill.fatal) tags.push({ code: "FATAL", label: "致命", red: false });
+    if (skill.effectTarget && skill.effectTarget.chainHeal) tags.push({ code: "CHAINHEAL", label: "连锁治疗", red: false });
+    if (skill.counting >= 1) tags.push({ code: "COUNTING", label: `倒计时 ${skill.counting}`, red: false });
+    if (skill.except) tags.push({ code: "EXCEPT", label: "放逐", red: true });
+    if (skill.disposable && !skill.except) tags.push({ code: "ONETIME", label: "一次性", red: false });
+    if (skill.notCount) tags.push({ code: "SWIFT", label: "迅速", red: false });
+    if (skill.track) tags.push({ code: "TRACK", label: "追踪", red: false });
+    if (skill.ignoreTaunt) tags.push({ code: "IGNORETAUNT", label: "无视嘲讽", red: false });
+    if (skill.autoDelete >= 1) tags.push({ code: "AUTODELETE", label: `${skill.autoDelete}回合后丢弃`, red: true });
+    if (skill.notChuck) tags.push({ code: "FIXED", label: "无法交换", red: true });
+    if (skill.noBasicSkill) tags.push({ code: "NOBASIC", label: "无法设为固定能力", red: true });
+    return tags;
+  }
+
+  // 计算技能在指定角色等级下的伤害/治疗/命中/暴击（对照 SkillView.cs）
+  function calcSkillNumbers(skill, charStats) {
+    const et = skill.effectTarget;
+    if (!et) return [];
+    const rows = [];
+    const atk = charStats ? charStats.atk : 14;
+    const reg = charStats ? charStats.reg : 10;
+    const hitBase = charStats ? charStats.hit : 100;
+    const criBase = charStats ? charStats.cri : 5;
+    const isAllyTarget = ["ally", "all_ally", "otherally", "self"].includes(skill.target);
+
+    if (et.dmgPer !== 0 || et.dmgBase !== 0) {
+      const dmg = Math.trunc((atk * et.dmgPer) / 100) + et.dmgBase;
+      const parts = [];
+      if (et.dmgPer !== 0) parts.push(`${et.dmgPer}%`);
+      if (et.dmgBase !== 0) parts.push(`${et.dmgBase}`);
+      const detail = parts.length ? ` (${parts.join(" + ")})` : "";
+      rows.push({ label: "伤害", val: `${charStats ? dmg : ""}${detail}`.trim() });
+      if (!skill.nodod && !isAllyTarget) {
+        const hitVal = Math.trunc((hitBase * (et.hit || 100)) / 100);
+        rows.push({ label: "命中率", val: `${hitVal}%` + (et.hit && et.hit !== 100 ? ` (技能修正 ${et.hit}%)` : "") });
+      }
+      rows.push({ label: "暴击率", val: `${criBase + (et.cri || 0)}%` + (et.cri ? ` (技能修正 ${et.cri > 0 ? "+" : ""}${et.cri}%)` : "") });
+    }
+
+    if (et.healPer !== 0 || et.healBase !== 0) {
+      const heal = Math.trunc((reg * et.healPer) / 100) + et.healBase;
+      const parts = [];
+      if (et.healPer !== 0) parts.push(`${et.healPer}%`);
+      if (et.healBase !== 0) parts.push(`${et.healBase}`);
+      const detail = parts.length ? ` (${parts.join(" + ")})` : "";
+      rows.push({ label: et.forceHeal ? "超额治疗" : "治疗", val: `${charStats ? heal : ""}${detail}`.trim() });
+      if (et.dmgPer === 0 && et.dmgBase === 0) {
+        rows.push({ label: "暴击率", val: `${criBase + (et.cri || 0)}%` });
+      }
+    } else if (et.healMaxHpPer !== 0) {
+      rows.push({ label: et.forceHeal ? "超额治疗" : "治疗", val: `最大体力的 ${et.healMaxHpPer}%` });
+    }
+    return rows;
+  }
+
+  function getSkillCardClass(skill, ownerChar) {
+    if (skill.rare || skill.user === "Lucy") return "cls-rare";
+    if (skill.lucyPartyDraw || skill.category === "LucySkill" || skill.user === "LucyDraw") return "cls-lucy";
+    if (skill.category === "DefultSkill" || (ownerChar && (ownerChar.firstSkill === skill.key || ownerChar.fixedBasicSkill === skill.key))) return "cls-basic";
+    return "";
+  }
+
+  function getSkillCategoryBanner(skill, ownerChar) {
+    if (skill.lucyPartyDraw) return "露西联动抽牌技能";
+    if (skill.user === "Lucy" || skill.user === "LucyDraw" || skill.user === "LucyCurse" || skill.category === "LucySkill") {
+      return skill.rare ? "露西稀有技能" : "露西技能";
+    }
+    if (skill.category === "PublicSkill") return "通用技能";
+    if (skill.rare) return "调查员稀有技能";
+    if (skill.category === "DefultSkill" || (ownerChar && (ownerChar.firstSkill === skill.key || ownerChar.fixedBasicSkill === skill.key))) return "调查员固定技能";
+    const owner = skillOwnerMap.get(skill.key);
+    if (owner && owner.type === "boss") return "Boss / 敌方技能";
+    if (owner && (owner.kind === "derived" || owner.kind === "extra")) return "衍生 / 关联技能";
+    return "调查员技能";
+  }
+
+  function resolveSkillImage(skill, skinObj) {
+    if (skinObj && skinObj.vfxSkills && skinObj.vfxSkills[skill.key]) {
+      return { path: skinObj.vfxSkills[skill.key], isVfx: true };
+    }
+    return { path: skill.image || "", isVfx: false };
+  }
+
+  // ================= 渲染：顶部统计与切换 =================
+  function initHeader() {
+    document.getElementById("brandMeta").textContent =
+      `收录 ${DATA.meta.modCount} MOD · ${DATA.meta.characterCount} 调查员 · ${DATA.meta.skillCount} 技能 · ${DATA.meta.skinCount} 皮肤`;
+    document.getElementById("tabCountChars").textContent = DATA.meta.characterCount;
+    document.getElementById("tabCountSkills").textContent = DATA.meta.skillCount;
+    document.getElementById("tabCountBuffs").textContent = DATA.meta.buffCount + DATA.meta.keywordCount;
+
+    document.getElementById("brandHome").addEventListener("click", () => {
+      state.tab = "characters";
+      state.selectedCharKey = null;
+      render();
+    });
+
+    document.querySelectorAll(".main-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.tab;
+        state.tab = next;
+        if (next === "characters") state.selectedCharKey = null;
+        render();
+      });
+    });
+
+    // 全局搜索
+    const input = document.getElementById("globalSearch");
+    const dd = document.getElementById("searchDropdown");
+    let timer = null;
+    const renderDropdown = () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) { dd.classList.remove("open"); dd.innerHTML = ""; return; }
+
+      const hitChars = DATA.characters.filter((c) =>
+        c.name.toLowerCase().includes(q) || c.key.toLowerCase().includes(q) ||
+        c.modTitle.toLowerCase().includes(q) || c.series.toLowerCase().includes(q) ||
+        stripRichTags(c.passiveName).toLowerCase().includes(q)
+      ).slice(0, 6);
+
+      const hitSkills = Object.values(DATA.skills).filter((s) =>
+        stripRichTags(s.name).toLowerCase().includes(q) || s.key.toLowerCase().includes(q) ||
+        stripRichTags(s.desc).toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      const hitBuffs = Object.values(DATA.buffs).filter((b) =>
+        stripRichTags(b.name).toLowerCase().includes(q) || b.key.toLowerCase().includes(q) ||
+        stripRichTags(b.desc).toLowerCase().includes(q)
+      ).slice(0, 6);
+
+      if (!hitChars.length && !hitSkills.length && !hitBuffs.length) {
+        dd.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted)">未找到与「${escHtml(q)}」相关的条目</div>`;
+        dd.classList.add("open");
+        return;
+      }
+
+      let html = "";
+      if (hitChars.length) {
+        html += `<div class="sd-group-title">调查员 (${hitChars.length})</div>`;
+        hitChars.forEach((c) => {
+          const ri = roleInfo(c.role);
+          html += `<div class="sd-item" data-jump="char" data-key="${escHtml(c.key)}">
+            ${c.cover ? `<img class="sd-thumb" src="${imgSrc(c.cover)}">` : `<div class="sd-thumb"></div>`}
+            <div class="sd-meta">
+              <div class="sd-name">${escHtml(c.name)} <span style="color:${ri.color};font-size:11px">[${escHtml(ri.name)}]</span></div>
+              <div class="sd-sub">${escHtml(c.series)} · ${escHtml(c.modTitle)}</div>
+            </div>
+          </div>`;
+        });
+      }
+      if (hitSkills.length) {
+        html += `<div class="sd-group-title">技能 (${hitSkills.length})</div>`;
+        hitSkills.forEach((s) => {
+          const ow = skillOwnerMap.get(s.key);
+          html += `<div class="sd-item" data-jump="skill" data-key="${escHtml(s.key)}">
+            ${s.image ? `<img class="sd-thumb" src="${imgSrc(s.image)}">` : `<div class="sd-thumb"></div>`}
+            <div class="sd-meta">
+              <div class="sd-name">${renderRichText(s.name)}</div>
+              <div class="sd-sub">${ow ? escHtml(ow.name) : escHtml(s.modId)} · 费用 ${s.useAp >= 0 ? s.useAp : "-"}</div>
+            </div>
+          </div>`;
+        });
+      }
+      if (hitBuffs.length) {
+        html += `<div class="sd-group-title">增益 / 减益 (${hitBuffs.length})</div>`;
+        hitBuffs.forEach((b) => {
+          html += `<div class="sd-item" data-jump="buff" data-key="${escHtml(b.key)}">
+            ${b.icon ? `<img class="sd-thumb" src="${imgSrc(b.icon)}">` : `<div class="sd-thumb"></div>`}
+            <div class="sd-meta">
+              <div class="sd-name">${renderRichText(b.name)}</div>
+              <div class="sd-sub">${escHtml(b.modId)} · ${escHtml(stripRichTags(b.desc).slice(0, 42))}</div>
+            </div>
+          </div>`;
+        });
+      }
+      dd.innerHTML = html;
+      dd.classList.add("open");
+    };
+
+    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderDropdown, 120); });
+    input.addEventListener("focus", () => { if (input.value.trim()) renderDropdown(); });
+    dd.addEventListener("click", (e) => {
+      const item = e.target.closest(".sd-item");
+      if (!item) return;
+      const type = item.dataset.jump;
+      const key = item.dataset.key;
+      dd.classList.remove("open");
+      if (type === "char") {
+        openCharacterDetail(key);
+      } else if (type === "skill") {
+        openSkillModal(key, [key]);
+      } else if (type === "buff") {
+        state.tab = "glossary";
+        state.glossaryType = "ALL";
+        state.glossaryMod = "ALL";
+        state.glossarySearch = stripRichTags(DATA.buffs[key]?.name || key);
+        render();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".global-search-wrap")) dd.classList.remove("open");
+    });
+  }
+
+  // ================= 渲染：Tab 1 调查员列表与详情 =================
+  function getFilteredCharacters() {
+    const q = state.charSearch.trim().toLowerCase();
+    let list = DATA.characters.filter((c) => {
+      if (!state.showWip && c.wip) return false;
+      if (state.onlyWithSkins && c.skins.length === 0) return false;
+      if (state.charRole !== "ALL" && c.role !== state.charRole) return false;
+      if (state.charSeries !== "ALL" && c.series !== state.charSeries) return false;
+      if (q) {
+        const hay = `${c.name} ${c.key} ${c.modTitle} ${c.author} ${c.series} ${stripRichTags(c.passiveName)} ${stripRichTags(c.passiveDes)}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (state.charSort === "name") {
+      list = [...list].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+    } else if (state.charSort === "skills") {
+      list = [...list].sort((a, b) => b.skillCounts.total - a.skillCounts.total);
+    } else if (state.charSort === "skins") {
+      list = [...list].sort((a, b) => b.skins.length - a.skins.length || b.skillCounts.total - a.skillCounts.total);
+    }
+    return list;
+  }
+
+  function openCharacterDetail(charKey) {
+    state.tab = "characters";
+    state.selectedCharKey = charKey;
+    state.selectedCharLevel = 1;
+    state.selectedCharSkinKey = null;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderCharactersTab() {
+    if (state.selectedCharKey && charByKey.has(state.selectedCharKey)) {
+      renderCharacterDetail(charByKey.get(state.selectedCharKey));
+      return;
+    }
+
+    const filtered = getFilteredCharacters();
+    const roleCounts = { ALL: DATA.characters.filter((c) => state.showWip || !c.wip).length };
+    DATA.characters.forEach((c) => {
+      if (!state.showWip && c.wip) return;
+      roleCounts[c.role] = (roleCounts[c.role] || 0) + 1;
+    });
+
+    const roleButtons = [{ key: "ALL", name: "全部" }];
+    const baseRoleOrder = ["Role_DPS", "Role_Tank", "Role_Support", "Role_Mage", "Role_Sage"];
+    const dynamicRoles = Array.from(new Set([...baseRoleOrder, ...Object.keys(DATA.roles), ...DATA.characters.map((c) => c.role)]));
+    dynamicRoles.forEach((rk) => {
+      if ((roleCounts[rk] || 0) > 0) roleButtons.push({ key: rk, name: roleInfo(rk).name });
+    });
+
+    let html = `
+      <div class="toolbar">
+        <div class="filter-group">
+          ${roleButtons.map((r) => `
+            <button class="pill-btn ${state.charRole === r.key ? "active" : ""}" data-char-role="${r.key}">
+              ${r.key !== "ALL" ? roleIconSvg(r.key) : ""}
+              ${escHtml(r.name)} <span style="opacity:0.65">(${roleCounts[r.key] || 0})</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="filter-group">
+          <select id="charSeriesSelect" class="ctl-select" title="按系列筛选">
+            <option value="ALL">全部系列 (${allSeries.length})</option>
+            ${allSeries.map((s) => `<option value="${escHtml(s)}" ${state.charSeries === s ? "selected" : ""}>${escHtml(s)}</option>`).join("")}
+          </select>
+          <select id="charSortSelect" class="ctl-select" title="排序方式">
+            <option value="default" ${state.charSort === "default" ? "selected" : ""}>默认排序</option>
+            <option value="name" ${state.charSort === "name" ? "selected" : ""}>按名称</option>
+            <option value="skills" ${state.charSort === "skills" ? "selected" : ""}>按技能数</option>
+            <option value="skins" ${state.charSort === "skins" ? "selected" : ""}>按皮肤数</option>
+          </select>
+          <input type="text" id="charFilterInput" class="ctl-input" style="width:165px" placeholder="筛选调查员 / 被动..." value="${escHtml(state.charSearch)}">
+          <label class="ctl-toggle"><input type="checkbox" id="chkOnlySkins" ${state.onlyWithSkins ? "checked" : ""}> 仅有皮肤</label>
+          <label class="ctl-toggle"><input type="checkbox" id="chkShowWip" ${state.showWip ? "checked" : ""}> 显示开发中 (${DATA.meta.wipCharacterCount})</label>
+        </div>
+      </div>
+    `;
+
+    if (!filtered.length) {
+      html += `<div class="empty-state">没有符合当前筛选条件的调查员。</div>`;
+    } else {
+      html += `<div class="char-grid">`;
+      filtered.forEach((c) => {
+        const ri = roleInfo(c.role);
+        html += `
+          <article class="char-card" data-open-char="${escHtml(c.key)}">
+            <div class="char-card-media">
+              ${c.cover
+                ? `<img src="${imgSrc(c.cover)}" alt="${escHtml(c.name)}" loading="lazy">`
+                : `<div class="char-card-placeholder">${escHtml(c.name.slice(0, 2))}</div>`
+              }
+              <div class="char-card-scrim"></div>
+              <div class="char-card-top-badges">
+                <span class="role-badge" style="color:${ri.color}">${roleIconSvg(c.role)} ${escHtml(ri.name)}</span>
+                ${c.skins.length ? `<span class="skin-chip">✦ ${c.skins.length} 皮肤</span>` : ""}
+              </div>
+              ${c.wip ? `<span class="wip-ribbon">开发中</span>` : ""}
+              <div class="char-card-footer">
+                <div class="char-card-name">${escHtml(c.name)}</div>
+                <div class="char-card-meta">
+                  <span class="char-card-series" title="${escHtml(c.modTitle)}">${escHtml(c.series)}</span>
+                  <span class="char-card-skcnt">${c.skillCounts.main} 技${c.skillCounts.derived ? `+${c.skillCounts.derived}` : ""}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    appRoot.innerHTML = html;
+
+    // 事件绑定
+    appRoot.querySelectorAll("[data-char-role]").forEach((btn) => {
+      btn.addEventListener("click", () => { state.charRole = btn.dataset.charRole; renderCharactersTab(); });
+    });
+    document.getElementById("charSeriesSelect").addEventListener("change", (e) => { state.charSeries = e.target.value; renderCharactersTab(); });
+    document.getElementById("charSortSelect").addEventListener("change", (e) => { state.charSort = e.target.value; renderCharactersTab(); });
+    document.getElementById("chkShowWip").addEventListener("change", (e) => { state.showWip = e.target.checked; renderCharactersTab(); });
+    document.getElementById("chkOnlySkins").addEventListener("change", (e) => { state.onlyWithSkins = e.target.checked; renderCharactersTab(); });
+    const searchEl = document.getElementById("charFilterInput");
+    searchEl.addEventListener("input", (e) => {
+      const pos = e.target.selectionStart;
+      state.charSearch = e.target.value;
+      renderCharactersTab();
+      const el2 = document.getElementById("charFilterInput");
+      if (el2) { el2.focus(); el2.setSelectionRange(pos, pos); }
+    });
+    appRoot.querySelectorAll("[data-open-char]").forEach((card) => {
+      card.addEventListener("click", () => openCharacterDetail(card.dataset.openChar));
+    });
+  }
+
+  function renderCharacterDetail(c) {
+    const navList = getFilteredCharacters();
+    const curPos = navList.findIndex((x) => x.key === c.key);
+    const prevChar = curPos > 0 ? navList[curPos - 1] : null;
+    const nextChar = curPos >= 0 && curPos < navList.length - 1 ? navList[curPos + 1] : null;
+
+    const ri = roleInfo(c.role);
+    const activeSkin = c.skins.find((s) => s.key === state.selectedCharSkinKey) || null;
+    const illustPath = (activeSkin && activeSkin.battleChar) || c.battleChar || (activeSkin && activeSkin.face) || c.cover || c.face;
+    const campSDList = (activeSkin && activeSkin.campSD && activeSkin.campSD.length) ? activeSkin.campSD : c.campSD;
+
+    const lv = state.selectedCharLevel;
+    const st = getCharStatsAtLevel(c, lv);
+    const stMax = getCharStatsAtLevel(c, 6);
+    const sv = c.statView;
+    const diffText = sv.difficult >= 3 ? "困难" : sv.difficult === 2 ? "普通" : "简单";
+    const diffCls = sv.difficult >= 3 ? "diff-3" : sv.difficult === 2 ? "diff-2" : "diff-1";
+
+    const graphItems = [
+      { label: "攻击", val: sv.atk },
+      { label: "防御", val: sv.def },
+      { label: "治疗", val: sv.heal },
+      { label: "辅助", val: sv.sup },
+      { label: "弱化", val: sv.debuff },
+      { label: "干扰", val: sv.cc },
+      { label: "痛苦", val: sv.dot },
+      { label: "难度", val: sv.difficult, extra: `<span class="diff-tag ${diffCls}">${diffText}</span>` },
+    ];
+
+    const statCells7 = [
+      { label: "攻击力", val: st.atk, min: c.stats.atk[0], max: stMax.atk },
+      { label: "防御力", val: st.def + "%", min: c.stats.def[0] + "%", max: stMax.def + "%" },
+      { label: "治疗力", val: st.reg, min: c.stats.reg[0], max: stMax.reg },
+      { label: "命中率", val: st.hit + "%", min: c.stats.hit[0] + "%", max: stMax.hit + "%" },
+      { label: "闪避率", val: st.dodge + "%", min: c.stats.dodge[0] + "%", max: stMax.dodge + "%" },
+      { label: "暴击率", val: st.cri + "%", min: c.stats.cri[0] + "%", max: stMax.cri + "%" },
+      { label: "最大体力", val: st.maxhp, min: c.stats.maxhp[0], max: stMax.maxhp },
+    ];
+
+    const vfxCount = activeSkin ? Object.keys(activeSkin.vfxSkills || {}).length : 0;
+
+    // 台词区块
+    let dialoguesHtml = "";
+    if (c.dialogues) {
+      const dlgMap = [
+        ["战斗开始", c.dialogues.battleStart],
+        ["暴击台词", c.dialogues.battleCri],
+        ["击杀台词", c.dialogues.battleKill],
+        ["战斗待机", c.dialogues.battleIdle],
+        ["濒死台词", c.dialogues.battleND],
+        ["队友濒死", c.dialogues.battleAllyND],
+        ["受到治疗", c.dialogues.battleHealed],
+        ["探索待机", c.dialogues.fieldIdle],
+        ["获得道具", c.dialogues.fieldGetItem],
+        ["法洛斯教主", c.dialogues.pharosLeader],
+        ["魔女台词", c.dialogues.witch],
+        ["主目标台词", c.dialogues.masterTarget ? [c.dialogues.masterTarget] : []],
+      ].filter(([, arr]) => arr && arr.length);
+
+      if (dlgMap.length) {
+        dialoguesHtml = `
+          <details class="dialogue-box">
+            <summary>战斗与探索台词库（共 ${dlgMap.reduce((a, [, arr]) => a + arr.length, 0)} 句）</summary>
+            <div class="dialogue-grid">
+              ${dlgMap.map(([lbl, arr]) => `
+                <div class="dlg-group">
+                  <div class="dlg-label">${escHtml(lbl)}</div>
+                  ${arr.map((line) => `<div class="dlg-line">「${escHtml(line)}」</div>`).join("")}
+                </div>
+              `).join("")}
+            </div>
+          </details>
+        `;
+      }
+    }
+
+    appRoot.innerHTML = `
+      <section class="char-detail-shell">
+        ${illustPath ? `<div class="char-detail-bg-ghost" style="background-image:url('${imgSrc(illustPath)}')"></div>` : ""}
+
+        <div class="char-detail-topbar">
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="btn-ark" id="btnBackCharList">← 返回调查员列表 (ESC)</button>
+            <span style="font-size:12px;color:var(--text-muted)">${curPos >= 0 ? `${curPos + 1} / ${navList.length}` : ""}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button class="btn-ark" id="btnPrevChar" ${prevChar ? "" : "disabled"} title="${prevChar ? prevChar.name : ""}">‹ 上一位 (←)</button>
+            <button class="btn-ark" id="btnNextChar" ${nextChar ? "" : "disabled"} title="${nextChar ? nextChar.name : ""}">下一位 (→) ›</button>
+            <button class="btn-ark" id="btnOpenIllust">立绘欣赏 (E)</button>
+            <button class="btn-ark btn-ark-gold" id="btnJumpSkills">查看全部技能 (${c.skillCounts.total}) [Q]</button>
+          </div>
+        </div>
+
+        <div class="char-detail-body">
+          <!-- 左侧立绘与皮肤 -->
+          <div class="char-stage">
+            <div class="char-illust-frame" id="charIllustFrame" title="点击全屏欣赏立绘 (E)">
+              ${illustPath
+                ? `<img src="${imgSrc(illustPath)}" alt="${escHtml(c.name)}">`
+                : `<div class="char-card-placeholder" style="font-size:36px">${escHtml(c.name)}</div>`
+              }
+              <span class="illust-zoom-hint">点击放大立绘</span>
+            </div>
+
+            ${c.skins.length ? `
+              <div class="skin-switcher">
+                <span class="skin-switcher-label">服装皮肤：</span>
+                <button class="pill-btn ${!activeSkin ? "active" : ""}" data-pick-skin="">默认立绘</button>
+                ${c.skins.map((sk) => `
+                  <button class="pill-btn ${activeSkin && activeSkin.key === sk.key ? "active" : ""}" data-pick-skin="${escHtml(sk.key)}">
+                    ${escHtml(sk.name)}
+                  </button>
+                `).join("")}
+                ${activeSkin && (activeSkin.desc || vfxCount) ? `
+                  <div class="skin-desc-note">
+                    ${activeSkin.desc ? escHtml(activeSkin.desc) : ""}
+                    ${vfxCount ? `<span style="color:var(--gold);margin-left:6px">[含 ${vfxCount} 张技能专属立绘，可在技能图鉴中切换查看]</span>` : ""}
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+
+            ${campSDList && campSDList.length ? `
+              <div class="camp-sd-row">
+                <span class="camp-sd-label">营地立绘</span>
+                <div class="camp-sd-list">
+                  ${campSDList.map((p) => `<img src="${imgSrc(p)}" alt="CampSD" loading="lazy">`).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- 右侧角色档案 -->
+          <div class="char-info-col">
+            <div class="char-header-block">
+              <div>
+                <div class="char-name-row">
+                  <span class="role-badge" style="color:${ri.color};font-size:13px;padding:4px 10px">${roleIconSvg(c.role)} ${escHtml(ri.name)}</span>
+                  <h1 class="char-detail-name">${escHtml(c.name)}</h1>
+                  ${c.wip ? `<span class="sk-badge" style="background:rgba(180,62,62,0.85);color:#fff">开发中</span>` : ""}
+                </div>
+                <div class="char-sub-tags">
+                  <span class="meta-chip">系列：${escHtml(c.series)}</span>
+                  <span class="meta-chip">MOD：${escHtml(c.modTitle)}</span>
+                  ${c.author ? `<span class="meta-chip">作者：${escHtml(c.author)}</span>` : ""}
+                  <span class="meta-chip">ID：${escHtml(c.key)}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 属性与等级模拟器 -->
+            <div class="ark-panel">
+              <div class="ark-panel-head">
+                <span class="ark-panel-title">调查员属性</span>
+                <div class="lv-stepper" title="按《超时空方舟》原版 AllyLevelPlusStat 公式实时推算">
+                  <button class="lv-btn" id="lvDownBtn" ${lv <= 1 ? "disabled" : ""}>−</button>
+                  <span class="lv-val">${lv >= 6 ? "Lv.MAX" : "Lv." + lv}</span>
+                  <button class="lv-btn" id="lvUpBtn" ${lv >= 6 ? "disabled" : ""}>+</button>
+                </div>
+              </div>
+
+              <div class="stat-grid-7">
+                ${statCells7.map((cell) => `
+                  <div class="stat-cell" title="Lv.1: ${cell.min} → MAX: ${cell.max}">
+                    <div class="stat-cell-label">${cell.label}</div>
+                    <div class="stat-cell-num">${cell.val}</div>
+                    <div class="stat-cell-range">${cell.min}→${cell.max}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="stat-grid-6">
+                <div class="stat-mini"><span>弱化抵抗</span><span>${st.resDebuff}%</span></div>
+                <div class="stat-mini"><span>干扰抵抗</span><span>${st.resCc}%</span></div>
+                <div class="stat-mini"><span>痛苦抵抗</span><span>${st.resDot}%</span></div>
+                <div class="stat-mini"><span>弱化成功</span><span>${st.hitDebuff}%</span></div>
+                <div class="stat-mini"><span>干扰成功</span><span>${st.hitCc}%</span></div>
+                <div class="stat-mini"><span>痛苦成功</span><span>${st.hitDot}%</span></div>
+              </div>
+            </div>
+
+            <!-- 8 维定位图 -->
+            <div class="ark-panel">
+              <div class="ark-panel-head" style="margin-bottom:10px">
+                <span class="ark-panel-title">战术定位评估</span>
+              </div>
+              <div class="stat-graph-grid">
+                ${graphItems.map((it) => `
+                  <div class="graph-item">
+                    <span class="graph-label">${it.label}${it.extra || ""}</span>
+                    <div class="graph-pips">
+                      ${[1, 2, 3].map((n) => `<span class="graph-pip ${it.val >= n ? "on" : ""}"></span>`).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- 被动技能 -->
+            <div class="ark-panel">
+              <div class="ark-panel-head" style="margin-bottom:10px">
+                <span class="ark-panel-title">专属被动能力</span>
+                ${c.passiveUnlockLv1 ? `<span class="btag btag-buff">Lv.1 自动激活</span>` : ""}
+              </div>
+              <div class="passive-box">
+                ${c.passiveIcon ? `<img class="passive-icon" src="${imgSrc(c.passiveIcon)}" alt="Passive">` : ""}
+                <div class="passive-content">
+                  <div class="passive-name">${renderRichText(c.passiveName || "无被动名称")}</div>
+                  <div class="passive-des">${renderRichText(c.passiveDes || "暂无被动说明。", { descVars: c.passiveVars, charStats: st, charName: c.name })}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 背景档案 -->
+            <div class="ark-panel">
+              <div class="ark-panel-head" style="margin-bottom:8px">
+                <span class="ark-panel-title">调查员档案</span>
+              </div>
+              <div class="story-text">${c.selectInfo ? renderRichText(c.selectInfo, { charStats: st, charName: c.name }) : "暂无背景档案介绍。"}</div>
+              ${c.dialogues && c.dialogues.campSelect ? `<div class="camp-quote">“${escHtml(c.dialogues.campSelect)}”</div>` : ""}
+            </div>
+
+            ${dialoguesHtml}
+          </div>
+        </div>
+      </section>
+    `;
+
+    // 绑定事件
+    document.getElementById("btnBackCharList").addEventListener("click", () => {
+      state.selectedCharKey = null;
+      renderCharactersTab();
+    });
+    if (prevChar) {
+      document.getElementById("btnPrevChar").addEventListener("click", () => openCharacterDetail(prevChar.key));
+    }
+    if (nextChar) {
+      document.getElementById("btnNextChar").addEventListener("click", () => openCharacterDetail(nextChar.key));
+    }
+    document.getElementById("lvDownBtn").addEventListener("click", () => {
+      if (state.selectedCharLevel > 1) { state.selectedCharLevel--; renderCharacterDetail(c); }
+    });
+    document.getElementById("lvUpBtn").addEventListener("click", () => {
+      if (state.selectedCharLevel < 6) { state.selectedCharLevel++; renderCharacterDetail(c); }
+    });
+    document.getElementById("btnJumpSkills").addEventListener("click", () => {
+      state.tab = "skills";
+      state.skillMode = "char";
+      state.skillRoleFilter = "ALL";
+      state.skillOwnerType = "char";
+      state.skillOwnerKey = c.key;
+      state.skillLevel = state.selectedCharLevel;
+      state.skillSkinKey = state.selectedCharSkinKey;
+      state.skillSearch = "";
+      state.skillTag = "ALL";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    const openIllust = () => {
+      if (illustPath) openIllustModal(c, activeSkin);
+    };
+    document.getElementById("btnOpenIllust").addEventListener("click", openIllust);
+    document.getElementById("charIllustFrame").addEventListener("click", openIllust);
+
+    appRoot.querySelectorAll("[data-pick-skin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedCharSkinKey = btn.dataset.pickSkin || null;
+        renderCharacterDetail(c);
+      });
+    });
+  }
+
+  // ================= 渲染：Tab 2 技能图鉴（仿 SKillCollection） =================
+  function matchSkillTag(skill, ownerChar) {
+    const t = state.skillTag;
+    if (t === "ALL") return true;
+    if (t === "RARE") return skill.rare;
+    if (t === "BASIC") return skill.basic || skill.category === "DefultSkill" || (ownerChar && (ownerChar.firstSkill === skill.key || ownerChar.fixedBasicSkill === skill.key));
+    if (t === "SWIFT") return skill.notCount;
+    if (t === "ONETIME") return skill.disposable;
+    if (t === "EXCEPT") return skill.except;
+    if (t === "IGNORETAUNT") return skill.ignoreTaunt;
+    if (t === "TRACK") return skill.track;
+    if (t === "FATAL") return skill.fatal;
+    if (t === "HEAL") return skill.healSkill || (skill.effectTarget && (skill.effectTarget.healPer > 0 || skill.effectTarget.healBase > 0 || skill.effectTarget.healMaxHpPer > 0));
+    if (t === "LUCY") return Boolean(skill.lucyPartyDraw || skill.category === "LucySkill" || skill.user === "Lucy" || skill.user === "LucyDraw");
+    if (t === "DERIVED") {
+      const ow = skillOwnerMap.get(skill.key);
+      return Boolean(ow && (ow.kind === "derived" || ow.kind === "extra"));
+    }
+    return true;
+  }
+
+  function matchSkillSearch(skill, q) {
+    if (!q) return true;
+    const buffNames = (skill.refBuffs || []).map((bk) => stripRichTags(DATA.buffs[bk]?.name || "")).join(" ");
+    const hay = `${stripRichTags(skill.name)} ${skill.key} ${stripRichTags(skill.desc)} ${buffNames} ${skill.modId}`.toLowerCase();
+    return hay.includes(q);
+  }
+
+  function buildSkillCardHtml(skill, opts = {}) {
+    const { ownerChar, charStats, skinObj, badgeOverride, showOwnerName } = opts;
+    const cardCls = getSkillCardClass(skill, ownerChar);
+    const art = resolveSkillImage(skill, skinObj);
+    const tgt = TARGET_MAP[skill.target];
+    const numRows = calcSkillNumbers(skill, charStats);
+    const optTags = getSkillOptionTags(skill, ownerChar);
+
+    let topBadge = "";
+    if (badgeOverride) {
+      topBadge = badgeOverride;
+    } else if (skill.rare) {
+      topBadge = `<span class="sk-badge sk-badge-rare">稀有</span>`;
+    } else if (skill.lucyPartyDraw || skill.category === "LucySkill" || skill.user === "Lucy" || skill.user === "LucyDraw") {
+      topBadge = `<span class="sk-badge sk-badge-lucy">露西</span>`;
+    } else if (skill.category === "DefultSkill" || (ownerChar && (ownerChar.firstSkill === skill.key || ownerChar.fixedBasicSkill === skill.key))) {
+      topBadge = `<span class="sk-badge sk-badge-basic">固定</span>`;
+    }
+    if (art.isVfx) {
+      topBadge += `<span class="sk-badge sk-badge-vfx">皮肤图</span>`;
+    }
+
+    const ownerInfo = showOwnerName ? skillOwnerMap.get(skill.key) : null;
+
+    return `
+      <article class="skill-card ${cardCls}" data-open-skill="${escHtml(skill.key)}">
+        <div class="skill-card-art-wrap">
+          ${art.path
+            ? `<img src="${imgSrc(art.path)}" alt="${escHtml(stripRichTags(skill.name))}" loading="lazy">`
+            : `<div class="skill-art-fallback">${escHtml(stripRichTags(skill.name).slice(0, 2))}</div>`
+          }
+          ${mpCrystalHtml(skill.useAp, skill.notCount)}
+          ${topBadge ? `<div class="skill-top-right">${topBadge}</div>` : ""}
+          ${tgt ? `<span class="skill-target-pill ${tgt.cls}">${tgt.label}</span>` : ""}
+        </div>
+        <div class="skill-card-body">
+          <div class="skill-card-name">${renderRichText(skill.name)}</div>
+          ${numRows.length ? `
+            <div class="skill-card-stats-line">
+              ${numRows.slice(0, 2).map((r) => `<span>${r.label} ${escHtml(r.val)}</span>`).join("")}
+            </div>
+          ` : ""}
+          ${optTags.length ? `
+            <div class="skill-card-tags">
+              ${optTags.slice(0, 4).map((t) => `<span class="micro-tag ${t.red ? "red" : ""}">${escHtml(t.label)}</span>`).join("")}
+            </div>
+          ` : ""}
+          <div class="skill-card-desc-preview">${renderRichText(skill.desc, { descVars: skill.descVars, charStats, charName: ownerChar?.name })}</div>
+          <div class="skill-card-foot">
+            <span>${ownerInfo ? escHtml(ownerInfo.name) : escHtml(skill.key)}</span>
+            <span>${skill.refBuffs.length ? `Buff×${skill.refBuffs.length}` : ""}${skill.plusSkillView ? " · 含衍生" : ""}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSkillsTab() {
+    const roleTabs = [{ key: "ALL", label: "全部角色" }];
+    const baseRoleOrder = ["Role_DPS", "Role_Tank", "Role_Support", "Role_Mage", "Role_Sage"];
+    const activeRoles = Array.from(new Set([...baseRoleOrder, ...Object.keys(DATA.roles), ...DATA.characters.map((c) => c.role)]));
+    activeRoles.forEach((rk) => {
+      if (DATA.characters.some((c) => !c.wip && c.role === rk)) {
+        roleTabs.push({ key: rk, label: roleInfo(rk).name });
+      }
+    });
+    roleTabs.push({ key: "ETC", label: `其他（露西/通用/Boss）` });
+
+    // 决定头像栏展示哪些项
+    let stripHtml = "";
+    if (state.skillRoleFilter === "ETC") {
+      stripHtml += `
+        <button class="char-thumb-btn ${state.skillMode === "char" && state.skillOwnerType === "lucy" ? "active" : ""}" data-select-other="lucy" data-key="__lucy__">
+          <div class="char-thumb-img" style="display:grid;place-items:center;font-size:20px;color:#f7a7c9;background:linear-gradient(135deg,#431932,#1c1628)">★</div>
+          <span class="char-thumb-name">露西技能</span>
+        </button>
+        <button class="char-thumb-btn ${state.skillMode === "char" && state.skillOwnerType === "common" ? "active" : ""}" data-select-other="common" data-key="__common__">
+          <div class="char-thumb-img" style="display:grid;place-items:center;font-size:18px;color:#ffd983;background:linear-gradient(135deg,#2a344c,#151b2a)">✦</div>
+          <span class="char-thumb-name">通用/职业</span>
+        </button>
+      `;
+      DATA.other.bosses.forEach((b) => {
+        const isAct = state.skillMode === "char" && state.skillOwnerType === "boss" && state.skillOwnerKey === b.key;
+        stripHtml += `
+          <button class="char-thumb-btn ${isAct ? "active" : ""}" data-select-other="boss" data-key="${escHtml(b.key)}" title="${escHtml(b.name)} (${b.skills.length} 技)">
+            ${b.image ? `<img class="char-thumb-img" src="${imgSrc(b.image)}" loading="lazy">` : `<div class="char-thumb-img" style="display:grid;place-items:center">B</div>`}
+            <span class="char-thumb-role-dot" style="background:#ef4444"></span>
+            <span class="char-thumb-name">${escHtml(b.name)}</span>
+          </button>
+        `;
+      });
+    } else {
+      const charsForStrip = DATA.characters.filter((c) => !c.wip && (state.skillRoleFilter === "ALL" || c.role === state.skillRoleFilter));
+      charsForStrip.forEach((c) => {
+        const ri = roleInfo(c.role);
+        const isAct = state.skillMode === "char" && state.skillOwnerType === "char" && state.skillOwnerKey === c.key;
+        stripHtml += `
+          <button class="char-thumb-btn ${isAct ? "active" : ""}" data-select-skill-char="${escHtml(c.key)}" title="${escHtml(c.name)} (${c.skillCounts.total} 技)">
+            ${c.skillFace ? `<img class="char-thumb-img" src="${imgSrc(c.skillFace)}" loading="lazy">` : `<div class="char-thumb-img" style="display:grid;place-items:center">${escHtml(c.name.slice(0, 1))}</div>`}
+            <span class="char-thumb-role-dot" style="background:${ri.color}"></span>
+            <span class="char-thumb-name">${escHtml(c.name)}</span>
+          </button>
+        `;
+      });
+    }
+
+    const tagFilters = [
+      ["ALL", "全部"],
+      ["RARE", "稀有"],
+      ["BASIC", "固定技"],
+      ["SWIFT", "迅速"],
+      ["ONETIME", "一次性"],
+      ["EXCEPT", "放逐"],
+      ["IGNORETAUNT", "无视嘲讽"],
+      ["TRACK", "追踪"],
+      ["FATAL", "致命"],
+      ["HEAL", "治疗"],
+      ["LUCY", "露西"],
+      ["DERIVED", "衍生技"],
+    ];
+
+    let html = `
+      <div class="skill-char-strip-wrap">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+          <div class="filter-group">
+            ${roleTabs.map((rt) => `
+              <button class="pill-btn ${state.skillMode === "char" && state.skillRoleFilter === rt.key ? "active" : ""}" data-sk-role="${rt.key}">
+                ${rt.key !== "ALL" && rt.key !== "ETC" ? roleIconSvg(rt.key) : ""} ${escHtml(rt.label)}
+              </button>
+            `).join("")}
+            <button class="pill-btn ${state.skillMode === "allSearch" ? "active" : ""}" id="btnSkillGlobalMode">
+              🔍 全部技能总览 (${DATA.meta.skillCount})
+            </button>
+          </div>
+          <div class="filter-group">
+            <input type="text" id="skillSearchInput" class="ctl-input" style="width:210px" placeholder="搜索技能名 / 说明 / 增益..." value="${escHtml(state.skillSearch)}">
+          </div>
+        </div>
+        ${state.skillMode === "char" ? `<div class="skill-char-strip" id="skillCharStrip">${stripHtml}</div>` : ""}
+      </div>
+
+      <div class="toolbar" style="margin-bottom:14px">
+        <div class="filter-group">
+          ${tagFilters.map(([k, lbl]) => `
+            <button class="pill-btn ${state.skillTag === k ? "active" : ""}" data-sk-tag="${k}">${lbl}</button>
+          `).join("")}
+        </div>
+        <div class="filter-group">
+          <span style="font-size:12px;color:var(--text-sub)">数值参考等级：</span>
+          <div class="lv-stepper">
+            <button class="lv-btn" id="skLvDown" ${state.skillLevel <= 1 ? "disabled" : ""}>−</button>
+            <span class="lv-val">${state.skillLevel >= 6 ? "Lv.MAX" : "Lv." + state.skillLevel}</span>
+            <button class="lv-btn" id="skLvUp" ${state.skillLevel >= 6 ? "disabled" : ""}>+</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const q = state.skillSearch.trim().toLowerCase();
+    let currentModalPool = [];
+
+    if (state.skillMode === "allSearch") {
+      // 全局技能检索模式
+      const allMatched = Object.values(DATA.skills).filter((s) => {
+        const ow = skillOwnerMap.get(s.key);
+        const ownerChar = ow && ow.type === "char" ? charByKey.get(ow.key) : null;
+        return matchSkillTag(s, ownerChar) && matchSkillSearch(s, q);
+      });
+      currentModalPool = allMatched.map((s) => s.key);
+      const visible = allMatched.slice(0, state.skillVisibleLimit);
+      html += `
+        <div class="section-bar" style="margin-top:4px">
+          <span class="section-bar-title">全 MOD 技能总览</span>
+          <div class="section-bar-line"></div>
+          <span class="section-bar-count">匹配 ${allMatched.length} / ${DATA.meta.skillCount} 个技能</span>
+        </div>
+      `;
+      if (!visible.length) {
+        html += `<div class="empty-state">没有符合筛选条件的技能。</div>`;
+      } else {
+        html += `<div class="skill-grid">`;
+        visible.forEach((s) => {
+          const ow = skillOwnerMap.get(s.key);
+          const ownerChar = ow && ow.type === "char" ? charByKey.get(ow.key) : null;
+          const stats = ownerChar ? getCharStatsAtLevel(ownerChar, state.skillLevel) : null;
+          html += buildSkillCardHtml(s, { ownerChar, charStats: stats, showOwnerName: true });
+        });
+        html += `</div>`;
+        if (allMatched.length > visible.length) {
+          html += `<div class="load-more-wrap"><button class="btn-ark btn-ark-gold" id="btnLoadMoreSkills">加载更多技能（剩余 ${allMatched.length - visible.length}）</button></div>`;
+        }
+      }
+    } else if (state.skillOwnerType === "char") {
+      const c = charByKey.get(state.skillOwnerKey) || DATA.characters[0];
+      const ri = roleInfo(c.role);
+      const stats = getCharStatsAtLevel(c, state.skillLevel);
+      const vfxSkins = c.skins.filter((sk) => sk.vfxSkills && Object.keys(sk.vfxSkills).length > 0);
+      const activeSkin = vfxSkins.find((sk) => sk.key === state.skillSkinKey) || null;
+
+      html += `
+        <div class="skill-owner-banner">
+          <div class="owner-left">
+            ${c.face || c.cover ? `<img class="owner-avatar" src="${imgSrc(c.face || c.cover)}">` : ""}
+            <div>
+              <div class="owner-title">
+                ${escHtml(c.name)}
+                <span class="role-badge" style="color:${ri.color}">${roleIconSvg(c.role)} ${escHtml(ri.name)}</span>
+              </div>
+              <div class="owner-sub">${escHtml(c.modTitle)} · 当前参考属性：攻击 ${stats.atk} / 治疗 ${stats.reg} / 命中 ${stats.hit}% / 暴击 ${stats.cri}%</div>
+            </div>
+          </div>
+          <div class="owner-right">
+            ${vfxSkins.length ? `
+              <select id="skillSkinSelect" class="ctl-select" title="切换皮肤专属技能图">
+                <option value="">默认技能卡图</option>
+                ${vfxSkins.map((sk) => `<option value="${escHtml(sk.key)}" ${activeSkin && activeSkin.key === sk.key ? "selected" : ""}>皮肤图：${escHtml(sk.name)} (${Object.keys(sk.vfxSkills).length})</option>`).join("")}
+              </select>
+            ` : ""}
+            <button class="btn-ark" id="btnOpenOwnerDetail">查看调查员档案 →</button>
+          </div>
+        </div>
+      `;
+
+      const filterList = (keys) => keys.map((k) => DATA.skills[k]).filter((s) => s && matchSkillTag(s, c) && matchSkillSearch(s, q));
+      const mainList = filterList([...c.skills.main, ...c.skills.lucy]);
+      const derivedList = filterList(c.skills.derived);
+      const extraList = filterList(c.skills.extra);
+      currentModalPool = [...mainList, ...derivedList, ...extraList].map((s) => s.key);
+
+      if (!currentModalPool.length) {
+        html += `<div class="empty-state">该调查员下没有符合当前筛选条件的技能。</div>`;
+      } else {
+        if (mainList.length) {
+          html += `
+            <div class="section-bar" style="margin-top:6px">
+              <span class="section-bar-title">角色技能池（普通 / 固定 / 稀有 / 露西抽牌）</span>
+              <div class="section-bar-line"></div>
+              <span class="section-bar-count">${mainList.length} 个技能</span>
+            </div>
+            <div class="skill-grid">
+              ${mainList.map((s) => buildSkillCardHtml(s, { ownerChar: c, charStats: stats, skinObj: activeSkin })).join("")}
+            </div>
+          `;
+        }
+        if (derivedList.length) {
+          html += `
+            <div class="section-bar">
+              <span class="section-bar-title">衍生技能（PlusSkillView 关联）</span>
+              <div class="section-bar-line"></div>
+              <span class="section-bar-count">${derivedList.length} 个技能</span>
+            </div>
+            <div class="skill-grid">
+              ${derivedList.map((s) => buildSkillCardHtml(s, { ownerChar: c, charStats: stats, skinObj: activeSkin, badgeOverride: `<span class="sk-badge sk-badge-derived">衍生</span>` })).join("")}
+            </div>
+          `;
+        }
+        if (extraList.length) {
+          html += `
+            <div class="section-bar">
+              <span class="section-bar-title">同 MOD 关联 / 选择 / 召唤技能</span>
+              <div class="section-bar-line"></div>
+              <span class="section-bar-count">${extraList.length} 个技能</span>
+            </div>
+            <div class="skill-grid">
+              ${extraList.map((s) => buildSkillCardHtml(s, { ownerChar: c, charStats: stats, skinObj: activeSkin, badgeOverride: `<span class="sk-badge sk-badge-derived">关联</span>` })).join("")}
+            </div>
+          `;
+        }
+      }
+    } else {
+      // 其他：露西 / 通用 / Boss
+      let title = "";
+      let sub = "";
+      let avatar = "";
+      let rawKeys = [];
+      let bossStory = "";
+
+      if (state.skillOwnerType === "lucy") {
+        title = "露西独立技能";
+        sub = "由各 MOD 新增的独立露西技能与奖励抽牌";
+        rawKeys = DATA.other.lucy;
+      } else if (state.skillOwnerType === "common") {
+        title = "通用与职业基础技能";
+        sub = "魔女 / 贤者等自定义职业默认基础技与通用技能";
+        rawKeys = DATA.other.common;
+      } else {
+        const b = bossByKey.get(state.skillOwnerKey) || DATA.other.bosses[0];
+        if (b) {
+          title = `${b.name}${b.subName ? " · " + b.subName : ""}`;
+          sub = `${b.modTitle}${b.maxhp ? ` · 体力 ${b.maxhp} / 攻击 ${b.atk} / 防御 ${b.def}% / 速度 ${b.spd}` : ""}`;
+          avatar = b.image;
+          rawKeys = b.skills;
+          bossStory = b.story;
+        }
+      }
+
+      const list = rawKeys.map((k) => DATA.skills[k]).filter((s) => s && matchSkillTag(s, null) && matchSkillSearch(s, q));
+      currentModalPool = list.map((s) => s.key);
+
+      html += `
+        <div class="skill-owner-banner">
+          <div class="owner-left">
+            ${avatar ? `<img class="owner-avatar" src="${imgSrc(avatar)}">` : ""}
+            <div>
+              <div class="owner-title">${escHtml(title)}</div>
+              <div class="owner-sub">${escHtml(sub)}</div>
+              ${bossStory ? `<div style="margin-top:6px;font-size:12.5px;color:var(--desc-lavender);max-width:760px">${escHtml(bossStory)}</div>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (!list.length) {
+        html += `<div class="empty-state">没有符合当前筛选条件的技能。</div>`;
+      } else {
+        html += `<div class="skill-grid">${list.map((s) => buildSkillCardHtml(s, { showOwnerName: state.skillOwnerType !== "boss" })).join("")}</div>`;
+      }
+    }
+
+    appRoot.innerHTML = html;
+
+    // 绑定事件
+    appRoot.querySelectorAll("[data-sk-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.skillMode = "char";
+        state.skillRoleFilter = btn.dataset.skRole;
+        if (state.skillRoleFilter === "ETC") {
+          if (state.skillOwnerType === "char") {
+            state.skillOwnerType = "boss";
+            state.skillOwnerKey = DATA.other.bosses[0]?.key || "__lucy__";
+          }
+        } else {
+          const pool = DATA.characters.filter((c) => !c.wip && (state.skillRoleFilter === "ALL" || c.role === state.skillRoleFilter));
+          if (state.skillOwnerType !== "char" || !pool.some((c) => c.key === state.skillOwnerKey)) {
+            state.skillOwnerType = "char";
+            state.skillOwnerKey = pool[0]?.key || "";
+            state.skillSkinKey = null;
+          }
+        }
+        renderSkillsTab();
+      });
+    });
+
+    document.getElementById("btnSkillGlobalMode").addEventListener("click", () => {
+      state.skillMode = "allSearch";
+      state.skillVisibleLimit = 80;
+      renderSkillsTab();
+    });
+
+    appRoot.querySelectorAll("[data-select-skill-char]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.skillMode = "char";
+        state.skillOwnerType = "char";
+        state.skillOwnerKey = btn.dataset.selectSkillChar;
+        state.skillSkinKey = null;
+        renderSkillsTab();
+      });
+    });
+
+    appRoot.querySelectorAll("[data-select-other]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.skillMode = "char";
+        state.skillOwnerType = btn.dataset.selectOther;
+        state.skillOwnerKey = btn.dataset.key;
+        renderSkillsTab();
+      });
+    });
+
+    appRoot.querySelectorAll("[data-sk-tag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.skillTag = btn.dataset.skTag;
+        state.skillVisibleLimit = 80;
+        renderSkillsTab();
+      });
+    });
+
+    document.getElementById("skLvDown").addEventListener("click", () => {
+      if (state.skillLevel > 1) { state.skillLevel--; renderSkillsTab(); }
+    });
+    document.getElementById("skLvUp").addEventListener("click", () => {
+      if (state.skillLevel < 6) { state.skillLevel++; renderSkillsTab(); }
+    });
+
+    const skSearchEl = document.getElementById("skillSearchInput");
+    skSearchEl.addEventListener("input", (e) => {
+      const pos = e.target.selectionStart;
+      state.skillSearch = e.target.value;
+      state.skillVisibleLimit = 80;
+      renderSkillsTab();
+      const el2 = document.getElementById("skillSearchInput");
+      if (el2) { el2.focus(); el2.setSelectionRange(pos, pos); }
+    });
+
+    const skinSel = document.getElementById("skillSkinSelect");
+    if (skinSel) {
+      skinSel.addEventListener("change", (e) => { state.skillSkinKey = e.target.value || null; renderSkillsTab(); });
+    }
+    const openOwnerBtn = document.getElementById("btnOpenOwnerDetail");
+    if (openOwnerBtn) {
+      openOwnerBtn.addEventListener("click", () => openCharacterDetail(state.skillOwnerKey));
+    }
+    const loadMoreBtn = document.getElementById("btnLoadMoreSkills");
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => { state.skillVisibleLimit += 80; renderSkillsTab(); });
+    }
+
+    appRoot.querySelectorAll("[data-open-skill]").forEach((card) => {
+      card.addEventListener("click", () => {
+        state.modalHistory = [];
+        openSkillModal(card.dataset.openSkill, currentModalPool);
+      });
+    });
+
+    // 确保选中的头像滚入视野
+    const actThumb = document.querySelector("#skillCharStrip .char-thumb-btn.active");
+    if (actThumb) actThumb.scrollIntoView({ behavior: "instant", inline: "nearest", block: "nearest" });
+  }
+
+  // ================= 技能详情弹窗（仿原版 SkillView + PlusSkillObj） =================
+  function buildBuffCardHtml(buffKey, opts = {}) {
+    const b = DATA.buffs[buffKey];
+    if (!b) return "";
+    const { stacks, plusTagPer, charStats, charName, showRefSkills } = opts;
+
+    let typeBadge = `<span class="btag btag-buff">增益</span>`;
+    let hitStat = 0;
+    if (b.debuff) {
+      if (b.buffTag === "CrowdControl") { typeBadge = `<span class="btag btag-cc">干扰减益</span>`; hitStat = charStats ? charStats.hitCc : 0; }
+      else if (b.buffTag === "DOT") { typeBadge = `<span class="btag btag-dot">痛苦减益</span>`; hitStat = charStats ? charStats.hitDot : 0; }
+      else { typeBadge = `<span class="btag btag-debuff">弱化减益</span>`; hitStat = charStats ? charStats.hitDebuff : 0; }
+    }
+
+    const durationText = b.lifeTime > 0 ? `${b.lifeTime} 回合` : "永久 / ∞";
+    const srTotal = b.debuff && b.buffTag !== "null" ? b.tagPer + (plusTagPer || 0) + hitStat : null;
+
+    // 自动生成的属性与每回合效果行（对照 _decompiled/Buff.cs DescInit）
+    const autoLines = [];
+    if (b.csStats && b.csStats.length) {
+      b.csStats.forEach((line) => autoLines.push(line));
+    }
+    if (b.tick) {
+      if (b.tick.dmgPer || b.tick.dmgBase) {
+        const atk = charStats ? charStats.atk : 0;
+        const val = atk ? Math.trunc((atk * b.tick.dmgPer) / 100) + b.tick.dmgBase : null;
+        autoLines.push(`每回合造成痛苦伤害 ${val !== null ? val + " " : ""}(${b.tick.dmgPer ? b.tick.dmgPer + "%" : ""}${b.tick.dmgPer && b.tick.dmgBase ? "+" : ""}${b.tick.dmgBase || ""})`);
+      }
+      if (b.tick.healPer || b.tick.healBase) {
+        autoLines.push(`每回合恢复体力 (${b.tick.healPer ? b.tick.healPer + "%" : ""}${b.tick.healPer && b.tick.healBase ? "+" : ""}${b.tick.healBase || ""})`);
+      }
+      if (b.tick.healMaxHpPer) {
+        autoLines.push(`每回合恢复最大体力的 ${b.tick.healMaxHpPer}%`);
+      }
+    }
+
+    const refs = showRefSkills ? (buffRefSkills.get(buffKey) || []) : [];
+
+    return `
+      <div class="side-card">
+        <div class="side-card-head">
+          ${b.icon ? `<img class="side-buff-icon" src="${imgSrc(b.icon)}" loading="lazy">` : ""}
+          <div class="side-card-title">
+            ${renderRichText(b.name)}
+            ${stacks && stacks > 1 ? `<span style="color:#ff8c42;font-size:12px"> ×${stacks}</span>` : ""}
+            ${b.maxStack > 1 ? `<span style="color:var(--text-muted);font-size:11.5px;font-weight:500"> (上限 ${b.maxStack})</span>` : ""}
+          </div>
+        </div>
+        <div class="side-tags">
+          ${typeBadge}
+          <span class="btag btag-meta">${durationText}</span>
+          ${srTotal !== null ? `<span class="btag btag-cant">成功率 ${srTotal}%</span>` : ""}
+          ${b.cantDisable ? `<span class="btag btag-cant">无法解除</span>` : ""}
+          ${b.isFieldBuff ? `<span class="btag btag-meta">当前区域有效</span>` : ""}
+        </div>
+        ${autoLines.length ? `<div class="side-stat-lines">${autoLines.map((l) => escHtml(l)).join("<br>")}</div>` : ""}
+        ${b.desc ? `<div class="side-desc">${renderRichText(b.desc, { descVars: b.descVars, charStats, charName })}</div>` : ""}
+        ${refs.length ? `
+          <div class="buff-ref-links">
+            <span style="font-size:11px;color:var(--text-muted);width:100%">关联技能 (${refs.length})：</span>
+            ${refs.slice(0, 8).map((skKey) => `
+              <button class="ref-skill-chip" data-jump-modal-skill="${escHtml(skKey)}">${escHtml(stripRichTags(DATA.skills[skKey]?.name || skKey))}</button>
+            `).join("")}
+            ${refs.length > 8 ? `<span style="font-size:11px;color:var(--text-muted)">+${refs.length - 8}</span>` : ""}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function openSkillModal(skillKey, poolList = null) {
+    const skill = DATA.skills[skillKey];
+    if (!skill) return;
+    state.modalSkillKey = skillKey;
+    if (poolList) state.modalSkillList = poolList;
+
+    const ow = skillOwnerMap.get(skillKey);
+    const ownerChar = ow && ow.type === "char" ? charByKey.get(ow.key) : null;
+    const lv = state.tab === "skills" ? state.skillLevel : state.selectedCharLevel;
+    const charStats = ownerChar ? getCharStatsAtLevel(ownerChar, lv) : null;
+    const activeSkin = ownerChar && state.skillSkinKey ? ownerChar.skins.find((s) => s.key === state.skillSkinKey) : null;
+
+    const art = resolveSkillImage(skill, activeSkin);
+    const cardCls = getSkillCardClass(skill, ownerChar);
+    const bannerText = getSkillCategoryBanner(skill, ownerChar);
+    const tgt = TARGET_MAP[skill.target];
+    const optTags = getSkillOptionTags(skill, ownerChar);
+    const numRows = calcSkillNumbers(skill, charStats);
+
+    const curIdx = state.modalSkillList.indexOf(skillKey);
+    const prevKey = curIdx > 0 ? state.modalSkillList[curIdx - 1] : null;
+    const nextKey = curIdx >= 0 && curIdx < state.modalSkillList.length - 1 ? state.modalSkillList[curIdx + 1] : null;
+
+    // 收集施加给目标与自身的 Buff（去重用于右侧 Tooltip）
+    const targetBuffs = skill.effectTarget?.buffs || [];
+    const selfBuffs = skill.effectSelf?.buffs || [];
+    const sideBuffEntries = [];
+    const seenSideBuff = new Set();
+    [...targetBuffs, ...selfBuffs].forEach((entry) => {
+      if (!seenSideBuff.has(entry.key) && DATA.buffs[entry.key]) {
+        seenSideBuff.add(entry.key);
+        sideBuffEntries.push(entry);
+      }
+    });
+
+    // 收集关联衍生牌（PlusSkillView）
+    const derivedSkill = skill.plusSkillView ? DATA.skills[skill.plusSkillView] : null;
+
+    // 收集关键词卡片（自定义 SkillKeyword + 原版 SKILLOPTION）
+    const kwCards = [];
+    (skill.plusKeyWords || []).forEach((kk) => {
+      if (DATA.keywords[kk]) kwCards.push({ name: DATA.keywords[kk].name, desc: DATA.keywords[kk].desc, custom: true });
+    });
+    optTags.forEach((t) => {
+      const bk = DATA.builtinKeywords[t.code];
+      if (bk) kwCards.push({ name: bk.name, desc: bk.desc, custom: false });
+    });
+
+    // 施加 Buff 摘要行（对应原版自动生成句）
+    let appliedHtml = "";
+    if (targetBuffs.length || selfBuffs.length) {
+      appliedHtml += `<div class="sv-applied-buffs">`;
+      if (targetBuffs.length) {
+        appliedHtml += `<div class="sv-applied-line"><span>对目标施加：</span>${targetBuffs.map((e) => {
+          const b = DATA.buffs[e.key];
+          return `<span class="meta-chip">${b ? renderRichText(b.name) : escHtml(e.key)}${e.stacks > 1 ? ` ×${e.stacks}` : ""}</span>`;
+        }).join("")}</div>`;
+      }
+      if (selfBuffs.length) {
+        appliedHtml += `<div class="sv-applied-line"><span>自身获得：</span>${selfBuffs.map((e) => {
+          const b = DATA.buffs[e.key];
+          return `<span class="meta-chip">${b ? renderRichText(b.name) : escHtml(e.key)}${e.stacks > 1 ? ` ×${e.stacks}` : ""}</span>`;
+        }).join("")}</div>`;
+      }
+      appliedHtml += `</div>`;
+    }
+
+    const modalHtml = `
+      <div class="sv-main-card ${cardCls}">
+        <div class="sv-hero">
+          ${art.path
+            ? `<img src="${imgSrc(art.path)}" alt="${escHtml(stripRichTags(skill.name))}">`
+            : `<div class="skill-art-fallback" style="font-size:32px">${escHtml(stripRichTags(skill.name).slice(0, 2))}</div>`
+          }
+          ${mpCrystalHtml(skill.useAp, skill.notCount)}
+          ${tgt ? `<span class="skill-target-pill ${tgt.cls}">${tgt.label}</span>` : ""}
+          <button class="sv-close-btn" id="svCloseBtn" title="关闭 (ESC)">✕</button>
+        </div>
+
+        <div class="sv-banner">
+          <span>${escHtml(bannerText)}</span>
+          <span>${ownerChar ? `${escHtml(ownerChar.name)} · Lv.${lv >= 6 ? "MAX" : lv}` : escHtml(ow ? ow.name : skill.modId)}</span>
+        </div>
+
+        <div class="sv-content">
+          ${state.modalHistory.length ? `<div style="margin-bottom:8px"><button class="btn-ark" style="height:26px;font-size:12px" id="svBackHistory">← 返回上一级技能</button></div>` : ""}
+          <h2 class="sv-title">${renderRichText(skill.name)}</h2>
+
+          ${optTags.length ? `
+            <div class="sv-keywords-line">
+              ${optTags.map((t) => `<span class="sv-kw-pill ${t.red ? "red" : ""}">${escHtml(t.label)}</span>`).join("")}
+            </div>
+          ` : ""}
+
+          ${numRows.length ? `
+            <div class="sv-numbers">
+              ${numRows.map((r) => `<div class="sv-num-row"><span class="sv-num-label">${r.label}</span><span class="sv-num-val">${escHtml(r.val)}</span></div>`).join("")}
+            </div>
+          ` : ""}
+
+          <div class="sv-desc">${renderRichText(skill.desc || "（无额外机制说明）", { descVars: skill.descVars, charStats, charName: ownerChar?.name })}</div>
+          ${appliedHtml}
+
+          <div class="sv-foot">
+            <span>KEY: ${escHtml(skill.key)} · MOD: ${escHtml(skill.modId)}</span>
+            <div style="display:flex;gap:6px">
+              ${prevKey ? `<button class="btn-ark" style="height:28px;padding:0 10px;font-size:12px" id="svPrevBtn">‹ 上一技能</button>` : ""}
+              ${nextKey ? `<button class="btn-ark" style="height:28px;padding:0 10px;font-size:12px" id="svNextBtn">下一技能 ›</button>` : ""}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${(derivedSkill || sideBuffEntries.length || kwCards.length) ? `
+        <div class="sv-side-col">
+          ${derivedSkill ? `
+            <div class="side-card derived-link-card" id="svOpenDerived" data-derived-key="${escHtml(derivedSkill.key)}">
+              ${derivedSkill.image ? `<img class="derived-thumb" src="${imgSrc(derivedSkill.image)}">` : ""}
+              <div style="min-width:0;flex:1">
+                <div style="font-size:11px;color:var(--gold);font-weight:700">关联衍生技能（点击查看）→</div>
+                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px">${renderRichText(derivedSkill.name)}</div>
+                <div style="font-size:11.5px;color:var(--text-sub)">费用 ${derivedSkill.useAp >= 0 ? derivedSkill.useAp : "-"}${derivedSkill.notCount ? " · 迅速" : ""}</div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${sideBuffEntries.map((e) => buildBuffCardHtml(e.key, { stacks: e.stacks, plusTagPer: e.plusTagPer, charStats, charName: ownerChar?.name })).join("")}
+
+          ${kwCards.map((kw) => `
+            <div class="side-card">
+              <div class="side-card-head" style="margin-bottom:4px">
+                <div class="side-card-title">${kw.custom ? renderRichText(kw.name) : escHtml(kw.name)}</div>
+                <span class="btag btag-meta">${kw.custom ? "MOD词条" : "系统词条"}</span>
+              </div>
+              <div class="side-desc">${renderRichText(kw.desc)}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    `;
+
+    const modal = document.getElementById("skillModal");
+    document.getElementById("skillModalContent").innerHTML = modalHtml;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.getElementById("svCloseBtn").addEventListener("click", closeSkillModal);
+    const prevBtn = document.getElementById("svPrevBtn");
+    if (prevBtn) prevBtn.addEventListener("click", () => { state.modalHistory = []; openSkillModal(prevKey); });
+    const nextBtn = document.getElementById("svNextBtn");
+    if (nextBtn) nextBtn.addEventListener("click", () => { state.modalHistory = []; openSkillModal(nextKey); });
+    const derBtn = document.getElementById("svOpenDerived");
+    if (derBtn) derBtn.addEventListener("click", () => {
+      state.modalHistory.push(skillKey);
+      openSkillModal(derBtn.dataset.derivedKey);
+    });
+    const backBtn = document.getElementById("svBackHistory");
+    if (backBtn) backBtn.addEventListener("click", () => {
+      const prev = state.modalHistory.pop();
+      if (prev) openSkillModal(prev);
+    });
+  }
+
+  function closeSkillModal() {
+    const modal = document.getElementById("skillModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    state.modalSkillKey = null;
+  }
+
+  // ================= 全屏立绘欣赏弹窗 =================
+  function openIllustModal(charObj, activeSkin) {
+    const skinList = [{ key: "", name: "默认立绘", battleChar: charObj.battleChar || charObj.cover }, ...charObj.skins];
+    let curKey = activeSkin ? activeSkin.key : "";
+
+    const renderIllust = () => {
+      const cur = skinList.find((s) => s.key === curKey) || skinList[0];
+      const src = cur.battleChar || charObj.cover;
+      document.getElementById("illustModalContent").innerHTML = `
+        <img class="illust-modal-img" src="${imgSrc(src)}" alt="${escHtml(charObj.name)}">
+        <div class="illust-modal-bar">
+          <span style="font-family:var(--font-serif);font-weight:700;color:var(--gold-bright)">${escHtml(charObj.name)} · ${escHtml(cur.name)}</span>
+          ${skinList.length > 1 ? skinList.map((s) => `
+            <button class="pill-btn ${s.key === curKey ? "active" : ""}" style="height:26px;font-size:11.5px" data-im-skin="${escHtml(s.key)}">${escHtml(s.name)}</button>
+          `).join("") : ""}
+          <button class="btn-ark" style="height:28px" id="imCloseBtn">关闭 (ESC)</button>
+        </div>
+      `;
+      document.getElementById("imCloseBtn").addEventListener("click", closeIllustModal);
+      document.querySelectorAll("[data-im-skin]").forEach((btn) => {
+        btn.addEventListener("click", () => { curKey = btn.dataset.imSkin; renderIllust(); });
+      });
+    };
+
+    renderIllust();
+    const modal = document.getElementById("illustModal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeIllustModal() {
+    const modal = document.getElementById("illustModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  // ================= 渲染：Tab 3 增益与词条库 =================
+  function renderGlossaryTab() {
+    const q = state.glossarySearch.trim().toLowerCase();
+    const types = [
+      ["ALL", "全部增益/减益"],
+      ["BUFF", "增益"],
+      ["DEBUFF", "弱化"],
+      ["DOT", "痛苦"],
+      ["CC", "干扰"],
+      ["CSSTATS", "含C#属性加成"],
+      ["KEYWORD", `关键词词条 (${DATA.meta.keywordCount + Object.keys(DATA.builtinKeywords).length})`],
+    ];
+
+    let html = `
+      <div class="toolbar">
+        <div class="filter-group">
+          ${types.map(([k, lbl]) => `
+            <button class="pill-btn ${state.glossaryType === k ? "active" : ""}" data-gl-type="${k}">${lbl}</button>
+          `).join("")}
+        </div>
+        <div class="filter-group">
+          ${state.glossaryType !== "KEYWORD" ? `
+            <select id="glModSelect" class="ctl-select">
+              <option value="ALL">全部 MOD (${allModsWithBuffs.length})</option>
+              ${allModsWithBuffs.map((m) => `<option value="${escHtml(m)}" ${state.glossaryMod === m ? "selected" : ""}>${escHtml(m)}</option>`).join("")}
+            </select>
+          ` : ""}
+          <input type="text" id="glSearchInput" class="ctl-input" style="width:200px" placeholder="搜索名称 / 效果 / 键值..." value="${escHtml(state.glossarySearch)}">
+        </div>
+      </div>
+    `;
+
+    if (state.glossaryType === "KEYWORD") {
+      const customKws = Object.values(DATA.keywords).filter((kw) =>
+        !q || `${stripRichTags(kw.name)} ${stripRichTags(kw.desc)} ${kw.modId}`.toLowerCase().includes(q)
+      );
+      const sysKws = Object.entries(DATA.builtinKeywords).map(([k, v]) => ({ key: k, modId: "系统原版", ...v })).filter((kw) =>
+        !q || `${kw.name} ${kw.desc}`.toLowerCase().includes(q)
+      );
+
+      html += `
+        <div class="section-bar" style="margin-top:4px">
+          <span class="section-bar-title">MOD 自定义关键词</span>
+          <div class="section-bar-line"></div>
+          <span class="section-bar-count">${customKws.length} 条</span>
+        </div>
+        <div class="buff-grid">
+          ${customKws.map((kw) => `
+            <div class="side-card">
+              <div class="side-card-head">
+                <div class="side-card-title">${renderRichText(kw.name)}</div>
+                <span class="btag btag-meta">${escHtml(kw.modId)}</span>
+              </div>
+              <div class="side-desc">${renderRichText(kw.desc)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="section-bar">
+          <span class="section-bar-title">原版通用技能词条</span>
+          <div class="section-bar-line"></div>
+          <span class="section-bar-count">${sysKws.length} 条</span>
+        </div>
+        <div class="buff-grid">
+          ${sysKws.map((kw) => `
+            <div class="side-card">
+              <div class="side-card-head">
+                <div class="side-card-title">${escHtml(kw.name)}</div>
+                <span class="btag btag-meta">原版词条</span>
+              </div>
+              <div class="side-desc">${escHtml(kw.desc)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      const matched = Object.values(DATA.buffs).filter((b) => {
+        if (state.glossaryMod !== "ALL" && b.modId !== state.glossaryMod) return false;
+        if (state.glossaryType === "BUFF" && b.debuff) return false;
+        if (state.glossaryType === "DEBUFF" && !(b.debuff && b.buffTag !== "DOT" && b.buffTag !== "CrowdControl")) return false;
+        if (state.glossaryType === "DOT" && !(b.debuff && b.buffTag === "DOT")) return false;
+        if (state.glossaryType === "CC" && !(b.debuff && b.buffTag === "CrowdControl")) return false;
+        if (state.glossaryType === "CSSTATS" && !(b.csStats && b.csStats.length)) return false;
+        if (q) {
+          const hay = `${stripRichTags(b.name)} ${b.key} ${stripRichTags(b.desc)} ${(b.csStats || []).join(" ")} ${b.modId}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const visible = matched.slice(0, state.glossaryLimit);
+      html += `
+        <div class="section-bar" style="margin-top:4px">
+          <span class="section-bar-title">增益 / 减益百科</span>
+          <div class="section-bar-line"></div>
+          <span class="section-bar-count">匹配 ${matched.length} 条</span>
+        </div>
+      `;
+      if (!visible.length) {
+        html += `<div class="empty-state">没有符合条件的增益或减益。</div>`;
+      } else {
+        html += `<div class="buff-grid">${visible.map((b) => buildBuffCardHtml(b.key, { showRefSkills: true })).join("")}</div>`;
+        if (matched.length > visible.length) {
+          html += `<div class="load-more-wrap"><button class="btn-ark btn-ark-gold" id="btnLoadMoreBuffs">加载更多（剩余 ${matched.length - visible.length}）</button></div>`;
+        }
+      }
+    }
+
+    appRoot.innerHTML = html;
+
+    appRoot.querySelectorAll("[data-gl-type]").forEach((btn) => {
+      btn.addEventListener("click", () => { state.glossaryType = btn.dataset.glType; state.glossaryLimit = 90; renderGlossaryTab(); });
+    });
+    const modSel = document.getElementById("glModSelect");
+    if (modSel) modSel.addEventListener("change", (e) => { state.glossaryMod = e.target.value; state.glossaryLimit = 90; renderGlossaryTab(); });
+    const glSearch = document.getElementById("glSearchInput");
+    glSearch.addEventListener("input", (e) => {
+      const pos = e.target.selectionStart;
+      state.glossarySearch = e.target.value;
+      state.glossaryLimit = 90;
+      renderGlossaryTab();
+      const el2 = document.getElementById("glSearchInput");
+      if (el2) { el2.focus(); el2.setSelectionRange(pos, pos); }
+    });
+    const moreBtn = document.getElementById("btnLoadMoreBuffs");
+    if (moreBtn) moreBtn.addEventListener("click", () => { state.glossaryLimit += 90; renderGlossaryTab(); });
+    appRoot.querySelectorAll("[data-jump-modal-skill]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.modalHistory = [];
+        openSkillModal(btn.dataset.jumpModalSkill, [btn.dataset.jumpModalSkill]);
+      });
+    });
+  }
+
+  // ================= 主渲染入口 & 键盘快捷键 =================
+  function render() {
+    document.querySelectorAll(".main-tab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === state.tab);
+    });
+    if (state.tab === "characters") renderCharactersTab();
+    else if (state.tab === "skills") renderSkillsTab();
+    else renderGlossaryTab();
+  }
+
+  // 弹窗点击遮罩关闭
+  document.getElementById("skillModal").addEventListener("click", (e) => {
+    if (e.target.id === "skillModal") closeSkillModal();
+  });
+  document.getElementById("illustModal").addEventListener("click", (e) => {
+    if (e.target.id === "illustModal") closeIllustModal();
+  });
+
+  // 还原原版快捷键体验：ESC / ← / → / Q / E / '/'
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select";
+
+    if (e.key === "/" && !typing) {
+      e.preventDefault();
+      document.getElementById("globalSearch").focus();
+      return;
+    }
+
+    if (e.key === "Escape") {
+      if (document.getElementById("illustModal").classList.contains("open")) { closeIllustModal(); return; }
+      if (document.getElementById("skillModal").classList.contains("open")) { closeSkillModal(); return; }
+      if (state.tab === "characters" && state.selectedCharKey) {
+        state.selectedCharKey = null;
+        renderCharactersTab();
+      }
+      return;
+    }
+
+    if (typing) return;
+
+    // 技能弹窗内左右切技能
+    if (document.getElementById("skillModal").classList.contains("open")) {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        document.getElementById("svPrevBtn")?.click();
+      } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        document.getElementById("svNextBtn")?.click();
+      }
+      return;
+    }
+
+    // 调查员详情页快捷键（仿 CharacterCollection.cs：A/D/←/→ 切人，Q 看技能，E 看立绘）
+    if (state.tab === "characters" && state.selectedCharKey) {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        document.getElementById("btnPrevChar")?.click();
+      } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        document.getElementById("btnNextChar")?.click();
+      } else if (e.key === "q" || e.key === "Q") {
+        document.getElementById("btnJumpSkills")?.click();
+      } else if (e.key === "e" || e.key === "E") {
+        document.getElementById("btnOpenIllust")?.click();
+      }
+    }
+  });
+
+  initHeader();
+  render();
+})();
+</script>
+</body>
+</html>
