@@ -1,0 +1,26 @@
+{
+    "S_Pachi_Sk_1_6": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": true,
+        "Target": "Misc",
+        "NotCount": true,
+        "NoDrop": true,
+        "IgnoreTaunt": false,
+        "Name": "月木符「卫星向日葵」",
+        "Description": "本次战斗期间最大法力值增加 1 点。",
+        "UseAp": 1,
+        "PlusSkillView": "S_Pachi_Sk_2_6",
+        "SkillExtended": [
+            "PatchouliKnowledge.S_Pachi_Sk_1_6"
+        ],
+        "Image_0": "S_Pachi_Sk_1_6\\S_Pachi_Sk_1_6_Image_0.png",
+        "Image_1": "S_Pachi_Sk_1_6\\S_Pachi_Sk_1_6_Image_1.png",
+        "Image_2": "S_Pachi_Sk_1_6\\S_Pachi_Sk_1_6_Image_2.png",
+        "PlusCustomKeywords": [
+            "NoExceptDeck"
+        ],
+        "Except": true
+    }
+}

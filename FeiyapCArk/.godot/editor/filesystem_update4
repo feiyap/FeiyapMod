@@ -1,0 +1,8 @@
+res://Scripts/UI/BattleBackdrop.cs
+res://Scripts/UI/ChronoSkillStrip.cs
+res://Scripts/MainController.cs
+res://Scripts/UI/PartySetupView.cs
+res://Scripts/UI/BattleVfxLayer.cs
+res://Scripts/UI/SfxManager.cs
+res://Scripts/UI/InspectorPopup.cs
+res://Scripts/UI/BattleView.cs

@@ -1,0 +1,9 @@
+public enum Record_TimelinePos
+{
+	REALITY,
+	LOOP_FIRST,
+	LOOP_SECOND,
+	FROZEN,
+	ROGUELIKE,
+	AFTERWORLD
+}

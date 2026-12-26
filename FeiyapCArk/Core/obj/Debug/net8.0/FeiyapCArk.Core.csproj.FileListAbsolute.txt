@@ -1,0 +1,12 @@
+F:\FeiyapCArk\Core\bin\Debug\net8.0\FeiyapCArk.Core.deps.json
+F:\FeiyapCArk\Core\bin\Debug\net8.0\FeiyapCArk.Core.dll
+F:\FeiyapCArk\Core\bin\Debug\net8.0\FeiyapCArk.Core.pdb
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCArk.Core.GeneratedMSBuildEditorConfig.editorconfig
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCArk.Core.AssemblyInfoInputs.cache
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCArk.Core.AssemblyInfo.cs
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCArk.Core.csproj.CoreCompileInputs.cache
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCArk.Core.dll
+F:\FeiyapCArk\Core\obj\Debug\net8.0\refint\FeiyapCArk.Core.dll
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCArk.Core.pdb
+F:\FeiyapCArk\Core\obj\Debug\net8.0\ref\FeiyapCArk.Core.dll
+F:\FeiyapCArk\Core\obj\Debug\net8.0\FeiyapCA.6E1E10EC.Up2Date

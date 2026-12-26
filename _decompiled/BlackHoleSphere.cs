@@ -1,0 +1,20 @@
+using UnityEngine;
+
+[ExecuteInEditMode]
+public class BlackHoleSphere : MonoBehaviour
+{
+	private Material mat;
+
+	private Transform m_tansform;
+
+	private void Start()
+	{
+		mat = GetComponent<MeshRenderer>().sharedMaterial;
+		m_tansform = base.transform;
+	}
+
+	private void Update()
+	{
+		mat.SetVector("_Center", new Vector4(m_tansform.position.x, m_tansform.position.y, m_tansform.position.z, 1f));
+	}
+}

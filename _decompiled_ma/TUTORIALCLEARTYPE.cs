@@ -1,0 +1,7 @@
+public enum TUTORIALCLEARTYPE
+{
+	NULL,
+	MOVE,
+	INTERECT,
+	OPENSTAT
+}

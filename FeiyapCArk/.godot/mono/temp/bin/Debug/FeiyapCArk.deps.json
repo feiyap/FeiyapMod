@@ -1,0 +1,76 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "FeiyapCArk/1.0.0": {
+        "dependencies": {
+          "FeiyapCArk.Core": "1.0.0",
+          "GodotSharp": "4.5.1",
+          "GodotSharpEditor": "4.5.1"
+        },
+        "runtime": {
+          "FeiyapCArk.dll": {}
+        }
+      },
+      "GodotSharp/4.5.1": {
+        "runtime": {
+          "lib/net8.0/GodotSharp.dll": {
+            "assemblyVersion": "4.5.1.0",
+            "fileVersion": "4.5.1.0",
+            "localPath": "GodotSharp.dll"
+          }
+        }
+      },
+      "GodotSharpEditor/4.5.1": {
+        "dependencies": {
+          "GodotSharp": "4.5.1"
+        },
+        "runtime": {
+          "lib/net8.0/GodotSharpEditor.dll": {
+            "assemblyVersion": "4.5.1.0",
+            "fileVersion": "4.5.1.0",
+            "localPath": "GodotSharpEditor.dll"
+          }
+        }
+      },
+      "FeiyapCArk.Core/1.0.0": {
+        "runtime": {
+          "FeiyapCArk.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FeiyapCArk/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "GodotSharp/4.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NaBR2X5Fw0LQrRlvmuPpS2HnJ9AEjQI0ouzDDr2Mgm59ZWbgqdhRlXaE0yPVUu6EK6loZEb6pETClU4xniIfBw==",
+      "path": "godotsharp/4.5.1",
+      "hashPath": "godotsharp.4.5.1.nupkg.sha512"
+    },
+    "GodotSharpEditor/4.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wEIvNoPc8edmRUR4PYHot3MUoHx60Eg1neAgLZZTOQZVRq0IrPx43RtPLfTNRsrs1Mk7JJdnTSHzxlHPbiFBzA==",
+      "path": "godotsharpeditor/4.5.1",
+      "hashPath": "godotsharpeditor.4.5.1.nupkg.sha512"
+    },
+    "FeiyapCArk.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

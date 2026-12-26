@@ -1,0 +1,23 @@
+public enum ALLCHARACTER
+{
+	Hein,
+	Joey,
+	Sizz,
+	Trisha,
+	MissChain,
+	Azar,
+	Lian,
+	Phoenix,
+	Pressle,
+	IronHeart,
+	Charon,
+	SilverStein,
+	Huz,
+	Helia,
+	Selena,
+	Narhan,
+	Johan,
+	Ilya,
+	Leryn,
+	Momori
+}

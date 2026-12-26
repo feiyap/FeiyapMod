@@ -1,0 +1,9 @@
+F:\FeiyapMod\Mod Projects\LazyModAudio\obj\Debug\LazyModAudio.csprojResolveAssemblyReference.cache
+F:\FeiyapMod\Mod Projects\LazyModAudio\bin\Debug\LazyModAudio202606261200.dll
+F:\FeiyapMod\Mod Projects\LazyModAudio\bin\Debug\LazyModAudio202606261200.pdb
+F:\FeiyapMod\Mod Projects\LazyModAudio\bin\Debug\0Harmony.dll
+F:\FeiyapMod\Mod Projects\LazyModAudio\bin\Debug\System.Core.dll
+F:\FeiyapMod\Mod Projects\LazyModAudio\bin\Debug\MonoMod.Utils.dll
+F:\FeiyapMod\Mod Projects\LazyModAudio\bin\Debug\MonoMod.RuntimeDetour.dll
+F:\FeiyapMod\Mod Projects\LazyModAudio\obj\Debug\LazyModAudio202606261200.dll
+F:\FeiyapMod\Mod Projects\LazyModAudio\obj\Debug\LazyModAudio202606261200.pdb

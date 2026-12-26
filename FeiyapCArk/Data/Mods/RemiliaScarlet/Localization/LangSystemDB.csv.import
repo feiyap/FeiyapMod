@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dt1wfctvyrmls"
+
+[deps]
+
+files=["res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Type.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Desc.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Korean.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.English.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Japanese.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Chinese.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Chinese.translation"]
+
+source_file="res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.csv"
+dest_files=["res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Type.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Desc.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Korean.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.English.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Japanese.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Chinese.translation", "res://Data/Mods/RemiliaScarlet/Localization/LangSystemDB.Chinese.translation"]
+
+[params]
+
+compress=true
+delimiter=0

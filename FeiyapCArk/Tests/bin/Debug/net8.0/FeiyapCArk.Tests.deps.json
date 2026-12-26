@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "FeiyapCArk.Tests/1.0.0": {
+        "dependencies": {
+          "FeiyapCArk.Core": "1.0.0"
+        },
+        "runtime": {
+          "FeiyapCArk.Tests.dll": {}
+        }
+      },
+      "FeiyapCArk.Core/1.0.0": {
+        "runtime": {
+          "FeiyapCArk.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FeiyapCArk.Tests/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "FeiyapCArk.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

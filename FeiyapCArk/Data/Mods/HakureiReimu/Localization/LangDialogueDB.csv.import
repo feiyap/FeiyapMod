@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://yqtf5bwbtadt"
+
+[deps]
+
+files=["res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Type.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Desc.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Korean.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.English.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Japanese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Chinese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Chinese.translation"]
+
+source_file="res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.csv"
+dest_files=["res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Type.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Desc.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Korean.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.English.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Japanese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Chinese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDialogueDB.Chinese.translation"]
+
+[params]
+
+compress=true
+delimiter=0

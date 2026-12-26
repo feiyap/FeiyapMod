@@ -1,0 +1,5 @@
+namespace Mewlist;
+
+public sealed class MassiveCloudsBeforeTransparentEffectRenderer : AbstractMassiveCloudsEffectRenderer<MassiveCloudsBeforeTransparentEffectSettings>
+{
+}

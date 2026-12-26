@@ -1,0 +1,8 @@
+public enum COMBINEITEM
+{
+	EQUIP,
+	SKILL,
+	POTION,
+	SCROLL,
+	HEAL
+}

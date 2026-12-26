@@ -1,0 +1,148 @@
+{
+    "RemiliaScarlet": {
+        "_gdeSchema": "Character",
+        "Role": "Role_Tank",
+        "PassiveUnlockLV1": true,
+        "name": "蕾米莉亚",
+        "face": "RemiliaScarlet\\RemiliaScarletBattleFace.png",
+        "FirstSkill": "S_RemiliaScarlet_0",
+        "Gender": 1,
+        "SelectInfo": "蕾米莉亚是以进攻代替防守的保护型角色。\n\n初始防御力较低，但是通过施加独特的痛苦减益能够让自己源源不断地恢复生命值，也拥有瞬间产生大量超额治疗来进行恢复的手段。\n\n虽然没有直接保护队友的手段，但是因为其自愈能力，可以放心地将治疗资源交给其他队友。",
+        "MAXHP": {
+            "x": 20,
+            "y": 20
+        },
+        "ATK": {
+            "x": 12,
+            "y": 22
+        },
+        "CRI": {
+            "x": -5,
+            "y": 15
+        },
+        "DODGE": {
+            "x": -5,
+            "y": 15
+        },
+        "DEF": {
+            "x": -5,
+            "y": 0
+        },
+        "REG": {
+            "x": 7,
+            "y": 15
+        },
+        "HIT": {
+            "x": 90,
+            "y": 106
+        },
+        "RES_CC": {
+            "x": 0,
+            "y": 40
+        },
+        "RES_DEBUFF": {
+            "x": 0,
+            "y": 40
+        },
+        "RES_DOT": {
+            "x": 25,
+            "y": 50
+        },
+        "HIT_CC": {
+            "x": 0,
+            "y": 40
+        },
+        "HIT_DEBUFF": {
+            "x": 0,
+            "y": 25
+        },
+        "HIT_DOT": {
+            "x": 0,
+            "y": 40
+        },
+        "PassiveName": "永幼之赤月",
+        "PassiveDes": "<b>操纵命运的能力</b> - 战斗开始时，所有队友获得额外10%暴击率、命中率、闪避率、减益抵抗率。\n\n<b>献给已逝公主的七重奏</b> - 蕾米莉亚升级无法提升最大体力值。作为替代，敌人阵亡时，蕾米莉亚将获得1点永久最大体力值。\n每提升1个等级，能以此效果获得的最大体力值就提升5点。",
+        "PassiveIcon": "RemiliaScarlet\\RemiliaScarletPassiveIcon.png",
+        "StatView_Atk": 2,
+        "StatView_Heal": 0,
+        "StatView_Sup": 1,
+        "StatView_Debuff": 0,
+        "StatView_Difficult": 1,
+        "CollectionSprite_Cover": "RemiliaScarlet\\RemiliaScarletCollectionSprite_Cover.png",
+        "CollectionSprite_SkillFace": "RemiliaScarlet\\RemiliaScarletCollectionSprite_SkillFace.png",
+        "CampSelectWord": "看来会成为欢愉之夜呢。",
+        "PassiveClassName": "RemiliaScarlet.P_RemiliaScarlet",
+        "StatView_Def": 0,
+        "StatView_CC": 1,
+        "StatView_Dot": 3,
+        "GoodGift": [
+            "Drink_Tea",
+            "Gift_Cake",
+            "Gift_Violin",
+            "Gift_Novel"
+        ],
+        "Text_Battle_Kill": [
+            "你的行动很微妙啊，看上去非常的滑稽。",
+            "太弱了，真没意思。"
+        ],
+        "Text_Battle_Cri": [
+            "只是我的真本事的一成呢。\r\n刚才的。"
+        ],
+        "Text_Battle_Idle": [
+            "呜～啊，没人能来跟我打发时间……"
+        ],
+        "Text_Field_Idle": [
+            "好无聊呢，抓点有趣的家伙来吧。",
+            "诶诶、四处都是夜幕和浓雾……什么？可不是我干的哦。"
+        ],
+        "Text_PharosLeader": [
+            "欸欸、虽然对我没效，但是突然很想喝点人类的血呢。",
+            "差不多玩腻了。快点结束吧。",
+            "真是脆弱啊，人类这种生物……"
+        ],
+        "Text_Battle_Start": [
+            "似乎会是酷暑之夜呢。"
+        ],
+        "CanFriendShip": true,
+        "_gdeType_GoodGift": "Item_Friendship",
+        "_gdeIsList_GoodGift": 1,
+        "_gdeType_Dialogue_GoodGiftTalks": "String",
+        "_gdeIsList_Dialogue_GoodGiftTalks": 1,
+        "_gdeType_Dialogue_NomalGiftTalk": "String",
+        "_gdeIsList_Dialogue_NomalGiftTalk": 0,
+        "Dialogue_FriendShipLVTalks": [
+            
+        ],
+        "_gdeType_Dialogue_FriendShipLVTalks": "String",
+        "_gdeIsList_Dialogue_FriendShipLVTalks": 1,
+        "_gdeType_FriendShipSprite": "Sprite",
+        "_gdeIsList_FriendShipSprite": 0,
+        "FixedBasicSkill": "null",
+        "_gdeType_FixedBasicSkill": "Skill",
+        "_gdeType_CampSelectWord": "String",
+        "_gdeIsList_CampSelectWord": 0,
+        "Dialogue_LastStory": "",
+        "_gdeType_Dialogue_LastStory": "String",
+        "_gdeIsList_Dialogue_LastStory": 0,
+        "_gdeType_FaceSmallChar": "GameObject",
+        "_gdeIsList_FaceSmallChar": 0,
+        "Text_Witch": [
+            "这种低级的诅咒，对夜之王会有影响吗？"
+        ],
+        "_gdeType_Text_Witch": "String",
+        "_gdeIsList_Text_Witch": 1,
+        "Text_MasterTarget": "只是暂时离开而已。之后就会回来的哦。所以——",
+        "Text_Battle_AllyND": [
+            "真是脆弱啊，人类这种生物……"
+        ],
+        "CampSD": [
+            "RemiliaScarlet\\RemiliaScarletCampSD0.png",
+            "RemiliaScarlet\\RemiliaScarletCampSD1.png",
+            "RemiliaScarlet\\RemiliaScarletCampSD2.png",
+            "RemiliaScarlet\\RemiliaScarletCampSD3.png"
+        ],
+        "Text_Battle_ND": [
+            "来品尝鲜血吧。"
+        ]
+    }
+}

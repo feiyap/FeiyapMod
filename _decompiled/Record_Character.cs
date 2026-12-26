@@ -1,0 +1,28 @@
+public enum Record_Character
+{
+	ALL,
+	LUCY,
+	CHIYO,
+	CLYNE,
+	HEIN,
+	JOEY,
+	SIZZ,
+	TRISHA,
+	MISSCHAIN,
+	AZAR,
+	LIAN,
+	PHOENIX,
+	PRESSEL,
+	IRONHEART,
+	CHARON,
+	SILVERSTEIN,
+	HUZ,
+	HELIA,
+	SELENA,
+	NARHAN,
+	JOHAN,
+	ILYA,
+	LERYN,
+	MOMORI,
+	ETC
+}

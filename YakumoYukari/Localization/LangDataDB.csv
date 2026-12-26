@@ -29,8 +29,8 @@ Buff/B_YakumoYukari_FourBarrier_Name,Text,,四重结界,四重结界,四重结�
 Buff/B_YakumoYukari_Charm_Name,Text,,魅力四重结界,魅力四重结界,魅力四重结界,魅力四重结界,魅力四重结界
 Buff/B_YakumoYukari_Objective_Name,Text,,客观结界,客观结界,客观结界,客观结界,客观结界
 Buff/B_YakumoYukari_Objective_Description,Text,,倒计时技能造成的伤害 +20%。,倒计时技能造成的伤害 +20%。,倒计时技能造成的伤害 +20%。,倒计时技能造成的伤害 +20%。,倒计时技能造成的伤害 +20%。
-Buff/B_YakumoYukari_Hidden_Ally_Name,Text,,神隐·庇护,神隐·庇护,神隐·庇护,神隐·庇护,神隐·庇护
-Buff/B_YakumoYukari_Hidden_Enemy_Name,Text,,神隐·迷失,神隐·迷失,神隐·迷失,神隐·迷失,神隐·迷失
+Buff/B_YakumoYukari_Hidden_Ally_Name,Text,,神隐庇护,神隐庇护,神隐庇护,神隐庇护,神隐庇护
+Buff/B_YakumoYukari_Hidden_Enemy_Name,Text,,神隐迷失,神隐迷失,神隐迷失,神隐迷失,神隐迷失
 Buff/B_YakumoYukari_Hidden_Enemy_Description,Text,,受到倒计时技能的伤害 +25%。,受到倒计时技能的伤害 +25%。,受到倒计时技能的伤害 +25%。,受到倒计时技能的伤害 +25%。,受到倒计时技能的伤害 +25%。
 Buff/B_YakumoYukari_Move_Name,Text,,动之境界,动之境界,动之境界,动之境界,动之境界
 Buff/B_YakumoYukari_Still_Name,Text,,静之境界,静之境界,静之境界,静之境界,静之境界

@@ -1,0 +1,8 @@
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\obj\Debug\ChronoArkATBCoop.csproj.AssemblyReference.cache
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\obj\Debug\ChronoArkATBCoop.csproj.CoreCompileInputs.cache
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\bin\Debug\ChronoArkATBCoop.dll
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\bin\Debug\ChronoArkATBCoop.pdb
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\bin\Debug\System.Core.dll
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\obj\Debug\ChronoAr.977805CB.Up2Date
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\obj\Debug\ChronoArkATBCoop.dll
+f:\FeiyapMod\Mod Projects\ChronoArkATBCoop\obj\Debug\ChronoArkATBCoop.pdb

@@ -122,7 +122,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A1", Branch = TalentBranch.A, Type = TalentNodeType.Small, Cost = 1, X = 0.166f, Y = 0.245f,
-                    ShortName = "隙间余韵", Title = "A1 · 隙间余韵", IconChar = "待", Cards = "", AnyPrereq = false, Prereqs = new[] { "Root" },
+                    ShortName = "隙间余韵", Title = "隙间余韵", IconChar = "待", Cards = "", AnyPrereq = false, Prereqs = new[] { "Root" },
                     DescLines = new[]
                     {
                         "每场战斗开始时，队伍额外获得 +1 次「等待」次数。",
@@ -132,7 +132,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A2", Branch = TalentBranch.A, Type = TalentNodeType.Small, Cost = 1, X = 0.092f, Y = 0.400f,
-                    ShortName = "静滞蓄压", Title = "A2 · 静滞蓄压", IconChar = "静", Cards = "", AnyPrereq = false, Prereqs = new[] { "A1" },
+                    ShortName = "静滞蓄压", Title = "静滞蓄压", IconChar = "静", Cards = "", AnyPrereq = false, Prereqs = new[] { "A1" },
                     DescLines = new[]
                     {
                         "处于【隙间】的我方倒计时技能，每经历 1 个回合开始获得 +15% 结算伤害 / 治疗 / 护盾（最多叠加 3 层）。"
@@ -141,7 +141,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A3", Branch = TalentBranch.A, Type = TalentNodeType.Small, Cost = 1, X = 0.240f, Y = 0.400f,
-                    ShortName = "须臾回流", Title = "A3 · 须臾回流", IconChar = "瞬", Cards = "", AnyPrereq = false, Prereqs = new[] { "A1" },
+                    ShortName = "须臾回流", Title = "须臾回流", IconChar = "瞬", Cards = "", AnyPrereq = false, Prereqs = new[] { "A1" },
                     DescLines = new[]
                     {
                         "每回合首次触发【越界】后，本回合我方打出的下 1 张「迅速」技能恢复 1 点法力值。"
@@ -150,7 +150,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A4", Branch = TalentBranch.A, Type = TalentNodeType.SkillUpgrade, Cost = 2, X = 0.092f, Y = 0.570f,
-                    ShortName = "色空流转", Title = "A4 · 色空流转", IconChar = "空", Cards = "境符「色与空的境界」", AnyPrereq = false, Prereqs = new[] { "A2" },
+                    ShortName = "色空流转", Title = "色空流转", IconChar = "空", Cards = "境符「色与空的境界」", AnyPrereq = false, Prereqs = new[] { "A2" },
                     DescLines = new[]
                     {
                         "「境符『色与空的境界』」可选目标上限由 2 个提升至 3 个。",
@@ -160,7 +160,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A5", Branch = TalentBranch.A, Type = TalentNodeType.SkillUpgrade, Cost = 2, X = 0.240f, Y = 0.570f,
-                    ShortName = "动静定格", Title = "A5 · 动静定格", IconChar = "定", Cards = "结界「动与静的均衡」 & 罔两「八云紫的神隐」", AnyPrereq = false, Prereqs = new[] { "A3" },
+                    ShortName = "动静定格", Title = "动静定格", IconChar = "定", Cards = "结界「动与静的均衡」 & 罔两「八云紫的神隐」", AnyPrereq = false, Prereqs = new[] { "A3" },
                     DescLines = new[]
                     {
                         "「动之境界」附加的易伤对倒计时技能额外 +25%。",
@@ -170,7 +170,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A6", Branch = TalentBranch.A, Type = TalentNodeType.Small, Cost = 1, X = 0.092f, Y = 0.735f,
-                    ShortName = "隙间延时", Title = "A6 · 隙间延时", IconChar = "延", Cards = "", AnyPrereq = false, Prereqs = new[] { "A4" },
+                    ShortName = "隙间延时", Title = "隙间延时", IconChar = "延", Cards = "", AnyPrereq = false, Prereqs = new[] { "A4" },
                     DescLines = new[]
                     {
                         "我方倒计时技能被放入【隙间】时，自身倒计时额外 +1。"
@@ -179,7 +179,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A7", Branch = TalentBranch.A, Type = TalentNodeType.Small, Cost = 1, X = 0.240f, Y = 0.735f,
-                    ShortName = "刹那焦点", Title = "A7 · 刹那焦点", IconChar = "焦", Cards = "", AnyPrereq = false, Prereqs = new[] { "A5" },
+                    ShortName = "刹那焦点", Title = "刹那焦点", IconChar = "焦", Cards = "", AnyPrereq = false, Prereqs = new[] { "A5" },
                     DescLines = new[]
                     {
                         "每回合首次将任意我方技能拿出【隙间】时，使体力值最高的敌人最靠前行动倒计时变为 1 并锁定至回合结束不提前归 0。"
@@ -188,7 +188,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "A8", Branch = TalentBranch.A, Type = TalentNodeType.Ultimate, Cost = 3, X = 0.166f, Y = 0.895f,
-                    ShortName = "时序共鸣", Title = "A8 · 时序共鸣（终极）", IconChar = "时", Cards = "", AnyPrereq = true, Prereqs = new[] { "A6", "A7" },
+                    ShortName = "时序共鸣", Title = "时序共鸣", IconChar = "时", Cards = "", AnyPrereq = true, Prereqs = new[] { "A6", "A7" },
                     DescLines = new[]
                     {
                         "每回合开始时，处于【隙间】中倒计时最长的 1 个我方非稀有技能自动向外投影释放 1 次（50% 威力，不离开【隙间】）。",
@@ -199,7 +199,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B1", Branch = TalentBranch.B, Type = TalentNodeType.Small, Cost = 1, X = 0.500f, Y = 0.245f,
-                    ShortName = "贤者锋芒", Title = "B1 · 贤者锋芒", IconChar = "锋", Cards = "", AnyPrereq = false, Prereqs = new[] { "Root" },
+                    ShortName = "贤者锋芒", Title = "贤者锋芒", IconChar = "锋", Cards = "", AnyPrereq = false, Prereqs = new[] { "Root" },
                     DescLines = new[]
                     {
                         "八云紫基础攻击力 +2、暴击率 +8%。",
@@ -209,7 +209,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B2", Branch = TalentBranch.B, Type = TalentNodeType.Small, Cost = 1, X = 0.426f, Y = 0.400f,
-                    ShortName = "境界深化", Title = "B2 · 境界深化", IconChar = "深", Cards = "", AnyPrereq = false, Prereqs = new[] { "B1" },
+                    ShortName = "境界深化", Title = "境界深化", IconChar = "深", Cards = "", AnyPrereq = false, Prereqs = new[] { "B1" },
                     DescLines = new[]
                     {
                         "固定能力「境符『二次元与三次元的境界』」每回合使用次数 +1（变为 3 次）。",
@@ -219,7 +219,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B3", Branch = TalentBranch.B, Type = TalentNodeType.Small, Cost = 1, X = 0.574f, Y = 0.400f,
-                    ShortName = "隙间穿甲", Title = "B3 · 隙间穿甲", IconChar = "破", Cards = "", AnyPrereq = false, Prereqs = new[] { "B1" },
+                    ShortName = "隙间穿甲", Title = "隙间穿甲", IconChar = "破", Cards = "", AnyPrereq = false, Prereqs = new[] { "B1" },
                     DescLines = new[]
                     {
                         "八云紫的倒计时攻击技能结算时无视目标 25% 防御力。",
@@ -229,7 +229,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B4", Branch = TalentBranch.B, Type = TalentNodeType.SkillUpgrade, Cost = 2, X = 0.426f, Y = 0.570f,
-                    ShortName = "式神觉醒", Title = "B4 · 式神觉醒·蓝与橙", IconChar = "狐", Cards = "式神「八云蓝」 & 式神「橙」", AnyPrereq = false, Prereqs = new[] { "B2" },
+                    ShortName = "式神觉醒", Title = "式神觉醒（蓝与橙）", IconChar = "狐", Cards = "式神「八云蓝」 & 式神「橙」", AnyPrereq = false, Prereqs = new[] { "B2" },
                     DescLines = new[]
                     {
                         "打出「式神『八云蓝』」时立即在手牌生成 1 张「式神『橙』」。",
@@ -239,7 +239,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B5", Branch = TalentBranch.B, Type = TalentNodeType.SkillUpgrade, Cost = 2, X = 0.574f, Y = 0.570f,
-                    ShortName = "虫巢波粒", Title = "B5 · 虫巢与波粒超载", IconChar = "弹", Cards = "幻巢「飞光虫之巢」 & 境符「波与粒的境界」", AnyPrereq = false, Prereqs = new[] { "B3" },
+                    ShortName = "虫巢波粒", Title = "虫巢与波粒超载", IconChar = "弹", Cards = "幻巢「飞光虫之巢」 & 境符「波与粒的境界」", AnyPrereq = false, Prereqs = new[] { "B3" },
                     DescLines = new[]
                     {
                         "「幻巢『飞光虫之巢』」越界后必定暴击，并额外追加 1 次随机弹幕（合计 2 发追击）。",
@@ -249,7 +249,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B6", Branch = TalentBranch.B, Type = TalentNodeType.Small, Cost = 1, X = 0.426f, Y = 0.735f,
-                    ShortName = "越界弹幕", Title = "B6 · 越界弹幕", IconChar = "幕", Cards = "", AnyPrereq = false, Prereqs = new[] { "B4" },
+                    ShortName = "越界弹幕", Title = "越界弹幕", IconChar = "幕", Cards = "", AnyPrereq = false, Prereqs = new[] { "B4" },
                     DescLines = new[]
                     {
                         "每当场上触发 1 次【越界】，八云紫向随机敌人发射 1 枚无视嘲讽的隙间弹幕，造成攻击力 55% 的伤害。"
@@ -258,7 +258,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B7", Branch = TalentBranch.B, Type = TalentNodeType.Small, Cost = 1, X = 0.574f, Y = 0.735f,
-                    ShortName = "境界超频", Title = "B7 · 境界超频", IconChar = "频", Cards = "", AnyPrereq = false, Prereqs = new[] { "B5" },
+                    ShortName = "境界超频", Title = "境界超频", IconChar = "频", Cards = "", AnyPrereq = false, Prereqs = new[] { "B5" },
                     DescLines = new[]
                     {
                         "单张技能每回合【越界】触发上限由 2 次提升至 3 次。",
@@ -268,7 +268,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "B8", Branch = TalentBranch.B, Type = TalentNodeType.Ultimate, Cost = 3, X = 0.500f, Y = 0.895f,
-                    ShortName = "动静倾覆", Title = "B8 · 动静倾覆（终极）", IconChar = "倾", Cards = "", AnyPrereq = true, Prereqs = new[] { "B6", "B7" },
+                    ShortName = "动静倾覆", Title = "动静倾覆", IconChar = "倾", Cards = "", AnyPrereq = true, Prereqs = new[] { "B6", "B7" },
                     DescLines = new[]
                     {
                         "八云紫自己的攻击技能被拿出【隙间】时立即倒计时 -1（归 0 直接释放），本次释放伤害额外提升「境界层数 × 8%」。",
@@ -279,7 +279,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C1", Branch = TalentBranch.C, Type = TalentNodeType.Small, Cost = 1, X = 0.834f, Y = 0.245f,
-                    ShortName = "妖怪之躯", Title = "C1 · 妖怪之躯", IconChar = "躯", Cards = "", AnyPrereq = false, Prereqs = new[] { "Root" },
+                    ShortName = "妖怪之躯", Title = "妖怪之躯", IconChar = "躯", Cards = "", AnyPrereq = false, Prereqs = new[] { "Root" },
                     DescLines = new[]
                     {
                         "战斗开始时，八云紫获得最大体力 +20%、防御力 +12%、受疗量 +15%，确立前排承伤身板。"
@@ -288,7 +288,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C2", Branch = TalentBranch.C, Type = TalentNodeType.Small, Cost = 1, X = 0.760f, Y = 0.400f,
-                    ShortName = "隙间嘲讽", Title = "C2 · 隙间嘲讽", IconChar = "盾", Cards = "", AnyPrereq = false, Prereqs = new[] { "C1" },
+                    ShortName = "隙间嘲讽", Title = "隙间嘲讽", IconChar = "盾", Cards = "", AnyPrereq = false, Prereqs = new[] { "C1" },
                     DescLines = new[]
                     {
                         "场上触发【越界】时，八云紫获得「嘲讽防护」（嘲讽敌方、受伤 -15%，持续 2 回合）与个人护盾。"
@@ -297,7 +297,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C3", Branch = TalentBranch.C, Type = TalentNodeType.Small, Cost = 1, X = 0.908f, Y = 0.400f,
-                    ShortName = "结界恩赐", Title = "C3 · 结界恩赐", IconChar = "恩", Cards = "", AnyPrereq = false, Prereqs = new[] { "C1" },
+                    ShortName = "结界恩赐", Title = "结界恩赐", IconChar = "恩", Cards = "", AnyPrereq = false, Prereqs = new[] { "C1" },
                     DescLines = new[]
                     {
                         "场上触发【越界】时，依次为全体友军赋予 3 种不同名称的独立结界增益（表之护 防+5% / 里之护 闪避+5% / 隙之护 攻+5%，持续 3 回合）。"
@@ -306,7 +306,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C4", Branch = TalentBranch.C, Type = TalentNodeType.SkillUpgrade, Cost = 2, X = 0.760f, Y = 0.570f,
-                    ShortName = "多重结界", Title = "C4 · 多重四重结界", IconChar = "重", Cards = "境符「四重结界」 & 结界「充满魅力的四重结界」", AnyPrereq = false, Prereqs = new[] { "C2" },
+                    ShortName = "多重结界", Title = "多重四重结界", IconChar = "重", Cards = "境符「四重结界」 & 结界「充满魅力的四重结界」", AnyPrereq = false, Prereqs = new[] { "C2" },
                     DescLines = new[]
                     {
                         "这两张技能的护盾倍率额外 +40%。",
@@ -316,7 +316,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C5", Branch = TalentBranch.C, Type = TalentNodeType.SkillUpgrade, Cost = 2, X = 0.908f, Y = 0.570f,
-                    ShortName = "客观网目", Title = "C5 · 客观净界与网目", IconChar = "网", Cards = "结界「客观结界」 & 结界「光明与黑暗的网目」", AnyPrereq = false, Prereqs = new[] { "C3" },
+                    ShortName = "客观网目", Title = "客观净界与网目", IconChar = "网", Cards = "结界「客观结界」 & 结界「光明与黑暗的网目」", AnyPrereq = false, Prereqs = new[] { "C3" },
                     DescLines = new[]
                     {
                         "「客观结界」在倒计时栏期间额外使全队攻击力 +15%，且每次越界为全队回复体力。",
@@ -326,7 +326,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C6", Branch = TalentBranch.C, Type = TalentNodeType.Small, Cost = 1, X = 0.760f, Y = 0.735f,
-                    ShortName = "替身隙间", Title = "C6 · 替身隙间", IconChar = "替", Cards = "", AnyPrereq = false, Prereqs = new[] { "C4" },
+                    ShortName = "替身隙间", Title = "替身隙间", IconChar = "替", Cards = "", AnyPrereq = false, Prereqs = new[] { "C4" },
                     DescLines = new[]
                     {
                         "当其他友军受到攻击时，非濒死的八云紫替其分担 35% 伤害，并将分担伤害的 50% 转化为全体保护罩。"
@@ -335,7 +335,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C7", Branch = TalentBranch.C, Type = TalentNodeType.Small, Cost = 1, X = 0.908f, Y = 0.735f,
-                    ShortName = "结界侵蚀", Title = "C7 · 结界侵蚀", IconChar = "蚀", Cards = "", AnyPrereq = false, Prereqs = new[] { "C5" },
+                    ShortName = "结界侵蚀", Title = "结界侵蚀", IconChar = "蚀", Cards = "", AnyPrereq = false, Prereqs = new[] { "C5" },
                     DescLines = new[]
                     {
                         "回合开始时，倒计时栏中每有 1 个处于【隙间】的我方技能，对全体敌人施加 1 种缺失的减益（依次覆盖弱化 / 痛苦 / 干扰）。"
@@ -344,7 +344,7 @@ namespace YakumoYukari
                 new TalentNodeDef
                 {
                     Id = "C8", Branch = TalentBranch.C, Type = TalentNodeType.Ultimate, Cost = 3, X = 0.834f, Y = 0.895f,
-                    ShortName = "博丽大结界", Title = "C8 · 博丽大结界（终极）", IconChar = "结", Cards = "", AnyPrereq = true, Prereqs = new[] { "C6", "C7" },
+                    ShortName = "博丽大结界", Title = "博丽大结界", IconChar = "结", Cards = "", AnyPrereq = true, Prereqs = new[] { "C6", "C7" },
                     DescLines = new[]
                     {
                         "回合开始时，若存在处于【隙间】的我方技能，赋予全队「保护体力极限」与高额护盾，且每名友军每持有 1 种增益受伤 -3%（上限 30%）。",

@@ -78,13 +78,11 @@ namespace YakumoYukari
         private static GameObject _entryBadgeObj;
         private static TextMeshProUGUI _entryBadgeText;
         private static CharStatV4 _boundUi;
-        private static Character _boundYukari;
         private static TMP_FontAsset _cachedFont;
         private static Material _cachedFontMat;
 
         private static GameObject _modalRoot;
         private static RectTransform _stageRoot;
-        private static TextMeshProUGUI _lvNumText;
         private static TextMeshProUGUI _remPtsText;
         private static TextMeshProUGUI _spentPtsText;
         private static Button _resetBtn;
@@ -99,7 +97,6 @@ namespace YakumoYukari
         private static Button _activateBtn;
         private static Image _activateBtnImg;
         private static TextMeshProUGUI _activateBtnText;
-        private static TextMeshProUGUI _detailStatsText;
 
         private static readonly Dictionary<string, CardWidget> _cardWidgets = new Dictionary<string, CardWidget>();
         private static readonly List<ConduitWidget> _conduits = new List<ConduitWidget>();
@@ -164,7 +161,6 @@ namespace YakumoYukari
             }
 
             _boundUi = ui;
-            _boundYukari = selected;
             CacheFontFromUI(ui);
 
             if (_entryBtnObj != null)
@@ -713,20 +709,13 @@ namespace YakumoYukari
             StretchFull(backTxt.rectTransform);
 
             // 称号 & 角色名
-            CreateShadowedLabel(parent, "CharSub", "<b>妖怪大贤者</b>", 20f, new Color(0.95f, 0.93f, 0.98f, 1f), TextAlignmentOptions.MidlineLeft, 818f, 26f, 170f, 28f, 1.8f);
-            CreateShadowedLabel(parent, "CharName", "<b>八云 紫</b>", 35f, new Color(1f, 0.99f, 0.96f, 1f), TextAlignmentOptions.MidlineLeft, 845f, 64f, 180f, 44f, 2.2f);
+            CreateShadowedLabel(parent, "CharSub", "<b>妖怪大贤者</b>", 20f, new Color(0.95f, 0.93f, 0.98f, 1f), TextAlignmentOptions.MidlineLeft, 863f, 28f, 170f, 28f, 1.8f);
+            CreateShadowedLabel(parent, "CharName", "<b>八云 紫</b>", 35f, new Color(1f, 0.99f, 0.96f, 1f), TextAlignmentOptions.MidlineLeft, 890f, 66f, 180f, 44f, 2.2f);
 
-            // 1. Lv 金属圆盘
+            // 1. 剩余境界点大金属圆盘
             Sprite smallMed = LoadUISprite("medallion_small.png");
             Sprite largeMed = LoadUISprite("medallion_large.png");
 
-            GameObject lvGo = CreateSpriteObject(parent, "Med_Lv", smallMed, 968f, 68f, 102f, 102f);
-            TextMeshProUGUI lvLbl = CreateTMP(lvGo.transform, "Lbl", "<b>Lv</b>", 13.5f, new Color(0.20f, 0.15f, 0.10f, 1f), TextAlignmentOptions.Center, false);
-            SetLocalPos(lvLbl.rectTransform, 0f, 15f, 60f, 20f);
-            _lvNumText = CreateTMP(lvGo.transform, "Num", "<b>1</b>", 26f, new Color(0.11f, 0.08f, 0.06f, 1f), TextAlignmentOptions.Center, false);
-            SetLocalPos(_lvNumText.rectTransform, 0f, -8f, 68f, 34f);
-
-            // 2. 剩余境界点大金属圆盘
             GameObject remGo = CreateSpriteObject(parent, "Med_Rem", largeMed, 1174f, 62f, 148f, 148f);
             Sprite manaSp = LoadUISprite("mana_big.png");
             if (manaSp != null)
@@ -739,21 +728,21 @@ namespace YakumoYukari
                 mImg.preserveAspect = true;
                 mImg.raycastTarget = false;
             }
-            _remPtsText = CreateTMP(remGo.transform, "Num", "<b>2</b>", 34f, new Color(0.11f, 0.08f, 0.06f, 1f), TextAlignmentOptions.Center, false);
+            _remPtsText = CreateTMP(remGo.transform, "Num", "<b>0</b>", 34f, new Color(0.11f, 0.08f, 0.06f, 1f), TextAlignmentOptions.Center, false);
             SetLocalPos(_remPtsText.rectTransform, 10f, 8f, 76f, 40f);
             TextMeshProUGUI remLbl = CreateTMP(remGo.transform, "Lbl", "<b>境界点</b>", 14f, new Color(0.22f, 0.16f, 0.10f, 1f), TextAlignmentOptions.Center, false);
             SetLocalPos(remLbl.rectTransform, 0f, -24f, 80f, 22f);
 
-            // 3. 已用境界点中金属圆盘
+            // 2. 已用境界点中金属圆盘
             GameObject spentGo = CreateSpriteObject(parent, "Med_Spent", smallMed, 1174f, 154f, 102f, 102f);
             _spentPtsText = CreateTMP(spentGo.transform, "Num", "<b>0</b>", 26f, new Color(0.11f, 0.08f, 0.06f, 1f), TextAlignmentOptions.Center, false);
             SetLocalPos(_spentPtsText.rectTransform, 0f, 0f, 70f, 34f);
             CreateShadowedLabel(parent, "SpentLbl", "<b>已用境界点</b>", 14f, new Color(0.95f, 0.92f, 0.88f, 1f), TextAlignmentOptions.Center, 1174f, 204f, 110f, 22f, 1.4f);
 
-            // 4. 营地免费重置按钮（位于 Lv 正下方，远离 C1）
+            // 3. 营地免费重置按钮（位于角色名下方，远离 C1）
             GameObject rstGo = new GameObject("ResetBtn", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             rstGo.transform.SetParent(parent, false);
-            SetCenterPos(rstGo.GetComponent<RectTransform>(), 968f, 136f, 134f, 34f);
+            SetCenterPos(rstGo.GetComponent<RectTransform>(), 868f, 116f, 134f, 34f);
             _resetBtnImg = rstGo.GetComponent<Image>();
             _resetBtnImg.sprite = darkBtn != null ? darkBtn : GetWhiteSprite();
             _resetBtn = rstGo.GetComponent<Button>();
@@ -830,10 +819,10 @@ namespace YakumoYukari
             _detailDescText.fontSizeMax = 13.5f;
             SetLocalPos(_detailDescText.rectTransform, -50f, -29f, 876f, 38f);
 
-            // 右侧原版激活按钮
+            // 右侧原版激活按钮（垂直居中）
             GameObject actGo = new GameObject("ActivateBtn", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             actGo.transform.SetParent(bar.transform, false);
-            SetLocalPos(actGo.GetComponent<RectTransform>(), 498f, 8f, 172f, 44f);
+            SetLocalPos(actGo.GetComponent<RectTransform>(), 498f, 0f, 172f, 48f);
             _activateBtnImg = actGo.GetComponent<Image>();
             Sprite darkBtn = LoadUISprite("button_dark.png");
             _activateBtnImg.sprite = darkBtn != null ? darkBtn : GetWhiteSprite();
@@ -843,9 +832,6 @@ namespace YakumoYukari
 
             _activateBtnText = CreateTMP(actGo.transform, "ActTxt", "激活潜能", 16f, Color.white, TextAlignmentOptions.Center, true);
             StretchFull(_activateBtnText.rectTransform);
-
-            _detailStatsText = CreateTMP(bar.transform, "Stats", "投入  A:0 · B:0 · C:0", 13f, new Color(0.86f, 0.85f, 0.92f, 0.95f), TextAlignmentOptions.Center, true);
-            SetLocalPos(_detailStatsText.rectTransform, 498f, -28f, 190f, 22f);
         }
 
         private static void OnClickCard(string nodeId)
@@ -898,18 +884,11 @@ namespace YakumoYukari
 
             int rem = YukariTalentTree.GetRemainingPoints();
             int spent = YukariTalentTree.GetSpentPoints();
-            int lv = _boundYukari != null ? Math.Max(1, _boundYukari.LV) : 1;
             CV_YakumoYukari save = YukariTalentTree.GetSave(true);
             int unlockedCount = save != null ? save.UnlockedNodes.Count : 1;
 
-            _lvNumText.text = "<b>" + lv + "</b>";
             _remPtsText.text = "<b>" + rem + "</b>";
             _spentPtsText.text = "<b>" + spent + "</b>";
-            _detailStatsText.text = string.Format(
-                "投入  A:{0}  ·  B:{1}  ·  C:{2}",
-                YukariTalentTree.GetBranchSpent(TalentBranch.A),
-                YukariTalentTree.GetBranchSpent(TalentBranch.B),
-                YukariTalentTree.GetBranchSpent(TalentBranch.C));
 
             // 营地重置按钮状态
             bool atCamp = YukariTalentTree.IsAtCampfire();
@@ -1023,51 +1002,49 @@ namespace YakumoYukari
             _detailThumbImg.sprite = thumbSp != null ? thumbSp : GetWhiteSprite();
             _detailThumbImg.color = curLit ? Color.white : new Color(0.86f, 0.86f, 0.90f, 1f);
 
-            string typeLabel = cur.Type == TalentNodeType.SkillUpgrade
-                ? "★ 单卡专属强化"
-                : (cur.Type == TalentNodeType.Ultimate ? "◆ 支线终极质变" : "基础节点");
-            _detailTitleText.text = string.Format("<b>{0}</b>   [{1} · 消耗 {2} 境界点]", cur.Title, typeLabel, cur.Cost);
-
-            string prereqStr = "无";
-            if (cur.Prereqs != null && cur.Prereqs.Length > 0)
+            if (cur.Type == TalentNodeType.SkillUpgrade)
             {
-                string joiner = cur.AnyPrereq ? " 或 " : " 且 ";
-                prereqStr = string.Join(joiner, cur.Prereqs.Select(pid =>
-                {
-                    TalentNodeDef pd = YukariTalentTree.NodeMap[pid];
-                    bool ok = YukariTalentTree.Has(pid);
-                    return string.Format("{0}({1})", pd.ShortName, ok ? "已达成" : "未激活");
-                }).ToArray());
+                _detailTitleText.text = string.Format("<b>{0}</b>   <color=#ffd966>★ 专属符卡强化</color>", cur.Title);
             }
-            string cardPart = !string.IsNullOrEmpty(cur.Cards) ? ("强化符卡：" + cur.Cards + "   |   ") : "";
-            _detailSubText.text = cardPart + "前置：" + prereqStr;
+            else if (cur.Type == TalentNodeType.Ultimate)
+            {
+                _detailTitleText.text = string.Format("<b>{0}</b>   <color=#ffd966>◆ 终极潜能</color>", cur.Title);
+            }
+            else
+            {
+                _detailTitleText.text = "<b>" + cur.Title + "</b>";
+            }
+
+            bool hasCards = !string.IsNullOrEmpty(cur.Cards);
+            _detailSubText.text = hasCards ? ("强化符卡：" + cur.Cards) : "";
+            SetLocalPos(_detailDescText.rectTransform, -50f, hasCards ? -29f : -16f, 876f, hasCards ? 38f : 52f);
             _detailDescText.text = string.Join(" ", cur.DescLines);
 
             if (curLit)
             {
                 _activateBtn.interactable = false;
-                _activateBtnText.text = string.Format("已激活 ({0}/{0})", cur.Cost);
+                _activateBtnText.text = "已激活";
                 _activateBtnImg.color = new Color(0.50f, 0.86f, 0.64f, 0.96f);
                 _activateBtnText.color = new Color(0.92f, 1f, 0.95f, 1f);
             }
             else if (!curPrereq)
             {
                 _activateBtn.interactable = false;
-                _activateBtnText.text = "前置未达成";
+                _activateBtnText.text = "尚未解锁";
                 _activateBtnImg.color = new Color(0.38f, 0.40f, 0.46f, 0.86f);
                 _activateBtnText.color = new Color(0.75f, 0.77f, 0.82f, 0.9f);
             }
             else if (!curAfford)
             {
                 _activateBtn.interactable = false;
-                _activateBtnText.text = string.Format("境界点不足 ({0})", cur.Cost);
+                _activateBtnText.text = "境界点不足";
                 _activateBtnImg.color = new Color(0.62f, 0.30f, 0.36f, 0.88f);
                 _activateBtnText.color = new Color(1f, 0.84f, 0.86f, 1f);
             }
             else
             {
                 _activateBtn.interactable = true;
-                _activateBtnText.text = string.Format("激活潜能 (-{0}点)", cur.Cost);
+                _activateBtnText.text = "激活潜能";
                 _activateBtnImg.color = new Color(0.95f, 0.78f, 0.42f, 1f);
                 _activateBtnText.color = new Color(1f, 0.98f, 0.88f, 1f);
             }

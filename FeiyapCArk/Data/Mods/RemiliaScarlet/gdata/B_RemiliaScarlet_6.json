@@ -1,0 +1,19 @@
+{
+    "B_RemiliaScarlet_6": {
+        "_gdeSchema": "Buff",
+        "ClassName": "RemiliaScarlet.B_RemiliaScarlet_6",
+        "BuffTag": "CrowdControl",
+        "Name": "恶女置乱",
+        "Description": "无法攻击&target以外的目标。\n击中时不解除。",
+        "Icon": "Image/Buff/Skill_Icon_Pack/red/red_01",
+        "MaxStack": 1,
+        "Cantdisable": false,
+        "Hide": false,
+        "IsFieldBuff": false,
+        "UseSkillDebuff": false,
+        "Caution": false,
+        "LifeTime": 3,
+        "Debuff": true,
+        "TagPer": 110
+    }
+}

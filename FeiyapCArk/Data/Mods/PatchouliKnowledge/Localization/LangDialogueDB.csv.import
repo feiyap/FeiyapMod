@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dxinsga3ec5i1"
+
+[deps]
+
+files=["res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Type.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Desc.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Korean.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.English.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Japanese.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Chinese.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Chinese.translation"]
+
+source_file="res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.csv"
+dest_files=["res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Type.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Desc.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Korean.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.English.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Japanese.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Chinese.translation", "res://Data/Mods/PatchouliKnowledge/Localization/LangDialogueDB.Chinese.translation"]
+
+[params]
+
+compress=true
+delimiter=0

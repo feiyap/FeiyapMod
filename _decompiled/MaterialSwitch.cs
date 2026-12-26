@@ -1,0 +1,35 @@
+using UnityEngine;
+
+public class MaterialSwitch : MonoBehaviour
+{
+	public Material[] materials;
+
+	private int currentMatIndex;
+
+	private void Update()
+	{
+		if (Input.GetKeyDown(KeyCode.Q))
+		{
+			currentMatIndex--;
+			if (currentMatIndex < 0)
+			{
+				currentMatIndex += materials.Length;
+			}
+			updateSky();
+		}
+		if (Input.GetKeyDown(KeyCode.E))
+		{
+			currentMatIndex++;
+			if (currentMatIndex >= materials.Length)
+			{
+				currentMatIndex -= materials.Length;
+			}
+			updateSky();
+		}
+	}
+
+	private void updateSky()
+	{
+		RenderSettings.skybox = materials[currentMatIndex];
+	}
+}

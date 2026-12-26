@@ -1,0 +1,13 @@
+{
+    "id": "LazyModAudio",
+    "Uploader": "Feiyap",
+    "Visibility": "Public",
+    "Title": "MOD音频延迟加载",
+    "Author": "绯夜氏",
+    "Version": "v1.0",
+    "Description": "通过 Harmony 将各 MOD 的 Audio/*.json 改为按需加载，仅在首次 MasterAudio.PlaySound 时注册 SoundGroup，可显著缓解“音乐资源过多导致 MOD 加载卡顿”的问题。\n\n[h1]使用说明[/h1]\n[list]\n[*]启用本 MOD 后，其余 MOD 的音频不会在加载阶段一次性初始化。\n[*]首次播放某条音效时可能出现短暂卡顿，属于正常现象。\n[*]若已启用其它 MOD 后再启用本 MOD，会自动卸载并重登记它们的音频条目。\n[/list]",
+    "TagList": [
+        "Utility"
+    ],
+    "NeedReloadAllWhenEnabled": true
+}

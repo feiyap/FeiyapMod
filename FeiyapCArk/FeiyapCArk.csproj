@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FeiyapCArk</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Core/**;Tests/**;Tools/**;.godot/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Core\FeiyapCArk.Core.csproj" />
+  </ItemGroup>
+</Project>

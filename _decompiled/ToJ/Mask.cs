@@ -1,0 +1,763 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ToJ;
+
+[ExecuteInEditMode]
+[AddComponentMenu("Alpha Mask")]
+public class Mask : MonoBehaviour
+{
+	public enum MappingAxis
+	{
+		X,
+		Y,
+		Z
+	}
+
+	[SerializeField]
+	private bool _isMaskingEnabled = true;
+
+	[SerializeField]
+	private MappingAxis _maskMappingWorldAxis = MappingAxis.Z;
+
+	[SerializeField]
+	private bool _invertAxis;
+
+	[SerializeField]
+	private bool _clampAlphaHorizontally;
+
+	[SerializeField]
+	private bool _clampAlphaVertically;
+
+	[SerializeField]
+	private float _clampingBorder = 0.01f;
+
+	[SerializeField]
+	private bool _useMaskAlphaChannel;
+
+	private Shader _maskedSpriteWorldCoordsShader;
+
+	private Shader _maskedUnlitWorldCoordsShader;
+
+	public bool isMaskingEnabled
+	{
+		get
+		{
+			return _isMaskingEnabled;
+		}
+		set
+		{
+			SetMaskBoolValueInMaterials("_ENABLED", value);
+			_isMaskingEnabled = value;
+		}
+	}
+
+	public MappingAxis maskMappingWorldAxis
+	{
+		get
+		{
+			return _maskMappingWorldAxis;
+		}
+		set
+		{
+			ChangeMappingAxis(value, _maskMappingWorldAxis, _invertAxis);
+			_maskMappingWorldAxis = value;
+		}
+	}
+
+	public bool invertAxis
+	{
+		get
+		{
+			return _invertAxis;
+		}
+		set
+		{
+			ChangeMappingAxis(_maskMappingWorldAxis, _maskMappingWorldAxis, value);
+			_invertAxis = value;
+		}
+	}
+
+	public bool clampAlphaHorizontally
+	{
+		get
+		{
+			return _clampAlphaHorizontally;
+		}
+		set
+		{
+			SetMaskBoolValueInMaterials("_ClampHoriz", value);
+			_clampAlphaHorizontally = value;
+		}
+	}
+
+	public bool clampAlphaVertically
+	{
+		get
+		{
+			return _clampAlphaVertically;
+		}
+		set
+		{
+			SetMaskBoolValueInMaterials("_ClampVert", value);
+			_clampAlphaVertically = value;
+		}
+	}
+
+	public float clampingBorder
+	{
+		get
+		{
+			return _clampingBorder;
+		}
+		set
+		{
+			SetMaskFloatValueInMaterials("_ClampBorder", value);
+			_clampingBorder = value;
+		}
+	}
+
+	public bool useMaskAlphaChannel
+	{
+		get
+		{
+			return _useMaskAlphaChannel;
+		}
+		set
+		{
+			SetMaskBoolValueInMaterials("_UseAlphaChannel", value);
+			_useMaskAlphaChannel = value;
+		}
+	}
+
+	private void Awake()
+	{
+		_maskedSpriteWorldCoordsShader = Shader.Find("Alpha Masked/Sprites Alpha Masked - World Coords");
+		_maskedUnlitWorldCoordsShader = Shader.Find("Alpha Masked/Unlit Alpha Masked - World Coords");
+	}
+
+	private void Start()
+	{
+		MeshRenderer component = GetComponent<MeshRenderer>();
+		GetComponent<MeshFilter>();
+		if (Application.isPlaying && component != null)
+		{
+			component.enabled = false;
+		}
+		SetMaskBoolValueInMaterials("_ENABLED", _isMaskingEnabled);
+	}
+
+	public void Update()
+	{
+		if (_maskedSpriteWorldCoordsShader == null)
+		{
+			_maskedSpriteWorldCoordsShader = Shader.Find("Alpha Masked/Sprites Alpha Masked - World Coords");
+		}
+		if (_maskedUnlitWorldCoordsShader == null)
+		{
+			_maskedUnlitWorldCoordsShader = Shader.Find("Alpha Masked/Unlit Alpha Masked - World Coords");
+		}
+		if (_maskedSpriteWorldCoordsShader == null || _maskedUnlitWorldCoordsShader == null)
+		{
+			Debug.Log("Shaders necessary for masking don't seem to be present in the project.");
+		}
+		else
+		{
+			if (!base.transform.hasChanged)
+			{
+				return;
+			}
+			base.transform.hasChanged = false;
+			if (maskMappingWorldAxis == MappingAxis.X && (Mathf.Abs(Mathf.DeltaAngle(base.transform.eulerAngles.x, 0f)) > 0.01f || Mathf.Abs(Mathf.DeltaAngle(base.transform.eulerAngles.y, invertAxis ? (-90) : 90)) > 0.01f))
+			{
+				Debug.Log("You cannot edit X and Y values of the Mask transform rotation!");
+				base.transform.eulerAngles = new Vector3(0f, invertAxis ? 270 : 90, base.transform.eulerAngles.z);
+			}
+			else if (maskMappingWorldAxis == MappingAxis.Y && (Mathf.Abs(Mathf.DeltaAngle(base.transform.eulerAngles.x, invertAxis ? (-90) : 90)) > 0.01f || Mathf.Abs(Mathf.DeltaAngle(base.transform.eulerAngles.z, 0f)) > 0.01f))
+			{
+				Debug.Log("You cannot edit X and Z values of the Mask transform rotation!");
+				base.transform.eulerAngles = new Vector3(invertAxis ? (-90) : 90, base.transform.eulerAngles.y, 0f);
+			}
+			else if (maskMappingWorldAxis == MappingAxis.Z && (Mathf.Abs(Mathf.DeltaAngle(base.transform.eulerAngles.x, 0f)) > 0.01f || Mathf.Abs(Mathf.DeltaAngle(base.transform.eulerAngles.y, invertAxis ? (-180) : 0)) > 0.01f))
+			{
+				Debug.Log("You cannot edit X and Y values of the Mask transform rotation!");
+				base.transform.eulerAngles = new Vector3(0f, invertAxis ? (-180) : 0, base.transform.eulerAngles.z);
+			}
+			if (!(base.transform.parent != null))
+			{
+				return;
+			}
+			Renderer[] componentsInChildren = base.transform.parent.gameObject.GetComponentsInChildren<Renderer>();
+			Graphic[] componentsInChildren2 = base.transform.parent.gameObject.GetComponentsInChildren<Graphic>();
+			List<Material> list = new List<Material>();
+			Dictionary<Material, Graphic> dictionary = new Dictionary<Material, Graphic>();
+			Renderer[] array = componentsInChildren;
+			foreach (Renderer renderer in array)
+			{
+				if (!(renderer.gameObject != base.gameObject))
+				{
+					continue;
+				}
+				Material[] sharedMaterials = renderer.sharedMaterials;
+				foreach (Material item in sharedMaterials)
+				{
+					if (!list.Contains(item))
+					{
+						list.Add(item);
+					}
+				}
+			}
+			Graphic[] array2 = componentsInChildren2;
+			foreach (Graphic graphic in array2)
+			{
+				if (graphic.gameObject != base.gameObject && !list.Contains(graphic.material))
+				{
+					list.Add(graphic.material);
+					Canvas canvas = graphic.canvas;
+					if (canvas.renderMode == RenderMode.ScreenSpaceOverlay || (canvas.renderMode == RenderMode.ScreenSpaceCamera && canvas.worldCamera == null))
+					{
+						dictionary.Add(list[list.Count - 1], graphic);
+					}
+				}
+			}
+			foreach (Material item2 in list)
+			{
+				if (item2.shader.ToString() == _maskedSpriteWorldCoordsShader.ToString() && item2.shader.GetInstanceID() != _maskedSpriteWorldCoordsShader.GetInstanceID())
+				{
+					Debug.Log("There seems to be more than one masked shader in the project with the same display name, and it's preventing the mask from being properly applied.");
+					_maskedSpriteWorldCoordsShader = null;
+				}
+				if (item2.shader.ToString() == _maskedUnlitWorldCoordsShader.ToString() && item2.shader.GetInstanceID() != _maskedUnlitWorldCoordsShader.GetInstanceID())
+				{
+					Debug.Log("There seems to be more than one masked shader in the project with the same display name, and it's preventing the mask from being properly applied.");
+					_maskedUnlitWorldCoordsShader = null;
+				}
+				if (!(item2.shader == _maskedSpriteWorldCoordsShader) && !(item2.shader == _maskedUnlitWorldCoordsShader))
+				{
+					continue;
+				}
+				item2.DisableKeyword("_SCREEN_SPACE_UI");
+				Vector2 value = new Vector2(1f / base.transform.lossyScale.x, 1f / base.transform.lossyScale.y);
+				Vector2 vector = Vector2.zero;
+				float num = 0f;
+				int num2 = 1;
+				if (maskMappingWorldAxis == MappingAxis.X)
+				{
+					num2 = (invertAxis ? 1 : (-1));
+					vector = new Vector2(0f - base.transform.position.z, 0f - base.transform.position.y);
+					num = (float)num2 * base.transform.eulerAngles.z;
+				}
+				else if (maskMappingWorldAxis == MappingAxis.Y)
+				{
+					vector = new Vector2(0f - base.transform.position.x, 0f - base.transform.position.z);
+					num = 0f - base.transform.eulerAngles.y;
+				}
+				else if (maskMappingWorldAxis == MappingAxis.Z)
+				{
+					num2 = ((!invertAxis) ? 1 : (-1));
+					vector = new Vector2(0f - base.transform.position.x, 0f - base.transform.position.y);
+					num = (float)num2 * base.transform.eulerAngles.z;
+				}
+				RectTransform component = GetComponent<RectTransform>();
+				if (component != null)
+				{
+					Rect rect = component.rect;
+					vector += (Vector2)(base.transform.right * (component.pivot.x - 0.5f) * rect.width * base.transform.lossyScale.x + base.transform.up * (component.pivot.y - 0.5f) * rect.height * base.transform.lossyScale.y);
+					value.x /= rect.width;
+					value.y /= rect.height;
+				}
+				if (dictionary.ContainsKey(item2))
+				{
+					vector = dictionary[item2].transform.InverseTransformVector(vector);
+					switch (maskMappingWorldAxis)
+					{
+					case MappingAxis.X:
+						vector.x *= dictionary[item2].transform.lossyScale.z;
+						vector.y *= dictionary[item2].transform.lossyScale.y;
+						break;
+					case MappingAxis.Y:
+						vector.x *= dictionary[item2].transform.lossyScale.x;
+						vector.y *= dictionary[item2].transform.lossyScale.z;
+						break;
+					case MappingAxis.Z:
+						vector.x *= dictionary[item2].transform.lossyScale.x;
+						vector.y *= dictionary[item2].transform.lossyScale.y;
+						break;
+					}
+					Canvas canvas2 = dictionary[item2].canvas;
+					vector /= canvas2.scaleFactor;
+					vector = RotateVector(vector, dictionary[item2].transform.eulerAngles);
+					vector += canvas2.GetComponent<RectTransform>().sizeDelta * 0.5f;
+					value *= canvas2.scaleFactor;
+					item2.EnableKeyword("_SCREEN_SPACE_UI");
+				}
+				Vector2 mainTextureScale = base.gameObject.GetComponent<Renderer>().sharedMaterial.mainTextureScale;
+				value.x *= mainTextureScale.x;
+				value.y *= mainTextureScale.y;
+				value.x *= num2;
+				Vector2 vector2 = vector;
+				float num3 = Mathf.Sin((0f - num) * ((float)Math.PI / 180f));
+				float num4 = Mathf.Cos((0f - num) * ((float)Math.PI / 180f));
+				vector.x = (num4 * vector2.x - num3 * vector2.y) * value.x + 0.5f * mainTextureScale.x;
+				vector.y = (num3 * vector2.x + num4 * vector2.y) * value.y + 0.5f * mainTextureScale.y;
+				vector += base.gameObject.GetComponent<Renderer>().sharedMaterial.mainTextureOffset;
+				item2.SetTextureOffset("_AlphaTex", vector);
+				item2.SetTextureScale("_AlphaTex", value);
+				item2.SetFloat("_MaskRotation", num * ((float)Math.PI / 180f));
+			}
+		}
+	}
+
+	private Vector3 RotateVector(Vector3 point, Vector3 angles)
+	{
+		return Quaternion.Euler(angles) * point;
+	}
+
+	private List<Material> CollectDifferentMaterials()
+	{
+		List<Material> list = new List<Material>();
+		if (base.transform.parent == null)
+		{
+			return list;
+		}
+		Renderer[] componentsInChildren = base.transform.parent.gameObject.GetComponentsInChildren<Renderer>();
+		foreach (Renderer renderer in componentsInChildren)
+		{
+			if (!(renderer.gameObject != base.gameObject))
+			{
+				continue;
+			}
+			Material[] sharedMaterials = renderer.sharedMaterials;
+			foreach (Material item in sharedMaterials)
+			{
+				if (!list.Contains(item))
+				{
+					list.Add(item);
+				}
+			}
+		}
+		Graphic[] componentsInChildren2 = base.transform.parent.gameObject.GetComponentsInChildren<Graphic>();
+		foreach (Graphic graphic in componentsInChildren2)
+		{
+			if (graphic.gameObject != base.gameObject && !list.Contains(graphic.material))
+			{
+				list.Add(graphic.material);
+			}
+		}
+		return list;
+	}
+
+	private void SetMaskMappingAxisInMaterials(MappingAxis mappingAxis)
+	{
+		foreach (Material item in CollectDifferentMaterials())
+		{
+			SetMaskMappingAxisInMaterial(mappingAxis, item);
+		}
+	}
+
+	public void SetMaskMappingAxisInMaterial(MappingAxis mappingAxis, Material material)
+	{
+		if (material.shader == _maskedSpriteWorldCoordsShader || material.shader == _maskedUnlitWorldCoordsShader)
+		{
+			switch (mappingAxis)
+			{
+			case MappingAxis.X:
+				material.SetFloat("_Axis", 0f);
+				material.EnableKeyword("_AXIS_X");
+				material.DisableKeyword("_AXIS_Y");
+				material.DisableKeyword("_AXIS_Z");
+				break;
+			case MappingAxis.Y:
+				material.SetFloat("_Axis", 1f);
+				material.DisableKeyword("_AXIS_X");
+				material.EnableKeyword("_AXIS_Y");
+				material.DisableKeyword("_AXIS_Z");
+				break;
+			case MappingAxis.Z:
+				material.SetFloat("_Axis", 2f);
+				material.DisableKeyword("_AXIS_X");
+				material.DisableKeyword("_AXIS_Y");
+				material.EnableKeyword("_AXIS_Z");
+				break;
+			}
+		}
+	}
+
+	private void SetMaskFloatValueInMaterials(string variable, float value)
+	{
+		foreach (Material item in CollectDifferentMaterials())
+		{
+			item.SetFloat(variable, value);
+		}
+	}
+
+	private void SetMaskBoolValueInMaterials(string variable, bool value)
+	{
+		foreach (Material item in CollectDifferentMaterials())
+		{
+			SetMaskBoolValueInMaterial(variable, value, item);
+		}
+	}
+
+	public void SetMaskBoolValueInMaterial(string variable, bool value, Material material)
+	{
+		if (material.shader == _maskedSpriteWorldCoordsShader || material.shader == _maskedUnlitWorldCoordsShader)
+		{
+			material.SetFloat(variable, value ? 1 : 0);
+			if (value)
+			{
+				material.EnableKeyword(variable.ToUpper() + "_ON");
+			}
+			else
+			{
+				material.DisableKeyword(variable.ToUpper() + "_ON");
+			}
+		}
+	}
+
+	public void ChangeMaskTexture(Texture texture)
+	{
+		SetMaskTextureInMaterials(texture);
+		GetComponent<Renderer>().sharedMaterial.mainTexture = texture;
+	}
+
+	public void SetMaskTextureInMaterials(Texture texture)
+	{
+		foreach (Material item in CollectDifferentMaterials())
+		{
+			SetMaskTextureInMaterial(texture, item);
+		}
+	}
+
+	public void SetMaskTextureInMaterial(Texture texture, Material material)
+	{
+		if (material.shader == _maskedSpriteWorldCoordsShader || material.shader == _maskedUnlitWorldCoordsShader)
+		{
+			material.SetTexture("_AlphaTex", texture);
+		}
+	}
+
+	private void CreateAndAssignQuad(Mesh mesh, float minX = -0.5f, float maxX = 0.5f, float minY = -0.5f, float maxY = 0.5f)
+	{
+		mesh.vertices = new Vector3[4]
+		{
+			new Vector3(minX, minY, 0f),
+			new Vector3(maxX, minY, 0f),
+			new Vector3(minX, maxY, 0f),
+			new Vector3(maxX, maxY, 0f)
+		};
+		mesh.triangles = new int[6] { 0, 2, 1, 2, 3, 1 };
+		mesh.normals = new Vector3[4]
+		{
+			-Vector3.forward,
+			-Vector3.forward,
+			-Vector3.forward,
+			-Vector3.forward
+		};
+		mesh.uv = new Vector2[4]
+		{
+			new Vector2(0f, 0f),
+			new Vector2(1f, 0f),
+			new Vector2(0f, 1f),
+			new Vector2(1f, 1f)
+		};
+	}
+
+	public void SetMaskRendererActive(bool value)
+	{
+		if (GetComponent<Renderer>() != null)
+		{
+			if (value)
+			{
+				GetComponent<Renderer>().enabled = true;
+			}
+			else
+			{
+				GetComponent<Renderer>().enabled = false;
+			}
+		}
+	}
+
+	private void ChangeMappingAxis(MappingAxis currMaskMappingWorldAxis, MappingAxis prevMaskMappingWorldAxis, bool currInvertAxis)
+	{
+		switch (currMaskMappingWorldAxis)
+		{
+		case MappingAxis.X:
+			if (prevMaskMappingWorldAxis == MappingAxis.Y)
+			{
+				base.transform.eulerAngles = new Vector3(0f, currInvertAxis ? (-90) : 90, base.transform.eulerAngles.y);
+			}
+			else
+			{
+				base.transform.eulerAngles = new Vector3(0f, currInvertAxis ? (-90) : 90, base.transform.eulerAngles.z);
+			}
+			break;
+		case MappingAxis.Y:
+			if (prevMaskMappingWorldAxis == MappingAxis.Y)
+			{
+				base.transform.eulerAngles = new Vector3(currInvertAxis ? (-90) : 90, base.transform.eulerAngles.y, 0f);
+			}
+			else
+			{
+				base.transform.eulerAngles = new Vector3(currInvertAxis ? (-90) : 90, base.transform.eulerAngles.z, 0f);
+			}
+			break;
+		case MappingAxis.Z:
+			if (prevMaskMappingWorldAxis == MappingAxis.Y)
+			{
+				base.transform.eulerAngles = new Vector3(0f, currInvertAxis ? (-180) : 0, base.transform.eulerAngles.y);
+			}
+			else
+			{
+				base.transform.eulerAngles = new Vector3(0f, currInvertAxis ? (-180) : 0, base.transform.eulerAngles.z);
+			}
+			break;
+		}
+		SetMaskMappingAxisInMaterials(currMaskMappingWorldAxis);
+	}
+
+	public void DuplicateMaskedMaterials()
+	{
+		if (Application.isPlaying)
+		{
+			List<Material> list = CollectDifferentMaterials();
+			Dictionary<Material, Material> dictionary = new Dictionary<Material, Material>();
+			Debug.Log(list.Count);
+			foreach (Material item in list)
+			{
+				if (item.shader == _maskedSpriteWorldCoordsShader || item.shader == _maskedUnlitWorldCoordsShader)
+				{
+					dictionary.Add(item, new Material(item));
+				}
+			}
+			Debug.Log(dictionary.Count);
+			foreach (Material value in dictionary.Values)
+			{
+				Debug.Log(value.GetInstanceID());
+			}
+			Renderer[] componentsInChildren = base.transform.parent.gameObject.GetComponentsInChildren<Renderer>();
+			foreach (Renderer renderer in componentsInChildren)
+			{
+				if (!(renderer.gameObject != base.gameObject))
+				{
+					continue;
+				}
+				Material[] array = new Material[renderer.sharedMaterials.Length];
+				for (int j = 0; j < array.Length; j++)
+				{
+					if (dictionary.ContainsKey(renderer.sharedMaterials[j]))
+					{
+						array[j] = dictionary[renderer.sharedMaterials[j]];
+					}
+					else
+					{
+						array[j] = renderer.sharedMaterials[j];
+					}
+				}
+				renderer.materials = array;
+			}
+			Graphic[] componentsInChildren2 = base.transform.parent.gameObject.GetComponentsInChildren<Graphic>();
+			foreach (Graphic graphic in componentsInChildren2)
+			{
+				if (graphic.gameObject != base.gameObject && dictionary.ContainsKey(graphic.material))
+				{
+					graphic.material = dictionary[graphic.material];
+				}
+			}
+		}
+		else
+		{
+			Debug.Log("This call must only be used in run-time!");
+		}
+	}
+
+	public void ApplyMaskToChildren()
+	{
+		Shader shader = Shader.Find("Alpha Masked/Sprites Alpha Masked - World Coords");
+		Shader shader2 = Shader.Find("Alpha Masked/Unlit Alpha Masked - World Coords");
+		Shader shader3 = Shader.Find("Sprites/Default");
+		Shader shader4 = Shader.Find("Unlit/Transparent");
+		Shader shader5 = Shader.Find("UI/Default");
+		Shader shader6 = Shader.Find("UI/Default Font");
+		if (shader == null || shader2 == null)
+		{
+			Debug.Log("Shaders necessary for masking don't seem to be present in the project.");
+			return;
+		}
+		Texture mainTexture = GetComponent<Renderer>().sharedMaterial.mainTexture;
+		List<Component> list = new List<Component>();
+		list.AddRange(transform.parent.gameObject.GetComponentsInChildren<Renderer>());
+		list.AddRange(transform.parent.gameObject.GetComponentsInChildren<Graphic>());
+		List<Material> list2 = new List<Material>();
+		List<Material> list3 = new List<Material>();
+		List<Material> allReusableMaterials = GetAllReusableMaterials(list, shader, shader2);
+		foreach (Component item in list)
+		{
+			if (!(item.gameObject != gameObject))
+			{
+				continue;
+			}
+			List<Material> list4 = new List<Material>();
+			List<bool> list5 = new List<bool>();
+			if (item is Renderer)
+			{
+				list4.AddRange(((Renderer)item).sharedMaterials);
+				for (int i = 0; i < ((Renderer)item).sharedMaterials.Length; i++)
+				{
+					list5.Add(item: false);
+				}
+			}
+			else if (item is Graphic)
+			{
+				list4.Add(((Graphic)item).material);
+				list5.Add(item is Text);
+			}
+			bool flag = false;
+			for (int j = 0; j < list4.Count; j++)
+			{
+				Material material = list4[j];
+				if (!list2.Contains(material))
+				{
+					Material material2 = null;
+					if (material.shader == shader3 || material.shader == shader4 || material.shader == shader5 || material.shader == shader6)
+					{
+						Material material3 = FindSuitableMaskedMaterial(material, allReusableMaterials, shader, shader2, shader3, shader4, shader5, shader6, list5[j] ? 1 : 0);
+						if (material3 == null)
+						{
+							list2.Add(material);
+							Material material4 = new Material(material);
+							if (material.shader == shader3)
+							{
+								material4.shader = shader;
+							}
+							else if (material.shader == shader4)
+							{
+								material4.shader = shader2;
+							}
+							else if (material.shader == shader5)
+							{
+								material4.shader = shader;
+							}
+							else if (material.shader == shader6)
+							{
+								material4.shader = shader;
+							}
+							if (list5[j])
+							{
+								material4.SetFloat("_IsThisText", 1f);
+							}
+							material4.name = material.name + " Masked";
+							material4.SetTexture("_AlphaTex", mainTexture);
+							material2 = material4;
+							list3.Add(material4);
+							list4[j] = material4;
+							flag = true;
+						}
+						else
+						{
+							list4[j] = material3;
+							flag = true;
+							material3.SetTexture("_AlphaTex", mainTexture);
+							material2 = material3;
+						}
+					}
+					else if (material.shader == shader || material.shader == shader2)
+					{
+						if (material.GetTexture("_AlphaTex") != mainTexture)
+						{
+							material.SetTexture("_AlphaTex", mainTexture);
+						}
+						if (list5[j])
+						{
+							material.SetFloat("_IsThisText", 1f);
+						}
+						material2 = material;
+					}
+					if (material2 != null)
+					{
+						SetMaskMappingAxisInMaterial(maskMappingWorldAxis, material2);
+						SetMaskBoolValueInMaterial("_ClampHoriz", clampAlphaHorizontally, material2);
+						SetMaskBoolValueInMaterial("_ClampVert", clampAlphaVertically, material2);
+						SetMaskBoolValueInMaterial("_UseAlphaChannel", useMaskAlphaChannel, material2);
+					}
+				}
+				else
+				{
+					int index = list2.IndexOf(material);
+					list4[j] = list3[index];
+					flag = true;
+				}
+			}
+			if (flag)
+			{
+				if (item is Renderer)
+				{
+					((Renderer)item).sharedMaterials = list4.ToArray();
+				}
+				else if (item is Graphic)
+				{
+					((Graphic)item).material = list4[0];
+				}
+			}
+		}
+		Debug.Log("Mask applied." + (isMaskingEnabled ? "" : " Have in mind that masking is disabled, so you will not see the effect, until you enable masking!"));
+	}
+
+	private Material FindSuitableMaskedMaterial(Material nonMaskedMaterial, List<Material> differentReusableMaterials, Shader maskedSpriteWorldCoordsShader, Shader maskedUnlitWorldCoordsShader, Shader spriteDefaultShader, Shader unlitTransparentShader, Shader UIDefaultShader, Shader UIDefaultFontShader, float isThisTextParam)
+	{
+		foreach (Material differentReusableMaterial in differentReusableMaterials)
+		{
+			if ((nonMaskedMaterial.shader == spriteDefaultShader || nonMaskedMaterial.shader == UIDefaultShader) && differentReusableMaterial.shader == maskedSpriteWorldCoordsShader)
+			{
+				if (differentReusableMaterial.name == nonMaskedMaterial.name + " Masked" && (!differentReusableMaterial.HasProperty("PixelSnap") || !nonMaskedMaterial.HasProperty("PixelSnap") || differentReusableMaterial.GetFloat("PixelSnap") == nonMaskedMaterial.GetFloat("PixelSnap")) && differentReusableMaterial.GetFloat("_IsThisText") == isThisTextParam)
+				{
+					return differentReusableMaterial;
+				}
+			}
+			else if (nonMaskedMaterial.shader == unlitTransparentShader && differentReusableMaterial.shader == maskedUnlitWorldCoordsShader)
+			{
+				if (differentReusableMaterial.name == nonMaskedMaterial.name + " Masked" && differentReusableMaterial.mainTexture == nonMaskedMaterial.mainTexture)
+				{
+					return differentReusableMaterial;
+				}
+			}
+			else if (nonMaskedMaterial.shader == UIDefaultFontShader && differentReusableMaterial.shader == maskedSpriteWorldCoordsShader && differentReusableMaterial.name == nonMaskedMaterial.name + " Masked")
+			{
+				return differentReusableMaterial;
+			}
+		}
+		return null;
+	}
+
+	private List<Material> GetAllReusableMaterials(List<Component> components, Shader maskedSpriteWorldCoordsShader, Shader maskedUnlitWorldCoordsShader)
+	{
+		List<Material> list = new List<Material>();
+		foreach (Component component in components)
+		{
+			if (!(component.gameObject != gameObject))
+			{
+				continue;
+			}
+			List<Material> list2 = new List<Material>();
+			if (component is Renderer)
+			{
+				list2.AddRange(((Renderer)component).sharedMaterials);
+			}
+			else if (component is Graphic)
+			{
+				list2.Add(((Graphic)component).material);
+			}
+			for (int i = 0; i < list2.Count; i++)
+			{
+				Material material = list2[i];
+				if ((material.shader == maskedSpriteWorldCoordsShader || material.shader == maskedUnlitWorldCoordsShader) && !list.Contains(material))
+				{
+					list.Add(material);
+				}
+			}
+		}
+		return list;
+	}
+}

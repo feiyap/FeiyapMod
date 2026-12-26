@@ -1,0 +1,92 @@
+{
+    "PatchouliKnowledge": {
+        "_gdeSchema": "Character",
+        "Role": "Role_Mage",
+        "PassiveClassName": "PatchouliKnowledge.P_PatchouliKnowledge",
+        "PassiveUnlockLV1": true,
+        "face": "PatchouliKnowledge\\PatchouliKnowledgeBattleFace.png",
+        "name": "帕秋莉",
+        "SelectInfo": "帕秋莉·诺蕾姬是全才全能的魔女，不论是进攻、治疗、辅助、削弱或是保护都能胜任。\n\n通过学习不同的“基础元素”，帕秋莉能够获得与之相应的属性值。在战斗中，帕秋莉还能够自由组合这些元素，构筑出庞大的技能网络。无论是面对什么样的情况，都能使用相符的技能轻松应对。通过“黄金技能书”学习的“高级元素”，更是能创造绚烂多样的全新技能。\n\n拜倒在七曜大魔女的才华之下吧！",
+        "Gender": 1,
+        "MAXHP": {
+            "x": 21,
+            "y": 36
+        },
+        "ATK": {
+            "x": 13,
+            "y": 13
+        },
+        "CRI": {
+            "x": 0,
+            "y": 0
+        },
+        "DODGE": {
+            "x": 5,
+            "y": 5
+        },
+        "REG": {
+            "x": 10,
+            "y": 10
+        },
+        "HIT": {
+            "x": 95,
+            "y": 115
+        },
+        "PassiveName": "不动的大图书馆",
+        "PassiveDes": "<b>知识与避世的少女</b> - 战斗开始时，在本次战斗期间放逐自己的所有“元素”技能。每个被放逐的“元素”技能会转化为“元素”属性，重复转化的“元素”属性会提升属性的等级。\n\n<b>使用魔法程度的能力</b> - <b>固定能力替换为「元素祈唤」。</b>\n等级到达3级时，每个回合第 1 次释放「元素祈唤」后，重置「元素祈唤」的冷却时间。\n等级到达5级时，每回合重置次数提升至 2 次。\n\n<color=#919191>- 此被动从1级开始生效。</color>\n<color=#919191>- 帕秋莉的普通技能学习不再拥有上限。</color>",
+        "PassiveIcon": "PatchouliKnowledge\\PatchouliKnowledgePassiveIcon.png",
+        "CollectionSprite_Cover": "PatchouliKnowledge\\PatchouliKnowledgeCollectionSprite_Cover.png",
+        "CollectionSprite_SkillFace": "PatchouliKnowledge\\PatchouliKnowledgeCollectionSprite_SkillFace.png",
+        "StatView_Atk": 3,
+        "StatView_Def": 3,
+        "StatView_Heal": 3,
+        "StatView_Sup": 3,
+        "StatView_Debuff": 3,
+        "StatView_CC": 3,
+        "StatView_Dot": 3,
+        "StatView_Difficult": 3,
+        "FixedBasicSkill": "S_Pachi_P",
+        "CampSD": [
+            "PatchouliKnowledge\\PatchouliKnowledgeCampSD0.png",
+            "PatchouliKnowledge\\PatchouliKnowledgeCampSD1.png",
+            "PatchouliKnowledge\\PatchouliKnowledgeCampSD2.png",
+            "PatchouliKnowledge\\PatchouliKnowledgeCampSD3.png"
+        ],
+        "CampSelectWord": "出门什么的好麻烦……算了，只此一次……",
+        "Text_Battle_Idle": [
+            "唔嗯……让我想想……",
+            "用什么法术打败他们好呢……"
+        ],
+        "Text_Battle_ND": [
+            "是我能力不足吗……"
+        ],
+        "Text_Battle_Kill": [
+            "拜倒在我的魔法之下吧。",
+            "你也化作元素的一部分吧。"
+        ],
+        "Text_Battle_Start": [
+            "不好意思，能别打扰我吗？",
+            "真的好麻烦啊……"
+        ],
+        "Text_Battle_Cri": [
+            "七曜五行皆听我号令！"
+        ],
+        "Text_Field_Idle": [
+            "没事的话，我可以回去吗……？不行？为什么？",
+            "咳咳咳……没什么，只是老毛病犯了……"
+        ],
+        "Text_Field_GetItem": [
+            "财宝……魔理沙说不定会很喜欢吧。"
+        ],
+        "Text_Witch": [
+            "你也自称是魔女？真是可笑，现在什么人都能做魔女了吗？",
+            "卑劣的老鼠……"
+        ],
+        "Text_PharosLeader": [
+            "心灵控制？你不会觉得这东西对我有……………………",
+            "………………有用吧……？……咦？",
+            ""
+        ],
+        "Text_MasterTarget": "露西，和你一起旅行到这里很愉快。呵呵，就让魔女做魔女该做的事吧。"
+    }
+}

@@ -4,7 +4,7 @@
                                         "Description":  "受到倒计时技能的伤害 +25%。",
                                         "ClassName":  "YakumoYukari.B_YakumoYukari_Hidden_Enemy",
                                         "Hide":  false,
-                                        "Name":  "神隐·迷失",
+                                        "Name":  "神隐迷失",
                                         "Icon":  "B_YakumoYukari_P\\B_YakumoYukari_P_Icon.png",
                                         "UseSkillDebuff":  false,
                                         "MaxStack":  1,

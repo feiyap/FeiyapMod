@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c6ga16g5hyb2t"
+
+[deps]
+
+files=["res://Data/Mods/HakureiReimu/Localization/LangDataDB.Type.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Desc.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Korean.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.English.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Japanese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Chinese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Chinese.translation"]
+
+source_file="res://Data/Mods/HakureiReimu/Localization/LangDataDB.csv"
+dest_files=["res://Data/Mods/HakureiReimu/Localization/LangDataDB.Type.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Desc.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Korean.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.English.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Japanese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Chinese.translation", "res://Data/Mods/HakureiReimu/Localization/LangDataDB.Chinese.translation"]
+
+[params]
+
+compress=true
+delimiter=0

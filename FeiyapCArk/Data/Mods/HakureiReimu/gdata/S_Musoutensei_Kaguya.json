@@ -1,0 +1,32 @@
+{
+    "S_Musoutensei_Kaguya": {
+        "_gdeSchema": "Skill",
+        "Category": "null",
+        "Particle": "Particle/Buff",
+        "Rare": true,
+        "Target": "ally",
+        "NotCount": true,
+        "NoDrop": true,
+        "Name": "新难题「幻想乡的至宝」",
+        "Description": "<color=#FFD700>*「梦想天生」+新难题「艾哲红石」*</color>\n生成目标的所有稀有技能。",
+        "UseAp": 3,
+        "Disposable": true,
+        "SkillExtended": [
+            "HakureiReimu.S_Musoutensei_Kaguya"
+        ],
+        "NODOD": false,
+        "IgnoreTaunt": false,
+        "NotChuck": false,
+        "HealSkill": false,
+        "Except": false,
+        "NoBasicSkill": false,
+        "Basic": false,
+        "Track": false,
+        "Fatal": false,
+        "EnemyPreview": false,
+        "UnknownTarget": false,
+        "Image_0": "S_Musoutensei_Kaguya\\S_Musoutensei_Kaguya_Image_0.png",
+        "Image_1": "S_Musoutensei_Kaguya\\S_Musoutensei_Kaguya_Image_1.png",
+        "Image_2": "S_Musoutensei_Kaguya\\S_Musoutensei_Kaguya_Image_2.png"
+    }
+}
